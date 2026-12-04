@@ -22,7 +22,8 @@ Game state is fully described by:
 | `round` | 1-based round number |
 | `current` | seat whose turn it is |
 | `phase` | see §3 |
-| per player | `cash`, `pos` (space order), `kleos`, `hold` (turns still to sit out, ≥0), `exiled` (bool), `bankrupt` (bool) |
+| per player | `cash`, `pos` (space order), `steps` (net spaces walked since the start), `kleos`, `hold` (turns still to sit out, ≥0), `exiled` (bool), `bankrupt` (bool), `finished` (finishing place or none) |
+| `finale` | once the first player has finished: the players still owed their one last turn (§11) |
 | per property | `owner` (seat or none), `level` (0–3), `pledged` (bool) |
 | per deck | ordered list of card ids (top first) |
 | `rng` | seeded PRNG state |
@@ -44,8 +45,14 @@ the same player decisions are identical.
    ₯1,800), `kleos = 0`, on Syntagma (order 0). The bonus offsets the first-mover
    advantage measured in simulation (DESIGN.md §6).
 3. All properties are unowned, level 0, unpledged.
-4. The game lasts **R** rounds, by player count: 2→**38**, 3→**27**, 4→**22**, 5→**19**,
-   6→**16** (`settings.rounds_by_players`).
+4. **Where it starts and where it ends.** Everyone starts on **Syntagma Square** (order 0).
+   The walk ends at the **finish**, the **Acropolis** (`finish.space`, order 24), at sunset.
+   Before a player may finish they must complete **C** full circuits of the board (back to
+   Syntagma), by player count: 2→**9**, 3→**8**, 4→**8**, 5→**6**, 6→**6**
+   (`finish.circuits_by_players`). After the C-th circuit they are on the **final approach**:
+   Syntagma → Acropolis, the last stretch of the Panathenaic procession (§11).
+   A safety cap of **120** rounds (`finish.max_rounds`) ends the game by score if it is ever
+   reached. (A board without `finish` instead lasts `settings.rounds_by_players` rounds.)
 
 ## 3. Turn structure
 
@@ -63,10 +70,11 @@ START ─┬─ hold > 0 ──► HELD: [MANAGE unless exiled] ; hold -= 1 ; if
   space to order 0. For every space moved *through* (not the space left, not the space
   reached), apply its `pass_effect` if it has one (§5).
 - **LAND**: resolve the space reached (§4).
-- **END**: the next active seat becomes `current`. After the last seat, `round += 1`.
+- **END**: the next active seat that has not finished becomes `current` (during the finale,
+  the next player still owed a last turn, §11). After the last seat, `round += 1`.
 
-The game ends (§11) when only one player is active, or when round **R** has been completed.
-Both are checked when a turn ends: if another player goes bankrupt during your turn and only
+The game ends (§11) when the finale is over, when only one player is active, or when the
+safety cap is reached. All are checked when a turn ends: if another player goes bankrupt during your turn and only
 you remain, your turn still finishes first; if you go bankrupt, your turn ends at once
 (§10.3) and the check follows.
 
@@ -76,17 +84,25 @@ collecting rent, and never stops them voting, racing or being chosen by others, 
 
 ## 4. Landing
 
-Resolve the space by `kind`:
+Every space has an **arrival card** (`arrival`: id, title, text): something happens at every
+stop. Resolve the space by `kind`:
 
 | kind | resolution |
 |---|---|
-| `property`, unowned | The player may buy it for its `price` if they can pay in cash. If they cannot afford it they are not asked; if they decline it stays unowned. There is no auction. |
-| `property`, owned by another active player, not pledged | The player pays that owner the rent (§6). |
-| `property`, own, pledged, or owner bankrupt | Nothing. |
+| `property`, unowned | The player may buy it for its `price` if they can pay in cash. If they cannot afford it they are not asked; if they decline it stays unowned. There is no auction. Then the arrival effect. |
+| `property`, owned by another active player, not pledged | The player pays that owner the rent (§6). Then the arrival effect. |
+| `property`, own, pledged, or owner bankrupt | No business; the arrival effect still applies. |
 | `start` | Apply `effect` (collect the salary, **₯150**). |
 | `event`, `card`, `tax`, `rest`, `transit` | Apply `effect` (§8). |
 
-Landing is the only time a space's `effect` applies; passing applies `pass_effect`.
+**Arrival effects on properties** (`arrival.effect`) are small and place-specific: a toll or
+a gift, a Kleos, a card, a short choice, rarely a one-turn hold. They apply **after** the
+business of the space (buying or rent), so a card that moves you away cannot undo a purchase,
+and they apply to **every** lander, the owner included (`if_owner`, §8.2, lets a card treat the
+owner differently). On the other spaces the arrival card describes the space's own `effect`.
+On the final approach, reaching the Acropolis is the finish (§11) and replaces its arrival.
+
+Landing is the only time a space's `effect` or arrival effect applies; passing applies `pass_effect`.
 A space reached by an effect is "landed on" exactly as if by dice, unless the effect says
 otherwise. To prevent loops, landings nest at most 3 deep: the dice landing is depth 0,
 landings caused by effects resolve at depths 1, 2 and 3, and a landing at depth 4 does
@@ -102,7 +118,11 @@ Shipped pass effects:
 
 - **Syntagma**: collect the salary, **₯150** (the misthos, the citizen's pay).
 - **Acropolis**: gain **1 Kleos** (you walked in the Panathenaic procession). Landing on
-  the Acropolis instead gives **2 Kleos**.
+  the Acropolis (before the final approach) instead keeps you there to watch the sunset:
+  **skip your next turn** (`hold 1`) and gain **2 Kleos**.
+
+**Circuits.** Every forward move (dice, `move`, `move_to`, the metro) adds its length to the
+player's `steps`; a backward move subtracts it. Completed circuits are `floor(steps ÷ 44)`.
 
 ## 6. Property, rent and districts
 
@@ -120,8 +140,9 @@ its properties: 2 of 2, or 2 or 3 of 3. Majority, not the whole district, is wha
 building (§9). This is deliberate (DESIGN.md §3.4): it makes three-property districts
 contestable and keeps games short.
 
-Prices and rents (₯): `rent = [0.12, 0.60, 1.60, 2.60] × price`, rounded (r0 to 2, others
-to 10). Upgrade cost is per district.
+Prices and rents (₯): `rent = [0.12, 0.36, 0.96, 1.56] × price`, rounded (r0 to 2, others
+to 10). Upgrade cost is per district. (The upgraded rents were 0.60/1.60/2.60 × price in the
+fixed-round game; they were lowered when games grew to 40 turns a player, DESIGN.md §6.)
 
 | District | Properties (price) | Upgrade |
 |---|---|---|
@@ -196,6 +217,7 @@ down to ₯10.
 | `ostracism` | `turns`, `kleos` | §8.5 |
 | `race` | `prize`, `kleos` | §8.6 |
 | `market` | `premium` | §8.7 |
+| `if_owner` | `then`, `else` (effects, both optional) | If you own the space this effect came from (an arrival card's space), apply `then`; otherwise (unowned, owned by another player, or the effect did not come from a property, e.g. a card) apply `else`. |
 
 ### 8.3 `ride` — the metro (Omonia, Monastiraki, Akropoli)
 
@@ -235,7 +257,7 @@ Shipped decrees: **Theorikon** (every player collects ₯50), **Eisphora** (ever
 
 1. **Voters** are the active players who are not exiled, including you. **Candidates** are
    the active players who are not held (`hold == 0`; you, the lander, are never held at this
-   point) and are not **returning**; a returning player is immune even when the ostracism
+   point), have not finished, and are not **returning**; a returning player is immune even when the ostracism
    is on their own landing. Exiled players are held, so never candidates. A player is **returning** from the moment a
    held turn brings their `hold` to 0 until the end of their next turn. Nobody can therefore be held for more than 2 turns
    in a row by the shipped content.
@@ -261,7 +283,8 @@ Shipped decrees: **Theorikon** (every player collects ₯50), **Eisphora** (ever
 
 ### 8.6 `race` — Panathenaic Stadium
 
-1. The field is every active player whose `hold` is 0, plus you.
+1. The field is every active player whose `hold` is 0, who is not exiled and has not
+   finished, plus you.
 2. Each runner rolls one die, in seat order starting with you; you add **+1** (you chose to
    enter) in the first heat only.
 3. The single highest total wins `prize` (**₯100**) from the bank and `kleos` (**1**).
@@ -282,10 +305,13 @@ Choose one, or pass:
 
 ### 8.8 Choices on specific spaces (data, listed for clarity)
 
-- **Prison of Socrates** (`choice`): *Accept the verdict*: hold 2, gain 2 Kleos. *Crito's
-  offer*: pay ₯60, hold 1. Both hold you: the prison always keeps you.
+- **Prison of Socrates** (`choice`): *Accept the verdict*: hold 1, gain 2 Kleos. *Crito's
+  offer*: pay ₯60 and walk out (no hold). (It held 2 / 1 turns in the fixed-round game; it
+  was softened because the Acropolis, three spaces earlier, now holds too: DESIGN.md §5.)
+- **Acropolis** (`seq`): hold 1, gain 2 Kleos (the sunset); on the final approach, §11.
 - **Lycabettus**: *Chapel*: gain 1 Kleos. *Athena's rock*: move to the Acropolis without
-  passing anything (no salary) and land there (2 Kleos).
+  passing anything (no salary) and land there (the sunset: hold 1, 2 Kleos; on the final
+  approach this finishes your walk).
 - **Polytechnic**: *Bread* collect ₯60; *Education* draw a Mythos card; *Freedom* gain 1 Kleos.
 - **Theatre of Dionysus**: *Tragedy* gain 1 Kleos; *Comedy* collect ₯80 from the leader if
   they are ahead of you (`from: "leader_ahead"`).
@@ -325,15 +351,39 @@ When a player owes more than their cash:
 3. A bankrupt player leaves the game: no more turns, no votes; their seat is skipped. If it
    was their turn, the turn ends at once.
 
-## 11. Score, end of game, winner
+## 11. The finish, end of game, score, winner
+
+**The final approach.** A player who has completed the C circuits of §2 is on the final
+approach. The first time any forward move (dice, a card, the metro) would bring their token
+to or past the finish space, the token **stops at the finish**: the rest of the move is lost,
+nothing beyond is passed. They **finish**:
+
+1. Their finishing place is 1 + the number of players who have already finished. They gain
+   `finish.kleos[place − 1]` Kleos: **4** for the first, **3** for the second, **2** for every
+   later one (the last value repeats). The Acropolis's own arrival (the sunset hold) does not
+   apply.
+2. Their walk is over: they take no more turns. They keep their property and still collect
+   rent, vote and sit on juries, and they can be accused; they are no longer ostracism
+   candidates and do not race. Any hold or exile ends.
+3. If they are the **first** to finish, the **finale** begins: every other active player who
+   has not finished takes exactly **one last turn**, in turn order starting after the
+   finisher. Anyone who reaches the finish on their last turn finishes too (rule 1).
+
+**End of the game.** The game ends when the last of those last turns ends (or at once, if
+nobody else is owed one), when only one player is active, or when the safety cap of §2 is
+reached; all are checked at the end of a turn (§3).
+
+**Why this ending.** Every player gets the same number of turns give or take one, the first
+arrival is rewarded but not decisive (it wins only about as often as any seat, DESIGN.md §6),
+and the last round is a race to reach the gate before the sun goes down.
 
 **Score** = cash + Σ price of owned unpledged properties + Σ (price − pledge value) of
 pledged properties + Σ levels × the district's upgrade cost + Kleos × **50**.
 
 Score is public and recomputed whenever needed ("leader", "ahead of you").
 
-The game ends after round **R**, or when only one player is active (checked at the end of a turn, §3). The winner is the
-active player with the highest score; ties go to more Kleos, then remain shared (tied
+When the game ends, the winner is the active player with the highest score (finishing is
+rewarded only through its Kleos); ties go to more Kleos, then remain shared (tied
 players get the same rank). Bankrupt players have no score (−1 in the engine) and rank below
 all active players, later bankruptcies above earlier ones.
 
@@ -356,7 +406,7 @@ For implementers, the complete list of inputs a player gives:
 | Decision | When | Default if a timer expires |
 |---|---|---|
 | buy / decline | landing on unowned property | decline |
-| choose option | `choice` | first option |
+| choose option | `choice` (spaces, cards and arrival cards) | first option |
 | ride destination / decline | `ride` | decline |
 | choose decree | `vote` | first decree |
 | yes / no | `vote`, every voter | no |
@@ -376,6 +426,11 @@ For implementers, the complete list of inputs a player gives:
   `free_upgrade.fallback`), is one of §8.1–8.2.
 - Every space and card has non-empty `en` and `el` names/titles, `lore.en`, `lore.el` and
   at least one source.
+- Every space has an `arrival` card with a unique snake_case id and non-empty `en`/`el` title
+  and text; property arrival cards carry an `effect`, other spaces' do not (their `effect`
+  is used). Optional `sources` are valid URLs.
+- `finish` names a space other than the start, gives circuits for 2 to 6 players, a non-empty
+  `kleos` list, a positive `max_rounds`, and an `en`/`el` title and text.
 - `content/howto.json` (the in-game "how to play") has 1 to 8 sections with unique ids, each
   with an English and Greek title and a plain-text body of at most 120 words; it summarises
   this document and must not contradict it.

@@ -8,7 +8,8 @@ Checks: unique ids, contiguous orders, start at order 0, known kinds and distric
 property economics, every effect type (recursively) defined in RULES.md §8, references
 (spaces, decks) resolve, both languages present (and the Greek actually Greek), lore and
 sources present, coordinates inside the map extent, consecutive spaces within 700 m,
-landmark ids from the contract list. Standard library only.
+landmark ids from the contract list, an arrival card (EN/EL) on every space (with an effect
+on properties only), the designated finish. Standard library only.
 """
 import json, math, os, re, sys
 
@@ -168,6 +169,12 @@ def check_effect(e, where, types, space_ids, deck_ids, kinds_present):
     elif t == "market":
         if not isinstance(e.get("premium"), (int, float)) or e["premium"] < 1:
             err(f"{where}: market needs 'premium' >= 1")
+    elif t == "if_owner":
+        if "then" not in e and "else" not in e:
+            err(f"{where}: if_owner needs 'then' or 'else'")
+        for k in ("then", "else"):
+            if k in e:
+                sub(e[k], f"{where}/{k}")
 
 
 def check_howto():
@@ -311,6 +318,55 @@ def main():
     if overlap:
         warn(f"ids used by both a space and a card: {sorted(overlap)}")
 
+    # arrival cards (ENGINE_NOTES.md §4.1)
+    aids = []
+    for s in spaces:
+        w = f"space {s.get('order')}:{s.get('id')} arrival"
+        a = s.get("arrival")
+        if not isinstance(a, dict):
+            err(f"{w}: every space needs an arrival card")
+            continue
+        aids.append(a.get("id"))
+        if not isinstance(a.get("id"), str) or not re.match(r"^[a-z][a-z0-9_]*$", a.get("id") or ""):
+            err(f"{w}: needs a snake_case 'id'")
+        check_bilingual(a.get("title"), w + " title")
+        check_bilingual(a.get("text"), w + " text")
+        if "sources" in a:
+            check_sources(a["sources"], w)
+        if s.get("kind") == "property":
+            if not a.get("effect"):
+                err(f"{w}: property arrival cards need an effect")
+            else:
+                check_effect(a["effect"], w, types, space_ids, deck_ids, kinds_present)
+        elif "effect" in a:
+            err(f"{w}: only property arrival cards carry an effect (the space's effect is used)")
+    dup = {i for i in aids if aids.count(i) > 1}
+    if dup:
+        err(f"duplicate arrival ids: {sorted(dup)}")
+
+    # the designated finish
+    fin = board.get("finish")
+    if fin is None:
+        if not isinstance(board.get("settings", {}).get("rounds_by_players"), dict):
+            err("board.json: needs a 'finish' (or settings.rounds_by_players for a fixed-round game)")
+    else:
+        if fin.get("space") not in space_ids:
+            err(f"finish: space {fin.get('space')!r} is not a space id")
+        elif fin.get("space") == board.get("start"):
+            err("finish: cannot be the start space")
+        cbp = fin.get("circuits_by_players") or {}
+        for n in range(2, 7):
+            c = cbp.get(str(n))
+            if not isinstance(c, int) or c < 0:
+                err(f"finish: circuits_by_players.{n} must be a non-negative integer")
+        k = fin.get("kleos")
+        if not (isinstance(k, list) and k and all(isinstance(x, int) and x >= 0 for x in k)):
+            err("finish: 'kleos' must be a non-empty list of non-negative integers")
+        if not isinstance(fin.get("max_rounds"), int) or fin["max_rounds"] < 1:
+            err("finish: 'max_rounds' must be a positive integer")
+        check_bilingual(fin.get("title"), "finish title")
+        check_bilingual(fin.get("text"), "finish text")
+
     n_howto = check_howto()
 
     for w in warnings:
@@ -318,7 +374,8 @@ def main():
     for e in errors:
         print("error:", e)
     n_cards = len(cids)
-    print(f"{len(spaces)} spaces, {len(groups)} districts, {len(deck_ids)} decks, {n_cards} cards, "
+    print(f"{len(aids)} arrival cards, finish {'at ' + str((fin or {}).get('space')) if fin else 'none'}; "
+          f"{len(spaces)} spaces, {len(groups)} districts, {len(deck_ids)} decks, {n_cards} cards, "
           f"{n_howto} how-to sections, {len(types)} effect types in RULES.md: {'OK' if not errors else str(len(errors)) + ' error(s)'}")
     sys.exit(1 if errors else 0)
 
