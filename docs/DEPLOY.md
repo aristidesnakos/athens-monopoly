@@ -21,6 +21,15 @@ Static Vite site: no server code, no environment variables, no secrets.
 - Best route for ongoing use: connect the GitHub repo `aristidesnakos/athens-monopoly` to the project (Dashboard > Settings > Git).
   Then every pushed branch gets a preview and the production branch gets production.
 
+## CLI rule: always an explicit target
+Never run a bare `vercel deploy`. **The first deploy of a new project defaults to production** (this happened on 2026-12-04), and
+`vercel link` / `vercel pull` writes `.env.local` with an OIDC token (delete it; `.vercel/` and `.env*` are git-ignored and were never in
+history). The one supported command is:
+```bash
+PREVIEW_CONFIRM_PROJECT=<project name> scripts/deploy/preview.sh   # always --target preview; refuses --prod/--target flags and a mismatched linked project
+```
+Production is a deliberate separate step by the owner, never scripted here.
+
 ## Previews vs production
 - Push a branch (with Git connected) or run `vercel deploy --target preview` for a preview. **Always pass `--target preview`
   for a first-ever deploy of a project: the Vercel CLI promoted the very first plain `vercel deploy` of the new `peripatos`
