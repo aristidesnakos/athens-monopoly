@@ -27,6 +27,8 @@ TARGETS = {
     "koukaki":     ("Koukaki", "Κουκάκι", [r"^Κουκάκι$"], (37.9610, 23.7235)),
     "makrygianni": ("Makrygianni", "Μακρυγιάννη", [r"^Μακρυγιάννη$"], (37.9690, 23.7305)),
 }
+RADIUS = {"pangrati": 800, "koukaki": 750, "syntagma": 520, "kolonaki": 560, "omonia": 520, "psyrri": 420, "gazi": 600,
+          "anafiotika": 220, "monastiraki": 330, "plaka": 420, "thiseio": 420, "kerameikos": 450, "makrygianni": 350}
 # neighbouring areas used only to stop the named cells from spreading: not emitted
 FILLERS = {
     "petralona": (37.9650, 23.7090), "neos_kosmos": (37.9575, 23.7295), "metaxourgeio": (37.9855, 23.7200),
@@ -112,7 +114,7 @@ def build(o, extra_polys=None, tol=3.0):
         if did in real:
             geom = real[did]
         else:
-            geom = cells[did].difference(real_union)
+            geom = cells[did].intersection(Point(allpts[did]).buffer(RADIUS.get(did, 650))).difference(real_union)
             polys = [p for p in polys_of(geom) if p.area > 2000]
             if polys:
                 geom = unary_union(polys)

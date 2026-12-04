@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-04T18:13:20Z",
- "bytes": 2577470,
+ "generated_at": "2026-12-04T18:15:48Z",
+ "bytes": 2581564,
  "bytes_per_key": {
   "proj": 38,
   "bb": 23,
   "generated_at": 22,
   "attribution": 30,
   "land": 57,
-  "districts": 4252,
+  "districts": 7052,
   "water": 393,
   "green": 66462,
   "roads": 364294,
@@ -15,7 +15,7 @@
   "stations": 1529,
   "buildings": 2099554,
   "trees": 16475,
-  "hills": 10071,
+  "hills": 11365,
   "landmarks": 9623
  },
  "counts": {
@@ -79,7 +79,7 @@
   "lycabettus": {
    "peak_elevation": "sourced: OSM natural=peak node 835178426 ele=277",
    "base": "estimated (street level at foot)",
-   "contours": "derived/approximate: outward from pk70",
+   "contours": "derived/approximate: inward from OSM polygon r1928453",
    "n_rings": 6
   },
   "philopappos": {

@@ -22,9 +22,9 @@ HILLS = [
     dict(id="acropolis", en="Acropolis", el="Ακρόπολη", peak=("rel_ele", 4423249), base=75, n=5,
          mode="outward", summit=[("r", 4423249)], foot=105, base_note="estimated"),
     dict(id="lycabettus", en="Lycabettus Hill", el="Λυκαβηττός", peak=("n", 835178426), base=125, n=6,
-         mode="outward", summit=[("pk", 70)], foot=340, base_note="estimated"),
+         mode="inward", outline=[("r", 1928453)], district=[("r", 1928453)], base_note="estimated"),
     dict(id="philopappos", en="Philopappos Hill (Hill of the Muses)", el="Λόφος Φιλοπάππου (Λόφος των Μουσών)", peak=("n", 2119688714),
-         base=72, n=5, mode="outward", summit=[("w", 442128059), ("pk", 40)], foot=230, base_note="estimated"),
+         base=72, n=5, mode="outward", summit=[("w", 442128059), ("pk", 40)], foot=230, district=[("w", 31621183)], base_note="estimated"),
     dict(id="areopagus", en="Areopagus", el="Άρειος Πάγος", peak=("n", 3242492950), base=70, n=3,
          mode="outward", summit=[("w", 317915131), ("pk", 14)], foot=55, base_note="estimated"),
     dict(id="pnyx", en="Pnyx", el="Πνύκα", peak=("n", 4763895701), base=68, n=3,
@@ -32,7 +32,7 @@ HILLS = [
     dict(id="nymphs", en="Hill of the Nymphs", el="Λόφος Νυμφών", peak=("n", 4763812123), base=64, n=3,
          mode="outward", summit=[("pk", 28)], foot=120, base_note="estimated"),
     dict(id="strefi", en="Strefi Hill", el="Λόφος Στρέφη", peak=("n", 13521404738), base=105, n=4,
-         mode="inward", outline=[("w", 26976357)], base_note="estimated"),
+         mode="inward", outline=[("w", 26976357)], district=[("w", 26976357)], base_note="estimated"),
     dict(id="ardittos", en="Ardittos Hill", el="Λόφος Αρδηττού", peak=("n", 8729317295), base=82, n=4,
          mode="inward", outline=[("w", 25111600)], base_note="estimated"),
 ]
@@ -131,10 +131,8 @@ def main():
         "bb": list(geo.BB),
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "attribution": "© OpenStreetMap contributors",
-        "land": [[[[geo.BB[0], geo.BB[1]], [geo.BB[2], geo.BB[1]], [geo.BB[2], geo.BB[3]], [geo.BB[0], geo.BB[3]]]]][0:1] and
-                [[[geo.BB[0], geo.BB[1]], [geo.BB[2], geo.BB[1]], [geo.BB[2], geo.BB[3]], [geo.BB[0], geo.BB[3]]]],
+        "land": [[[[geo.BB[0], geo.BB[1]], [geo.BB[2], geo.BB[1]], [geo.BB[2], geo.BB[3]], [geo.BB[0], geo.BB[3]]]]],
     }
-    city["land"] = [city["land"]]
     log("hills ...")
     hills_out, hmeta, hd = build_hills(o)
     ground_z = terrain.make(hd, proj)
@@ -149,7 +147,12 @@ def main():
     for h in hills_out:
         if h["id"] in HILL_DISTRICTS:
             en, el = HILL_DISTRICTS[h["id"]]
-            extra[h["id"]] = (en, el, Polygon(h["contours"][0]["ring"]).buffer(0))
+            spec = next(x for x in HILLS if x["id"] == h["id"])
+            if spec.get("district"):
+                g = unary_union([get_geom(o, r).buffer(0) for r in spec["district"]])
+            else:
+                g = Polygon(h["contours"][0]["ring"]).buffer(0)
+            extra[h["id"]] = (en, el, g)
     dist, dsrc = districts.build(o, extra)
     log("landmarks ...")
     lms, lprov = landmarks.resolve(o, ground_z)
