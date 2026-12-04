@@ -17,6 +17,8 @@ export interface Terrace {
 export interface Region { bb: [number, number, number, number]; terraces: Terrace[] }
 
 const PLATEAU: Record<string, boolean> = { acropolis: true };
+/** Extra vertical emphasis and a conical summit for the hills that are landmarks by silhouette. */
+const PEAKED: Record<string, number> = { lycabettus: 1.3, strefi: 1.1, philopappos: 1.05 };
 
 export class Terrain {
   x0: number; y0: number; nx: number; ny: number;
@@ -84,15 +86,19 @@ export class Terrain {
         } else if (k < n) {
           const da = distToRing(x, y, cs[k - 1].ring), db = distToRing(x, y, cs[k].ring);
           const t = da / Math.max(1e-6, da + db);
-          h = (cs[k - 1].z - base) + (cs[k].z - cs[k - 1].z) * t;
+          // under a plateau the rock stops short, leaving a wall
+          const hi = plateau && k === n - 1 ? Math.max(cs[k - 1].z, cs[k].z - 9) : cs[k].z;
+          h = (cs[k - 1].z - base) + (hi - cs[k - 1].z) * t;
         } else if (plateau) {
           h = peakH; isWall = 1;
         } else {
           const da = distToRing(x, y, cs[n - 1].ring), db = Math.hypot(x - hill.peak[0], y - hill.peak[1]);
           const t = da / Math.max(1e-6, da + db);
-          h = (cs[n - 1].z - base) + (peakH - (cs[n - 1].z - base)) * (t * (2 - t));
+          h = (cs[n - 1].z - base) + (peakH - (cs[n - 1].z - base)) * (PEAKED[hill.id] ? t : t * (2 - t));
         }
         if (!isWall) h *= 0.92 + 0.16 * noise2(x / 55, y / 55, seed);
+        const pk = PEAKED[hill.id];
+        if (pk) h = peakH * pk * Math.pow(Math.min(1, h / peakH), 1.22);
         h *= EXAG;
         const idx = j * this.nx + i;
         if (h > this.f[idx]) { this.f[idx] = h; this.wall[idx] = isWall; }

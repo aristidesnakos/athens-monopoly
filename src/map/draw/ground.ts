@@ -4,13 +4,14 @@
 import type { Pt, Ring } from '../types';
 import { K, isoU, isoV, rotX, rotY } from '../projection';
 import { DISTRICT_HUES, M, hex, mixc, type Shader } from '../palette';
-import type { Scene } from '../scene';
+import { Style, type Scene } from '../scene';
 import { STEP, type Terrace } from '../terrain';
 import { bbox, signedArea } from '../geom';
 import { hashf, noise2 } from '../prng';
 import { bright } from './kit';
 
 const CELL = 384;
+const TILES = new Set<number>(M.tile);
 const COS = [1, 0, -1, 0], SIN = [0, 1, 0, -1];
 const ROAD_W = [24, 18, 12, 6.5, 8, 2.8]; // class 0..4, 5 = unnamed footpath
 
@@ -35,7 +36,7 @@ interface RegionDraw { bb: number[]; top: number; terraces: TerraceDraw[]; roads
 export class Ground {
   private land: Path2D; private park: Path2D; private cem: Path2D; private arch: Path2D; private water: Path2D;
   private roadCells = new Map<number, (Path2D | null)[]>();
-  private bldCells = new Map<number, Path2D>();
+  private bldCells = new Map<number, [Path2D, Path2D]>(); // [flat roofs, tile roofs]
   private districtPaths: Path2D[] = [];
   private rail: { kind: string; path: Path2D }[] = [];
   private regions: RegionDraw[] = [];
@@ -77,8 +78,8 @@ export class Ground {
     for (const b of scene.buildings) {
       const key = (Math.floor(b.cx / CELL) + 512) * 1024 + Math.floor(b.cy / CELL) + 512;
       let p = this.bldCells.get(key);
-      if (!p) this.bldCells.set(key, p = new Path2D());
-      ringPath(p, b.ring);
+      if (!p) this.bldCells.set(key, p = [new Path2D(), new Path2D()]);
+      if (b.style !== Style.Ruin) ringPath(p[TILES.has(b.roof) ? 1 : 0], b.ring);
     }
     (g.park ?? []).forEach(p => this.fleckZones.push({ ring: p[0], bb: bbox(p[0]), kind: 0 }));
     (g.arch ?? []).forEach(p => this.fleckZones.push({ ring: p[0], bb: bbox(p[0]), kind: 2 }));
@@ -107,7 +108,13 @@ export class Ground {
         let wallN = 0, tot = 0;
         for (const ring of t.rings) {
           ringPath(path, ring);
-          for (let i = 0; i < ring.length; i += 3) { tot++; if (terr.isWall(ring[i][0], ring[i][1])) wallN++; }
+          const sgn = signedArea(ring) >= 0 ? 1 : -1;
+          for (let i = 0; i < ring.length; i += 3) {
+            // sample a little inside the ring
+            const p0 = ring[(i + ring.length - 1) % ring.length], p1 = ring[(i + 1) % ring.length];
+            const l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1;
+            tot++; if (terr.isWall(ring[i][0] - ((p1[1] - p0[1]) / l) * sgn * 6, ring[i][1] + ((p1[0] - p0[0]) / l) * sgn * 6)) wallN++;
+          }
         }
         const flood = t.rings.map(r => !!acro && Math.hypot(r[0][0] - acro[0], r[0][1] - acro[1]) < 330 && t.z > STEP * 2);
         return { t, path, sg: t.rings.map(r => (signedArea(r) >= 0 ? 1 : -1)), masonry: wallN > tot * 0.6, frac: t.z / Math.max(1, top), flood };
@@ -174,12 +181,6 @@ export class Ground {
     ctx.fillStyle = sh.flat(M.water); ctx.fill(this.water, 'evenodd');
     if (lod >= 2) this.flecks(ctx, sh, wb, 0, pw);
 
-    if (lod === 0) {
-      // urban grain: flat footprints
-      ctx.fillStyle = night ? 'rgba(255,214,150,0.16)' : 'rgba(120,96,70,0.2)';
-      this.cellsIn(wb, CELL, key => { const p = this.bldCells.get(key); if (p) ctx.fill(p); });
-    }
-
     this.strokeRoads(ctx, sh, lod, pw, key => this.roadCells.get(key), wb);
 
     // rail
@@ -193,6 +194,24 @@ export class Ground {
         ctx.setLineDash([1, 2.2]); ctx.lineCap = 'butt'; ctx.strokeStyle = sh.flat(0xd8d0c4); ctx.lineWidth = Math.max(3.4, pw * 1.2); ctx.stroke(rl.path);
         ctx.setLineDash([]); ctx.lineCap = 'round';
       }
+    }
+
+    // city zoom: the urban fabric as a cheap swept extrusion of whole cells of footprints
+    if (lod === 0) {
+      const cells: [Path2D, Path2D][] = [];
+      this.cellsIn(wb, CELL, key => { const p = this.bldCells.get(key); if (p) cells.push(p); });
+      const sweep = (which: 0 | 1, h: number, wallCol: number, roofCol: number) => {
+        for (const z of [0, h * 0.5]) { this.applyGround(ctx, base, r, z); ctx.fillStyle = sh.lit(wallCol, 0.3); for (const c of cells) ctx.fill(c[which]); }
+        this.applyGround(ctx, base, r, h); ctx.fillStyle = sh.lit(roofCol, 1); for (const c of cells) ctx.fill(c[which]);
+      };
+      sweep(0, 15, M.poly[2], M.flatRoof[0]);
+      sweep(1, 8, M.neo[1], M.tile[0]);
+      if (night) { this.applyGround(ctx, base, r, 15); ctx.fillStyle = 'rgba(255,205,130,0.13)'; for (const c of cells) ctx.fill(c[0]); }
+      this.applyGround(ctx, base, r, 0);
+      // re-tint the fabric so each district keeps its colour identity at city zoom
+      ctx.globalAlpha = zoomCss < 0.36 ? 0.34 : 0.2;
+      this.scene.districts.forEach((d, i) => { ctx.fillStyle = sh.flat(DISTRICT_HUES[d.hue % DISTRICT_HUES.length]); ctx.fill(this.districtPaths[i], 'evenodd'); });
+      ctx.globalAlpha = 1;
     }
 
     // district outlines
@@ -318,16 +337,14 @@ export class Ground {
             pax = bx; pay = by;
           }
         }
-        const wallCol = td.masonry ? M.masonry : mixc(M.rockDark, M.cliff, td.frac);
+        const green = reg.hasPark ? Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)) : reg.hasArch ? Math.max(0, 0.7 - td.frac) : 0;
+        const wallCol = td.masonry ? M.masonry : mixc(mixc(M.rockDark, M.cliff, td.frac), 0x8a9562, green * 0.5);
         for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.fillStyle = (bi >= 8 ? shFlood : sh).lit(wallCol, bi >= 8 && !td.masonry ? ((bi & 7) / 7) * 0.55 * td.frac : (bi & 7) / 7); ctx.fill(buckets[bi]); }
-        if (td.masonry && lod >= 2) { // coursing line
-          for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.strokeStyle = (bi >= 8 ? shFlood : sh).lit(M.rockDark, (bi & 7) / 7); ctx.lineWidth = Math.max(px * 0.6, 0.12); ctx.stroke(buckets[bi]); }
-        }
         // top
         this.applyGround(ctx, base, r, z);
         const topCol = td.masonry ? M.plateau : mixc(mixc(M.earth, M.rock, 0.55), M.rockPale, Math.min(1, td.frac * 1.15));
         ctx.fillStyle = (night && td.masonry ? shFlood : sh).lit(topCol, night && td.masonry ? 0.55 : 1); ctx.fill(td.path, 'evenodd');
-        if (lod >= 1 && (reg.hasPark || reg.hasArch || reg.roads.some(Boolean))) {
+        if (reg.hasPark || reg.hasArch || reg.roads.some(Boolean)) {
           ctx.save(); ctx.clip(td.path, 'evenodd');
           if (reg.hasArch && !td.masonry) { ctx.globalAlpha = Math.max(0, 0.85 - td.frac * 0.9); ctx.fillStyle = sh.flat(M.scrub); ctx.fill(reg.arch, 'evenodd'); }
           if (reg.hasPark) { ctx.globalAlpha = Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)); ctx.fillStyle = sh.flat(mixc(M.park, M.pine, 0.25 * td.frac)); ctx.fill(reg.park, 'evenodd'); }

@@ -46,3 +46,4 @@ body[data-palette='night'] .seg, body[data-palette='night'] .pill { background: 
 body[data-palette='night'] .pill.on, body[data-palette='night'] .pill.go { background: #d9a441; color: #1a1a2a; }
 @media (max-width: 720px) { .help, .mini { display: none; } .bar { max-width: calc(100vw - 28px); } .title { font-size: 20px; } .info { top: auto; bottom: 70px; } }
 @media (prefers-reduced-motion: reduce) { #poster, .compass { transition: none; } }
+body.noui #ui { display: none; }

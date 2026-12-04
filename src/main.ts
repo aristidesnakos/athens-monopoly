@@ -32,7 +32,9 @@ async function main(): Promise<void> {
     lang: q.get('lang') === 'el' ? 'el' : 'en',
     palette: pal === 'day' || pal === 'golden' || pal === 'night' ? pal : 'auto',
     reducedMotion: q.has('still') ? true : undefined,
+    rot: q.has('rot') ? Number(q.get('rot')) : undefined,
   });
+  if (q.get('ui') === '0') document.body.classList.add('noui');
   mountUI(map, source);
   map.on('ready', () => document.getElementById('poster')?.classList.add('gone'));
   map.start();
