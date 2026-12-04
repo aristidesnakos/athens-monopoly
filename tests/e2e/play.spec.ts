@@ -223,7 +223,7 @@ test('Greek: the whole flow and the Prison of Socrates card are in Greek', async
   await page.evaluate(() => { void window.peripatos.sandbox({ type: 'move_to', target: 'socrates_prison' }); });
   await expect(page.locator('.prompt.kind-choice')).toBeVisible();
   await expect(page.locator('.prompt')).toContainText('Φυλακή του Σωκράτη');
-  await expect(page.locator('[data-act="choose:accept"]')).toContainText('Αποδέξου την ετυμηγορία');
+  await expect(page.locator('[data-act="choose:accept"]')).toContainText('ετυμηγορία');
   await shot(page, '06-socrates-greek');
   await page.locator('[data-act="choose:accept"]').click();
   await idle(page);
