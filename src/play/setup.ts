@@ -1,5 +1,5 @@
 // The welcome and setup dialog: player count, names, tokens, bots for empty seats, language.
-import { BOARD, gameTitle } from './content';
+import { BOARD, boardFinish, gameTitle, spaceName } from './content';
 import { h } from './dom';
 import { t, type Lang } from './i18n';
 import { Session, type SetupConfig } from './session';
@@ -39,7 +39,7 @@ export function openSetup(root: HTMLElement, hooks: SetupHooks, step: 'welcome' 
       const col = h('div', { class: 'setup-actions col' });
       if (saved && !saved.over) {
         col.append(h('button', { class: 'btn primary', 'data-act': 'resume', onclick: () => { close(); hooks.onResume(); } }, t(lang, 'resume'),
-          h('span', { class: 'btn-sub' }, t(lang, saved.rounds ? 'resumeInfo' : 'resumeInfo', { r: saved.round, R: saved.rounds ?? '∞', names: saved.names.join(', ') }))));
+          h('span', { class: 'btn-sub' }, saved.laps ? `${t(lang, 'roundPlain', { r: saved.round })} · ${saved.names.join(', ')}` : t(lang, 'resumeInfo', { r: saved.round, R: saved.rounds ?? '∞', names: saved.names.join(', ') }))));
       }
       col.append(h('button', { class: saved && !saved.over ? 'btn' : 'btn primary', 'data-act': 'new', onclick: () => { step = 'setup'; render(); } }, t(lang, 'newGame')));
       col.append(h('button', { class: 'btn ghost', 'data-act': 'explore', onclick: () => { close(); hooks.onExplore(); } }, t(lang, 'explore')));
@@ -72,9 +72,11 @@ export function openSetup(root: HTMLElement, hooks: SetupHooks, step: 'welcome' 
         h('div', { class: 'seat-n', html: tokenSvg(s.token, SEAT_COLORS[i], 34) }), h('div', { class: 'seat-main' }, h('div', { class: 'seat-line' }, name, kind), toks)));
     }
     dlg.append(list);
-    const R = BOARD.settings.rounds_by_players[String(count)];
+    const fin = boardFinish();
+    const R = (BOARD.settings.rounds_by_players ?? {})[String(count)];
     const mins = [0, 0, 42, 45, 50, 54, 55][count];
-    dlg.append(h('p', { class: 'setup-note' }, t(lang, 'rounds', { n: R, m: mins }) + ' · ' + t(lang, 'firstMover')));
+    const how = fin ? t(lang, 'startFinish', { a: spaceName(BOARD.start, lang), n: fin.circuits[String(count)] ?? '?', b: spaceName(fin.space, lang) }) : R ? t(lang, 'rounds', { n: R, m: mins }) : '';
+    dlg.append(h('p', { class: 'setup-note' }, how + (how ? ' · ' : '') + t(lang, 'firstMover')));
     dlg.append(h('div', { class: 'setup-actions' },
       h('button', { class: 'btn ghost', onclick: () => { step = 'welcome'; render(); } }, t(lang, 'back')),
       h('button', {

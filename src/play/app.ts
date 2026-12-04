@@ -9,7 +9,7 @@ import {
   type Action, type Effect, type GameEvent, type GameState, type Seat,
 } from '../game';
 import { BoardLayer, type PropMark, type SpaceMark } from './boardLayer';
-import { BOARD, SPACES, gameTitle, card as cardById, deck as deckById, group, pick, space, spaceName } from './content';
+import { BOARD, SPACES, arrivalOf, boardFinish, finishOf, gameTitle, type ProgressInfo, card as cardById, deck as deckById, group, pick, space, spaceName } from './content';
 import { Dice } from './dice';
 import { clear, h } from './dom';
 import { money, t, type Key, type Lang } from './i18n';
@@ -19,7 +19,7 @@ import { Session, type SetupConfig } from './session';
 import { openSetup } from './setup';
 import { tokenSvg } from './tokens';
 
-interface ViewPlayer { cash: number; kleos: number; pos: number; hold: number; exiled: boolean; bankrupt: boolean }
+interface ViewPlayer { cash: number; kleos: number; pos: number; hold: number; exiled: boolean; bankrupt: boolean; finished: number | null }
 interface View { players: ViewPlayer[]; props: Record<string, PropMark>; current: Seat; round: number }
 
 export interface PlayOptions { fast: boolean; explore: boolean; seed?: string; source: string; board: boolean }
@@ -105,7 +105,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   function syncView(): void {
     const s = st();
     view = {
-      players: s.players.map(p => ({ cash: p.cash, kleos: p.kleos, pos: p.pos, hold: p.hold, exiled: p.exiled, bankrupt: p.bankrupt })),
+      players: s.players.map(p => ({ cash: p.cash, kleos: p.kleos, pos: p.pos, hold: p.hold, exiled: p.exiled, bankrupt: p.bankrupt, finished: (p as { finished?: number | null }).finished ?? null })),
       props: Object.fromEntries(Object.entries(s.props).map(([id, p]) => [id, { owner: p.owner, level: p.level, pledged: p.pledged }])),
       current: s.current, round: s.round,
     };
@@ -121,7 +121,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     layer.tokens = view.players.map((p, i) => {
       const o = old.get(i);
       const [x, y] = walking.has(i) && o ? [o.x, o.y] : layer.restPoint(p.pos, i, here.get(p.pos) ?? [i]);
-      return { seat: i, token: session!.seats[i].token, color: session!.seats[i].color, x, y, at: walking.has(i) ? -1 : p.pos, state: p.bankrupt ? 'bankrupt' : p.exiled ? 'exiled' : p.hold > 0 ? 'held' : 'ok', current: i === view!.current && !st().result };
+      return { seat: i, token: session!.seats[i].token, color: session!.seats[i].color, x, y, at: walking.has(i) ? -1 : p.pos, state: p.bankrupt ? 'bankrupt' : p.finished ? 'finished' : p.exiled ? 'exiled' : p.hold > 0 ? 'held' : 'ok', current: i === view!.current && !st().result };
     });
   }
   const tokenAt = (seat: Seat): [number, number] => { const k = layer.tokens.find(q => q.seat === seat); return k ? [k.x, k.y] : [marks[0].x, marks[0].y]; };
@@ -133,20 +133,25 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     playersEl.classList.remove('hidden'); turnline.classList.remove('hidden');
     if (map.camera.w >= 720) playersEl.style.top = chrome.head.offsetTop + chrome.head.offsetHeight + 8 + 'px'; else playersEl.style.top = '';
     playersEl.setAttribute('aria-label', t(L, 'players'));
-    const R = s.options.rounds;
-    turnline.replaceChildren(h('span', { class: 'roundno' }, R ? t(L, 'round', { r: Math.min(view.round, R), R }) : t(L, 'roundFree', { r: view.round })),
-      h('span', { class: 'turnwho' }, s.result ? t(L, 'gameOver') : t(L, 'turnOf', { name: name(view.current) })));
+    const R = s.options.rounds, fin = finishOf(s.rules);
+    const prog = (viewFor(s, null) as unknown as { progress?: ProgressInfo[] }).progress ?? [];
+    const lapText = (q: ProgressInfo | undefined, short: boolean): string => !q || q.circuitsRequired === null ? '' : q.finished ? t(L, 'finishedPlace', { n: q.finished })
+      : q.finalApproach ? t(L, short ? 'finalShort' : 'finalApproach', { n: q.stepsToFinish ?? 0 }) : t(L, short ? 'lapShort' : 'lapOf', { n: Math.min(q.circuits + 1, q.circuitsRequired), N: q.circuitsRequired });
+    turnline.replaceChildren(h('span', { class: 'roundno' }, fin ? t(L, 'roundPlain', { r: view.round }) : R ? t(L, 'round', { r: Math.min(view.round, R), R }) : t(L, 'roundFree', { r: view.round })),
+      h('span', { class: 'turnwho' }, s.result ? t(L, 'gameOver') : t(L, 'turnOf', { name: name(view.current) })),
+      ...(fin && !s.result ? [h('span', { class: 'lapline', 'data-lap': '1' }, lapText(prog[view.current], false) + ' · ' + t(L, 'finishLabel') + ': ' + spaceName(fin.space, L))] : []));
     playersEl.replaceChildren(h('div', { class: 'prow phead', 'aria-hidden': 'true' }, h('span', null), h('span', null, t(L, 'cash')), h('span', { title: t(L, 'kleos') }, '★'), h('span', { title: t(L, 'props') }, '⌂'), h('span', null, t(L, 'score'))));
     view.players.forEach((p, i) => {
       const cur = i === view!.current && !s.result;
       const nprops = Object.values(view!.props).filter(q => q.owner === i).length;
-      const status = p.bankrupt ? t(L, 'bankrupt') : p.exiled ? t(L, 'exiled', { n: p.hold }) : p.hold > 0 ? t(L, 'held', { n: p.hold }) : '';
+      const status = p.bankrupt ? t(L, 'bankrupt') : p.finished ? t(L, 'finishedPlace', { n: p.finished }) : p.exiled ? t(L, 'exiled', { n: p.hold }) : p.hold > 0 ? t(L, 'held', { n: p.hold }) : prog[i]?.lastTurn ? t(L, 'lastTurn') : '';
+      const lap = p.bankrupt || p.finished ? '' : lapText(prog[i], true);
       const row = h('button', {
         class: 'prow' + (cur ? ' cur' : '') + (p.bankrupt ? ' out' : ''), role: 'listitem', 'data-seat': i, 'aria-current': cur ? 'true' : undefined, style: `--seat:${seatColor(i)}`,
-        'aria-label': `${name(i)}${session!.isBot(i) ? ' (' + t(L, 'botTag') + ')' : ''}: ${t(L, 'cash')} ${money(L, p.cash)}, ${t(L, 'kleos')} ${p.kleos}, ${t(L, 'props')} ${nprops}, ${t(L, 'score')} ${p.bankrupt ? '–' : scoreOf(s, i)}${status ? ', ' + status : ''}${cur ? ', ' + t(L, 'turnOf', { name: name(i) }) : ''}`,
+        'aria-label': `${name(i)}${session!.isBot(i) ? ' (' + t(L, 'botTag') + ')' : ''}: ${t(L, 'cash')} ${money(L, p.cash)}, ${t(L, 'kleos')} ${p.kleos}, ${t(L, 'props')} ${nprops}, ${t(L, 'score')} ${p.bankrupt ? '–' : scoreOf(s, i)}${status ? ', ' + status : ''}${lap ? ', ' + lap : ''}${cur ? ', ' + t(L, 'turnOf', { name: name(i) }) : ''}`,
         onclick: () => { const [x, y] = tokenAt(i); follow = false; focus(x, y, playZoom()); },
       },
-        h('span', { class: 'pname' }, h('span', { class: 'ptok', html: tokenSvg(session!.seats[i].token, seatColor(i), 24) }), h('span', { class: 'pn' }, h('span', { class: 'pn1' }, cur ? h('i', { class: 'turnmark', 'aria-hidden': 'true' }, '▶') : null, name(i)), status ? h('small', { class: 'status' }, status) : session!.isBot(i) ? h('small', { class: 'bot' }, t(L, 'botTag')) : null)),
+        h('span', { class: 'pname' }, h('span', { class: 'ptok', html: tokenSvg(session!.seats[i].token, seatColor(i), 24) }), h('span', { class: 'pn' }, h('span', { class: 'pn1' }, cur ? h('i', { class: 'turnmark', 'aria-hidden': 'true' }, '▶') : null, name(i)), status ? h('small', { class: 'status' }, status) : null, !status && (lap || session!.isBot(i)) ? h('small', { class: 'bot' }, [session!.isBot(i) ? t(L, 'botTag') : '', lap].filter(Boolean).join(' · ')) : null)),
         h('span', { class: 'pcash', 'data-cash': i }, money(L, p.cash)), h('span', { class: 'pkleos' }, String(p.kleos)), h('span', { class: 'pprops' }, String(nprops)), h('span', { class: 'pscore' }, p.bankrupt ? '–' : money(L, scoreOf(s, i))));
       playersEl.append(row);
     });
@@ -285,7 +290,9 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
 
   function renderAll(): void {
     const L = lang();
-    layer.setLabels(Object.fromEntries(SPACES.map(s => [s.id, s.kind === 'start' ? `${t(L, 'kind_start')} · ${s[L]}` : s[L]])));
+    const finId = (session ? finishOf(st().rules)?.space : boardFinish()?.space) ?? null;
+    layer.finishId = finId;
+    layer.setLabels(Object.fromEntries(SPACES.map(s => [s.id, s.kind === 'start' ? `${t(L, 'startLabel')} · ${s[L]}` : s.id === finId ? `${t(L, 'finishLabel')} · ${s[L]}` : s[L]])));
     layout(); renderPlayers(); renderDrawer(); renderPrompt();
     if (session?.state.result && modalRoot.querySelector('.scoring')) showScoring();
   }
@@ -480,7 +487,31 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
         await reveal({ title: t(L, 'raceTitle'), body: [...heats, h('p', { class: 'outcome good' }, out)] }, needClick());
         break;
       }
-      default: break;
+      default: {
+        // finish-and-arrival contract (ENGINE_NOTES.md §4): handled by type name so this builds
+        // against engines with and without those events
+        const e = ev as unknown as { type: string; seat?: number; space?: string; place?: number; kleos?: number; by?: number; circuits?: number; required?: number; finalApproach?: boolean };
+        if (e.type === 'arrival' && e.space !== undefined && e.seat !== undefined) {
+          arrival = { seat: e.seat, space: e.space };
+          renderPrompt();
+          await wait(session!.isBot(e.seat) ? 1500 : 300);
+        } else if (e.type === 'circuit_completed' && e.seat !== undefined) {
+          const [x, y] = tokenAt(e.seat);
+          layer.float(x, y, e.finalApproach ? t(L, 'finishLabel') + ' →' : t(L, 'lapShort', { n: (e.circuits ?? 0) + 1, N: e.required ?? 0 }), '#1f5f8b');
+          renderPlayers();
+          await wait(450);
+        } else if (e.type === 'finished' && e.seat !== undefined) {
+          v.players[e.seat].finished = e.place ?? 1;
+          const [x, y] = tokenAt(e.seat);
+          layer.glint(x, y); layout(); renderPlayers();
+          const fin = finishOf(st().rules);
+          await reveal({ title: fin?.title?.[L] || t(L, 'finishLabel'), body: [h('div', { class: 'who' }, chip({ state: st(), seats: session!.seats }, e.seat, 26)), fin?.text?.[L] ? h('p', null, fin.text[L]) : null, h('p', { class: 'outcome good' }, t(L, 'finishedText', { name: name(e.seat), n: e.place ?? 1, k: e.kleos ?? 0 }))] }, session!.isBot(e.seat) && session!.humans().length ? 3600 : needClick());
+        } else if (e.type === 'finale_started' && e.by !== undefined) {
+          renderPlayers();
+          await reveal({ title: t(L, 'finaleTitle'), body: [h('p', { class: 'outcome' }, t(L, 'finaleText', { name: name(e.by) }))] }, needClick());
+        }
+        break;
+      }
     }
   }
   const raceHeats: HTMLElement[] = [];
@@ -566,7 +597,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     table.append(tb);
     const back = h('div', { class: 'modal-back scoring-back' });
     const dlg = h('div', { class: 'modal card scoring', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'score-title' },
-      h('div', { class: 'kicker' }, t(L, 'gameOver') + ' · ' + (r.reason === 'rounds' ? t(L, 'endRounds', { n: s.options.rounds ?? r.round }) : t(L, 'endLast'))),
+      h('div', { class: 'kicker' }, t(L, 'gameOver') + ' · ' + ((r.reason as string) === 'finish' ? t(L, 'endFinish') : r.reason === 'rounds' ? t(L, 'endRounds', { n: r.round }) : t(L, 'endLast'))),
       h('h1', { id: 'score-title', class: 'setup-title small' }, winners.length === 1 ? t(L, 'winner', { name: winners[0] }) : t(L, 'winners', { names: winners.join(', ') })),
       h('div', { class: 'tablewrap' }, table),
       h('div', { class: 'setup-actions' }, h('button', { class: 'btn ghost', 'data-act': 'score-close', onclick: () => back.remove() }, t(L, 'viewMap')), h('button', { class: 'btn primary', 'data-act': 'again', onclick: () => { back.remove(); openSetupDialog('setup'); } }, t(L, 'playAgain'))));

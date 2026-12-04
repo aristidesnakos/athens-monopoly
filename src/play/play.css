@@ -193,3 +193,10 @@ body[data-palette='night'] .scoretable tr.win { background: #4a3d16; }
 }
 @media (max-height: 520px) and (min-width: 721px) { .prompt { max-height: 70vh; left: auto; right: 64px; transform: none; bottom: 14px; width: min(440px, 50vw); } .players { top: 96px; } .head .sub, .head .clock { display: none; } }
 @media (prefers-reduced-motion: reduce) { .dice .die, .pcash { animation: none !important; } }
+
+/* ---- finish and arrival events ---- */
+.lapline { flex-basis: 100%; color: #1f5f8b; font-weight: 650; }
+.arrival { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(217, 164, 65, 0.16); border: 1px solid rgba(183, 121, 31, 0.4); }
+.arrival p { margin: 3px 0 0; font-weight: 600; }
+.arrival .kicker { color: #8a5a10; }
+body[data-palette='night'] .arrival { background: rgba(217, 164, 65, 0.2); } body[data-palette='night'] .lapline { color: #9cc7ea; } body[data-palette='night'] .arrival .kicker { color: #f0c86e; }

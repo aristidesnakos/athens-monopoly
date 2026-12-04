@@ -27,3 +27,26 @@ export function gameTitle(lang: Lang): { name: string; sub: string } {
   const tt = BOARD.title;
   return { name: tt?.[lang] ?? 'Peripatos', sub: tt?.subtitle?.[lang] ?? '' };
 }
+
+// ---- finish and arrival events (docs/game/ENGINE_NOTES.md §4). Read from the compiled rules
+// the engine carries, so a saved game keeps the content it was started with; all optional, so
+// the UI also runs on content without a finish.
+export interface ArrivalInfo { id: string; title: { en: string; el: string }; text: { en: string; el: string } }
+export interface FinishInfo { space: string; order: number; circuits: Record<string, number>; kleos: number[]; title?: { en: string; el: string }; text?: { en: string; el: string } }
+export interface ProgressInfo { seat: number; circuits: number; circuitsRequired: number | null; finalApproach: boolean; stepsToFinish: number | null; finished: number | null; lastTurn: boolean }
+
+export function arrivalOf(rules: unknown, spaceId: string): ArrivalInfo | null {
+  const r = rules as { spaces?: { id: string; arrival?: ArrivalInfo }[]; index?: Record<string, number> } | null;
+  const i = r?.index?.[spaceId];
+  const a = i === undefined ? undefined : r?.spaces?.[i]?.arrival;
+  return a && a.title && a.text ? a : null;
+}
+export function finishOf(rules: unknown): FinishInfo | null {
+  const f = (rules as { finish?: FinishInfo | null } | null)?.finish;
+  return f && typeof f.space === 'string' ? f : null;
+}
+/** The finish declared in the bundled board, for screens shown before a game exists. */
+export function boardFinish(): { space: string; circuits: Record<string, number> } | null {
+  const f = (BOARD as unknown as { finish?: { space?: string; circuits_by_players?: Record<string, number> } }).finish;
+  return f && f.space ? { space: f.space, circuits: f.circuits_by_players ?? {} } : null;
+}

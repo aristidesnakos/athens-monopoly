@@ -26,7 +26,7 @@ export interface TokenMark {
   x: number; y: number;
   /** Space order the token rests on (for stacking); -1 while walking. */
   at: number;
-  state: 'ok' | 'held' | 'exiled' | 'bankrupt';
+  state: 'ok' | 'held' | 'exiled' | 'bankrupt' | 'finished';
   current: boolean;
 }
 
@@ -53,6 +53,8 @@ export class BoardLayer {
   tokens: TokenMark[] = [];
   seatColors: string[] = [];
   seatTokens: string[] = [];
+  /** The finish space, when the game has one: flagged and always labelled, like the start. */
+  finishId: string | null = null;
   /** Show markers at all (the "Board" toggle). */
   visible = true;
   private active: string | null = null;
@@ -126,7 +128,8 @@ export class BoardLayer {
       if (sx < -80 || sx > cam.w + 80 || sy < -90 || sy > cam.h + 60) continue;
       const on = s.id === this.active, tgt = this.targets.has(s.id);
       const pulse = still ? 0.5 : 0.5 + 0.5 * Math.sin(t / 240);
-      const r = on ? R * 1.22 : tgt ? R * (1.08 + 0.1 * pulse) : R;
+      const ends = s.kind === 'start' || s.id === this.finishId;
+      const r = on ? R * 1.22 : tgt ? R * (1.08 + 0.1 * pulse) : ends ? R * 1.18 : R;
       const cy = sy - r * 1.55;
       this.pos.set(s.id, [sx, cy, r]);
       const pm = this.props[s.id];
@@ -167,12 +170,18 @@ export class BoardLayer {
       }
       // owner badge: the owner's token, top right
       if (owner >= 0) drawToken(ctx, this.seatTokens[owner], this.seatColors[owner], sx + r * 0.95, cy - r * 0.95, Math.max(5.5, r * 0.56));
-      if ((on || tgt || labelAll || s.kind === 'start') && s.label) {
+      if (s.id === this.finishId) { // a finish flag standing on the marker
+        const fx = sx + r * 0.2, fy = cy - r;
+        ctx.strokeStyle = '#2b2a33'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(fx, fy + 2); ctx.lineTo(fx, fy - r * 1.3); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(fx, fy - r * 1.3); ctx.lineTo(fx + r * 1.05, fy - r * 0.98); ctx.lineTo(fx, fy - r * 0.62); ctx.closePath();
+        ctx.fillStyle = '#d9a441'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#2b2a33'; ctx.stroke();
+      }
+      if ((on || tgt || labelAll || ends) && s.label) {
         ctx.font = `600 ${on ? 12 : 11}px ${FONT_TEXT}`;
         const w = ctx.measureText(s.label).width + 14, lx = sx - w / 2, ly = sy + 5;
-        ctx.fillStyle = on ? '#2b2a33' : 'rgba(255,253,246,0.94)'; ctx.beginPath(); ctx.roundRect(lx, ly, w, 18, 9); ctx.fill();
+        ctx.fillStyle = on ? '#2b2a33' : ends ? (s.kind === 'start' ? '#c8553a' : '#d9a441') : 'rgba(255,253,246,0.94)'; ctx.beginPath(); ctx.roundRect(lx, ly, w, 18, 9); ctx.fill();
         ctx.lineWidth = 1; ctx.strokeStyle = s.kind === 'property' ? s.color : '#3a3540'; ctx.stroke();
-        ctx.fillStyle = on ? '#fffdf6' : '#2b2a33'; ctx.fillText(s.label, sx, ly + 9.5);
+        ctx.fillStyle = on || (ends && s.kind === 'start') ? '#fffdf6' : '#2b2a33'; ctx.fillText(s.label, sx, ly + 9.5);
       }
     }
 
@@ -198,6 +207,8 @@ export class BoardLayer {
         ctx.strokeStyle = 'rgba(30,26,36,0.85)'; ctx.lineWidth = Math.max(1.6, TR * 0.14);
         for (let q = -1; q <= 1; q++) { ctx.beginPath(); ctx.moveTo(sx + q * TR * 0.55, cy - TR); ctx.lineTo(sx + q * TR * 0.55, cy + TR); ctx.stroke(); }
         ctx.restore();
+      } else if (k.state === 'finished') { // a gold wreath ring: this walker has arrived
+        ctx.beginPath(); ctx.arc(sx, cy, TR + 3, 0, Math.PI * 2); ctx.strokeStyle = '#d9a441'; ctx.lineWidth = 3.5; ctx.setLineDash([4, 2.5]); ctx.stroke(); ctx.setLineDash([]);
       } else if (k.state === 'exiled') { // an ostrakon: a potsherd badge
         const bx = sx + TR * 0.8, by = cy - TR * 0.8, b = Math.max(6, TR * 0.55);
         ctx.beginPath(); ctx.moveTo(bx - b, by - b * 0.5); ctx.lineTo(bx - b * 0.2, by - b); ctx.lineTo(bx + b, by - b * 0.3); ctx.lineTo(bx + b * 0.6, by + b); ctx.lineTo(bx - b * 0.7, by + b * 0.7); ctx.closePath();

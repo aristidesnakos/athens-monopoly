@@ -5,7 +5,7 @@ import {
   legalActions, liquidationValue, pledgeValue, propertiesOf, rentOf, tradeProblem, tradeable, unpledgeCost, upgradeCost, upgradeRefund,
   type Action, type GameState, type Pending, type Seat, type TradeOffer,
 } from '../game';
-import { group, pick, space, spaceName } from './content';
+import { arrivalOf, group, pick, space, spaceName } from './content';
 import { h } from './dom';
 import { money, t, type Lang } from './i18n';
 import { decreeName } from './narrate';
@@ -55,7 +55,7 @@ export function levelPips(level: number, max = 3): HTMLElement {
 }
 
 /** Name, district, price and rent ladder of a space, with its lore. */
-export function spaceCard(id: string, st: GameState, lang: Lang, seats: PromptCtx['seats'], opts: { lore?: boolean; compact?: boolean } = {}): HTMLElement {
+export function spaceCard(id: string, st: GameState, lang: Lang, seats: PromptCtx['seats'], opts: { lore?: boolean; compact?: boolean; event?: boolean } = {}): HTMLElement {
   const sp = space(id), g = group(sp.group), ps = st.props[id];
   const card = h('div', { class: 'spacecard' + (opts.compact ? ' compact' : ''), style: `--district:${g?.color ?? '#6b6456'}` });
   card.append(h('div', { class: 'kicker' }, t(lang, ('kind_' + sp.kind) as 'kind_start') + (g ? ' · ' + g[lang] : '')));
@@ -77,6 +77,9 @@ export function spaceCard(id: string, st: GameState, lang: Lang, seats: PromptCt
     card.append(ladder);
     if (ps.pledged) card.append(h('div', { class: 'badge warn' }, t(lang, 'pledged')));
   }
+  // the space's arrival event, straight from the engine's compiled rules (any space can have one)
+  const arr = arrivalOf(st.rules, id);
+  if (arr && opts.event !== false) card.append(h('div', { class: 'arrival', 'data-arrival': arr.id }, h('div', { class: 'kicker' }, arr.title[lang]), h('p', null, arr.text[lang])));
   if (opts.lore !== false) card.append(h('p', { class: 'lore' }, pick(sp.lore, lang)));
   return card;
 }
