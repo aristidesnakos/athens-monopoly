@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "title": {
+    "en": "How to play",
+    "el": "Πώς παίζεται"
+  },
+  "sections": [
+    {
+      "id": "goal",
+      "title": {
+        "en": "How to win",
+        "el": "Πώς κερδίζεις"
+      },
+      "body": {
+        "en": "Walk a loop through real central Athens, buy streets and squares, and collect rent. The game lasts a fixed number of rounds (16 to 38, depending on how many play). At the end, the player with the highest score wins: cash, plus the value of your property and buildings, plus ₯50 for every point of Kleos (glory).",
+        "el": "Περπάτησε μια διαδρομή μέσα στο πραγματικό κέντρο της Αθήνας, αγόρασε δρόμους και πλατείες και εισέπραξε ενοίκια. Το παιχνίδι κρατά ορισμένους γύρους (16 έως 38, ανάλογα με τον αριθμό των παικτών). Στο τέλος κερδίζει όποιος έχει το μεγαλύτερο σκορ: μετρητά, την αξία των ακινήτων και των κτιρίων του, και ₯50 για κάθε πόντο Κλέους (δόξας)."
+      }
+    },
+    {
+      "id": "turn",
+      "title": {
+        "en": "Your turn",
+        "el": "Η σειρά σου"
+      },
+      "body": {
+        "en": "Before you roll you may build, sell, pledge or trade. Then roll two dice and walk forward that many stops. Whatever you pass may pay you something; the stop you land on decides what happens next. After that you may manage your property again, and the turn passes on.",
+        "el": "Πριν ρίξεις τα ζάρια μπορείς να χτίσεις, να πουλήσεις, να υποθηκεύσεις ή να ανταλλάξεις. Μετά ρίχνεις δύο ζάρια και προχωράς τόσες στάσεις. Ό,τι προσπερνάς μπορεί να σου δώσει κάτι· η στάση όπου σταματάς αποφασίζει τι γίνεται. Ύστερα μπορείς ξανά να διαχειριστείς τα ακίνητά σου, και η σειρά πάει στον επόμενο."
+      }
+    },
+    {
+      "id": "property",
+      "title": {
+        "en": "Streets, rent and districts",
+        "el": "Δρόμοι, ενοίκια και γειτονιές"
+      },
+      "body": {
+        "en": "Land on a free street and you may buy it if you have the cash. Land on someone else's and you pay them rent. Streets belong to districts. Own more than half of a district (2 of 2, or 2 of 3) and you may build on your streets there, up to three levels, which raises the rent a lot. Own a whole district and the rent of its unbuilt streets doubles.",
+        "el": "Αν σταματήσεις σε ελεύθερο δρόμο, μπορείς να τον αγοράσεις, αν έχεις τα μετρητά. Αν είναι κάποιου άλλου, του πληρώνεις ενοίκιο. Οι δρόμοι ανήκουν σε γειτονιές. Αν έχεις πάνω από τους μισούς δρόμους μιας γειτονιάς (2 από 2 ή 2 από 3), μπορείς να χτίσεις στους δρόμους σου εκεί, ως τρία επίπεδα, και το ενοίκιο ανεβαίνει πολύ. Αν έχεις όλη τη γειτονιά, το ενοίκιο των άχτιστων δρόμων της διπλασιάζεται."
+      }
+    },
+    {
+      "id": "passing",
+      "title": {
+        "en": "Passing by",
+        "el": "Περνώντας από…"
+      },
+      "body": {
+        "en": "You don't have to stop to gain. Every time you pass Syntagma you collect your salary, ₯150. Every time you pass beneath the Acropolis you gain 1 Kleos; stop at its gate and you gain 2.",
+        "el": "Δεν χρειάζεται να σταματήσεις για να κερδίσεις. Κάθε φορά που περνάς από το Σύνταγμα εισπράττεις τον μισθό σου, ₯150. Κάθε φορά που περνάς κάτω από την Ακρόπολη κερδίζεις 1 Κλέος· αν σταματήσεις στην πύλη της, κερδίζεις 2."
+      }
+    },
+    {
+      "id": "democracy",
+      "title": {
+        "en": "The table decides",
+        "el": "Αποφασίζει το τραπέζι"
+      },
+      "body": {
+        "en": "Athens invented the vote, and here everyone takes part. On the Pnyx you propose a decree and all players vote on it. At the Areopagus you can accuse a rival and the other players are the jury; a tie acquits. In the Kerameikos everyone secretly writes a name: if enough agree, that player is exiled for two turns. Exiles keep their property and still collect rent, but can't build, trade or vote.",
+        "el": "Η Αθήνα επινόησε την ψηφοφορία, και εδώ συμμετέχουν όλοι. Στην Πνύκα προτείνεις ένα ψήφισμα και ψηφίζουν όλοι οι παίκτες. Στον Άρειο Πάγο μπορείς να κατηγορήσεις έναν αντίπαλο, και οι υπόλοιποι είναι οι δικαστές· η ισοψηφία αθωώνει. Στον Κεραμεικό όλοι γράφουν κρυφά ένα όνομα: αν συμφωνήσουν αρκετοί, ο παίκτης εξορίζεται για δύο γύρους. Ο εξόριστος κρατά τα ακίνητά του και εισπράττει ενοίκια, αλλά δεν χτίζει, δεν ανταλλάσσει και δεν ψηφίζει."
+      }
+    },
+    {
+      "id": "places",
+      "title": {
+        "en": "Special places",
+        "el": "Ξεχωριστά σημεία"
+      },
+      "body": {
+        "en": "The Prison of Socrates always holds you: accept the verdict (stay 2 turns, gain 2 Kleos) or bribe the guards like Crito offered (pay ₯60, stay 1 turn). At the Ancient Agora you can buy any free street, or force a rival to sell you one. At the Panathenaic Stadium everyone races for a prize. The metro lets you ride underground to another station for ₯20. Card spaces and the Tower of the Winds give you a card to read aloud.",
+        "el": "Η Φυλακή του Σωκράτη πάντα σε κρατά: δέξου την ετυμηγορία (μένεις 2 γύρους, κερδίζεις 2 Κλέος) ή δωροδόκησε τους φύλακες όπως πρότεινε ο Κρίτων (πληρώνεις ₯60, μένεις 1 γύρο). Στην Αρχαία Αγορά μπορείς να αγοράσεις οποιονδήποτε ελεύθερο δρόμο ή να αναγκάσεις έναν αντίπαλο να σου πουλήσει έναν. Στο Παναθηναϊκό Στάδιο τρέχουν όλοι για ένα έπαθλο. Με το μετρό πας υπογείως σε άλλον σταθμό για ₯20. Οι θέσεις με κάρτες και οι Αέρηδες σού δίνουν μια κάρτα να διαβάσεις δυνατά."
+      }
+    },
+    {
+      "id": "money",
+      "title": {
+        "en": "Short of money",
+        "el": "Όταν λείπουν χρήματα"
+      },
+      "body": {
+        "en": "If you owe more than you have, sell buildings (you get half their cost back) and pledge streets (you get half their price, but they earn no rent until you buy them back). In Athens a stone called a horos marked land that was pledged. If even that isn't enough, you are bankrupt and leave the game.",
+        "el": "Αν χρωστάς περισσότερα απ' όσα έχεις, πούλησε κτίρια (παίρνεις πίσω τα μισά από το κόστος τους) και υποθήκευσε δρόμους (παίρνεις τη μισή τους τιμή, αλλά δεν δίνουν ενοίκιο ώσπου να τους εξαγοράσεις). Στην αρχαία Αθήνα μια πέτρα, ο όρος, σημάδευε τη γη που ήταν υποθηκευμένη. Αν ούτε αυτό φτάνει, χρεοκοπείς και βγαίνεις από το παιχνίδι."
+      }
+    },
+    {
+      "id": "trading",
+      "title": {
+        "en": "Trading and Kleos",
+        "el": "Ανταλλαγές και Κλέος"
+      },
+      "body": {
+        "en": "On your turn you can offer any other player a deal: streets for streets, streets for cash, or both. They accept or refuse. Kleos can never be bought, sold or traded: you earn it by what you do in the city.",
+        "el": "Στη σειρά σου μπορείς να προτείνεις σε οποιονδήποτε άλλον παίκτη μια συμφωνία: δρόμους για δρόμους, δρόμους για μετρητά ή και τα δύο. Εκείνος δέχεται ή αρνείται. Το Κλέος δεν αγοράζεται, δεν πουλιέται και δεν ανταλλάσσεται: το κερδίζεις με όσα κάνεις στην πόλη."
+      }
+    }
+  ]
+}

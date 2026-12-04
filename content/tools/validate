@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate content/board.json and content/cards.json against docs/DATA_CONTRACT.md
+"""Validate content/board.json, content/cards.json and content/howto.json against docs/DATA_CONTRACT.md
 and docs/game/RULES.md.
 
     content/tools/validate            # exit status 0 = valid, 1 = errors (listed)
@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BOARD = os.path.join(ROOT, "content", "board.json")
 CARDS = os.path.join(ROOT, "content", "cards.json")
+HOWTO = os.path.join(ROOT, "content", "howto.json")
 RULES = os.path.join(ROOT, "docs", "game", "RULES.md")
 CONTRACT = os.path.join(ROOT, "docs", "DATA_CONTRACT.md")
 
@@ -169,6 +170,37 @@ def check_effect(e, where, types, space_ids, deck_ids, kinds_present):
             err(f"{where}: market needs 'premium' >= 1")
 
 
+def check_howto():
+    """content/howto.json: {version, title?{en,el}, sections:[{id, title{en,el}, body{en,el}}]},
+    1 to 8 sections, unique ids, both languages, short plain bodies."""
+    if not os.path.exists(HOWTO):
+        err("content/howto.json is missing")
+        return 0
+    h = json.load(open(HOWTO, encoding="utf-8"))
+    if not isinstance(h.get("version"), int):
+        err("howto.json: missing integer 'version'")
+    if "title" in h:
+        check_bilingual(h["title"], "howto title")
+    secs = h.get("sections")
+    if not isinstance(secs, list) or not 1 <= len(secs) <= 8:
+        err("howto.json: 'sections' must be a list of 1 to 8 sections")
+        return 0
+    ids = [x.get("id") for x in secs]
+    if len(set(ids)) != len(ids) or not all(isinstance(i, str) and re.match(r"^[a-z][a-z0-9_]*$", i) for i in ids):
+        err(f"howto.json: section ids must be unique snake_case strings: {ids}")
+    for x in secs:
+        w = f"howto section {x.get('id')}"
+        check_bilingual(x.get("title"), w + " title")
+        check_bilingual(x.get("body"), w + " body")
+        for lang in ("en", "el"):
+            body = (x.get("body") or {}).get(lang) or ""
+            if len(body.split()) > 120:
+                err(f"{w}: {lang} body has {len(body.split())} words (max 120, keep it short)")
+            if "<" in body or "*" in body or "#" in body:
+                err(f"{w}: {lang} body must be plain text (no markup)")
+    return len(secs)
+
+
 def main():
     board = json.load(open(BOARD, encoding="utf-8"))
     cards = json.load(open(CARDS, encoding="utf-8"))
@@ -279,13 +311,15 @@ def main():
     if overlap:
         warn(f"ids used by both a space and a card: {sorted(overlap)}")
 
+    n_howto = check_howto()
+
     for w in warnings:
         print("warning:", w)
     for e in errors:
         print("error:", e)
     n_cards = len(cids)
     print(f"{len(spaces)} spaces, {len(groups)} districts, {len(deck_ids)} decks, {n_cards} cards, "
-          f"{len(types)} effect types in RULES.md: {'OK' if not errors else str(len(errors)) + ' error(s)'}")
+          f"{n_howto} how-to sections, {len(types)} effect types in RULES.md: {'OK' if not errors else str(len(errors)) + ' error(s)'}")
     sys.exit(1 if errors else 0)
 
 
