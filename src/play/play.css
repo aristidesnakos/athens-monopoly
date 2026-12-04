@@ -200,3 +200,5 @@ body[data-palette='night'] .scoretable tr.win { background: #4a3d16; }
 .arrival p { margin: 3px 0 0; font-weight: 600; }
 .arrival .kicker { color: #8a5a10; }
 body[data-palette='night'] .arrival { background: rgba(217, 164, 65, 0.2); } body[data-palette='night'] .lapline { color: #9cc7ea; } body[data-palette='night'] .arrival .kicker { color: #f0c86e; }
+.setup .setup-actions:not(.col) { position: sticky; bottom: -22px; background: var(--paper); padding: 10px 0 12px; margin-bottom: -12px; }
+body[data-palette='night'] .setup .setup-actions:not(.col) { background: #1b213f; }
