@@ -24,11 +24,11 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
 - `content/howto.json` "Your turn" now says what events do (move, card, choice, money, Kleos).
 
 ## Checks on this push
-- `content/tools/validate`: OK. `content/tools/tiles.py --check`: OK.
+- `content/tools/validate`: OK (after merging `a63a0a8`). `content/tools/tiles.py --check`: OK.
 - `npm run typecheck`: clean.
 - `npm test`: **5 failures, all engine tests that hard-code the old content of three
   streets** (no engine bug; I may not edit `tests/**`). Exact changes for the engine session
-  are in "Requests for the engine" below. 123 other tests pass, including the 1,000-game sim.
+  are in "Requests for the engine" below. 124 other tests pass, including the 1,000-game sim.
 
 ## Decisions and why
 - Kept the non-property spaces' rules as they are (RULES.md/DESIGN.md describe them and
@@ -57,10 +57,9 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
    - `tests/game/finish.test.ts:120-124` Dexameni's late show is now `hold 1, kleos 2`.
    Better still: read the expected amounts from `content/board.json` so content edits stop
    breaking engine tests.
-2. **Compile `arrival.outcome`** ({en, el}, present on all 44 cards) into
-   `rules.spaces[i].arrival.outcome` so the UI can show it from the state; until then the UI can
-   read it from `content/board.json` by space id. Optionally make `content/tools/validate` require
-   it (or call `content/tools/tiles.py --check`).
+2. ~~Compile `arrival.outcome`~~ **done by the engine session** (`a63a0a8`):
+   `rules.spaces[i].arrival.outcome` ({en, el} or null). All 44 cards now carry one; the
+   validator's Greek check caught three EL outcomes written only as numbers, fixed.
 3. **Re-run the balance simulation.** Bank money per street landing is about the same
    (≈ −₯1.3 for a visitor vs −₯0.9 before); Kleos per street landing rose from ≈ 0.22 to 0.38
    (+~4 Kleos per player per game); Adrianou adds free upgrades; Athinas skips 8 tiles; Gazi adds
