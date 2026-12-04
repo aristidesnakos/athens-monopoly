@@ -252,3 +252,52 @@ test('a save the engine cannot load is dropped: no resume offer, a new game star
   await expect(page.locator('[data-act=roll]')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('rarely met prompts: free upgrade, two-player ostracism, raising money for a debt', async ({ page }) => {
+  const errors = await start(page, { players: 2 });
+  const fx = (effect: unknown) => page.evaluate(e => { void window.peripatos.sandbox(e); }, effect);
+  // own a whole two-property district through the Agora, so an upgrade is legal
+  for (const id of ['athinas', 'psyrri_sq']) {
+    await sandbox(page, 'agora');
+    await page.locator(`[data-act="market_buy:${id}"]`).click();
+    await idle(page);
+  }
+  await fx({ type: 'free_upgrade' });
+  await expect(page.locator('.prompt.kind-free_upgrade')).toBeVisible();
+  await page.locator('[data-act="free_upgrade:athinas"]').click();
+  await idle(page);
+  let s = await st(page);
+  expect(s.props.athinas.level).toBe(1);
+  // the level shows on the map marker data and in the manage list
+  expect(await page.evaluate(() => window.peripatos.layer.props.athinas.level)).toBe(1);
+
+  // two voters: the lander alone may exile a richer rival
+  await sandbox(page, 'kerameikos');
+  await idle(page);
+  s = await st(page);
+  expect(s.pending.kind).toBe('ostracism_pick');
+  {
+    await expect(page.locator('.prompt.kind-ostracism_pick')).toBeVisible();
+    await page.locator('[data-act="ostracize:1"]').click();
+    await idle(page);
+    // the result is shown to the table and waits for Continue
+    await expect(page.locator('.prompt.reveal')).toContainText('is ostracised');
+    await page.locator('[data-act=continue]').click();
+    await idle(page);
+    s = await st(page);
+    expect(s.players[1].exiled).toBe(true);
+  }
+
+  // a debt larger than cash but coverable: the liquidation prompt, then "raise it automatically"
+  const cash = s.players[0].cash;
+  await fx({ type: 'pay', amount: cash + 60 });
+  await expect(page.locator('.prompt.kind-liquidate')).toBeVisible();
+  await expect(page.locator('.prompt.kind-liquidate')).toContainText('owes');
+  await page.locator('.prompt [data-act=auto_liquidate]').click();
+  await idle(page);
+  s = await st(page);
+  expect(s.pending.kind).toBe('manage');
+  expect(s.players[0].bankrupt).toBe(false);
+  expect(s.props.athinas.level === 0 || s.props.athinas.pledged || s.props.psyrri_sq.pledged).toBe(true);
+  expect(errors).toEqual([]);
+});
