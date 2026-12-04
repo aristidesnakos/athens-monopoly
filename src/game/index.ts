@@ -18,6 +18,6 @@ export {
   type PlayerSetup,
 } from './engine';
 export * from './queries';
-export { serialize, deserialize, viewFor } from './serialize';
+export { serialize, deserialize, viewFor, SAVE_SCHEMA, SaveFormatError } from './serialize';
 export { Random, seedRng, type RngState } from './rng';
 export { randomBot, heuristicBot, playGame, type Bot } from './bots';

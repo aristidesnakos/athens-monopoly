@@ -8,6 +8,8 @@ import {
   loadContent,
   ostracismCandidates,
   progressOf,
+  SAVE_SCHEMA,
+  SaveFormatError,
   serialize,
   viewFor,
   type GameState,
@@ -196,6 +198,23 @@ describe('circuits and the finish', () => {
   it('finished players are not ostracism candidates and take no more turns', () => {
     const s = tweak(game(4, 1), (c) => (c.players[2].finished = 1));
     expect(ostracismCandidates(s, 0)).not.toContain(2);
+  });
+
+  it('rejects saves from before the finish (schema 1) with SaveFormatError, never a crash', () => {
+    const old = JSON.parse(serialize(game(4, 1)));
+    old.schema = 1;
+    for (const p of old.players) {
+      delete p.steps;
+      delete p.finished;
+    }
+    delete old.finale;
+    expect(() => deserialize(JSON.stringify(old))).toThrow(SaveFormatError);
+    expect(() => deserialize(JSON.stringify(old))).toThrow(/schema 1, this version reads schema 2/);
+    expect(() => deserialize('not json')).toThrow(SaveFormatError);
+    const tampered = JSON.parse(serialize(game(4, 1)));
+    delete tampered.players[0].steps;
+    expect(() => deserialize(tampered)).toThrow(/finish fields/);
+    expect(SAVE_SCHEMA).toBe(2);
   });
 
   it('serialises the finale and the new player fields', () => {

@@ -255,7 +255,8 @@ export interface GameOptions {
 }
 
 export interface GameState {
-  schema: 1;
+  /** Save format version (`SAVE_SCHEMA`). 2 = finish and arrival events. */
+  schema: 2;
   rules: Rules;
   seed: number | string;
   rng: RngState;

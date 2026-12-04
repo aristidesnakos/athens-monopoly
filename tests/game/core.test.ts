@@ -178,7 +178,7 @@ describe('determinism, purity and save/resume', () => {
       expect(serialize(s)).toBe(a.states[i]);
     });
     expect(Object.isFrozen(deserialize(serialize(s)).rules)).toBe(true);
-    expect(() => deserialize('{"schema":2}')).toThrow(/schema/);
+    expect(() => deserialize('{"schema":3}')).toThrow(/schema/);
   });
 
   it('never uses Math.random or Date', () => {
