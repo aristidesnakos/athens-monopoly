@@ -1,7 +1,7 @@
 # Peripatos — game design
 
 **Peripatos** (Περίπατος), *A walk through Athens / Ένας περίπατος στην Αθήνα*, is the
-name chosen by the owner (§8). This document is the
+working title; the final name is still open (§8). This document is the
 design rationale; `RULES.md` is the implementable specification and `content/board.json`
 and `content/cards.json` are the data.
 
@@ -218,8 +218,9 @@ counts); `--players 4 --games 500` for a quick check; `--json` for raw numbers.
 
 ## 8. Name
 
-**Decided: Peripatos** (owner's decision, 2026-12-04). The candidates considered are kept
-below for the record.
+**Status: parked (2026-12-04).** Peripatos was chosen, then screened **red** (a live Android
+game with the same name and theme). It remains the working title until the owner decides;
+see `docs/game/brand/README.md` for the clearance notes and the clean shortlist.
 
 "Monopoly" is out, and so is any "-opoly" name (Hasbro treats the suffix as part of its brand). Candidates:
 
@@ -237,7 +238,7 @@ done and should be before anything is published.
 
 ## 9. Decisions for the owner
 
-1. ~~**Name**~~: decided, **Peripatos** (§8).
+1. **Name**: parked. Peripatos is red; see `docs/game/brand/README.md` (§8).
 2. **Kleos value** (₯50). Higher makes the cultural route a real alternative strategy;
    lower makes it seasoning. Simulation: 6–15% of the winner's score at ₯50.
 3. **Ostracism strength.** As shipped it is a mild brake (2 turns, −1 Kleos, keep rent).

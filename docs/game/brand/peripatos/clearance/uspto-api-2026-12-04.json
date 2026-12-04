@@ -1,0 +1,932 @@
+{
+ "ostraka": [],
+ "ostrakon": [
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "99199008",
+   "score": 140.76405,
+   "source": {
+    "alive": true,
+    "filedDate": "2025-05-23T00:00:00",
+    "registrationDate": "2025-12-30",
+    "goodsAndServices": [
+     "IC 020: Bathroom furniture; Bedside tables; Chairs adapted for use by those with mobility difficulties; Cupboards for tea-things (chadansu); Dining chairs; Fishing stools; Folding chairs; Furniture, namely, dressers; Hammock stands."
+    ],
+    "internationalClass": [
+     "IC 020"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Liang Jiang (INDIVIDUAL; China); No.55, Beicheng Street, Gongshu District, Hangzhou, Zhejiang, 310015, CHINA"
+    ],
+    "wordmark": "OSTRAKON",
+    "statusDescription": "REGISTERED",
+    "registrationId": "8086230",
+    "id": "99199008",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  }
+ ],
+ "kleos": [
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "75638441",
+   "score": 138.1992,
+   "source": {
+    "alive": false,
+    "filedDate": "1999-10-30T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 005: A dietary supplement consisting of vitamins, minerals, antioxidants, and hormone precursors designed for animal use, namely dogs and cats."
+    ],
+    "internationalClass": [
+     "IC 005"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Labs Inc (CORPORATION; NEVADA, USA); 887 E. 3rd Ave, SALT LAKE CITY, UTAH 84103, UNITED STATES"
+    ],
+    "wordmark": "KLEOS KRITTERS",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "75638441",
+    "abandonDate": "2000-09-05",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "97747485",
+   "score": 132.81903,
+   "source": {
+    "alive": true,
+    "filedDate": "2023-01-10T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "IC 003: Cosmetic oils; Hair care preparations; Hair oils; Lip balm; Make-up; Non-medicated skin care preparations; Non-medicated soaps."
+    ],
+    "internationalClass": [
+     "IC 003"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) KLEOS & KLEA LLC (LIMITED LIABILITY COMPANY; COLORADO, USA); 33358 Alta Vista Drive, Evergreen, COLORADO 80439, UNITED STATES"
+    ],
+    "wordmark": "KLEOS & KLEA",
+    "statusDescription": "FIFTH EXTENSION - GRANTED",
+    "registrationId": null,
+    "id": "97747485",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "75623138",
+   "score": 126.52112,
+   "source": {
+    "alive": false,
+    "filedDate": "1999-01-20T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 005: Nutraceuticals consisting of vitamins, minerals, and antioxidants, herbal supplements, herbal teas, dietary supplements, weight loss supplements, homeopathic supplements, age specific supplements, pro hormonal supplements, protein supplements, meal replacements, performance enhancing supplements and animal dietary supplements.",
+     "(ABANDONED) IC 003: Non-medicated cosmetic and beauty products for people who are undergoing laser surgery, dermabrasion, chemical peels or other forms of facial or skin treatment, namely facial creams and oils, day creams and oils, night creams and oils, skin whitening creams, sunscreens, facial cleaners, tonics and washes, facial masks, hand, foot and elbow creams and lotions, body creams, oils and lotions, non- medicated hair preparations, namely, shampoos, conditioners and treatments, lip balms, deodorants and antiperspirants, colognes, perfumes, bubble baths, bath oils, and dentifrice."
+    ],
+    "internationalClass": [
+     "IC 005",
+     "IC 003"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Labs Inc (CORPORATION; NEVADA, USA); 887 E. 3rd Ave, Salt Lake City, UTAH 84103, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "75623138",
+    "abandonDate": "2000-02-11",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "99629621",
+   "score": 126.52112,
+   "source": {
+    "alive": true,
+    "filedDate": "2026-02-02T00:00:00",
+    "registrationDate": "2026-08-18",
+    "goodsAndServices": [
+     "IC 014: Necklaces; Collar necklaces; Pendants; Bracelets; Rings; Jewellery; Drop earrings; Jewelry chains; Earrings; Ear studs."
+    ],
+    "internationalClass": [
+     "IC 014"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Shanghai Wen\u2019en Technology Co., Ltd. (Limited Company; China); Room 16-602, No. 1075 Gudai Road, Minhang District, Shanghai, 201102, CHINA"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "REGISTERED",
+    "registrationId": "8400934",
+    "id": "99629621",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "90824396",
+   "score": 126.408356,
+   "source": {
+    "alive": false,
+    "filedDate": "2021-07-12T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 035: Providing information regarding the location of maritime vessels."
+    ],
+    "internationalClass": [
+     "IC 035"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Space S.A. (soci\u00e9t\u00e9 anonyme (sa); LUXEMBOURG); 26 Rue des Gaulois, Luxembourg, 1618, LUXEMBOURG"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "90824396",
+    "abandonDate": "2022-10-03",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "78245020",
+   "score": 125.13786,
+   "source": {
+    "alive": false,
+    "filedDate": "2003-05-02T00:00:00",
+    "registrationDate": "2006-07-25",
+    "goodsAndServices": [
+     "(CANCELLED) IC 042: [ managed network services, namely, providing consulting services in the field of monitoring and maintaining of computer networks, design of computer networks for others, management of computer networks for others, hosting the web sites of others on a computer server for a global computer network ]."
+    ],
+    "internationalClass": [
+     "IC 042"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) eSpeed, Inc. (CORPORATION; DELAWARE, USA); 110 East 59th Street, New York, NEW YORK 10022, UNITED STATES",
+     "(LAST LISTED OWNER) TRADEWEB MARKETS LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); 1177 AVENUE OF THE AMERICAS, NEW YORK, NEW YORK 10036, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "CANCELLED - SECTION 8",
+    "registrationId": "3121401",
+    "id": "78245020",
+    "abandonDate": null,
+    "cancelDate": "2017-03-03"
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "90818801",
+   "score": 125.1154,
+   "source": {
+    "alive": false,
+    "filedDate": "2021-07-08T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 035: Providing information regarding the location of maritime vessels."
+    ],
+    "internationalClass": [
+     "IC 035"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Space Ltd. (limited company (ltd.); UNITED KINGDOM); 75 Exploration Drive, Leicester, LE45NU, UNITED KINGDOM"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED - EXPRESS",
+    "registrationId": null,
+    "id": "90818801",
+    "abandonDate": "2022-03-31",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "90824389",
+   "score": 125.1154,
+   "source": {
+    "alive": false,
+    "filedDate": "2021-07-12T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 035: Providing information regarding the location of maritime vessels."
+    ],
+    "internationalClass": [
+     "IC 035"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Space S.A. (soci\u00e9t\u00e9 anonyme (sa); LUXEMBOURG); 26 Rue des Gaulois, Luxembourg, 1618, LUXEMBOURG"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "90824389",
+    "abandonDate": "2022-10-03",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "98222424",
+   "score": 123.66214,
+   "source": {
+    "alive": true,
+    "filedDate": "2023-10-13T00:00:00",
+    "registrationDate": "2025-04-01",
+    "goodsAndServices": [
+     "IC 042: Software as a service (SAAS) services featuring software using artificial intelligence for personnel recruiting; Platform as a service (PAAS) featuring computer software platforms for personnel recruiting."
+    ],
+    "internationalClass": [
+     "IC 042"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Pocket Recruiter, Inc. (CORPORATION; DELAWARE, USA) DBA Kleos; 2001 Route 46, Suite 310, Parsippany, NEW JERSEY 07054, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "REGISTERED",
+    "registrationId": "7742112",
+    "id": "98222424",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "75623137",
+   "score": 107.39171,
+   "source": {
+    "alive": false,
+    "filedDate": "1999-01-20T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 003: Non-medicated cosmetic and beauty products for people who are undergoing laser surgery, dermabrasion, chemical peels or other forms of facial or skin treatment, namely facial creams and oils, day creams and oils, night creams and oils, skin whitening creams, sunscreens, facial cleaners, tonics and washes, facial masks, hand, foot and elbow creams and lotions, body creams, oils and lotions, non- medicated hair preparations, namely, shampoos, conditioners and treatments, lip balms, deodorants and antiperspirants, colognes, perfumes, bubble baths, bath oils, and dentifrices.",
+     "(ABANDONED) IC 005: Nutraceuticals consisting of vitamins, minerals, and antioxidants, herbal supplements, herbal teas, dietary supplements, weight loss supplements, homeopathic supplements, age specific supplements, pro hormonal supplements, protein supplements, meal replacements, performance enhancing supplements and animal dietary supplements."
+    ],
+    "internationalClass": [
+     "IC 003",
+     "IC 005"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Labs Inc (CORPORATION; NEVADA, USA); 887 E. 3rd Ave, Salt Lake City, UTAH 84103, UNITED STATES"
+    ],
+    "wordmark": "KLEOS INTERNATIONAL",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "75623137",
+    "abandonDate": "2000-02-11",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "90818883",
+   "score": 106.18481,
+   "source": {
+    "alive": false,
+    "filedDate": "2021-07-08T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 035: Providing information regarding the location of maritime vessels."
+    ],
+    "internationalClass": [
+     "IC 035"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Space Ltd. (limited company (ltd.); UNITED KINGDOM); 75 Exploration Drive, Leicester, LE45NU, UNITED KINGDOM"
+    ],
+    "wordmark": "X KLEOS",
+    "statusDescription": "ABANDONED - EXPRESS",
+    "registrationId": null,
+    "id": "90818883",
+    "abandonDate": "2022-03-31",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "75638443",
+   "score": 104.98094,
+   "source": {
+    "alive": false,
+    "filedDate": "1999-10-30T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 005: A dietary supplement consisting of vitamins, minerals, antioxidants, and whole nutritive food sources designed to be a daily dietary supplement for children."
+    ],
+    "internationalClass": [
+     "IC 005"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Labs Inc (CORPORATION; NEVADA, USA); 887 E. 3rd Ave, SALT LAKE CITY, UTAH 84103, UNITED STATES"
+    ],
+    "wordmark": "KLEOS KIDS",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "75638443",
+    "abandonDate": "2000-09-05",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "75674316",
+   "score": 104.98094,
+   "source": {
+    "alive": false,
+    "filedDate": "1999-04-05T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 005: Nutraceuticals consisting of vitamins, minerals, and antioxidants, herbal supplements, herbal teas, dietary supplements, weight loss supplements, homeopathic supplements, age specific supplements, pro hormonal supplements, protein supplements, meal replacements, performance enhancing supplements, and animal dietary supplements.",
+     "(ABANDONED) IC 003: Non-medicated cosmetic and beauty products for facial or skin treatment, namely, facial creams and oils, day creams and oils, night creams and oils, skin whitening creams, sunscreens, facial cleaners, tonics and washes, facial masks, hand, foot and elbow creams and lotions, body creams, oils and lotions, non-medicated hair preparations, namely, shampoos, conditioners and treatments, lip balms, deodorants and antiperspirants, colognes, perfumes, bubble baths, bath oils, and dentifrices."
+    ],
+    "internationalClass": [
+     "IC 005",
+     "IC 003"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Kleos Labs Inc. (CORPORATION; NEVADA, USA); 887 E. 3rd Ave., Salt Lake City, UTAH 84103, UNITED STATES"
+    ],
+    "wordmark": "KLEOS LABORATORIES",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "75674316",
+    "abandonDate": "2000-03-29",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "98470600",
+   "score": 93.23003,
+   "source": {
+    "alive": false,
+    "filedDate": "2024-03-27T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 029: Frozen chicken, namely, chicken breasts."
+    ],
+    "internationalClass": [
+     "IC 029"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) An, Gongwon (LIMITED LIABILITY COMPANY; California, USA) DBA Kleos Food; 17608 Antonio Ave, Cerritos, California 90703, UNITED STATES"
+    ],
+    "wordmark": "KLEOS FOOD KF",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "98470600",
+    "abandonDate": "2025-01-17",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "86826839",
+   "score": 74.130196,
+   "source": {
+    "alive": true,
+    "filedDate": "2015-11-20T00:00:00",
+    "registrationDate": "2016-07-26",
+    "goodsAndServices": [
+     "IC 033: Distilled Spirits; Spirits and liqueurs."
+    ],
+    "internationalClass": [
+     "IC 033"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Kleos Imports LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); 650 West Avenue, #5, Miami Beach, FLORIDA 33139, UNITED STATES",
+     "(LAST LISTED OWNER) KLEOS SPIRITS, INC (CORPORATION; DELAWARE, USA); 2900 NE 2ND AVE, MIAMI, Florida 33137, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "REGISTERED AND RENEWED",
+    "registrationId": "5007010",
+    "id": "86826839",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "87274667",
+   "score": 74.10208,
+   "source": {
+    "alive": true,
+    "filedDate": "2016-12-20T00:00:00",
+    "registrationDate": "2017-11-28",
+    "goodsAndServices": [
+     "IC 033: Alcoholic beverages, except beer."
+    ],
+    "internationalClass": [
+     "IC 033"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Kleos Spirits LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); #5, 650 West Avenue, Miami Beach, FLORIDA 33139, UNITED STATES",
+     "(LAST LISTED OWNER) KLEOS SPIRITS, INC (CORPORATION; DELAWARE, USA); 2900 NE 2ND AVE, MIAMI, FLORIDA 33137, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "SECTION 8 & 15-ACCEPTED AND ACKNOWLEDGED",
+    "registrationId": "5344662",
+    "id": "87274667",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "86917499",
+   "score": 72.49018,
+   "source": {
+    "alive": false,
+    "filedDate": "2016-02-23T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 009: [ Computer programs and computer software including software for use on mobile devices, all for use by legal professionals in accessing databases of legal information and communicating with others in the legal profession; all the aforesaid goods with regard to jurisprudence, legislation and legal developments ].",
+     "(ABANDONED) IC 042: [ Development of computer software to be used by legal professionals; Providing on-line, non-downloadable, internet-based software application via websites to be used by legal professionals for interaction with other computer users, namely, communication with other computer users; all the aforesaid services with regard to jurisprudence, legislation and legal developments ].",
+     "(ABANDONED) IC 045: [ Providing an on-line interactive database featuring legal information ]."
+    ],
+    "internationalClass": [
+     "IC 009",
+     "IC 042",
+     "IC 045"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Wolters Kluwer N.V. (naamloze vennootschap (nv); NETHERLANDS); Zuidpoolsingel 2, 2408 ZE, ALPHEN AAN DEN RIJN, NETHERLANDS"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED - AFTER INTER-PARTES DECISION",
+    "registrationId": null,
+    "id": "86917499",
+    "abandonDate": "2018-09-04",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "85141262",
+   "score": 70.453674,
+   "source": {
+    "alive": false,
+    "filedDate": "2010-09-29T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 033: Liqueurs."
+    ],
+    "internationalClass": [
+     "IC 033"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Kleos Imports LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); 2711 Centerville Road, Suite 400, Wilmington, DELAWARE 19808, UNITED STATES"
+    ],
+    "wordmark": "KLEOS MASTIHA",
+    "statusDescription": "ABANDONED - NO STATEMENT OF USE FILED",
+    "registrationId": null,
+    "id": "85141262",
+    "abandonDate": "2011-12-12",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "85471139",
+   "score": 69.659485,
+   "source": {
+    "alive": false,
+    "filedDate": "2011-11-12T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 033: Liqueurs."
+    ],
+    "internationalClass": [
+     "IC 033"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Kleos Imports LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); Suite 400, 2711 Centerville Road, Wilmington, DELAWARE 19808, UNITED STATES"
+    ],
+    "wordmark": "KLEOS MASTIHA",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "85471139",
+    "abandonDate": "2016-01-12",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "85141794",
+   "score": 66.348724,
+   "source": {
+    "alive": false,
+    "filedDate": "2010-09-30T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 033: Liqueurs."
+    ],
+    "internationalClass": [
+     "IC 033"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Kleos Imports LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); 2711 Centerville Road, Suite 400, Wilmington,, DELAWARE 19808, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED - NO STATEMENT OF USE FILED",
+    "registrationId": null,
+    "id": "85141794",
+    "abandonDate": "2011-12-12",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "50163036",
+   "score": 66.11356,
+   "source": {
+    "alive": true,
+    "filedDate": "2026-10-15T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "IC 006: Memorial plaques of metal; Memorial plaques of common metal; Memorial plaques made of common metal."
+    ],
+    "internationalClass": [
+     "IC 006"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) James N Mele (INDIVIDUAL; USA); 104 Cole Lane, berlin, Connecticut 06037, UNITED STATES"
+    ],
+    "wordmark": "KLEOSQR",
+    "statusDescription": "NEW APPLICATION - RECORD INITIALIZED NOT ASSIGNED TO EXAMINER",
+    "registrationId": null,
+    "id": "50163036",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "88417835",
+   "score": 62.682358,
+   "source": {
+    "alive": false,
+    "filedDate": "2019-05-06T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 013: firearms."
+    ],
+    "internationalClass": [
+     "IC 013"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Johnson, Jarett (INDIVIDUAL; USA); 4450 S Hualapai Way #1157, Las Vegas, NEVADA 89147, UNITED STATES"
+    ],
+    "wordmark": "KLEOS PRECISION",
+    "statusDescription": "ABANDONED - NO STATEMENT OF USE FILED",
+    "registrationId": null,
+    "id": "88417835",
+    "abandonDate": "2020-06-08",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "85534977",
+   "score": 61.31137,
+   "source": {
+    "alive": false,
+    "filedDate": "2012-02-06T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 025: Bathing suits; Bathrobes; Beach cover-ups; Beachwear; Blouses; Brassieres; Bustiers; Camisoles; Chemises; Coats; Corselets; Corsets; Dresses; Dressing gowns; Dusters; Footwear; Foundation garments; Garter belts; Girdles; Hats; Headbands; Housecoats; Jackets; Jeans; Lingerie; Loungewear; Negligees; Night gowns; Night shirts; Pajamas; Pants; Peignoirs; Robes; Scarves; Shirts; Shoes; Shorts; Skirts; Sleepwear; Socks; Suits; Sweat pants; Sweat shirts; Sweat suits; Sweaters; Swim wear; Swimsuits; Swimwear; T-shirts; Tops; Underclothes; Undergarments; Underpants; Undershirts; Underwear; Vests."
+    ],
+    "internationalClass": [
+     "IC 025"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Tibi, LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); 666 Broadway, 10th Floor, New York, NEW YORK 10012, UNITED STATES"
+    ],
+    "wordmark": "KLEOS BY TIBI",
+    "statusDescription": "ABANDONED - NO STATEMENT OF USE FILED",
+    "registrationId": null,
+    "id": "85534977",
+    "abandonDate": "2013-10-14",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "88239503",
+   "score": 60.634857,
+   "source": {
+    "alive": false,
+    "filedDate": "2018-12-21T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 009: Downloadable mobile application for marketing and consulting services in the field of promoting and tracking the goods and brands of others through social networks and publicly available, entertainment-related databases and sources; Downloadable mobile application for online social networking services in the field of music, motion pictures, and entertainment.",
+     "(ABANDONED) IC 042: Software as a Service (SaaS) featuring software for marketing and consulting services in the field of promoting and tracking the goods and brands of others through social networks and publicly available, entertainment-related databases and sources.",
+     "(ABANDONED) IC 045: Online social networking services in the field of music, motion pictures, and entertainment."
+    ],
+    "internationalClass": [
+     "IC 009",
+     "IC 042",
+     "IC 045"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Kleos Collective LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); c/o Baker & Hostetler LLP, 45 Rockefeller Plaza, New York, NEW YORK 10111, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED - NO STATEMENT OF USE FILED",
+    "registrationId": null,
+    "id": "88239503",
+    "abandonDate": "2021-05-03",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "88239494",
+   "score": 60.617813,
+   "source": {
+    "alive": false,
+    "filedDate": "2018-12-21T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 038: Transmission services, namely, streaming of music-based entertainment, musical sound recordings, musical video recordings; Transmission services, namely, streaming of video-based entertainment and video recordings in the nature of motion pictures, films, television shows, and video shorts in the fields of action, music, comedy, and drama; Audio-on-demand and video-on-demand transmission services featuring music, music videos, and motion pictures, films, television shows, and video shorts in the fields of action, music, comedy, and drama.",
+     "(ABANDONED) IC 009: Downloadable musical sound and musical video recordings; Downloadable video recordings in the nature of motion pictures, films, television shows, and video shorts in the fields of action, music, comedy, and drama.",
+     "(ABANDONED) IC 035: Computerized online retail store services featuring musical sound and musical video recordings and downloadable musical sound and musical video recordings via a global computer network; Computerized online retail store services featuring video recordings in the nature of motion pictures, films, television shows, and video shorts in the fields of action, music, comedy, and drama via a global computer network.",
+     "(ABANDONED) IC 041: Providing online entertainment, namely, providing non-downloadable music, music videos, and motion pictures, films, television shows, and video shorts in the fields of action, music, comedy, and drama; Providing a web site over a global computer network featuring information on musical artists, tours of musical artists, audio and video recordings, popular culture and events and musical based entertainment; Providing a web site over a global computer network featuring information on motion pictures, films, television shows, and video shorts; Distribution of digital programs featuring music, music videos, and motion pictures, films, television shows, and video shorts in the fields of action, music, comedy, and drama."
+    ],
+    "internationalClass": [
+     "IC 038",
+     "IC 009",
+     "IC 035",
+     "IC 041"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Kleos Collective LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); 45 Rockefeller Plaza, c/o Baker & Hostetler LLP, New York, NEW YORK 10111, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED - NO STATEMENT OF USE FILED",
+    "registrationId": null,
+    "id": "88239494",
+    "abandonDate": "2021-11-01",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "88239499",
+   "score": 60.617813,
+   "source": {
+    "alive": false,
+    "filedDate": "2018-12-21T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 025: Clothing, namely, t-shirts, pants, shorts, sweatshirts, jackets, and hats.",
+     "(ABANDONED) IC 035: Event planning and management for marketing, branding, promoting or advertising the goods and services of others; Branding services, namely, consulting, development, management and marketing of brands for businesses and/or individuals; Marketing and consulting services in the field of promoting and tracking the goods, services, and brands of others through via global computer networks; Providing advertising space on the Internet.",
+     "(ABANDONED) IC 041: Entertainment services, namely, organizing and producing musical events."
+    ],
+    "internationalClass": [
+     "IC 025",
+     "IC 035",
+     "IC 041"
+    ],
+    "ownerFullText": [
+     "(LAST LISTED OWNER) Kleos Collective LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA); 45 Rockefeller Plaza, c/o Baker & Hostetler LLP, New York, NEW YORK 10111, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "ABANDONED - NO STATEMENT OF USE FILED",
+    "registrationId": null,
+    "id": "88239499",
+    "abandonDate": "2021-11-01",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "74169948",
+   "score": 52.297623,
+   "source": {
+    "alive": false,
+    "filedDate": "1991-05-24T00:00:00",
+    "registrationDate": "1992-06-30",
+    "goodsAndServices": [
+     "(CANCELLED) IC 016: [ magazines featuring the best businesses in the Richmond, Virginia area ]."
+    ],
+    "internationalClass": [
+     "IC 016"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Lawson, Beth F. (INDIVIDUAL; USA) TA  Plexus Publishers; 4518 Rabbit Foot Lane, Richmond, VIRGINIA 23236, UNITED STATES",
+     "(LAST LISTED OWNER) CHILDS, DEBORAH (CORPORATION; VIRGINIA, USA); 2102 CARBON HILL PLACE, MIDLOTHIAN, VIRGINIA 23113, UNITED STATES"
+    ],
+    "wordmark": "KLEOS EXCELLENCE IN RICHMOND BUSINESS",
+    "statusDescription": "CANCELLED - SECTION 8",
+    "registrationId": "1697602",
+    "id": "74169948",
+    "abandonDate": null,
+    "cancelDate": "2016-01-29"
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "75569777",
+   "score": 49.867355,
+   "source": {
+    "alive": false,
+    "filedDate": "1998-10-13T00:00:00",
+    "registrationDate": "2001-02-06",
+    "goodsAndServices": [
+     "(CANCELLED) IC 005: [ Pharmaceuticals consisting of vitamins, weight loss supplements, protein supplements, and performance enhancing supplements ]."
+    ],
+    "internationalClass": [
+     "IC 005"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Kleos Labs Inc. (CORPORATION; NEVADA, USA); 887 E 3rd Ave., Salt Lake City, UTAH 84103, UNITED STATES"
+    ],
+    "wordmark": "KLEOS LABORATORIES",
+    "statusDescription": "CANCELLED - SECTION 8",
+    "registrationId": "2427358",
+    "id": "75569777",
+    "abandonDate": null,
+    "cancelDate": "2007-11-10"
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "99364046",
+   "score": 49.332977,
+   "source": {
+    "alive": false,
+    "filedDate": "2025-08-28T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 025: T-shirts; Hats; Hoodies; Sweat pants; Sports jackets; Fleece jackets; Sweat jackets; Clothing jackets; Boots for sport; Baseball caps and hats; Shorts; Sports leggings; Gym leggings; Track suits; Tank tops; Muscle tops; Jogging pants; Sport joggers; Jogging outfits; Men's socks; Socks; Windbreakers."
+    ],
+    "internationalClass": [
+     "IC 025"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) Mendy Janelle Douglas (INDIVIDUAL; USA); 1350 Spruce Park Drive, STE 336, Las Vegas, Nevada 89135, UNITED STATES",
+     "(APPLICANT) Jeffery Mayweather (INDIVIDUAL; USA); 9599 W. Charleston Blvd., Las Vegas, Nevada 89117, UNITED STATES"
+    ],
+    "wordmark": "KLEOS WEAR YOUR LEGACY",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "99364046",
+    "abandonDate": "2026-04-27",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "86463240",
+   "score": 38.42256,
+   "source": {
+    "alive": false,
+    "filedDate": "2014-11-24T00:00:00",
+    "registrationDate": null,
+    "goodsAndServices": [
+     "(ABANDONED) IC 024: Textile fabrics for use in the manufacture of garments, bags, jackets, gloves, and apparel."
+    ],
+    "internationalClass": [
+     "IC 024"
+    ],
+    "ownerFullText": [
+     "(APPLICANT) ELITE KLEOS LTD (CORPORATION; NEW YORK, USA); po box 497, hopewell junction, NEW YORK 12533, UNITED STATES"
+    ],
+    "wordmark": "ELITE KLEOS",
+    "statusDescription": "ABANDONED-FAILURE TO RESPOND OR LATE RESPONSE",
+    "registrationId": null,
+    "id": "86463240",
+    "abandonDate": "2015-09-18",
+    "cancelDate": null
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "77401918",
+   "score": 37.72368,
+   "source": {
+    "alive": false,
+    "filedDate": "2008-02-20T00:00:00",
+    "registrationDate": "2009-12-15",
+    "goodsAndServices": [
+     "(CANCELLED) IC 009: [ Electronic publications relating to the surgical and medical field, namely, books, magazines, brochures, manuals, workbooks, leaflets and handouts, and electronic instructional material relating to the surgical and medical field, both recorded on computer media ].",
+     "(CANCELLED) IC 016: [ Printed matter, namely, books, magazines, leaflets, publications, namely, workbooks, manuals, instructional and teaching material, and newsletters, brochures, surgical technique guides, all relating to the surgical and medical field ].",
+     "(CANCELLED) IC 041: [ Medical education services, namely, providing courses, seminars, workshops, classes, conferences and symposiums; arrangement of meetings and conferences relating to medical education ].",
+     "(CANCELLED) IC 044: [ Advisory services relating to the surgical and medical field, medical services, information services relating to the surgical and medical field and information services relating to the surgical and medical field provided on-line from a computer database or the Internet ]."
+    ],
+    "internationalClass": [
+     "IC 009",
+     "IC 016",
+     "IC 041",
+     "IC 044"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Smith & Nephew, Inc. (CORPORATION; DELAWARE, USA); 1450 Brooks Road, Memphis, TENNESSEE 38116, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "CANCELLED - SECTION 8",
+    "registrationId": "3726136",
+    "id": "77401918",
+    "abandonDate": null,
+    "cancelDate": "2016-07-22"
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "77407525",
+   "score": 37.72368,
+   "source": {
+    "alive": false,
+    "filedDate": "2008-02-27T00:00:00",
+    "registrationDate": "2009-12-15",
+    "goodsAndServices": [
+     "(CANCELLED) IC 009: [ Electronic publications relating to the surgical and medical field, namely, books, magazines, brochures, manuals, workbooks, leaflets and handouts, and electronic instructional material relating to the surgical and medical field, both recorded on computer media ].",
+     "(CANCELLED) IC 016: [ Printed matter, namely, books, magazines, leaflets, publications, namely, workbooks, manuals, instructional and teaching material, and newsletters, brochures, surgical technique guides, all relating to the surgical and medical field ].",
+     "(CANCELLED) IC 041: [ Medical education services, namely, providing courses, seminars, workshops, classes, conferences and symposiums; arrangement of meetings and conferences relating to medical education ].",
+     "(CANCELLED) IC 044: [ Advisory services relating to the surgical and medical field, medical services, information services relating to the surgical and medical field, information services relating to the surgical and medical field, provided on-line from a computer database or the internet ]."
+    ],
+    "internationalClass": [
+     "IC 009",
+     "IC 016",
+     "IC 041",
+     "IC 044"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Smith & Nephew, Inc. (CORPORATION; DELAWARE, USA); 1450 Brooks Road, Memphis, TENNESSEE 38116, UNITED STATES"
+    ],
+    "wordmark": "KLEOS",
+    "statusDescription": "CANCELLED - SECTION 8",
+    "registrationId": "3726142",
+    "id": "77407525",
+    "abandonDate": null,
+    "cancelDate": "2016-07-22"
+   }
+  },
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "88952430",
+   "score": 18.660172,
+   "source": {
+    "alive": true,
+    "filedDate": "2020-06-08T00:00:00",
+    "registrationDate": "2021-06-08",
+    "goodsAndServices": [
+     "IC 025: Clothing, t-shirts, pants, hoodies, and socks."
+    ],
+    "internationalClass": [
+     "IC 025"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Odesso Mazu (LIMITED LIABILITY COMPANY; CALIFORNIA, USA); 9920 La Madrina Dr., South El Monte, CALIFORNIA 91733, UNITED STATES"
+    ],
+    "wordmark": "ODESSO MAZU UNITATIS STATERA INVICTA KLEOS",
+    "statusDescription": "REGISTERED",
+    "registrationId": "6376228",
+    "id": "88952430",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  }
+ ]
+}
