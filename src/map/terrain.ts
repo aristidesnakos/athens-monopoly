@@ -5,16 +5,30 @@ import { bbox, chaikin, distToRing, pointInRing } from './geom';
 import { noise2 } from './prng';
 
 export const EXAG = 1.3;   // vertical exaggeration of hills
-export const STEP = 6;     // terrace height in exaggerated metres
+export const STEP = 6;     // lowest terrace and the nominal riser (exaggerated metres)
+/** Terrace levels: irregular, so slopes read as rock bands rather than ploughed stripes. */
+export const LEVELS: number[] = (() => {
+  const inc = [11, 8, 15, 10, 18, 12, 9, 16], out = [STEP];
+  for (let i = 0; out[out.length - 1] < 400; i++) out.push(out[out.length - 1] + inc[i % inc.length]);
+  return out;
+})();
+/** The terrace level at or below a smooth height (0 below the first level). */
+export function levelOf(h: number): number {
+  if (h < STEP) return 0;
+  let z = STEP;
+  for (const l of LEVELS) { if (l > h) break; z = l; }
+  return z;
+}
 const CELL = 4;            // grid resolution in metres
 
 export interface Terrace {
   z: number;                // top height of this terrace
+  dz: number;               // riser height: down to the level below
   rings: Ring[];            // level set {h >= z}, even-odd
   bb: [number, number, number, number];
 }
 
-export interface Region { bb: [number, number, number, number]; terraces: Terrace[] }
+export interface Region { bb: [number, number, number, number]; terraces: Terrace[]; hills: string[] }
 
 const PLATEAU: Record<string, boolean> = { acropolis: true };
 /** Extra vertical emphasis and a conical summit for the hills that are landmarks by silhouette. */
@@ -55,7 +69,11 @@ export class Terrain {
       }
       merged.push(cur);
     }
-    for (const m of merged) this.regions.push(this.extract(m));
+    for (const m of merged) {
+      const reg = this.extract(m);
+      reg.hills = (city.hills ?? []).filter(h => h.peak[0] >= reg.bb[0] && h.peak[0] <= reg.bb[2] && h.peak[1] >= reg.bb[1] && h.peak[1] <= reg.bb[3]).map(h => h.id);
+      this.regions.push(reg);
+    }
   }
 
   private rasterHill(hill: Hill): [number, number, number, number] | null {
@@ -122,8 +140,7 @@ export class Terrain {
 
   /** Terrace height: what buildings, roads and landmarks stand on. */
   ground(x: number, y: number): number {
-    const h = this.height(x, y);
-    return h < STEP ? 0 : Math.floor(h / STEP) * STEP;
+    return levelOf(this.height(x, y));
   }
 
   isWall(x: number, y: number): boolean {
@@ -139,7 +156,10 @@ export class Terrain {
     let top = 0;
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const v = f[j * nx + i]; if (v > top) top = v; }
     const terraces: Terrace[] = [];
-    for (let L = STEP; L <= top; L += STEP) {
+    let below = 0;
+    for (const L of LEVELS) {
+      if (L > top) break;
+      const dz = L - below; below = L;
       const next = new Map<number, number[]>();
       const pos = new Map<number, [number, number]>();
       const link = (a: number, b: number) => {
@@ -199,11 +219,11 @@ export class Terrain {
       if (!rings.length) continue;
       let bb: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
       for (const r of rings) { const q = bbox(r); bb = [Math.min(bb[0], q[0]), Math.min(bb[1], q[1]), Math.max(bb[2], q[2]), Math.max(bb[3], q[3])]; }
-      terraces.push({ z: L, rings, bb });
+      terraces.push({ z: L, dz, rings, bb });
     }
     return {
       bb: [this.x0 + i0 * CELL, this.y0 + j0 * CELL, this.x0 + i1 * CELL, this.y0 + j1 * CELL],
-      terraces,
+      terraces, hills: [],
     };
   }
 }

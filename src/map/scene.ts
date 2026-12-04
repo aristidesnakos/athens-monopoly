@@ -167,7 +167,7 @@ export class Scene {
       const generic = k === 'res' || k === 'other' || k === 'com';
       const onRock = t.isWall(c[0], c[1]) || (acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 210 && t.height(c[0], c[1]) > acroTop * 0.6) || (inArch(c[0], c[1]) && generic) || (generic && z0 >= STEP && !old && acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 400);
       let style: Style;
-      if (onRock) { style = Style.Ruin; h = area < 40 ? 2.2 : area > 160 ? 0.5 : 0.7 + v * 0.9; }
+      if (onRock) { style = Style.Ruin; h = area < 40 ? 1.2 + v * 0.5 : area > 160 ? 0.5 : 0.7 + v * 0.7; }
       else if (k === 'church') style = Style.Church;
       else if (k === 'ancient') { style = Style.Ruin; h = area > 160 ? 0.6 : Math.min(h, 2.2); }
       else if (k === 'civic' || k === 'museum') style = Style.Civic;
@@ -189,7 +189,8 @@ export class Scene {
         case Style.Office: wall = pick(M.poly, 3); roof = pick(M.flatRoof, 9); break;
         case Style.Civic: wall = (seed >>> 4) % 3 === 0 ? M.neo[5] : M.stone; roof = (seed >>> 7) % 2 ? pick(M.tile, 9) : 0xd9cfba; break;
         case Style.Church: wall = M.brick; roof = pick(M.tile, 9); break;
-        case Style.Ruin: wall = M.marbleWarm; roof = M.marble; break;
+        // low stone remains in the tone of the rock they stand on, not white crates
+        case Style.Ruin: wall = (seed >>> 6) % 3 ? 0xc6b08a : 0xd0bc98; roof = (seed >>> 8) % 2 ? 0xdbcaa6 : 0xd3c19c; break;
         case Style.Shed: wall = 0xd8d2c8; roof = 0xb9b4ac; break;
         default: wall = pick(M.poly, 3); roof = pick(M.flatRoof, 9);
       }

@@ -13,6 +13,8 @@ import { bright } from './kit';
 const CELL = 384;
 const TILES = new Set<number>(M.tile);
 const COS = [1, 0, -1, 0], SIN = [0, 1, 0, -1];
+/** Ground cover by hill: bare ochre rock and scrub on the ancient hills, pine on the wooded ones. */
+const ROCKY = new Set(['acropolis', 'areopagus', 'philopappos', 'pnyx', 'nymphs']), PINED = new Set(['lycabettus', 'strefi', 'ardittos']);
 const ROAD_W = [24, 18, 12, 6.5, 8, 2.8]; // class 0..4, 5 = unnamed footpath
 
 function ringPath(p: Path2D, r: Ring): void {
@@ -44,7 +46,7 @@ function linePath(p: Path2D, l: Pt[]): void {
 }
 
 interface TerraceDraw { t: Terrace; path: Path2D; sg: number[]; masonry: boolean; frac: number; flood: boolean[] }
-interface RegionDraw { bb: number[]; top: number; terraces: TerraceDraw[]; roads: (Path2D | null)[]; park: Path2D; arch: Path2D; hasPark: boolean; hasArch: boolean; route: Path2D | null }
+interface RegionDraw { bb: number[]; top: number; terraces: TerraceDraw[]; roads: (Path2D | null)[]; park: Path2D; arch: Path2D; hasPark: boolean; hasArch: boolean; route: Path2D | null; cover: 'rock' | 'pine' | 'mixed' }
 
 export class Ground {
   private land: Path2D; private park: Culled[]; private cem: Culled[]; private arch: Culled[]; private water: Culled[];
@@ -133,7 +135,7 @@ export class Ground {
         const flood = t.rings.map(r => !!acro && Math.hypot(r[0][0] - acro[0], r[0][1] - acro[1]) < 330 && t.z > STEP * 2);
         return { t, path, sg: t.rings.map(r => (signedArea(r) >= 0 ? 1 : -1)), masonry: wallN > tot * 0.6, frac: t.z / Math.max(1, top), flood };
       });
-      this.regions.push({ bb: reg.bb, top, terraces, roads, park: polysPath(parkR), arch: polysPath(archR), hasPark: parkR.length > 0, hasArch: archR.length > 0, route: null });
+      this.regions.push({ bb: reg.bb, top, terraces, roads, park: polysPath(parkR), arch: polysPath(archR), hasPark: parkR.length > 0, hasArch: archR.length > 0, route: null, cover: reg.hills.some(h => ROCKY.has(h)) ? 'rock' : reg.hills.some(h => PINED.has(h)) ? 'pine' : 'mixed' });
     }
   }
 
@@ -391,7 +393,7 @@ export class Ground {
         const t = td.t, z = t.z;
         // risers, bucketed by brightness
         const buckets: Path2D[] = [];
-        const dz = STEP * K;
+        const dz = t.dz * K;
         for (let k = 0; k < t.rings.length; k++) {
           const ring = t.rings[k], sg = td.sg[k], n = ring.length;
           let pax = rotX(ring[0][0], ring[0][1], r), pay = rotY(ring[0][0], ring[0][1], r);
@@ -411,17 +413,26 @@ export class Ground {
             pax = bx; pay = by;
           }
         }
-        const green = reg.hasPark ? Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)) : reg.hasArch ? Math.max(0, 0.7 - td.frac) : 0;
-        const wallCol = td.masonry ? M.masonry : mixc(mixc(mixc(M.rockDark, M.cliff, td.frac), M.rockPale, 0.3), 0x9aa672, green * 0.5);
+        // tops and risers share one rock tone per band (risers a shade darker), with a little
+        // band-to-band variation: strata, not stripes
+        const vary = (hashf(z | 0, reg.terraces.length, 7) - 0.5) * 0.16;
+        const rockTop = mixc(mixc(M.earth, M.rock, 0.5 + vary), M.rockPale, Math.min(1, td.frac * 0.9 + 0.1));
+        const pineTop = mixc(mixc(M.park, M.pine, 0.72 + td.frac * 0.2 + vary), M.rock, Math.max(0, td.frac - 0.72) * 2.2);
+        const coverTop = reg.cover === 'pine' ? pineTop : reg.cover === 'rock' ? rockTop : mixc(rockTop, M.park, reg.hasPark ? Math.max(0, 0.75 - td.frac) : 0);
+        const wallCol = td.masonry ? M.masonry : mixc(coverTop, reg.cover === 'pine' ? M.rockDark : M.cliff, reg.cover === 'pine' ? 0.5 : 0.42);
         for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.fillStyle = (bi >= 8 ? shFlood : sh).lit(wallCol, bi >= 8 && !td.masonry ? ((bi & 7) / 7) * 0.55 * td.frac : (bi & 7) / 7); ctx.fill(buckets[bi]); }
         // top
         this.applyGround(ctx, base, r, z);
-        const topCol = td.masonry ? M.plateau : mixc(mixc(M.earth, M.rock, 0.55), M.rockPale, Math.min(1, td.frac * 1.15));
+        const topCol = td.masonry ? M.plateau : coverTop;
         ctx.fillStyle = (night && td.masonry ? shFlood : sh).lit(topCol, night && td.masonry ? 0.34 : 1); ctx.fill(td.path, 'evenodd');
         if (reg.hasPark || reg.hasArch || reg.route || reg.roads.some(Boolean)) {
           ctx.save(); ctx.clip(td.path, 'evenodd');
-          if (reg.hasArch && !td.masonry) { ctx.globalAlpha = Math.max(0, 0.85 - td.frac * 0.9); ctx.fillStyle = sh.flat(M.scrub); ctx.fill(reg.arch, 'evenodd'); }
-          if (reg.hasPark) { ctx.globalAlpha = Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)); ctx.fillStyle = sh.flat(mixc(M.park, M.pine, 0.25 * td.frac)); ctx.fill(reg.park, 'evenodd'); }
+          if (reg.cover === 'mixed') {
+            if (reg.hasArch && !td.masonry) { ctx.globalAlpha = Math.max(0, 0.85 - td.frac * 0.9); ctx.fillStyle = sh.flat(M.scrub); ctx.fill(reg.arch, 'evenodd'); }
+            if (reg.hasPark) { ctx.globalAlpha = Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)); ctx.fillStyle = sh.flat(mixc(M.park, M.pine, 0.25 * td.frac)); ctx.fill(reg.park, 'evenodd'); }
+          } else if (reg.cover === 'rock' && reg.hasPark && !td.masonry) { // the wooded foot of the rock only
+            ctx.globalAlpha = Math.max(0, 0.5 - td.frac * 1.6); ctx.fillStyle = sh.flat(M.scrub); ctx.fill(reg.park, 'evenodd');
+          }
           ctx.globalAlpha = 1;
           ctx.lineJoin = 'round';
           this.strokeRoads(ctx, sh, lod, pw, () => undefined, null, reg.roads);
