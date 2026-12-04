@@ -211,7 +211,7 @@ Shipped decrees: **Theorikon** (every player collects ₯50), **Eisphora** (ever
 3. With no jurors (two-player game, or everyone else exiled), you and the defendant each
    roll one die, you first; guilty if your roll is strictly higher.
 4. Guilty if guilty votes are strictly more than innocent votes. **A tie acquits** (in
-   Aeschylus, Athena's vote makes the tie that frees Orestes).
+   Aeschylus, when the votes at Orestes' trial are tied, Athena's vote frees him).
 5. Guilty: the defendant pays you the `fine` (**₯100**). Acquitted: you pay the defendant
    the `penalty` (**₯50**) for a failed prosecution.
 

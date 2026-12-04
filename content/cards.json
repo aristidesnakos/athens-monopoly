@@ -294,10 +294,11 @@
             }
           },
           "lore": {
-            "en": "The emperor Hadrian, an Athenian citizen by choice, finished the Olympieion, built a library and began an aqueduct for the city. Athens thanked him with an arch.",
-            "el": "Ο αυτοκράτορας Αδριανός, Αθηναίος πολίτης με δική του επιλογή, ολοκλήρωσε το Ολυμπιείο, έχτισε βιβλιοθήκη και ξεκίνησε υδραγωγείο για την πόλη. Η Αθήνα τον ευχαρίστησε με μια πύλη."
+            "en": "The emperor Hadrian, who had been made a citizen of Athens, finished the Olympieion, built a library and began an aqueduct for the city. Athens thanked him with an arch.",
+            "el": "Ο αυτοκράτορας Αδριανός, που είχε γίνει πολίτης της Αθήνας, ολοκλήρωσε το Ολυμπιείο, έχτισε βιβλιοθήκη και ξεκίνησε υδραγωγείο για την πόλη. Η Αθήνα τον ευχαρίστησε με μια πύλη."
           },
           "sources": [
+            "https://en.wikipedia.org/wiki/Hadrian",
             "https://en.wikipedia.org/wiki/Arch_of_Hadrian_(Athens)",
             "https://en.wikipedia.org/wiki/Hadrian's_Library",
             "https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens"
@@ -318,8 +319,8 @@
             "steps": -3
           },
           "lore": {
-            "en": "In 415 BC, just before the great fleet sailed for Sicily, the herms, sacred pillars that stood outside houses all over Athens, were smashed in a single night. Alcibiades, one of the expedition's generals, was accused of sacrilege and fled.",
-            "el": "Το 415 π.Χ., λίγο πριν σαλπάρει ο μεγάλος στόλος για τη Σικελία, οι Ερμές, οι ιεροί στύλοι μπροστά στα σπίτια σε όλη την Αθήνα, ακρωτηριάστηκαν μέσα σε μία νύχτα. Ο Αλκιβιάδης, ένας από τους στρατηγούς της εκστρατείας, κατηγορήθηκε για ιεροσυλία και κατέφυγε στη φυγή."
+            "en": "In 415 BC, just before the great fleet sailed for Sicily, the herms, sacred pillars that stood outside houses all over Athens, were smashed in a single raid across the city. Alcibiades, one of the expedition's generals, was accused of sacrilege and fled.",
+            "el": "Το 415 π.Χ., λίγο πριν σαλπάρει ο μεγάλος στόλος για τη Σικελία, οι Ερμές, οι ιεροί στύλοι μπροστά στα σπίτια της Αθήνας, ακρωτηριάστηκαν σε μία επιδρομή σε όλη την πόλη. Ο Αλκιβιάδης, ένας από τους στρατηγούς της εκστρατείας, κατηγορήθηκε για ιεροσυλία και διέφυγε."
           },
           "sources": [
             "https://en.wikipedia.org/wiki/Mutilation_of_the_Herms",
@@ -531,8 +532,8 @@
             "from": "each_other"
           },
           "lore": {
-            "en": "In Greece your name day, the feast of the saint whose name you were baptised with, is celebrated as much as a birthday, and friends drop by without being asked.",
-            "el": "Στην Ελλάδα η ονομαστική γιορτή, η μέρα του αγίου του οποίου το όνομα πήρες στη βάφτιση, γιορτάζεται όσο και τα γενέθλια, και οι φίλοι περνούν χωρίς πρόσκληση."
+            "en": "In Greece your name day, the feast of the saint whose name you were baptised with, is celebrated alongside, and often more than, a birthday.",
+            "el": "Στην Ελλάδα η ονομαστική γιορτή, η μέρα του αγίου του οποίου το όνομα πήρες στη βάφτιση, γιορτάζεται μαζί με τα γενέθλια, και συχνά περισσότερο."
           },
           "sources": [
             "https://en.wikipedia.org/wiki/Name_day"
@@ -633,7 +634,7 @@
           "id": "enfia",
           "title": {
             "en": "Property Tax",
-            "el": "ΕΝΦΙΑ"
+            "el": "Φόρος ακινήτων"
           },
           "text": {
             "en": "The annual property tax: pay ₯10 per property and ₯25 per upgrade.",
@@ -646,8 +647,8 @@
             "per_level": 25
           },
           "lore": {
-            "en": "Since 2014 every Greek property owner pays ENFIA, the unified tax on real estate, in yearly instalments.",
-            "el": "Από το 2014 κάθε ιδιοκτήτης ακινήτων στην Ελλάδα πληρώνει τον ΕΝΦΙΑ, τον ενιαίο φόρο ακινήτων, σε ετήσιες δόσεις."
+            "en": "Greece taxes real property every year, by its size, location, age and use, plus an extra charge on owners whose total holdings are large.",
+            "el": "Η Ελλάδα φορολογεί κάθε χρόνο την ακίνητη περιουσία ανάλογα με το εμβαδόν, τη θέση, την παλαιότητα και τη χρήση της, με επιπλέον φόρο για όσους έχουν μεγάλη συνολική περιουσία."
           },
           "sources": [
             "https://en.wikipedia.org/wiki/Taxation_in_Greece"
@@ -715,8 +716,8 @@
             "amount": 30
           },
           "lore": {
-            "en": "Rebetiko, the urban song of the poorest Greeks from the late 19th century to the 1950s, is often compared to the blues; you can still hear it live in the tavernas of Psyrri.",
-            "el": "Το ρεμπέτικο, το αστικό τραγούδι των φτωχότερων Ελλήνων από τα τέλη του 19ου αιώνα ως τη δεκαετία του 1950, συχνά συγκρίνεται με τα μπλουζ· ακούγεται ακόμη ζωντανά στις ταβέρνες του Ψυρρή."
+            "en": "Rebetiko, the urban song of the poorest Greeks from the late 19th century to the 1950s, is often compared to the blues. Psyrri, now gentrified, is still known for its live-music tavernas.",
+            "el": "Το ρεμπέτικο, το αστικό τραγούδι των φτωχότερων Ελλήνων από τα τέλη του 19ου αιώνα ως τη δεκαετία του 1950, συχνά συγκρίνεται με τα μπλουζ. Το Ψυρρή είναι ακόμη γνωστό για τις ταβέρνες του με ζωντανή μουσική."
           },
           "sources": [
             "https://en.wikipedia.org/wiki/Rebetiko",
@@ -762,8 +763,8 @@
             "pass": true
           },
           "lore": {
-            "en": "Near the top of Lycabettus, beside the chapel of Saint George, there is an open-air theatre where summer concerts play above the lights of the whole city.",
-            "el": "Κοντά στην κορυφή του Λυκαβηττού, δίπλα στο εκκλησάκι του Αγίου Γεωργίου, υπάρχει υπαίθριο θέατρο όπου οι καλοκαιρινές συναυλίες παίζουν πάνω από τα φώτα όλης της πόλης."
+            "en": "Near the top of Lycabettus is a large open-air amphitheatre. Closed for safety in 2008, it reopened in 2023; Ray Charles, Leonard Cohen and Radiohead are among those who have played above the lights of the city.",
+            "el": "Κοντά στην κορυφή του Λυκαβηττού υπάρχει ένα μεγάλο υπαίθριο αμφιθέατρο. Έκλεισε για λόγους ασφαλείας το 2008 και ξανάνοιξε το 2023· ο Ρέι Τσαρλς, ο Λέοναρντ Κοέν και οι Radiohead είναι ανάμεσα σε όσους έπαιξαν εκεί, πάνω από τα φώτα της πόλης."
           },
           "sources": [
             "https://en.wikipedia.org/wiki/Mount_Lycabettus"
@@ -791,8 +792,8 @@
             "steps": -3
           },
           "lore": {
-            "en": "Boreas, the north wind, bringer of winter cold, is the harshest of the winds. Athenians claimed him as kin: myth says he carried off the Athenian princess Orithyia.",
-            "el": "Ο Βορέας, ο βόρειος άνεμος που φέρνει το κρύο του χειμώνα, είναι ο σκληρότερος από τους ανέμους. Οι Αθηναίοι τον θεωρούσαν συγγενή: κατά τον μύθο άρπαξε την Αθηναία πριγκίπισσα Ωρείθυια."
+            "en": "Boreas, the north wind, bringer of winter cold, is the harshest of the winds. In myth he carried off the Athenian princess Orithyia.",
+            "el": "Ο Βορέας, ο βόρειος άνεμος που φέρνει το κρύο του χειμώνα, είναι ο σκληρότερος από τους ανέμους. Κατά τον μύθο άρπαξε την Αθηναία πριγκίπισσα Ωρείθυια."
           },
           "sources": [
             "https://en.wikipedia.org/wiki/Anemoi",
@@ -906,8 +907,8 @@
             "pass": true
           },
           "lore": {
-            "en": "Lips, the south-west wind, is shown holding the stern ornament of a ship: the wind that carried ships into harbour.",
-            "el": "Ο Λίψ, ο νοτιοδυτικός άνεμος, εικονίζεται να κρατά την πρύμνη ενός πλοίου: ο άνεμος που έφερνε τα καράβια στο λιμάνι."
+            "en": "Lips, the south-west wind, is shown holding the stern of a ship: a sailor's wind.",
+            "el": "Ο Λίψ, ο νοτιοδυτικός άνεμος, εικονίζεται να κρατά την πρύμνη ενός πλοίου: άνεμος των ναυτικών."
           },
           "sources": [
             "https://en.wikipedia.org/wiki/Anemoi"

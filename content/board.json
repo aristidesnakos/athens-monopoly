@@ -191,11 +191,11 @@
       ],
       "effect": null,
       "lore": {
-        "en": "Dexameni means 'reservoir'. Under this square lies the cistern of the aqueduct begun by the emperor Hadrian and completed in AD 140, which brought water from the slopes of Mount Parnitha to Roman Athens and was put back into use in the 19th century.",
-        "el": "Δεξαμενή, γιατί κάτω από την πλατεία βρίσκεται η δεξαμενή του υδραγωγείου που ξεκίνησε ο αυτοκράτορας Αδριανός και ολοκληρώθηκε το 140 μ.Χ. Έφερνε νερό από τις πλαγιές της Πάρνηθας στη ρωμαϊκή Αθήνα και ξαναλειτούργησε τον 19ο αιώνα."
+        "en": "Dexameni means 'reservoir': the square is named after the reservoir of the aqueduct the emperor Hadrian gave Athens, which brought water from Mount Parnitha through a long system of tunnels and cisterns.",
+        "el": "Η πλατεία πήρε το όνομά της από τη δεξαμενή του υδραγωγείου που χάρισε στην Αθήνα ο αυτοκράτορας Αδριανός· το υδραγωγείο έφερνε νερό από την Πάρνηθα μέσα από ένα μακρύ σύστημα σηράγγων και δεξαμενών."
       },
       "sources": [
-        "https://en.wikipedia.org/wiki/Hadrianic_Aqueduct",
+        "https://en.wikipedia.org/wiki/Hadrian",
         "https://en.wikipedia.org/wiki/Kolonaki"
       ]
     },
@@ -314,7 +314,7 @@
       "effect": null,
       "lore": {
         "en": "Exarcheia's long street of balconies and cafés runs along the foot of Strefi Hill. Like the district itself, it belongs to students, musicians and neighbours who have lived here for generations.",
-        "el": "Ο μακρύς δρόμος των Εξαρχείων με τα μπαλκόνια και τα καφέ απλώνεται στους πρόποδες του λόφου του Στρέφη. Όπως και η ίδια η γειτονιά, ανήκει σε φοιτητές, μουσικούς και σε όσους ζουν εδώ εδώ και γενιές."
+        "el": "Ο μακρύς δρόμος των Εξαρχείων με τα μπαλκόνια και τα καφέ απλώνεται στους πρόποδες του λόφου του Στρέφη. Όπως και η ίδια η γειτονιά, ανήκει σε φοιτητές, μουσικούς και οικογένειες που ζουν εδώ γενιές ολόκληρες."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Exarcheia"
@@ -392,7 +392,7 @@
       },
       "lore": {
         "en": "In November 1973 students occupied the Polytechnic in defiance of the military junta, and their radio broadcast one slogan: 'Bread, Education, Freedom'. Before dawn on 17 November a tank crashed through the gate. Choose which of the three you take with you.",
-        "el": "Τον Νοέμβριο του 1973 οι φοιτητές κατέλαβαν το Πολυτεχνείο αψηφώντας τη χούντα, και ο σταθμός τους μετέδιδε ένα σύνθημα: «Ψωμί, Παιδεία, Ελευθερία». Πριν ξημερώσει η 17η Νοεμβρίου, ένα τανκ γκρέμισε την πύλη. Διάλεξε ποιο από τα τρία παίρνεις μαζί σου."
+        "el": "Τον Νοέμβριο του 1973 οι φοιτητές κατέλαβαν το Πολυτεχνείο αψηφώντας τη χούντα, και ο ραδιοφωνικός τους σταθμός μετέδιδε ένα σύνθημα: «Ψωμί, Παιδεία, Ελευθερία». Πριν ξημερώσει η 17η Νοεμβρίου, ένα τανκ γκρέμισε την πύλη. Διάλεξε ποιο από τα τρία παίρνεις μαζί σου."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Athens_Polytechnic_uprising",
@@ -520,7 +520,7 @@
       },
       "lore": {
         "en": "The potters' quarter gave the world the word 'ceramic'. Here stood the Dipylon Gate, where the Panathenaic procession set out, and from this ground and the Agora archaeologists have recovered thousands of ostraka: potsherds on which Athenians scratched the name of the man they wanted sent away for ten years.",
-        "el": "Η συνοικία των κεραμέων έδωσε στον κόσμο τη λέξη «κεραμικός». Εδώ υψωνόταν το Δίπυλο, από όπου ξεκινούσε η πομπή των Παναθηναίων, και από αυτό το χώμα και από την Αγορά οι αρχαιολόγοι έχουν βγάλει χιλιάδες όστρακα: θραύσματα αγγείων όπου οι Αθηναίοι χάραζαν το όνομα εκείνου που ήθελαν να εξοριστεί για δέκα χρόνια."
+        "el": "Η συνοικία των κεραμέων έδωσε στα αγγλικά τη λέξη «ceramic». Εδώ υψωνόταν το Δίπυλο, από όπου ξεκινούσε η πομπή των Παναθηναίων, και από αυτό το χώμα και από την Αγορά οι αρχαιολόγοι έχουν βγάλει χιλιάδες όστρακα: θραύσματα αγγείων όπου οι Αθηναίοι χάραζαν το όνομα εκείνου που ήθελαν να εξοριστεί για δέκα χρόνια."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Kerameikos",
@@ -814,8 +814,8 @@
         "penalty": 50
       },
       "lore": {
-        "en": "On the Hill of Ares sat the oldest court of Athens, judging homicide. In Aeschylus' Eumenides (458 BC) the goddess Athena presides here over the trial of Orestes. Bring a charge against a rival; if the jurors are evenly split, the accused goes free.",
-        "el": "Στον Λόφο του Άρη συνεδρίαζε το αρχαιότερο δικαστήριο της Αθήνας, που δίκαζε τους φόνους. Στις «Ευμενίδες» του Αισχύλου (458 π.Χ.) η ίδια η Αθηνά προεδρεύει εδώ στη δίκη του Ορέστη. Κατηγόρησε έναν αντίπαλο· αν οι ψήφοι μοιραστούν, ο κατηγορούμενος αθωώνεται."
+        "en": "On the Hill of Ares sat the oldest court of Athens, judging homicide. In Aeschylus' Eumenides (458 BC) the goddess Athena presides here over the trial of Orestes, and when the jurors' votes are tied, her vote sets him free. Bring a charge against a rival: a tie acquits.",
+        "el": "Στον Λόφο του Άρη συνεδρίαζε το αρχαιότερο δικαστήριο της Αθήνας, που δίκαζε τους φόνους. Στις «Ευμενίδες» του Αισχύλου (458 π.Χ.) η ίδια η Αθηνά προεδρεύει εδώ στη δίκη του Ορέστη, και όταν οι δικαστές ισοψηφούν, η δική της ψήφος τον απαλλάσσει. Κατηγόρησε έναν αντίπαλο: η ισοψηφία αθωώνει."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Areopagus",
@@ -1056,12 +1056,13 @@
       ],
       "effect": null,
       "lore": {
-        "en": "The district is named after General Ioannis Makrygiannis, hero of the War of Independence, who owned a house and fields here and helped force the constitution of 1843. He is remembered above all for his Memoirs, written in the plain Greek of a self-taught man.",
-        "el": "Η συνοικία πήρε το όνομά της από τον στρατηγό Ιωάννη Μακρυγιάννη, ήρωα της Επανάστασης, που είχε εδώ σπίτι και χωράφια και πρωτοστάτησε στην επιβολή του Συντάγματος του 1843. Τον θυμόμαστε πάνω απ' όλα για τα «Απομνημονεύματά» του, γραμμένα στην απλή γλώσσα ενός αυτοδίδακτου."
+        "en": "The district is named after General Ioannis Makrygiannis, hero of the War of Independence, who owned a house and fields here and was one of the leaders of the 1843 uprising that forced King Otto to grant a constitution. He is remembered above all for his Memoirs, written in the plain Greek of a self-taught man.",
+        "el": "Η συνοικία πήρε το όνομά της από τον στρατηγό Ιωάννη Μακρυγιάννη, ήρωα της Επανάστασης, που είχε εδώ σπίτι και χωράφια και ήταν από τους ηγέτες της εξέγερσης του 1843 που ανάγκασε τον Όθωνα να παραχωρήσει Σύνταγμα. Τον θυμόμαστε πάνω απ' όλα για τα «Απομνημονεύματά» του, γραμμένα στην απλή γλώσσα ενός αυτοδίδακτου."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Makrygianni,_Athens",
-        "https://en.wikipedia.org/wiki/Ioannis_Makriyannis"
+        "https://en.wikipedia.org/wiki/Ioannis_Makriyannis",
+        "https://en.wikipedia.org/wiki/3_September_1843_Revolution"
       ]
     },
     {
@@ -1081,8 +1082,8 @@
         "fare": 20
       },
       "lore": {
-        "en": "Akropoli station opened in November 2000. Its platforms display reproductions of the Parthenon frieze whose originals are in the British Museum, alongside portraits of Melina Mercouri, who campaigned for their return.",
-        "el": "Ο σταθμός Ακρόπολη άνοιξε τον Νοέμβριο του 2000. Στις αποβάθρες του εκτίθενται αντίγραφα της ζωφόρου του Παρθενώνα, της οποίας τα πρωτότυπα βρίσκονται στο Βρετανικό Μουσείο, δίπλα σε πορτρέτα της Μελίνας Μερκούρη, που αγωνίστηκε για την επιστροφή τους."
+        "en": "Akropoli station opened in November 2000. Its platforms display reproductions of the Parthenon frieze whose originals are in the British Museum, alongside posters of Melina Mercouri, who campaigned for their return.",
+        "el": "Ο σταθμός Ακρόπολη άνοιξε τον Νοέμβριο του 2000. Στις αποβάθρες του εκτίθενται αντίγραφα της ζωφόρου του Παρθενώνα, της οποίας τα πρωτότυπα βρίσκονται στο Βρετανικό Μουσείο, δίπλα σε αφίσες της Μελίνας Μερκούρη, που αγωνίστηκε για την επιστροφή τους."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Acropolis_metro_station",
@@ -1209,7 +1210,7 @@
       "effect": null,
       "lore": {
         "en": "Plaka's street of cafés and tavernas keeps the name of Kydathenaion, one of the five ancient demes inside the city walls and the home deme of the comic poet Aristophanes.",
-        "el": "Ο δρόμος της Πλάκας με τα καφέ και τις ταβέρνες κρατά το όνομα του Κυδαθηναίου, ενός από τους πέντε αρχαίους δήμους μέσα στα τείχη της πόλης και δήμου του κωμωδιογράφου Αριστοφάνη."
+        "el": "Ο δρόμος της Πλάκας με τα καφέ και τις ταβέρνες κρατά το όνομα του Κυδαθηναίου, ενός από τους πέντε αρχαίους δήμους μέσα στα τείχη της πόλης, στον οποίο ανήκε ο κωμωδιογράφος Αριστοφάνης."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Cydathenaeum",
@@ -1235,7 +1236,7 @@
       },
       "lore": {
         "en": "Begun around 520 BC by the sons of the tyrant Peisistratos to be the greatest temple in the world, the Olympieion was finished by Hadrian 638 years later; Hadrian's Arch stands beside it. Great works are paid for by those who build: pay for every upgrade you own.",
-        "el": "Ο Ναός του Ολυμπίου Διός άρχισε γύρω στο 520 π.Χ. από τους γιους του τυράννου Πεισίστρατου για να γίνει ο μεγαλύτερος ναός του κόσμου, και τον τελείωσε ο Αδριανός 638 χρόνια αργότερα· δίπλα του στέκει η Πύλη του Αδριανού. Τα μεγάλα έργα τα πληρώνουν όσοι χτίζουν: πλήρωσε για κάθε αναβάθμιση που έχεις."
+        "el": "Τον Ναό του Ολυμπίου Διός άρχισαν να χτίζουν γύρω στο 520 π.Χ. οι γιοι του τυράννου Πεισίστρατου, για να γίνει ο μεγαλύτερος ναός του κόσμου, και τον ολοκλήρωσε ο Αδριανός 638 χρόνια αργότερα· δίπλα του στέκει η Πύλη του Αδριανού. Τα μεγάλα έργα τα πληρώνουν όσοι χτίζουν: πλήρωσε για κάθε αναβάθμιση που έχεις."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens",
@@ -1313,12 +1314,11 @@
       ],
       "effect": null,
       "lore": {
-        "en": "Pangrati's main street is named after Spyros Merkouris, long-serving mayor of Athens and grandfather of the actress and culture minister Melina Mercouri.",
-        "el": "Ο κεντρικός δρόμος του Παγκρατίου φέρει το όνομα του Σπύρου Μερκούρη, πολυετούς δημάρχου της Αθήνας και παππού της ηθοποιού και υπουργού Πολιτισμού Μελίνας Μερκούρη."
+        "en": "This major street of Pangrati runs up towards Evangelismos. It shares its name with Spyridon Merkouris, for many years mayor of Athens and grandfather of the actress and culture minister Melina Mercouri.",
+        "el": "Αυτός ο μεγάλος δρόμος του Παγκρατίου ανεβαίνει προς τον Ευαγγελισμό. Φέρει το όνομα του Σπυρίδωνα Μερκούρη, πολυετούς δημάρχου της Αθήνας και παππού της ηθοποιού και υπουργού Πολιτισμού Μελίνας Μερκούρη."
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Pangrati",
-        "https://en.wikipedia.org/wiki/Spyros_Merkouris",
         "https://en.wikipedia.org/wiki/Melina_Mercouri"
       ]
     },
