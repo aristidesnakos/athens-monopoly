@@ -24,6 +24,11 @@ async function colours(page: Page): Promise<number> {
 test('loads, draws a non-blank city and keeps the attribution visible', async ({ page }) => {
   await ready(page);
   expect(await colours(page)).toBeGreaterThan(60);
+  // the building encoding must decode: a city with no buildings must never pass silently
+  const counts = await page.evaluate(() => ({ b: window.athensMap.scene.buildings.length, raw: window.athensMap.scene.city.buildings.length, build: window.athensMap.stats.sceneMs }));
+  console.log('buildings', counts.b, 'of', counts.raw, 'scene build ms', Math.round(counts.build));
+  expect(counts.raw).toBeGreaterThan(1000);
+  expect(counts.b).toBeGreaterThan(counts.raw * 0.9);
   await expect(page.locator('#attribution')).toBeVisible();
   await expect(page.locator('#attribution')).toContainText('OpenStreetMap contributors');
 });

@@ -75,7 +75,6 @@ export class Scene {
   private idx: (RotIndex | undefined)[] = [];
 
   constructor(public city: City & { perFootprint?: boolean }) {
-    const perFootprint = !!city.perFootprint;
     this.terrain = new Terrain(city);
     const t = this.terrain;
     this.maxZ = t.maxH + 60;
@@ -131,8 +130,7 @@ export class Scene {
       return '';
     };
 
-    // buildings. The pipeline merges adjoining footprints into block polygons and most carry a
-    // default height, so blocks are sliced back into lots and given plausible storeys here.
+    // buildings: one entry per real footprint, heights from the data
     const archZones = zones.filter(z => z.kind === 2);
     const parkZones = zones.filter(z => z.kind === 0);
     const inPark = (x: number, y: number) => parkZones.some(z => x >= z.bb[0] && x <= z.bb[2] && y >= z.bb[1] && y <= z.bb[3] && pointInRing(x, y, z.ring));
@@ -167,7 +165,6 @@ export class Scene {
       const u = (seed & 1023) / 1023, v = ((seed >>> 10) & 1023) / 1023;
       let h = Math.max(1, h0 || 9);
       const generic = k === 'res' || k === 'other' || k === 'com';
-      const defaulted = !perFootprint && generic && Math.abs(h - 16) < 0.01;
       const onRock = t.isWall(c[0], c[1]) || (acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 210 && t.height(c[0], c[1]) > acroTop * 0.6) || (inArch(c[0], c[1]) && generic) || (generic && z0 >= STEP && !old && acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 400);
       let style: Style;
       if (onRock) { style = Style.Ruin; h = area < 40 ? 2.2 : area > 160 ? 0.5 : 0.7 + v * 0.9; }
@@ -175,13 +172,8 @@ export class Scene {
       else if (k === 'ancient') { style = Style.Ruin; h = area > 160 ? 0.6 : Math.min(h, 2.2); }
       else if (k === 'civic' || k === 'museum') style = Style.Civic;
       else {
-        if (defaulted) {
-          if (inPark(c[0], c[1]) || (z0 > 0 && peaks.some(pk => Math.hypot(c[0] - pk[0], c[1] - pk[1]) < 130))) h = 3.2 + v * 1.6;
-          else if (dist === 'anafiotika') h = 3.2 + Math.floor(v * 2) * 2.6;
-          else if (old) h = 6.4 + Math.floor(v * v * 3.4) * 3.2;
-          else if (z0 > STEP * 3) h = 6.4 + Math.floor(v * 3) * 3.2;
-          else h = 12.8 + Math.floor(v * 4.4) * 3.2;
-        } else if (lot > 0) h = Math.max(3.2, h + (Math.floor(v * 3) - 1) * 3.2);
+        // generic structures in parks and on summits stay low even if the data says otherwise
+        if (generic && h > 6 && (inPark(c[0], c[1]) || (z0 > 0 && peaks.some(pk => Math.hypot(c[0] - pk[0], c[1] - pk[1]) < 130)))) h = 3.2 + v * 1.6;
         if (k === 'com') style = h > 27 ? Style.Glass : Style.Office;
         else if (dist === 'anafiotika' && h < 9) style = Style.Cyclades;
         else if (h <= 13 && area < 520 && u < (old ? 0.9 : h <= 10 ? 0.4 : 0.12)) style = Style.House;
@@ -212,27 +204,7 @@ export class Scene {
       if (!b.p || b.p.length < 3) continue;
       const c = centroid(b.p);
       if (cleared(b.p, c)) continue;
-      const generic = b.k === 'res' || b.k === 'other' || b.k === 'com';
-      const o = orientedBox(b.p);
-      // v1 fallback only: v2 files carry one entry per real footprint
-      if (perFootprint || !generic || (o.hl * 2 < 27 && o.hw * 2 < 27)) { add(b.p, b.h, b.k, i, 0); continue; }
-      // slice in the block's own frame
-      const loc = b.p.map(p => [(p[0] - o.cx) * o.ax + (p[1] - o.cy) * o.ay, -(p[0] - o.cx) * o.ay + (p[1] - o.cy) * o.ax] as Pt);
-      const rows = o.hw * 2 > 30 ? Math.max(2, Math.round((o.hw * 2) / 17)) : 1;
-      let lot = 0;
-      for (let rw = 0; rw < rows; rw++) {
-        const b0 = -o.hw + (2 * o.hw * rw) / rows, b1 = -o.hw + (2 * o.hw * (rw + 1)) / rows;
-        let a0 = -o.hl;
-        while (a0 < o.hl - 0.5) {
-          let w = 9 + hashf(i, lot, 3) * 11;
-          if (o.hl - (a0 + w) < 7) w = o.hl - a0;
-          const a1 = a0 + w;
-          let piece = clipHalf(loc, 0, a0, 1); piece = clipHalf(piece, 0, a1, -1); piece = clipHalf(piece, 1, b0, 1); piece = clipHalf(piece, 1, b1, -1);
-          lot++;
-          if (piece.length >= 3) add(piece.map(q => [Math.round((o.cx + q[0] * o.ax - q[1] * o.ay) * 10) / 10, Math.round((o.cy + q[0] * o.ay + q[1] * o.ax) * 10) / 10] as Pt), b.h, b.k, i, lot);
-          a0 = a1;
-        }
-      }
+      add(b.p, b.h, b.k, i, 0);
     }
 
     // trees
@@ -416,14 +388,3 @@ export class Scene {
 
 export { LANDMARK_META };
 
-/** Clip a polygon to the half-plane axis >= v (sign 1) or <= v (sign -1). */
-function clipHalf(poly: Pt[], axis: 0 | 1, v: number, sign: 1 | -1): Pt[] {
-  const out: Pt[] = [];
-  for (let i = 0; i < poly.length; i++) {
-    const p = poly[i], q = poly[(i + 1) % poly.length];
-    const dp = (p[axis] - v) * sign, dq = (q[axis] - v) * sign;
-    if (dp >= 0) out.push(p);
-    if ((dp > 0 && dq < 0) || (dp < 0 && dq > 0)) { const tt = dp / (dp - dq); out.push([p[0] + (q[0] - p[0]) * tt, p[1] + (q[1] - p[1]) * tt]); }
-  }
-  return out;
-}

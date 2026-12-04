@@ -24,7 +24,7 @@ function pickBuilding(cam: Camera, sx: number, sy: number): number {
 }
 
 describe('scene and picking', () => {
-  it('slices blocks into lots and keeps every lot inside the city', () => {
+  it('keeps one building per footprint, inside the city', () => {
     expect(scene.buildings.length).toBeGreaterThan(10000);
     const [x0, y0, x1, y1] = scene.city.bb;
     for (const b of scene.buildings.slice(0, 3000)) { expect(b.cx).toBeGreaterThan(x0 - 5); expect(b.cx).toBeLessThan(x1 + 5); expect(b.cy).toBeGreaterThan(y0 - 5); expect(b.cy).toBeLessThan(y1 + 5); expect(b.h).toBeGreaterThan(0); }

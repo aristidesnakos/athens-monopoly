@@ -46,7 +46,7 @@ export class AthensMap {
   reducedMotion: boolean;
   dpr = 1;
   /** Rolling frame statistics (ms). */
-  stats = { frame: 0, avg: 0, max: 0, tiles: 0, pending: 0, tileMs: 0 };
+  stats = { frame: 0, avg: 0, max: 0, tiles: 0, pending: 0, tileMs: 0, sceneMs: 0 };
 
   private tr: TileRenderer;
   private cache: TileCache;
@@ -77,7 +77,9 @@ export class AthensMap {
     this.ctx = this.canvas.getContext('2d', { alpha: false })!;
     this.lang = opts.lang ?? 'en';
     this.reducedMotion = opts.reducedMotion ?? (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const t0 = performance.now();
     this.scene = new Scene(normalizeCity(opts.city));
+    this.stats.sceneMs = performance.now() - t0;
     this.tr = new TileRenderer(this.scene);
     this.cache = new TileCache(this.tr);
     this.labels = new Labels(this.scene);

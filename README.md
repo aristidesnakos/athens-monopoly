@@ -32,8 +32,7 @@ double-click to zoom, `Q` / `E` rotate in quarter turns, arrows or `WASD` pan, `
 `0` whole city.
 
 The loader (`src/map/loadCity.ts`) accepts both building encodings: v1 `{p, h, k}` objects and
-the compact v2 `bk` + delta tuples. With v1 (merged blocks, flat heights) the scene slices
-blocks into lots as a fallback; v2 footprints are used as they are. The board comes from
+the compact v2 `bk` + delta tuples. Footprints and heights are used as delivered. The board comes from
 `content/board.json` (bundled when present); its loop is routed along streets by
 `src/map/route.ts` where the road graph connects, with straight legs otherwise.
 
@@ -43,7 +42,7 @@ blocks into lots as a fallback; v2 footprints are used as they are. The board co
 |---|---|---|
 | Projection, camera | `src/map/projection.ts` | `u=(x-y)/2`, `v=(x+y)/4 - z·0.62`, four rotations, terrain-aware inverse |
 | Terrain | `src/map/terrain.ts` | hill contours → 4 m height field → marching-squares terraces; the Acropolis is a walled plateau |
-| Scene | `src/map/scene.ts` | merged OSM blocks sliced into lots, storeys by district, typologies, planted trees, per-rotation spatial index, hill occlusion flags |
+| Scene | `src/map/scene.ts` | typologies from kind, height and district, planted trees, per-rotation spatial index, hill occlusion flags |
 | Tiles | `src/map/tiles.ts` | everything static is baked into 512 px tiles per rotation × palette × √2 zoom band; a frame is a handful of `drawImage` calls; idle frames pre-bake the surrounding ring |
 | Ground | `src/map/draw/ground.ts` | roads as `Path2D` in world space through an iso canvas transform (lane markings by stroke sandwich), districts, greens, terraces with draped paths |
 | Buildings, trees | `src/map/draw/buildings.ts` | polykatoikia with balconies, awnings and roof-top solar heaters, tiled neoclassical houses, Cycladic Anafiotika, glass, civic, Byzantine churches, ruins |
