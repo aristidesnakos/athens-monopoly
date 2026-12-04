@@ -82,3 +82,12 @@ map.settled; map.stats;                    // tiles painted?  rolling frame time
 `createBoardOverlay(pins)` returns `{ draw, hit, setActive, setPins }` for
 `map.addOverlay(draw, hit)`: the board-space pin style and the highlighted route. Overlay hit
 targets come back from `pick` as `{ type: 'space', id }`. The renderer holds no game rules.
+
+## Attribution and licence of the data
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the
+[Open Database Licence (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). The derived geometry in
+`public/data/city.json` is a Derived Database under the same licence; keep the on-map attribution
+visible in any deployment.
+
+Deployment: see [`docs/DEPLOY.md`](docs/DEPLOY.md).
