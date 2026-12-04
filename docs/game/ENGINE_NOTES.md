@@ -227,6 +227,14 @@ interface Progress {
 - **Hot seat:** the shipped circuits suit one human against bots; for all-human games pass
   `options.circuits` (3 suggested, DESIGN.md §6).
 
+### 4.5a Save format
+
+`GameState.schema` is now **2** (`SAVE_SCHEMA`, exported). `deserialize` throws
+`SaveFormatError` (exported; `found` holds the schema it saw) for a schema-1 save, any other
+schema, unreadable JSON, or a save missing the finish fields. It never returns a
+half-valid state. A UI with autosave should catch `SaveFormatError`, discard the old save
+and offer a new game.
+
 ### 4.6 New effect type
 
 | type | parameters | semantics |
