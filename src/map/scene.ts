@@ -74,7 +74,8 @@ export class Scene {
   maxZ: number;
   private idx: (RotIndex | undefined)[] = [];
 
-  constructor(public city: City) {
+  constructor(public city: City & { perFootprint?: boolean }) {
+    const perFootprint = !!city.perFootprint;
     this.terrain = new Terrain(city);
     const t = this.terrain;
     this.maxZ = t.maxH + 60;
@@ -166,7 +167,7 @@ export class Scene {
       const u = (seed & 1023) / 1023, v = ((seed >>> 10) & 1023) / 1023;
       let h = Math.max(1, h0 || 9);
       const generic = k === 'res' || k === 'other' || k === 'com';
-      const defaulted = generic && Math.abs(h - 16) < 0.01;
+      const defaulted = !perFootprint && generic && Math.abs(h - 16) < 0.01;
       const onRock = t.isWall(c[0], c[1]) || (acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 210 && t.height(c[0], c[1]) > acroTop * 0.6) || (inArch(c[0], c[1]) && generic) || (generic && z0 >= STEP && !old && acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 400);
       let style: Style;
       if (onRock) { style = Style.Ruin; h = area < 40 ? 2.2 : area > 160 ? 0.5 : 0.7 + v * 0.9; }
@@ -213,7 +214,8 @@ export class Scene {
       if (cleared(b.p, c)) continue;
       const generic = b.k === 'res' || b.k === 'other' || b.k === 'com';
       const o = orientedBox(b.p);
-      if (!generic || (o.hl * 2 < 27 && o.hw * 2 < 27)) { add(b.p, b.h, b.k, i, 0); continue; }
+      // v1 fallback only: v2 files carry one entry per real footprint
+      if (perFootprint || !generic || (o.hl * 2 < 27 && o.hw * 2 < 27)) { add(b.p, b.h, b.k, i, 0); continue; }
       // slice in the block's own frame
       const loc = b.p.map(p => [(p[0] - o.cx) * o.ax + (p[1] - o.cy) * o.ay, -(p[0] - o.cx) * o.ay + (p[1] - o.cy) * o.ax] as Pt);
       const rows = o.hw * 2 > 30 ? Math.max(2, Math.round((o.hw * 2) / 17)) : 1;

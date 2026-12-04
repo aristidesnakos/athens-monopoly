@@ -10,13 +10,15 @@ import { Ambient } from './ambient';
 import { landmarkMeta } from './landmarks/meta';
 import { landmarkScale } from './landmarks';
 import { mulberry32 } from './prng';
+import { normalizeCity, type RawCity } from './loadCity';
 
 export type OverlayFn = (ctx: CanvasRenderingContext2D, map: AthensMap, timeMs: number) => void;
 export type OverlayHit = (sx: number, sy: number, map: AthensMap) => string | null;
 
 export interface MapOptions {
   canvas: HTMLCanvasElement;
-  city: City;
+  /** city.json as parsed: v1 building objects or the compact v2 tuples. */
+  city: City | RawCity;
   lang?: Lang;
   palette?: PaletteName | 'auto';
   reducedMotion?: boolean;
@@ -75,7 +77,7 @@ export class AthensMap {
     this.ctx = this.canvas.getContext('2d', { alpha: false })!;
     this.lang = opts.lang ?? 'en';
     this.reducedMotion = opts.reducedMotion ?? (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    this.scene = new Scene(opts.city);
+    this.scene = new Scene(normalizeCity(opts.city));
     this.tr = new TileRenderer(this.scene);
     this.cache = new TileCache(this.tr);
     this.labels = new Labels(this.scene);

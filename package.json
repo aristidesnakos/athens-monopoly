@@ -1,5 +1,5 @@
 {
-  "name": "athens-board-map",
+  "name": "peripatos",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "data:pull": "git fetch origin claude/athens-geodata && mkdir -p .cache/geodata && git show FETCH_HEAD:public/data/city.json > .cache/geodata/city.json"
+    "data:pull": "git fetch origin claude/athens-geodata claude/athens-board-design && mkdir -p .cache/geodata .cache/content && git show origin/claude/athens-geodata:public/data/city.json > .cache/geodata/city.json && git show origin/claude/athens-board-design:content/board.json > .cache/content/board.json"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

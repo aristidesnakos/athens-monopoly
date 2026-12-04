@@ -355,7 +355,7 @@ export class Ground {
           }
         }
         const green = reg.hasPark ? Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)) : reg.hasArch ? Math.max(0, 0.7 - td.frac) : 0;
-        const wallCol = td.masonry ? M.masonry : mixc(mixc(M.rockDark, M.cliff, td.frac), 0x8a9562, green * 0.5);
+        const wallCol = td.masonry ? M.masonry : mixc(mixc(mixc(M.rockDark, M.cliff, td.frac), M.rockPale, 0.3), 0x9aa672, green * 0.5);
         for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.fillStyle = (bi >= 8 ? shFlood : sh).lit(wallCol, bi >= 8 && !td.masonry ? ((bi & 7) / 7) * 0.55 * td.frac : (bi & 7) / 7); ctx.fill(buckets[bi]); }
         // top
         this.applyGround(ctx, base, r, z);

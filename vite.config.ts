@@ -19,6 +19,12 @@ function geodataCache(): Plugin {
         res.setHeader('content-type', 'application/json');
         fs.createReadStream(cached).pipe(res);
       });
+      const boardCache = path.resolve(process.cwd(), '.cache/content/board.json');
+      server.middlewares.use('/content/board.json', (_req, res, next) => {
+        if (fs.existsSync(path.resolve(process.cwd(), 'content/board.json')) || !fs.existsSync(boardCache)) return next();
+        res.setHeader('content-type', 'application/json');
+        fs.createReadStream(boardCache).pipe(res);
+      });
     },
   };
 }
