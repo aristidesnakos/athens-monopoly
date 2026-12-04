@@ -24,7 +24,7 @@ interface View { players: ViewPlayer[]; props: Record<string, PropMark>; current
 
 export interface PlayOptions { fast: boolean; explore: boolean; seed?: string; source: string; board: boolean }
 
-declare global { interface Window { peripatos?: unknown } }
+
 
 export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOptions): void {
   const lang = (): Lang => map.lang;
@@ -130,6 +130,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     if (!session || !view) { playersEl.classList.add('hidden'); turnline.classList.add('hidden'); return; }
     const L = lang(), s = st();
     playersEl.classList.remove('hidden'); turnline.classList.remove('hidden');
+    if (map.camera.w >= 720) playersEl.style.top = chrome.head.offsetTop + chrome.head.offsetHeight + 8 + 'px'; else playersEl.style.top = '';
     playersEl.setAttribute('aria-label', t(L, 'players'));
     const R = s.options.rounds;
     turnline.replaceChildren(h('span', { class: 'roundno' }, R ? t(L, 'round', { r: Math.min(view.round, R), R }) : t(L, 'roundFree', { r: view.round })),
@@ -144,7 +145,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
         'aria-label': `${name(i)}${session!.isBot(i) ? ' (' + t(L, 'botTag') + ')' : ''}: ${t(L, 'cash')} ${money(L, p.cash)}, ${t(L, 'kleos')} ${p.kleos}, ${t(L, 'props')} ${nprops}, ${t(L, 'score')} ${p.bankrupt ? '–' : scoreOf(s, i)}${status ? ', ' + status : ''}${cur ? ', ' + t(L, 'turnOf', { name: name(i) }) : ''}`,
         onclick: () => { const [x, y] = tokenAt(i); follow = false; focus(x, y, playZoom()); },
       },
-        h('span', { class: 'pname' }, h('span', { class: 'ptok', html: tokenSvg(session!.seats[i].token, seatColor(i), 24) }), h('span', { class: 'pn' }, cur ? h('i', { class: 'turnmark', 'aria-hidden': 'true' }, '▶') : null, name(i), session!.isBot(i) ? h('small', { class: 'bot' }, t(L, 'botTag')) : null, status ? h('small', { class: 'status' }, status) : null)),
+        h('span', { class: 'pname' }, h('span', { class: 'ptok', html: tokenSvg(session!.seats[i].token, seatColor(i), 24) }), h('span', { class: 'pn' }, h('span', { class: 'pn1' }, cur ? h('i', { class: 'turnmark', 'aria-hidden': 'true' }, '▶') : null, name(i)), status ? h('small', { class: 'status' }, status) : session!.isBot(i) ? h('small', { class: 'bot' }, t(L, 'botTag')) : null)),
         h('span', { class: 'pcash', 'data-cash': i }, money(L, p.cash)), h('span', { class: 'pkleos' }, String(p.kleos)), h('span', { class: 'pprops' }, String(nprops)), h('span', { class: 'pscore' }, p.bankrupt ? '–' : money(L, scoreOf(s, i))));
       playersEl.append(row);
     });
@@ -603,7 +604,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   window.addEventListener('keydown', e => { if (e.key === 'Escape') { chrome.showInfo(null); if (drawerTab && map.camera.w < 900) toggleDrawer(drawerTab); } });
 
   // test and sandbox hooks (the engine's debugApplyEffect: scenarios, tutorials; never used in normal play)
-  window.peripatos = {
+  (window as unknown as { peripatos: unknown }).peripatos = {
     get session() { return session; },
     get state() { return session?.state ?? null; },
     get busy() { return busy || !!revealView; },
