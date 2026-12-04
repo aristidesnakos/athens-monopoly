@@ -1,0 +1,61 @@
+import board from '../../content/board.json';
+import cards from '../../content/cards.json';
+import {
+  createGame,
+  debugApplyEffect,
+  reduce,
+  type Action,
+  type Effect,
+  type GameEvent,
+  type GameOptions,
+  type GameState,
+  type Seat,
+} from '../../src/game';
+
+export { board, cards };
+
+export function game(players = 4, seed: number | string = 1, options: GameOptions = {}): GameState {
+  return createGame(board, cards, { players, seed, options });
+}
+
+/** Clone a state and edit it (tests only: builds scenarios). */
+export function tweak(s: GameState, fn: (c: GameState) => void): GameState {
+  const { rules, ...rest } = s;
+  const c = structuredClone(rest) as GameState;
+  c.rules = rules;
+  fn(c);
+  return c;
+}
+
+export interface Run {
+  state: GameState;
+  events: GameEvent[];
+}
+
+/** Apply an effect as `seat` (default: the player in MANAGE). */
+export function fx(s: GameState, e: Effect, seat?: Seat): Run {
+  return debugApplyEffect(s, e, seat);
+}
+
+/** Apply actions in order, accumulating events. */
+export function act(s: GameState | Run, ...actions: Action[]): Run {
+  let state = 'state' in s ? s.state : s;
+  const events: GameEvent[] = 'state' in s ? [...s.events] : [];
+  for (const a of actions) {
+    const r = reduce(state, a);
+    state = r.state;
+    events.push(...r.events);
+  }
+  return { state, events };
+}
+
+export function evs<T extends GameEvent['type']>(r: Run | GameEvent[], type: T): Extract<GameEvent, { type: T }>[] {
+  const list = Array.isArray(r) ? r : r.events;
+  return list.filter((e): e is Extract<GameEvent, { type: T }> => e.type === type);
+}
+
+export function own(c: GameState, seat: Seat, ...spaces: string[]): void {
+  for (const id of spaces) c.props[id].owner = seat;
+}
+
+export const order = (id: string) => board.spaces.find((s) => s.id === id)!.order;
