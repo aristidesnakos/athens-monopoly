@@ -22,7 +22,7 @@ import { tokenSvg } from './tokens';
 interface ViewPlayer { cash: number; kleos: number; pos: number; hold: number; exiled: boolean; bankrupt: boolean; finished: number | null }
 interface View { players: ViewPlayer[]; props: Record<string, PropMark>; current: Seat; round: number }
 
-export interface PlayOptions { fast: boolean; explore: boolean; seed?: string; source: string; board: boolean }
+export interface PlayOptions { fast: boolean; explore: boolean; seed?: string; source: string; board: boolean; /** Shorter game: laps before the finish. */ circuits?: number }
 
 
 
@@ -625,7 +625,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     const close = openSetup(modalRoot, {
       lang, setLang: l => chrome.setLanguage(l),
       seed: () => opts.seed ?? `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`,
-      onStart: (cfg: SetupConfig) => { closeSetup = null; begin(Session.start(cfg), true); },
+      onStart: (cfg: SetupConfig) => { closeSetup = null; begin(Session.start({ ...cfg, circuits: opts.circuits }), true); },
       onResume: () => { closeSetup = null; const sn = Session.load(); if (sn) begin(sn, false); else openSetupDialog('setup'); },
       onExplore: () => { closeSetup = null; renderAll(); },
     }, step);

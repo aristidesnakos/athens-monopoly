@@ -44,15 +44,16 @@ rules quote matches the data, and the content passes the engine's validator.
 `tests/game/sim.test.ts`: 1,000 games of `heuristicBot` (200 per player count, a port of the
 simulator's policy), invariants checked after every action, plus 300 random-bot fuzz games.
 Minutes use DESIGN.md §6's two time models (bot turn 9 s), counted from engine events. Run of
-2026-12-04 (finish at the Acropolis, circuits 9 / 7 / 6 / 5 / 5):
+2026-12-04 (finish at the Acropolis, the tile-events session's street events, circuits
+11 / 9 / 7 / 6 / 5, upgraded rents 0.48 / 1.28 / 2.08):
 
 | Players | 1 human + bots min (p10–p90) | hot-seat min | rounds (median) | turns/player | held share | ended sunset / bankruptcy / cap | bankruptcies/game (to the bank) | win rate by seat | first finisher wins | Kleos share of winner |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 29 (24–33) | 54 | 47.5 | 46.8 | 10.2% | 93% / 7% / 0% | 0.07 (0.01) | 52 / 49 | 49% | 24% |
-| 3 | 28 (24–32) | 62 | 37 | 36.1 | 11.1% | 99% / 1% / 0% | 0.19 (0.01) | 35 / 32 / 34 | 35% | 21% |
-| 4 | 29 (24–33) | 71 | 32 | 31.0 | 12.3% | 100% / 1% / 0% | 0.35 (0.01) | 18 / 32 / 25 / 26 | 30% | 17% |
-| 5 | 29 (23–33) | 75 | 27 | 25.9 | 12.4% | 100% / 0% / 0% | 0.45 (0.02) | 18 / 20 / 23 / 23 / 18 | 23% | 15% |
-| 6 | 31 (26–37) | 85 | 26 | 25.1 | 12.3% | 100% / 0% / 0% | 0.86 (0.03) | 12 / 14 / 17 / 21 / 17 / 20 | 19% | 13% |
+| 2 | 30 (24–34) | 56 | 48 | 47.2 | 12.2% | 89% / 11% / 0% | 0.11 (0.00) | 54 / 47 | 44% | 29% |
+| 3 | 30 (23–35) | 67 | 40 | 38.0 | 13.3% | 95% / 6% / 0% | 0.48 (0.03) | 40 / 33 / 28 | 33% | 25% |
+| 4 | 28 (23–34) | 72 | 32 | 30.6 | 14.1% | 99% / 2% / 0% | 0.72 (0.03) | 28 / 27 / 23 / 23 | 26% | 20% |
+| 5 | 29 (23–33) | 77 | 28 | 26.0 | 13.8% | 100% / 1% / 0% | 0.93 (0.03) | 23 / 21 / 19 / 22 / 16 | 20% | 17% |
+| 6 | 27 (22–32) | 78 | 23 | 21.8 | 13.4% | 100% / 0% / 0% | 0.97 (0.03) | 16 / 19 / 19 / 18 / 13 / 18 | 16% | 15% |
 
 These agree with the simulator's 2,000-game run (DESIGN.md §6) within sampling noise (seat
 win rates over 200 games have a standard error of about 3 points; the simulator's 2,000-game
@@ -130,7 +131,7 @@ and then requires `settings.rounds_by_players`, which the shipped board no longe
 ```jsonc
 "finish": {
   "space": "acropolis",                              // id of the finish space
-  "circuits_by_players": { "2": 9, "3": 7, "4": 6, "5": 5, "6": 5 },
+  "circuits_by_players": { "2": 11, "3": 9, "4": 7, "5": 6, "6": 5 },
                                                      // full laps (back to Syntagma) before the final approach
   "kleos": [4, 3, 2],                                // finishing bonus by place; places beyond the list get the last value
   "max_rounds": 120,                                 // safety cap; the game ends by score if reached
@@ -222,7 +223,7 @@ interface Progress {
   still gives 1 Kleos.
 - **Prison of Socrates** (changed so that the two holds close together do not stall a
   player): *accept* = hold 1 + 2 Kleos; *Crito* = pay ₯60, no hold.
-- **Rents** at levels 1–3 lowered to 0.36 / 0.96 / 1.56 × price (data only; balance).
+- **Rents** at levels 1–3 lowered to 0.48 / 1.28 / 2.08 × price (data only; balance).
 - **Bots:** `heuristicBot` judges "late game" by its progress towards the finish (over 60% of
   the steps, or once the finale has started) instead of the round number.
 - **Hot seat:** the shipped circuits suit one human against bots; for all-human games pass

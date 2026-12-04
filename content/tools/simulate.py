@@ -609,7 +609,8 @@ class Game:
             oid = o["id"]
             base = {"chapel": 50, "rock": 0.6 * (100 + hold), "bread": 60, "education": 40, "freedom": 50,
                     "accept": 100 + hold, "crito": -60,
-                    "stay": 50 + hold, "walk_on": 0,
+                    "stay": 100 + hold, "walk_on": 0,   # Cine Dexameni: hold 1, +2 Kleos
+                    "owl": 0, "look": 0,                 # Voukourestiou: pay 100, +2 Kleos (as the engine bot values it)
                     "tragedy": 50, "share": 100, "fleet": 100}.get(oid, 0)
             if oid == "comedy":
                 oth = self.others(p)

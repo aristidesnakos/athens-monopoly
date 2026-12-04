@@ -11,7 +11,7 @@ interface SaveFile { v: 1; engine: string; seats: SeatMeta[]; log: LogEntry[]; s
 const KEY = 'peripatos.save.v1';
 const LOG_MAX = 240;
 
-export interface SetupConfig { players: { name: string; token: string; color: string; bot: boolean }[]; seed: number | string; rounds?: number | null }
+export interface SetupConfig { players: { name: string; token: string; color: string; bot: boolean }[]; seed: number | string; rounds?: number | null; /** Laps before the final approach (engines with a finish); default from the board. */ circuits?: number }
 
 export class Session {
   state: GameState;
@@ -26,7 +26,7 @@ export class Session {
   }
 
   static start(cfg: SetupConfig): Session {
-    const state = createGame(BOARD, CARDS, { players: cfg.players.map(p => ({ name: p.name })), seed: cfg.seed, options: cfg.rounds !== undefined ? { rounds: cfg.rounds } : undefined });
+    const state = createGame(BOARD, CARDS, { players: cfg.players.map(p => ({ name: p.name })), seed: cfg.seed, options: { ...(cfg.rounds !== undefined ? { rounds: cfg.rounds } : {}), ...(cfg.circuits ? { circuits: cfg.circuits } : {}) } as never });
     const s = new Session(state, cfg.players.map(p => ({ token: p.token, color: p.color, bot: p.bot })), [], cfg.seed);
     s.save();
     return s;
@@ -38,9 +38,11 @@ export class Session {
       if (!raw) return null;
       const f = JSON.parse(raw) as SaveFile;
       if (f.v !== 1) return null;
-      const st = JSON.parse(f.engine) as GameState;
+      // the engine validates the save (and rejects older save formats cleanly); a save it will
+      // not load is dropped here, so "Resume" is only offered for a game that can resume
+      const st = deserialize(f.engine);
       return { round: st.round, rounds: st.options.rounds, laps: !!(st.options as { circuits?: number | null }).circuits, names: st.players.map(p => p.name), over: !!st.result };
-    } catch { return null; }
+    } catch { Session.clear(); return null; }
   }
 
   static load(): Session | null {

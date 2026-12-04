@@ -32,6 +32,8 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
   are in "Requests for the engine" below. 124 other tests pass, including the 1,000-game sim.
 
 ## Decisions and why
+- **Both leader-pays streets stay: the owner's decision (2026-12-04).** Tripodon (the choregia:
+  the leader pays ₯150, +1 Kleos) and Kydathineon (the leader, if ahead, pays you ₯80).
 - **Owner, via the coordinator: "make the street events bigger, not ₯10 tolls".** Done: no street
   event is now below ≈ ₯60 of score to someone; numbers in TILES.md §5 and in request 3 below.
 - Kept the non-property spaces' rules as they are (RULES.md/DESIGN.md describe them and
@@ -44,8 +46,7 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
   breather, after the Stadium race and before Syntagma.
 
 ## Questions for the owner
-1. Is the leader-pays pair (Tripodon choregia, Kydathineon satire) too much catch-up on top
-   of the Pnyx Trierarchy and the Kerameikos ostracism?
+None open. Both answered on 2026-12-04 (see Decisions).
 
 ## Requests for the engine session (via the coordinator)
 1. **Fix 5 content-coupled tests** (content changed on purpose):

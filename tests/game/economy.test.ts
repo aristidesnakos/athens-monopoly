@@ -1,7 +1,7 @@
 /** Landing, rent, MANAGE, trades, debt, bankruptcy and the end of the game (RULES.md §4, §6, §9–12). */
 import { describe, expect, it } from 'vitest';
 import { defaultAction, legalActions, scoreOf, type GameState } from '../../src/game';
-import { act, evs, fx, game, order, own, tweak, type Run } from './helpers';
+import { act, board, evs, fixtureGame, fx, game, order, own, tweak, type Run } from './helpers';
 
 const base = () => game(4, 1);
 const to = (id: string, seat = 0, s = base()) => fx(s, { type: 'move_to', target: id, pass: false }, seat);
@@ -18,7 +18,7 @@ function until(r: Run, pred: (s: GameState) => boolean): Run {
 
 describe('landing on property', () => {
   it('unowned: buy at its price, or decline and it stays unowned (no auction)', () => {
-    const r = to('neapoli');
+    const r = to('neapoli', 0, fixtureGame(4, 1)); // fixture: Neapoli's arrival is a plain +₯20
     expect(r.state.pending).toMatchObject({ kind: 'buy', space: 'neapoli', price: 100 });
     const b = act(r, { type: 'buy', seat: 0 });
     expect(b.state.props.neapoli.owner).toBe(0);
@@ -29,27 +29,28 @@ describe('landing on property', () => {
   });
 
   it('no prompt when the price cannot be paid in cash', () => {
-    const s = tweak(base(), (c) => (c.players[0].cash = 99));
+    const s = tweak(fixtureGame(4, 1), (c) => (c.players[0].cash = 99));
     const r = to('neapoli', 0, s);
     expect(r.state.pending).toMatchObject({ kind: 'manage' });
     expect(evs(r, 'skipped')[0]).toMatchObject({ what: 'buy', reason: 'cannot_afford' });
   });
 
   it('rent: r0, doubled for a whole district (pledged siblings count), r[level] when upgraded, none when pledged or own', () => {
+    const rent = (id: string) => board.spaces.find((x) => x.id === id)!.rent!; // ladders are balance data, read them
     const rentPaid = (s: GameState, id: string) => evs(to(id, 0, s), 'money').find((e) => e.reason === 'rent')?.amount ?? 0;
     let s = tweak(base(), (c) => own(c, 1, 'neapoli', 'kallidromiou'));
-    expect(rentPaid(s, 'neapoli')).toBe(12);
+    expect(rentPaid(s, 'neapoli')).toBe(rent('neapoli')[0]);
     s = tweak(s, (c) => {
       own(c, 1, 'exarcheia_sq');
       c.props.exarcheia_sq.pledged = true;
     });
-    expect(rentPaid(s, 'neapoli')).toBe(24);
+    expect(rentPaid(s, 'neapoli')).toBe(2 * rent('neapoli')[0]);
     expect(rentPaid(s, 'exarcheia_sq')).toBe(0);
     s = tweak(s, (c) => (c.props.kallidromiou.level = 2));
-    expect(rentPaid(s, 'kallidromiou')).toBe(100);
+    expect(rentPaid(s, 'kallidromiou')).toBe(rent('kallidromiou')[2]);
     expect(rentPaid(tweak(s, (c) => own(c, 0, 'neapoli')), 'neapoli')).toBe(0);
     const held = tweak(s, (c) => Object.assign(c.players[1], { hold: 2, exiled: true }));
-    expect(rentPaid(held, 'kallidromiou')).toBe(100);
+    expect(rentPaid(held, 'kallidromiou')).toBe(rent('kallidromiou')[2]);
   });
 
   it('passing Syntagma by dice or move pays the salary; landing on it pays once', () => {
