@@ -191,50 +191,44 @@ to be checked in a real playtest.
 
 ### Results (seed 1, 2,000 games per player count, 2026-12-04, finish at the Acropolis, bigger street events)
 
-Content: the tile-events session's bigger street events (`claude/athens-tile-events` at
-278ed62). Circuits before the final approach: 2p **11**, 3p **9**, 4p **7**, 5p **6**, 6p
-**5**. Upgraded rents 0.48 / 1.28 / 2.08 × price.
+Content: the tile-events session's street events (`claude/athens-tile-events` up to the
+owner's trim of the +2 Kleos events to +1, and Ifestou paying ₯60 instead of a card).
+Circuits before the final approach: 2p **11**, 3p **9**, 4p **7**, 5p **6**, 6p **5**.
+Upgraded rents 0.48 / 1.28 / 2.08 × price.
 
 | Players | 1 human + bots, median min (p10–p90) | All at one table, median min | Turns per player | Ended by sunset / bankruptcy | Bankruptcies/game | Win rate by seat | First finisher wins | Kleos share of winner |
 |---|---|---|---|---|---|---|---|---|
-| 2 | 29 (23–34) | 56 | 46.7 | 82% / 18% | 0.18 | 48 / 52 | 44% | 28% |
-| 3 | 30 (24–34) | 67 | 38.2 | 94% / 6% | 0.48 | 31 / 35 / 34 | 32% | 24% |
-| 4 | 28 (23–32) | 71 | 30.1 | 99% / 1% | 0.71 | 25 / 26 / 25 / 24 | 25% | 20% |
-| 5 | 28 (23–33) | 77 | 25.9 | 99.6% / 0.4% | 0.93 | 21 / 19 / 22 / 19 / 19 | 20% | 18% |
-| 6 | 27 (22–32) | 78 | 21.8 | 100% / 0% | 0.97 | 17 / 17 / 18 / 16 / 16 / 16 | 18% | 16% |
+| 2 | 30 (24–34) | 57 | 47.7 | 81% / 19% | 0.19 | 51 / 49 | 46% | 25% |
+| 3 | 30 (24–35) | 68 | 39.4 | 95% / 5% | 0.46 | 33 / 35 / 32 | 33% | 21% |
+| 4 | 28 (24–33) | 73 | 30.9 | 99% / 1% | 0.70 | 24 / 26 / 26 / 23 | 27% | 18% |
+| 5 | 29 (23–33) | 79 | 26.5 | 99% / 1% | 0.93 | 20 / 20 / 21 / 19 / 20 | 22% | 15% |
+| 6 | 28 (23–32) | 81 | 22.5 | 100% / 0% | 0.94 | 17 / 18 / 17 / 15 / 17 / 14 | 16% | 14% |
 
 The safety cap (120 rounds) was never reached; every game terminated. The engine's own
-1,000-game bot run (`tests/game/sim.test.ts`, `ENGINE_NOTES.md` §2) agrees within sampling
-noise: 1 human + bots 30 / 30 / 28 / 29 / 27 minutes, bankruptcies 0.11 / 0.48 / 0.72 / 0.93
-/ 0.97 per game, at most 2 consecutive held turns.
+1,000-game bot run (`tests/game/sim.test.ts`, `ENGINE_NOTES.md` §2) agrees: 1 human + bots
+30 / 30 / 29 / 30 / 29 minutes, bankruptcies 0.19 / 0.45 / 0.66 / 1.00 / 0.97 per game, at
+most 2 consecutive held turns; a separate 1,000-game engine run at 4 players gave seat win
+rates 26 / 26 / 24 / 24.
 
 What the numbers say:
 
-- **Length.** One human with 1 to 5 bots plays in a median 27–30 minutes (p90 ≤ 34), the
-  middle of the 25–40 minute target, in 22–47 turns per player (4 players: 30 turns each,
-  32 rounds). The bigger street events shortened games by about 10% in turns (several push
-  you forward, e.g. Athinas to Monastiraki), so each count went up by one circuit (two at 2
-  and 3 players).
-- **Economy.** The street events now hand out more, so bankruptcies fell to 0.17 per 4-player
-  game; the upgraded rents were raised halfway back (0.36/0.96/1.56 → 0.48/1.28/2.08 × price)
-  to restore the original design's level (0.71 at 4 players, 0.65 in the fixed-round game).
-  2-player games end by bankruptcy 18% of the time (22% in the fixed-round game).
-- **Kleos.** The winner's Kleos share rose to 16–28% (it was 13–25% with the first arrival
-  events, 7–15% in the fixed-round game). At 2 players Kleos is over a quarter of the
-  winning score; trimming the +2 Kleos street events to +1 is the lever if playtests find
-  the glory route too strong.
-- **The ending.** 82–100% of games end at the sunset. The first finisher wins about its
-  fair share (25% at 4 players, 44% at 2).
+- **Length.** One human with 1 to 5 bots plays in a median 28–30 minutes (p90 ≤ 35), the
+  middle of the 25–40 minute target, in 22–48 turns per player (4 players: 31 turns each,
+  33 rounds).
+- **Economy.** Bankruptcies are back at the original design's level (0.70 per 4-player game,
+  0.65 in the fixed-round game), almost all of them rent: bankruptcies to the bank (taxes,
+  events, cards) are 0 to 0.04 per game in the engine run. 2-player games end by bankruptcy
+  19% of the time (22% in the fixed-round game).
+- **Kleos.** The owner's trim of the +2 street events brought the winner's Kleos share back to
+  14–25% (it was 16–28% before the trim, 7–15% in the fixed-round game).
+- **The ending.** 81–100% of games end at the sunset. The first finisher wins about its
+  fair share (27% at 4 players, 46% at 2).
 - **No runaway first player.** Seat win rates are within 3 points of fair at every count.
-- **No bankrupt-by-events spiral.** Bankruptcies to the bank (taxes, events, cards) are 0 to
-  0.03 per game in the engine run; almost all bankruptcies are rent.
-- **Holds and chains.** 3.0–5.8 held turns per player per game (about 13% of turns, most of
-  them the fast sunset turns; the Acropolis is the second most-landed space); 7–10% of players
-  are ever held in 3 of 4 consecutive turns, and nobody more than 2 turns in a row. Movement
-  events never loop: the only chain that reaches the 3-deep nesting cap is Anafiotika → Tower
-  of the Winds → (wind card) Ifestou → (Polis card) a fourth space, about 0.03 times per game;
-  the fourth landing is then ignored, as RULES.md §4 says.
-- **Hot seat** (everyone human at one device) is long at these counts (56–78 minutes); the UI
+- **Holds and chains.** About 13% of turns are held, most of them the fast sunset turns;
+  7–10% of players are ever held in 3 of 4 consecutive turns, and nobody more than 2 turns in
+  a row. Movement events never loop, and since Ifestou no longer draws a card no chain reaches
+  the 3-deep nesting cap (0 in 6,000 games).
+- **Hot seat** (everyone human at one device) is long at these counts (57–81 minutes); the UI
   can pass `options.circuits` (3 suggested) for that mode.
 
 **District dominance.** Probability that the end-of-game majority holder wins, with the
@@ -243,21 +237,20 @@ rent collected per game at 4 players:
 
 | District | 2p (50%) | 3p (33%) | 4p (25%) | 5p (20%) | 6p (17%) | majority held by end, 4p | rent/game, 4p |
 |---|---|---|---|---|---|---|---|
-| Exarcheia & Neapoli | 64% | 52% | 46% | 38% | 32% | 98% | ₯981 |
-| Central Market & Psyrri | 61% | 49% | 37% | 31% | 25% | 80% | ₯387 |
-| Gazi | 61% | 45% | 35% | 29% | 25% | 75% | ₯362 |
-| Mets & Pangrati | 65% | 53% | 41% | 32% | 31% | 83% | ₯482 |
-| Koukaki | 66% | 52% | 40% | 32% | 25% | 65% | ₯391 |
-| Thiseio & Monastiraki | 66% | 49% | 43% | 39% | 37% | 88% | ₯895 |
-| Plaka | 64% | 50% | 42% | 37% | 32% | 73% | ₯470 |
-| Makrygianni | 68% | 50% | 43% | 36% | 28% | 56% | ₯440 |
-| Kolonaki | 64% | 51% | 45% | 38% | 35% | 69% | ₯509 |
+| Exarcheia & Neapoli | 65% | 52% | 44% | 38% | 33% | 98% | ₯982 |
+| Central Market & Psyrri | 60% | 50% | 37% | 31% | 24% | 80% | ₯393 |
+| Gazi | 62% | 45% | 35% | 30% | 25% | 77% | ₯368 |
+| Mets & Pangrati | 66% | 49% | 41% | 37% | 31% | 85% | ₯511 |
+| Koukaki | 63% | 48% | 40% | 35% | 26% | 68% | ₯443 |
+| Thiseio & Monastiraki | 66% | 49% | 41% | 37% | 34% | 87% | ₯788 |
+| Plaka | 63% | 48% | 41% | 37% | 34% | 77% | ₯570 |
+| Makrygianni | 63% | 50% | 41% | 38% | 29% | 59% | ₯510 |
+| Kolonaki | 67% | 53% | 44% | 38% | 32% | 68% | ₯526 |
 
-Exarcheia & Neapoli is now the strongest at 2–4 players: Neapoli's arrival sends you back to
-Lycabettus, which is now the most-landed space (5.7%), and the next rolls fall on the
-Exarcheia stretch. Thiseio & Monastiraki is less dominant than before. Every district stays
-within about twice its fair share (Thiseio and Kolonaki 2.1–2.2× at 6 players); watch items
-for playtests.
+Exarcheia & Neapoli and Kolonaki are the strongest at 4 players (44% against 25% fair):
+Neapoli's arrival sends you back to Lycabettus, the most-landed space, and the next rolls
+fall on the Exarcheia stretch. Thiseio & Monastiraki is no longer the outlier. Every district
+stays within about twice its fair share; watch items for playtests.
 
 **Landing frequency** (4 players): 1.4% (Adrianou, Anafiotika) to 5.7% (Lycabettus), then the
 Acropolis 5.1%, the Stadium 4.2% and the Agora 3.6%, against 2.3% for a uniform board.
@@ -289,6 +282,7 @@ Agora purchases 6,394, compulsory 428. Trades: 4.6 per game.
 | 12 | Prison of Socrates: accept 2 → 1 turn, Crito walks out | Players with 3 held turns in 4: 21% → 12% (§5). |
 | 13 | Safety cap 60 → 120 rounds | 2-player games with 9 circuits can pass 60 rounds. |
 | 15 | Bigger street events (tile-events session, 278ed62); circuits 9/7/6/5/5 → 11/9/7/6/5; upgraded rents back to 0.48/1.28/2.08 | The new events shortened games and paid out more: 25 minutes and 0.17 bankruptcies per 4-player game. After the change: 28 minutes, 0.71 bankruptcies, seats 24–26%. |
+| 16 | Owner: +2 Kleos street events trimmed to +1; Ifestou pays ₯60 instead of a card (tile-events session) | Kleos share of the winner 16–28% → 14–25%; length, bankruptcies and seats unchanged within noise; no nesting-cap chain any more. No re-tuning needed. |
 | 14 | Bot turn measured in the UI at 8–10 s, not 4 s; circuits 9/8/8/6/6 → 9/7/6/5/5 | 1 human + 3 bots 28 minutes median (it would have been about 36 with the old counts). Bankruptcies 0.76 → 0.38 per 4-player game. Raising the upgraded rents back halfway (0.48/1.28/2.08) gave 0.9–1.7 per game at 4–6 players, so they stay. |
 
 Reproduce with `python3 content/tools/simulate.py` (about 35 seconds for all five player
@@ -333,7 +327,7 @@ done and should be before anything is published.
 
 1. **Name**: parked. Peripatos is red; see `docs/game/brand/README.md` (§8).
 2. **Kleos value** (₯50). Higher makes the cultural route a real alternative strategy;
-   lower makes it seasoning. Simulation: 16–28% of the winner's score at ₯50 (more than in
+   lower makes it seasoning. Simulation: 14–25% of the winner's score at ₯50 (more than in
    the fixed-round game: the finish bonus, the sunset and the street events all add Kleos).
 3. **Ostracism strength.** As shipped it is a mild brake (2 turns, −1 Kleos, keep rent).
    Historically exile was 10 years; if playtests show runaway leaders, make it 3 turns
@@ -344,7 +338,7 @@ done and should be before anything is published.
    in `board.json`), "play until everyone has finished" (longer tail, finished players
    idle), or fewer circuits for a shorter game (`finish.circuits_by_players`).
 7. **Hot-seat length.** The circuit counts are set for one human against bots (25–30
-   minutes). Everyone-human games at one device take 56–78 minutes at these counts; the UI
+   minutes). Everyone-human games at one device take 57–81 minutes at these counts; the UI
    should offer a shorter walk (3 circuits: 27–50 minutes). Which modes should the game offer?
 8. **Thiseio & Monastiraki** wins more than its share at 6 players (§6). Leave it for
    playtests, or cut its prices by ₯20 now?

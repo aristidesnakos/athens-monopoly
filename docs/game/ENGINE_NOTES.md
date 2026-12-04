@@ -49,11 +49,14 @@ Minutes use DESIGN.md §6's two time models (bot turn 9 s), counted from engine 
 
 | Players | 1 human + bots min (p10–p90) | hot-seat min | rounds (median) | turns/player | held share | ended sunset / bankruptcy / cap | bankruptcies/game (to the bank) | win rate by seat | first finisher wins | Kleos share of winner |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 30 (24–34) | 56 | 48 | 47.2 | 12.2% | 89% / 11% / 0% | 0.11 (0.00) | 54 / 47 | 44% | 29% |
-| 3 | 30 (23–35) | 67 | 40 | 38.0 | 13.3% | 95% / 6% / 0% | 0.48 (0.03) | 40 / 33 / 28 | 33% | 25% |
-| 4 | 28 (23–34) | 72 | 32 | 30.6 | 14.1% | 99% / 2% / 0% | 0.72 (0.03) | 28 / 27 / 23 / 23 | 26% | 20% |
-| 5 | 29 (23–33) | 77 | 28 | 26.0 | 13.8% | 100% / 1% / 0% | 0.93 (0.03) | 23 / 21 / 19 / 22 / 16 | 20% | 17% |
-| 6 | 27 (22–32) | 78 | 23 | 21.8 | 13.4% | 100% / 0% / 0% | 0.97 (0.03) | 16 / 19 / 19 / 18 / 13 / 18 | 16% | 15% |
+| 2 | 30 (22–35) | 56 | 49 | 47.5 | 12.2% | 81% / 19% / 0% | 0.19 (0.00) | 45 / 56 | 31% | 24% |
+| 3 | 30 (25–36) | 68 | 41 | 39.2 | 13.3% | 97% / 4% / 0% | 0.45 (0.01) | 37 / 31 / 33 | 27% | 21% |
+| 4 | 29 (24–34) | 73 | 33.5 | 31.3 | 13.7% | 99% / 1% / 0% | 0.66 (0.03) | 33 / 23 / 23 / 22 | 23% | 18% |
+| 5 | 30 (24–34) | 79 | 29 | 26.8 | 13.6% | 100% / 0% / 0% | 1.00 (0.04) | 25 / 19 / 19 / 15 / 23 | 22% | 15% |
+| 6 | 29 (23–33) | 81 | 24 | 22.8 | 13.4% | 100% / 0% / 0% | 0.97 (0.01) | 20 / 18 / 13 / 15 / 18 / 17 | 20% | 14% |
+
+(Content: after the owner's trim of the +2 Kleos street events. The 4-player seat spread in
+this 200-game sample is noise: a separate 1,000-game engine run gave 26 / 26 / 24 / 24.)
 
 These agree with the simulator's 2,000-game run (DESIGN.md §6) within sampling noise (seat
 win rates over 200 games have a standard error of about 3 points; the simulator's 2,000-game
