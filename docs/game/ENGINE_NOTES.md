@@ -127,3 +127,125 @@ guilty 2,490, acquitted 30, declined 1,060 (2,212 / 19 / 1,207).
 **Running the tests.** `npm test` runs the engine tests (`tests/game/**`) together with the
 renderer's unit tests; the root `vite.config.ts` includes both, with a 10-minute test timeout
 for the 1,000-game simulation (about 15 s in practice).
+
+## 4. Contract changes: finish and arrival events (branch `claude/athens-finish-events`)
+
+This section is the contract for the UI. Everything listed here is new or changed; nothing
+else in the public API changed.
+
+### 4.1 `content/board.json`
+
+**Top level `finish`** (new; when absent the engine falls back to the old fixed-round game
+and then requires `settings.rounds_by_players`, which the shipped board no longer has):
+
+```jsonc
+"finish": {
+  "space": "acropolis",                              // id of the finish space
+  "circuits_by_players": { "2": 4, "3": 4, "4": 4, "5": 3, "6": 3 },
+                                                     // full laps (back to Syntagma) before the final approach
+  "kleos": [4, 3, 2],                                // finishing bonus by place; places beyond the list get the last value
+  "max_rounds": 60,                                  // safety cap; the game ends by score if reached
+  "title": { "en": "", "el": "" },                   // the "you have finished" card
+  "text":  { "en": "", "el": "" }
+}
+```
+
+**Every space has `arrival`** (new), the card shown when a token stops there:
+
+```jsonc
+"arrival": {
+  "id": "cine_dexameni",                 // unique across the board
+  "title": { "en": "", "el": "" },
+  "text":  { "en": "", "el": "" },       // says exactly what happens, with the numbers
+  "effect": { ... },                     // PROPERTIES ONLY. On other spaces the arrival's effect
+                                         // is the space's own `effect` (not repeated here).
+  "sources": ["https://..."]             // optional, when the text states a fact not in the space's sources
+}
+```
+
+### 4.2 Compiled rules (`state.rules`, also in `viewFor`)
+
+- `rules.spaces[i].arrival: { id, title: {en,el}, text: {en,el}, effect: Effect | null }`
+  for every space; `effect` is already resolved (property arrival effect, or the space's
+  effect). A UI renders an arrival card from this alone, no per-space code.
+- `rules.finish: { space, order, circuits: Record<'2'..'6', number>, kleos: number[],
+  maxRounds, title, text } | null`.
+- `settings.rounds_by_players` is now optional (only used when there is no `finish`).
+
+### 4.3 State
+
+- `Player.steps: number` — net spaces walked since the start (forward minus backward). Always
+  `steps mod N == pos`. Completed circuits = `floor(steps / N)`.
+- `Player.finished: number | null` — finishing place (1 = first) or null.
+- `GameState.options.circuits: number | null` — circuits required (null = no finish, plays to
+  the round cap). `options.rounds` is now the **safety cap** (`finish.max_rounds`).
+- `GameState.finale: { by: Seat; round: number; toPlay: Seat[] } | null` — set when the first
+  player finishes; `toPlay` lists the players still to take their one last turn, in order.
+- `GameOptions.circuits?: number | null` overrides the circuit count (tests, short games).
+
+### 4.4 Progress (for the UI)
+
+`progressOf(state, seat)` and `progress(state)` (exported from `src/game`), and
+`viewFor(...).progress` (one entry per seat):
+
+```ts
+interface Progress {
+  seat: Seat;
+  circuits: number;          // completed circuits (never negative)
+  circuitsRequired: number | null;
+  finalApproach: boolean;    // all circuits done, walking to the finish
+  stepsToFinish: number | null; // spaces left to the finish (null if no finish or finished)
+  finished: number | null;   // place, 1 = first
+  lastTurn: boolean;         // the finale has started and this player still has their last turn
+}
+```
+
+`finishOrder(state): Seat[]` lists finished seats in order of arrival.
+
+### 4.5 Rules implemented
+
+- **Circuits.** Any forward move (dice, `move`, `move_to`, metro) adds to `steps`; a backward
+  move subtracts. Salary is still paid for passing/landing on Syntagma as before.
+- **Final approach and finish.** Once a player has completed the required circuits, the
+  first time their token reaches the finish space by any forward move it **stops there**
+  (even if the dice, a card or the metro would carry it further; the `moved` path is cut
+  and carries `finish: true`). They do not resolve the space's normal arrival (no sunset
+  hold); instead: event `finished { seat, place, space, kleos }`, they gain
+  `finish.kleos[place-1]` Kleos (last value for later places) and take no more turns. They
+  keep their property and still collect rent, vote, sit on juries and can be accused, but
+  are not ostracism candidates and do not race.
+- **End of the game.** The first finisher starts the **finale** (event `finale_started
+  { by, lastTurns }`): every other active player who has not finished gets exactly one last
+  turn, in turn order. Anyone who reaches the finish during their last turn finishes too
+  (smaller bonus). When the last of those turns ends the game ends with
+  `result.reason = 'finish'`. Highest score still wins (unchanged ranking).
+  Other endings: `'last_player'` (unchanged) and `'rounds'` (safety cap reached).
+- **Arrival events.** On every landing (dice or effect-caused, any depth), event
+  `arrival { seat, space, card, owner }` is emitted, then:
+  - properties: the usual business first (buy prompt, or rent), **then** the arrival effect.
+    It fires for everyone, the owner included; `if_owner` lets a card treat the owner
+    differently. Landing on your own or a pledged property still fires it.
+  - other spaces: the space's effect, exactly as before (the arrival card describes it).
+  - the finish space on the final approach: the finish replaces the arrival.
+  Passing a space never fires its arrival.
+- **Acropolis (not finishing):** `seq[hold 1, kleos 2]`: "stays to watch the sunset". Passing
+  still gives 1 Kleos.
+- **Prison of Socrates** (changed so that the two holds close together do not stall a
+  player): *accept* = hold 1 + 2 Kleos; *Crito* = pay ₯60, no hold.
+
+### 4.6 New effect type
+
+| type | parameters | semantics |
+|---|---|---|
+| `if_owner` | `then` (effect, optional), `else` (effect, optional) | If the acting player owns the space the effect came from (the arrival's space), apply `then`, otherwise `else`. Outside a property (e.g. on a card) `else` applies. |
+
+### 4.7 Events
+
+New: `arrival`, `finished`, `finale_started`, `circuit_completed { seat, circuits, required,
+finalApproach }`. Changed: `moved` may carry `finish: true`; `game_over.result.reason` may be
+`'finish'`; `game_started.circuits` added. No new prompt kinds: arrival choices use the
+existing `choice` prompt, with `ctx.source = { space, arrival }`.
+
+Narration example: `arrival {seat 2, space acropolis, card sunset_from_the_rock}` then
+`held {turns 1}` and `kleos {delta 2}` → "Ariadne stays to watch the sunset from the
+Acropolis: skips a turn, +2 Kleos" (title and text from `rules.spaces[24].arrival`).
