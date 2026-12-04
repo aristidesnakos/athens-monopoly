@@ -1,8 +1,12 @@
-# Athens board game — project plan
+# Peripatos — project plan
 
-Working title only. "Monopoly" is a Hasbro trademark, and the goal here is an original
-property-trading game set on a real map of Athens, not a reskin of that board. Stage 1B
-proposes the real name.
+**Peripatos** (Περίπατος, "a walk"), subtitle "A walk through Athens", is the game's name,
+chosen by the owner on 2026-12-04. It is an original property-trading game set on a real map
+of Athens. No trademark search has been done on the name yet.
+
+Owner decisions on the same date: keep the designer's defaults for Kleos value (₯50),
+ostracism (2 turns), fixed-round game end, the 2-player fallbacks, and the ₯100-per-seat
+starting bonus. See `docs/game/DESIGN.md`.
 
 ## 1. What the reference actually is
 
