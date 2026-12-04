@@ -58,7 +58,7 @@ All four earlier requests are done by the engine session (5bbac07; see `STATUS.m
 tests decoupled from street events, `arrival.outcome` compiled, balance re-run (circuits
 11/9/7/6/5, upgraded rents 0.48/1.28/2.08 × price), DESIGN.md §4 points at TILES.md.
 
-**New: please re-run the simulation** for two changes since 5bbac07:
+**Re-run done** (engine session, `170f627`) for the two changes since 5bbac07:
 - the six +2 Kleos street events are now +1 (owl ₯50, museum ₯30);
 - Ifestou is a +₯60 find instead of a Polis card.
 
@@ -71,12 +71,25 @@ effects, 4 players; 1/7 landing per space per circuit, choices averaged):
 | Bigger events, as simulated in 5bbac07 | ≈ +₯2.4 | ≈ +1.55 |
 | Now | ≈ +₯16.8 | ≈ +0.85 |
 
-Expect the Kleos share of the winner to fall back towards the first pass (25/21/17/15/13%) and
-slightly more cash in play.
+**Results** (simulator, 2,000 games per player count; recorded at the owner's request). No
+re-tuning needed: circuits stay 11/9/7/6/5, rents stay.
 
-**Watch items from the re-sim (no change yet, by the owner's "bigger events"):**
-- ~~Kleos heavy at 2–3 players~~: addressed by the trim above; to be confirmed by the re-run.
-- Exarcheia & Neapoli strongest at 2–4 players (Neapoli sends you back to Lycabettus, the
+| Players | 1 human + bots, median min | Bankruptcies / game | Kleos share of the winner (before trim → now) |
+|---|---|---|---|
+| 2 | 30 | 0.19 | 28% → 25% |
+| 3 | 30 | 0.46 | 24% → 21% |
+| 4 | 28 | 0.70 | 20% → 18% |
+| 5 | 29 | 0.93 | 18% → 15% |
+| 6 | 28 | 0.94 | 16% → 14% |
+
+- Bankruptcies to the bank: 0–0.04 per game; the rest are rent.
+- Seats within 3 points of fair at every count.
+- Ifestou's change removed the long chain: 0 nesting-cap landings in 6,000 games.
+
+**Watch items for playtests (no change made):**
+- ~~Kleos heavy at 2–3 players~~: fixed by the trim (25% / 21% now).
+- Exarcheia & Neapoli and Kolonaki are the strongest districts at 4 players: whoever controls
+  one wins about 44% of games against a fair 25% (Neapoli sends you back to Lycabettus, the
   most-landed space). Within 2× fair.
 
 ## For the UI session: what the player should see at each step
