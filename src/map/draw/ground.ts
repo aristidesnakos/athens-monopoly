@@ -419,7 +419,7 @@ export class Ground {
         const rockTop = mixc(mixc(M.earth, M.rock, 0.5 + vary), M.rockPale, Math.min(1, td.frac * 0.9 + 0.1));
         const pineTop = mixc(mixc(M.park, M.pine, 0.72 + td.frac * 0.2 + vary), M.rock, Math.max(0, td.frac - 0.72) * 2.2);
         const coverTop = reg.cover === 'pine' ? pineTop : reg.cover === 'rock' ? rockTop : mixc(rockTop, M.park, reg.hasPark ? Math.max(0, 0.75 - td.frac) : 0);
-        const wallCol = td.masonry ? M.masonry : mixc(coverTop, reg.cover === 'pine' ? M.rockDark : M.cliff, reg.cover === 'pine' ? 0.5 : 0.42);
+        const wallCol = td.masonry ? M.masonry : mixc(coverTop, reg.cover === 'pine' ? mixc(M.cypress, M.rockDark, Math.max(0, td.frac - 0.6) * 2) : M.cliff, reg.cover === 'pine' ? 0.38 : 0.42);
         for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.fillStyle = (bi >= 8 ? shFlood : sh).lit(wallCol, bi >= 8 && !td.masonry ? ((bi & 7) / 7) * 0.55 * td.frac : (bi & 7) / 7); ctx.fill(buckets[bi]); }
         // top
         this.applyGround(ctx, base, r, z);

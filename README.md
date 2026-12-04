@@ -1,6 +1,7 @@
 # Peripatos (Περίπατος) — a walk through Athens
 
-Stage 1C: the isometric city map and renderer.
+An original property-trading board game played on an isometric map of central Athens: the
+map is the board. This README covers the renderer, the street route and the play UI.
 
 A hand-written Canvas 2D isometric renderer for central Athens, built to host an original
 property-trading board game. No map library, no WebGL, no UI framework: Vite + TypeScript.
@@ -15,17 +16,18 @@ More screenshots in [`docs/screens/`](docs/screens).
 
 ```bash
 npm install
-npm run data:pull   # until the branches are merged: copies city.json and board.json into .cache/
 npm run dev         # http://127.0.0.1:5173
-npm test            # Vitest: projection, PRNG, picking, labels, clock
-npm run e2e -- --trace off   # Playwright smoke test (starts the dev server itself)
+npm test            # Vitest: renderer units, the street route, the rules engine
+npm run e2e -- --trace off   # Playwright: map smoke tests and the game played through the UI
+npm run route       # rebuild public/data/route.json after city.json or board.json changes
 npm run build
 ```
 
 Data source, in order: `?data=<url>` → `VITE_CITY_URL` → `/data/city.json` → the procedural
 fixture in `src/dev/fixture.ts` (`?data=fixture` forces it). Other query switches:
 `palette=day|golden|night`, `lang=el`, `rot=0..3`, `board=0` (hide the board loop),
-`still` (reduced motion), `ui=0`, `debug` (frame statistics).
+`still` (reduced motion), `ui=0`, `debug` (frame statistics), `explore` (skip the welcome
+dialog), `seed=<text>` (fixed dice and decks), `fast` (no animation or bot delay; for tests).
 
 Controls: drag / one-finger pan with inertia, wheel or pinch to zoom about the cursor,
 double-click to zoom, `Q` / `E` rotate in quarter turns, arrows or `WASD` pan, `+` / `-` zoom,
@@ -33,8 +35,7 @@ double-click to zoom, `Q` / `E` rotate in quarter turns, arrows or `WASD` pan, `
 
 The loader (`src/map/loadCity.ts`) accepts both building encodings: v1 `{p, h, k}` objects and
 the compact v2 `bk` + delta tuples. Footprints and heights are used as delivered. The board comes from
-`content/board.json` (bundled when present); its loop is routed along streets by
-`src/map/route.ts` where the road graph connects, with straight legs otherwise.
+`content/board.json`; its loop follows the precomputed street route (see "The board route").
 
 ## How it draws
 
@@ -91,3 +92,43 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 visible in any deployment.
 
 Deployment: see [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+## Playing
+
+`npm run dev`, then **New game**. The setup dialog takes 2 to 6 seats; each is a person or a
+computer (the engine's heuristic bot). The default is one person against three computers.
+Several people can share the device: secret ballots then go through a pass-the-device screen.
+The game saves to `localStorage` after every action and offers to resume on the next visit.
+
+Everything on screen comes from the rules engine (`src/game`): the UI renders `viewFor(state)`,
+offers only `legalActions`, sends them through `reduce` and animates the returned events. Names,
+lore, card and event texts come from `content/*.json` (and the compiled rules in the state) by
+id. The UI holds no rules.
+
+| Piece | File |
+|---|---|
+| Controller: session, event playback, walk animation, reveals, scoring | `src/play/app.ts` |
+| One interface per prompt kind, trade builder, space card | `src/play/prompts.ts` |
+| Board on the map: 44 markers, ownership, levels, tokens, effects | `src/play/boardLayer.ts` |
+| Setup dialog, dice, tokens (six original Athenian silhouettes) | `src/play/setup.ts`, `dice.ts`, `tokens.ts` |
+| Save/resume, bots | `src/play/session.ts` |
+| Strings (EN/EL) and event narration | `src/play/i18n.ts`, `narrate.ts` |
+
+`window.peripatos.sandbox(effect)` applies any effect at a MANAGE prompt through the engine's
+`debugApplyEffect` (used by the tests to reach a vote, a trial or an ostracism directly).
+
+## The board route
+
+`npm run route` (`scripts/build-route.ts`, `src/map/routing.ts`) snaps the 44 spaces and routes
+every leg, writing `public/data/route.json`. city.json's road layer has holes (old-town lanes
+without centrelines, hill paths in fragments), so the router works on a 1.5 m walkability
+raster: footprints block, mapped roads and paths are cheap, open ground between buildings is
+dearer, hillsides away from a path dearer still, cliffs a last resort. Properties snap to the
+street the data names when there is one within 120 m, otherwise to the nearest road; landmark
+spaces to the nearest standable path by the landmark; metro spaces to the station. A unit test
+fails when route.json is stale. The route is baked into the ground tiles so buildings and
+hills hide it; a see-through trace keeps it readable from far away.
+
+To run the e2e suite against the built site under the production headers (CSP):
+`npm run build && node scripts/deploy/serve-dist.mjs 5188`, then
+`E2E_BASE_URL=http://127.0.0.1:5188 npx playwright test --trace off`.
