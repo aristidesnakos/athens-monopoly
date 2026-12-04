@@ -5,7 +5,8 @@ import {
   legalActions, liquidationValue, pledgeValue, propertiesOf, rentOf, tradeProblem, tradeable, unpledgeCost, upgradeCost, upgradeRefund,
   type Action, type GameState, type Pending, type Seat, type TradeOffer,
 } from '../game';
-import { arrivalOf, group, pick, space, spaceName } from './content';
+import { arrivalOf, finishOf, group, pick, space, spaceName } from './content';
+import type { Effect } from '../game';
 import { h } from './dom';
 import { money, t, type Lang } from './i18n';
 import { decreeName } from './narrate';
@@ -25,6 +26,8 @@ export interface PromptCtx {
   arrival: string | null;
   /** Lines narrated since this player's last decision. */
   recent: string[];
+  /** What happened at the space just landed on (rent, purchase, the event's results). */
+  happened: string[];
   /** Ask the map to pulse these spaces and accept clicks on them. */
   targets(map: Record<string, Action>): void;
   showSpace(id: string): void;
@@ -55,13 +58,22 @@ export function levelPips(level: number, max = 3): HTMLElement {
 }
 
 /** Name, district, price and rent ladder of a space, with its lore. */
-export function spaceCard(id: string, st: GameState, lang: Lang, seats: PromptCtx['seats'], opts: { lore?: boolean; compact?: boolean; event?: boolean } = {}): HTMLElement {
-  const sp = space(id), g = group(sp.group), ps = st.props[id];
+/** A one-line reading of a simple effect (pass effects); null when it is not a plain gain or cost. */
+export function effectLine(e: Effect | null | undefined, lang: Lang): string | null {
+  if (!e) return null;
+  if (e.type === 'collect' && e.amount && !e.per_property && (e.who ?? 'self') === 'self') return t(lang, 'fxCollect', { c: money(lang, e.amount) });
+  if (e.type === 'pay' && e.amount && !e.per_property && !e.per_level && (e.who ?? 'self') === 'self') return t(lang, 'fxPay', { c: money(lang, e.amount) });
+  if (e.type === 'kleos' && e.amount > 0 && (e.who ?? 'self') === 'self') return t(lang, 'fxKleos', { k: e.amount });
+  return null;
+}
+
+export function spaceCard(id: string, st: GameState | null, lang: Lang, seats: PromptCtx['seats'], opts: { lore?: boolean; compact?: boolean; event?: boolean; happened?: string[] } = {}): HTMLElement {
+  const sp = space(id), g = group(sp.group), ps = st?.props[id];
   const card = h('div', { class: 'spacecard' + (opts.compact ? ' compact' : ''), style: `--district:${g?.color ?? '#6b6456'}` });
   card.append(h('div', { class: 'kicker' }, t(lang, ('kind_' + sp.kind) as 'kind_start') + (g ? ' · ' + g[lang] : '')));
   card.append(h('div', { class: 'name' }, sp[lang]));
   card.append(h('div', { class: 'second', lang: lang === 'el' ? 'en' : 'el' }, sp[lang === 'el' ? 'en' : 'el']));
-  if (sp.kind === 'property' && sp.rent && ps) {
+  if (sp.kind === 'property' && sp.rent && ps && st) {
     const owner = ps.owner;
     const row = h('div', { class: 'facts' });
     row.append(h('span', { class: 'fact' }, h('b', null, t(lang, 'price')), ' ', money(lang, sp.price ?? 0)));
@@ -78,8 +90,19 @@ export function spaceCard(id: string, st: GameState, lang: Lang, seats: PromptCt
     if (ps.pledged) card.append(h('div', { class: 'badge warn' }, t(lang, 'pledged')));
   }
   // the space's arrival event, straight from the engine's compiled rules (any space can have one)
-  const arr = arrivalOf(st.rules, id);
-  if (arr && opts.event !== false) card.append(h('div', { class: 'arrival', 'data-arrival': arr.id }, h('div', { class: 'kicker' }, arr.title[lang]), h('p', null, arr.text[lang])));
+  else if (sp.kind === 'property' && sp.price) card.append(h('div', { class: 'facts' }, h('span', { class: 'fact' }, h('b', null, t(lang, 'price')), ' ', money(lang, sp.price)), sp.rent ? h('span', { class: 'fact' }, h('b', null, t(lang, 'rent')), ' ', sp.rent.map(r => money(lang, r)).join(' / ')) : null));
+  // what happens here: the space's arrival event, straight from the data (any space can have one)
+  const arr = arrivalOf(st?.rules, id);
+  const fin = finishOf(st?.rules)?.space === id;
+  if (arr && opts.event !== false) {
+    card.append(h('div', { class: 'arrival' + (fin ? ' golden' : ''), 'data-arrival': arr.id },
+      h('div', { class: 'kicker' }, arr.title[lang]),
+      arr.outcome ? h('p', { class: 'outcomeline' }, arr.outcome[lang]) : null,
+      !opts.compact || !arr.outcome ? h('p', { class: 'arrtext' }, arr.text[lang]) : null));
+  }
+  const pass = effectLine((sp as { pass_effect?: Effect | null }).pass_effect, lang);
+  if (pass && !opts.compact) card.append(h('div', { class: 'passline' }, h('b', null, t(lang, 'passingBy') + ': '), pass));
+  if (opts.happened?.length) card.append(h('div', { class: 'happened' }, h('div', { class: 'kicker' }, t(lang, 'whatHappened')), h('ul', null, opts.happened.slice(-5).map(l => h('li', null, l)))));
   if (opts.lore !== false) card.append(h('p', { class: 'lore' }, pick(sp.lore, lang)));
   return card;
 }
@@ -144,7 +167,7 @@ function tradeBuilder(ctx: PromptCtx, p: Extract<Pending, { kind: 'manage' }>): 
   const why = !problem ? null : problem === 'empty trade' ? t(lang, 'tp_empty') : problem.includes('lacks the cash') ? t(lang, 'tp_cashA', { name: st.players[problem.startsWith('proposer') ? me : d.to].name }) : t(lang, 'tp_other');
   return {
     title: t(lang, 'trade'),
-    body: [partners, h('div', { class: 'tradegrid' }, side(me, d.give, d.giveCash, n => { d.giveCash = n; }, 'give'), side(d.to, d.get, d.getCash, n => { d.getCash = n; }, 'get')), why ? h('div', { class: 'muted', role: 'status' }, why) : null],
+    body: [h('p', { class: 'hint' }, t(lang, 'tradeHint')), !tradeable(st, me).length && !tradeable(st, d.to).length ? h('p', { class: 'muted small', 'data-note': 'no-props' }, t(lang, 'tradeNoProps')) : null, partners, h('div', { class: 'tradegrid' }, side(me, d.give, d.giveCash, n => { d.giveCash = n; }, 'give'), side(d.to, d.get, d.getCash, n => { d.getCash = n; }, 'get')), why ? h('div', { class: 'muted', role: 'status' }, why) : null],
     actions: [
       btn(t(lang, 'cancel'), () => { ctx.ui.sub = 'main'; ctx.ui.trade = null; ctx.rerender(); }, ctx, { cls: 'ghost', act: 'trade-cancel' }),
       btn(t(lang, 'propose'), () => { ctx.ui.sub = 'main'; ctx.ui.trade = null; ctx.act({ type: 'propose_trade', seat: me, to: offer.to, give: offer.give, get: offer.get }); }, ctx, { primary: true, act: 'trade-propose', disabled: !!problem }),
@@ -158,7 +181,7 @@ export function buildPrompt(ctx: PromptCtx): PromptView {
   const acts = legalActions(st, me);
   const find = <T extends Action['type']>(type: T) => acts.find(a => a.type === type) as Extract<Action, { type: T }> | undefined;
   const P = (q: Seat) => st.players[q].name;
-  const arrival = ctx.arrival ? spaceCard(ctx.arrival, st, lang, ctx.seats, { compact: true }) : null;
+  const arrival = ctx.arrival ? spaceCard(ctx.arrival, st, lang, ctx.seats, { compact: true, lore: false, happened: ctx.happened }) : null;
   ctx.targets({});
 
   switch (p.kind) {
@@ -176,11 +199,13 @@ export function buildPrompt(ctx: PromptCtx): PromptView {
       const main = p.stage === 'before_roll' ? btn(t(lang, 'roll'), done, ctx, { primary: true, def: true, act: 'roll', cls: 'big' })
         : p.stage === 'held' ? btn(t(lang, 'stayHeld'), done, ctx, { primary: true, def: true, act: 'end' })
           : btn(t(lang, 'endTurn'), done, ctx, { primary: true, def: true, act: 'end' });
-      const extra: HTMLElement[] = [];
-      extra.push(btn(t(lang, 'manage'), () => { ctx.ui.sub = 'manage'; ctx.rerender(); }, ctx, { act: 'manage', cls: 'ghost', disabled: !mine.length }));
-      if (p.tradePartners.length) extra.push(btn(t(lang, 'trade'), () => { ctx.ui.sub = 'trade'; ctx.rerender(); }, ctx, { act: 'trade', cls: 'ghost' }));
+      // one obvious action; managing and trading are optional and sit below it as quiet links
+      const links = h('div', { class: 'sidelinks' });
+      if (mine.length) links.append(btn(t(lang, 'manage'), () => { ctx.ui.sub = 'manage'; ctx.rerender(); }, ctx, { act: 'manage', cls: 'link' }));
+      if (p.tradePartners.length) links.append(btn(t(lang, 'trade'), () => { ctx.ui.sub = 'trade'; ctx.rerender(); }, ctx, { act: 'trade', cls: 'link' }));
       const held = p.stage === 'held' ? h('div', { class: 'badge warn' }, t(lang, 'heldLong', { n: st.players[me].hold })) : null;
-      return { title: t(lang, 'yourMove', { name: P(me) }), body: [p.stage === 'after_land' ? arrival : null, held, recentBlock(ctx)], actions: [...extra, main] };
+      const hint = h('p', { class: 'hint' }, t(lang, p.stage === 'before_roll' ? 'turnHint' : p.stage === 'held' ? 'heldHint' : 'afterHint'));
+      return { title: t(lang, 'yourMove', { name: P(me) }), body: [arrival, held, arrival ? null : recentBlock(ctx), hint], actions: [main, links] };
     }
     case 'liquidate': {
       const need = p.debt.owed - st.players[me].cash;

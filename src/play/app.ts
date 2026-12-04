@@ -12,6 +12,7 @@ import { BoardLayer, type PropMark, type SpaceMark } from './boardLayer';
 import { BOARD, SPACES, arrivalOf, boardFinish, finishOf, gameTitle, type ProgressInfo, card as cardById, deck as deckById, group, pick, space, spaceName } from './content';
 import { Dice } from './dice';
 import { clear, h } from './dom';
+import { guideContent } from './guide';
 import { money, t, type Key, type Lang } from './i18n';
 import { decreeName, narrate } from './narrate';
 import { buildPrompt, chip, levelPips, spaceCard, type PromptCtx, type PromptView } from './prompts';
@@ -29,8 +30,9 @@ export interface PlayOptions { fast: boolean; explore: boolean; seed?: string; s
 export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOptions): void {
   const lang = (): Lang => map.lang;
   const ui = document.getElementById('ui')!;
-  const still = () => map.reducedMotion || opts.fast;
-  const wait = (ms: number) => (opts.fast || ms <= 0 ? Promise.resolve() : new Promise<void>(r => setTimeout(r, ms)));
+  let quick = opts.fast; // also switched on to watch the rest of a game the player is out of
+  const still = () => map.reducedMotion || quick;
+  const wait = (ms: number) => (quick || ms <= 0 ? Promise.resolve() : new Promise<void>(r => setTimeout(r, ms)));
 
   // ---- board geometry ----------------------------------------------------------------------
   const snapped = new Map((route?.spaces ?? []).map(s => [s.id, s.p]));
@@ -49,7 +51,8 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   let view: View | null = null;
   let busy = false;
   let botTimer = 0;
-  let arrival: { seat: Seat; space: string } | null = null;
+  let arrival: { seat: Seat; space: string; lines: string[] } | null = null;
+  let outChoice: 'ask' | 'watch' | null = null;
   let recent: string[] = [];
   let unlocked: Seat | null = null;
   let follow = true;
@@ -81,9 +84,10 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   const logBtn = h('button', { class: 'pill', 'data-act': 'log', 'aria-pressed': 'false', onclick: () => toggleDrawer('log') });
   const distBtn = h('button', { class: 'pill', 'data-act': 'districts', 'aria-pressed': 'false', onclick: () => toggleDrawer('districts') });
   const newBtn = h('button', { class: 'pill', 'data-act': 'menu-new', onclick: () => { if (!session || session.state.result || confirm(t(lang(), 'confirmNew'))) openSetupDialog('setup'); } });
-  chrome.bar.append(logBtn, distBtn, newBtn);
+  const guideBtn = h('button', { class: 'pill', 'data-act': 'guide', 'aria-pressed': 'false', onclick: () => toggleDrawer('guide') });
+  chrome.bar.append(guideBtn, logBtn, distBtn, newBtn);
   ui.append(playersEl, drawer, dice.el, promptEl, modalRoot);
-  let drawerTab: 'log' | 'districts' | null = null;
+  let drawerTab: 'log' | 'districts' | 'guide' | null = null;
   map.canvas.addEventListener('pointerdown', () => { follow = false; });
 
   // ---- helpers -----------------------------------------------------------------------------
@@ -131,7 +135,6 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     if (!session || !view) { playersEl.classList.add('hidden'); turnline.classList.add('hidden'); return; }
     const L = lang(), s = st();
     playersEl.classList.remove('hidden'); turnline.classList.remove('hidden');
-    if (map.camera.w >= 720) playersEl.style.top = chrome.head.offsetTop + chrome.head.offsetHeight + 8 + 'px'; else playersEl.style.top = '';
     playersEl.setAttribute('aria-label', t(L, 'players'));
     const R = s.options.rounds, fin = finishOf(s.rules);
     const prog = (viewFor(s, null) as unknown as { progress?: ProgressInfo[] }).progress ?? [];
@@ -140,6 +143,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     turnline.replaceChildren(h('span', { class: 'roundno' }, fin ? t(L, 'roundPlain', { r: view.round }) : R ? t(L, 'round', { r: Math.min(view.round, R), R }) : t(L, 'roundFree', { r: view.round })),
       h('span', { class: 'turnwho' }, s.result ? t(L, 'gameOver') : t(L, 'turnOf', { name: name(view.current) })),
       ...(fin && !s.result ? [h('span', { class: 'lapline', 'data-lap': '1' }, lapText(prog[view.current], false) + ' · ' + t(L, 'finishLabel') + ': ' + spaceName(fin.space, L))] : []));
+    placePlayers();
     playersEl.replaceChildren(h('div', { class: 'prow phead', 'aria-hidden': 'true' }, h('span', null), h('span', null, t(L, 'cash')), h('span', { title: t(L, 'kleos') }, '★'), h('span', { title: t(L, 'props') }, '⌂'), h('span', null, t(L, 'score'))));
     view.players.forEach((p, i) => {
       const cur = i === view!.current && !s.result;
@@ -153,9 +157,23 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
       },
         h('span', { class: 'pname' }, h('span', { class: 'ptok', html: tokenSvg(session!.seats[i].token, seatColor(i), 24) }), h('span', { class: 'pn' }, h('span', { class: 'pn1' }, cur ? h('i', { class: 'turnmark', 'aria-hidden': 'true' }, '▶') : null, name(i)), status ? h('small', { class: 'status' }, status) : null, !status && (lap || session!.isBot(i)) ? h('small', { class: 'bot' }, [session!.isBot(i) ? t(L, lap ? 'botShort' : 'botTag') : '', lap].filter(Boolean).join(' · ')) : null)),
         h('span', { class: 'pcash', 'data-cash': i }, money(L, p.cash)), h('span', { class: 'pkleos' }, String(p.kleos)), h('span', { class: 'pprops' }, String(nprops)), h('span', { class: 'pscore' }, p.bankrupt ? '–' : money(L, scoreOf(s, i))));
+      // progress toward the finish: laps walked plus the final approach, as one bar
+      const q = prog[i];
+      if (fin && q && q.circuitsRequired !== null && !p.bankrupt) {
+        const total = q.circuitsRequired * s.rules.spaces.length + fin.order;
+        const frac = q.finished ? 1 : q.stepsToFinish === null ? 0 : Math.max(0, Math.min(1, 1 - q.stepsToFinish / total));
+        const bar = h('span', { class: 'pbar', role: 'img', 'aria-label': `${t(L, 'progressTo')}: ${Math.round(frac * 100)}%`, 'data-progress': frac.toFixed(3) }, h('i'));
+        (bar.firstChild as HTMLElement).style.width = (frac * 100).toFixed(1) + '%';
+        row.append(bar);
+      }
       playersEl.append(row);
     });
   }
+  /** Keep the player table below the head card, whatever the head currently holds. */
+  function placePlayers(): void {
+    playersEl.style.top = map.camera.w >= 720 ? chrome.head.offsetTop + chrome.head.offsetHeight + 8 + 'px' : '';
+  }
+  new ResizeObserver(placePlayers).observe(chrome.head);
   function flashCash(seat: Seat, up: boolean): void {
     const e = playersEl.querySelector(`[data-cash="${seat}"]`);
     if (!e || !view) return;
@@ -163,7 +181,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     e.classList.remove('up', 'down'); void (e as HTMLElement).offsetWidth; e.classList.add(up ? 'up' : 'down');
   }
 
-  function toggleDrawer(tab: 'log' | 'districts' | null): void {
+  function toggleDrawer(tab: 'log' | 'districts' | 'guide' | null): void {
     drawerTab = drawerTab === tab ? null : tab;
     renderDrawer();
   }
@@ -172,12 +190,15 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     logBtn.textContent = t(L, 'log'); distBtn.textContent = t(L, 'districts'); newBtn.textContent = t(L, 'newGame');
     logBtn.classList.toggle('on', drawerTab === 'log'); distBtn.classList.toggle('on', drawerTab === 'districts');
     logBtn.setAttribute('aria-pressed', String(drawerTab === 'log')); distBtn.setAttribute('aria-pressed', String(drawerTab === 'districts'));
+    guideBtn.textContent = t(L, 'guide'); guideBtn.classList.toggle('on', drawerTab === 'guide'); guideBtn.setAttribute('aria-pressed', String(drawerTab === 'guide'));
     logBtn.classList.toggle('hidden', !session); distBtn.classList.toggle('hidden', !session);
-    if (!drawerTab || !session) { drawer.classList.add('hidden'); return; }
+    if (!drawerTab || (!session && drawerTab !== 'guide')) { drawer.classList.add('hidden'); return; }
     drawer.classList.remove('hidden');
-    const head = h('div', { class: 'drawer-head' }, h('h2', null, t(L, drawerTab === 'log' ? 'log' : 'districts')), h('button', { class: 'x', 'aria-label': t(L, 'close'), onclick: () => toggleDrawer(drawerTab) }, '×'));
+    const head = h('div', { class: 'drawer-head' }, h('h2', null, t(L, drawerTab === 'log' ? 'log' : drawerTab === 'guide' ? 'guide' : 'districts')), h('button', { class: 'x', 'aria-label': t(L, 'close'), onclick: () => toggleDrawer(drawerTab) }, '×'));
     const body = h('div', { class: 'drawer-body' });
-    if (drawerTab === 'log') {
+    if (drawerTab === 'guide') {
+      body.append(guideContent(L, session?.state.rules ?? null, showSpace));
+    } else if (drawerTab === 'log' && session) {
       const ol = h('ol', { class: 'loglist' });
       for (const e of session.log.slice(-120)) {
         const line = narrate(e.ev, st(), L);
@@ -186,7 +207,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
       }
       body.append(ol);
       requestAnimationFrame(() => { body.scrollTop = body.scrollHeight; });
-    } else {
+    } else if (session) {
       const s = st();
       for (const g of BOARD.groups) {
         const members = s.rules.groups[g.id].members;
@@ -219,12 +240,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     clear(cardEl);
     const s: GameState = session ? st() : ({ props: {}, players: [], rules: { groups: {} } } as unknown as GameState);
     cardEl.append(h('button', { class: 'x', 'aria-label': t(L, 'close'), onclick: () => chrome.showInfo(null) }, '×'));
-    if (session) cardEl.append(spaceCard(id, s, L, session.seats));
-    else {
-      const g = group(sp.group);
-      cardEl.append(h('div', { class: 'spacecard', style: `--district:${g?.color ?? '#6b6456'}` }, h('div', { class: 'kicker' }, t(L, ('kind_' + sp.kind) as Key) + (g ? ' · ' + g[L] : '')), h('div', { class: 'name' }, sp[L]), h('div', { class: 'second' }, sp[L === 'el' ? 'en' : 'el']),
-        sp.price ? h('div', { class: 'facts' }, h('span', { class: 'fact' }, h('b', null, t(L, 'price')), ' ', money(L, sp.price))) : null, h('p', { class: 'lore' }, pick(sp.lore, L))));
-    }
+    cardEl.append(spaceCard(id, session ? s : null, L, session?.seats ?? []));
     const a = targetMap[id];
     if (a && !busy) cardEl.append(h('button', { class: 'btn primary', 'data-act': 'info-act', onclick: () => { chrome.showInfo(null); act(a); } }, a.type === 'ride' ? t(L, 'rideTo', { space: sp[L] }) : a.type === 'free_upgrade' ? t(L, 'upgradeCost') : t(L, 'buy', { c: money(L, a.type === 'market_compel' ? ((st().pending as { compel?: { space: string; price: number }[] }).compel?.find(c => c.space === id)?.price ?? 0) : sp.price ?? 0) })));
     if (sp.sources?.length) cardEl.append(h('details', { class: 'sources' }, h('summary', null, t(L, 'sources')), h('ul', null, sp.sources.map(u => h('li', null, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace(/^https?:\/\//, '').slice(0, 44)))))));
@@ -253,13 +269,27 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     if (revealView) { showPromptView(revealView.view, 'reveal'); focusDefault(); return; }
     const s = st();
     if (s.result) { promptEl.classList.add('hidden'); return; }
+    if (outChoice === 'ask') {
+      const me = session.seats.findIndex(x => !x.bot);
+      promptEl.style.setProperty('--seat', seatColor(me));
+      showPromptView({
+        title: t(L, 'outTitle'), body: [h('p', null, t(L, 'outText', { name: name(me) }))],
+        actions: [
+          h('button', { class: 'btn', 'data-act': 'out-new', onclick: () => openSetupDialog('setup') }, t(L, 'newGame')),
+          h('button', { class: 'btn', 'data-act': 'out-watch', onclick: () => { outChoice = 'watch'; quick = true; renderPrompt(); next(); } }, t(L, 'watchRest')),
+          h('button', { class: 'btn primary', 'data-act': 'out-skip', 'data-default': '1', onclick: skipToResult }, t(L, 'skipResult')),
+        ],
+      }, 'out');
+      focusDefault();
+      return;
+    }
     const p = s.pending;
     const humanSeat = p ? p.seats.find(q => !session!.isBot(q)) : undefined;
     if (busy || !p || humanSeat === undefined) {
       const who = busy ? view?.current ?? s.current : p ? p.seats[0] : s.current;
-      const arr = arrival && arrival.seat === who ? spaceCard(arrival.space, s, L, session.seats, { compact: true }) : null;
-      const lines = recent.length ? h('ul', { class: 'recent' }, recent.slice(-3).map(l => h('li', null, l))) : null;
-      showPromptView({ title: session.isBot(who) && !busy ? t(L, 'thinking', { name: name(who) }) : t(L, 'turnOf', { name: name(who) }), body: [arr, lines], actions: busy && !still() ? [h('button', { class: 'btn ghost small', 'data-act': 'skip', onclick: () => { skipAnim = true; } }, t(L, 'skipAnim'))] : [] }, 'passive');
+      const arr = arrival && arrival.seat === who ? spaceCard(arrival.space, s, L, session.seats, { compact: true, lore: false, happened: arrival.lines }) : null;
+      const lines = !arr && recent.length ? h('ul', { class: 'recent' }, recent.slice(-3).map(l => h('li', null, l))) : null;
+      showPromptView({ title: session.isBot(who) && !busy ? t(L, 'thinking', { name: name(who) }) : t(L, 'turnOf', { name: name(who) }), body: [h('div', { class: 'p-who' }, chip({ state: s, seats: session.seats }, who, 22)), arr, lines], actions: busy && !still() ? [h('button', { class: 'btn ghost small', 'data-act': 'skip', onclick: () => { skipAnim = true; } }, t(L, 'skipAnim'))] : [] }, 'passive');
       promptEl.style.setProperty('--seat', seatColor(who));
       return;
     }
@@ -277,7 +307,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     }
     const ctx: PromptCtx = {
       lang: L, state: viewFor(s, humanSeat) as unknown as GameState, seat: humanSeat, seats: session.seats, ui: pui,
-      act, rerender: renderPrompt, arrival: arrival && arrival.seat === humanSeat ? arrival.space : null, recent,
+      act, rerender: renderPrompt, arrival: arrival && arrival.seat === humanSeat ? arrival.space : null, recent, happened: arrival && arrival.seat === humanSeat ? arrival.lines : [],
       targets: m => { targetMap = m; }, showSpace,
     };
     const v = buildPrompt(ctx);
@@ -300,7 +330,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   // ---- reveals -----------------------------------------------------------------------------
   /** Show a result card and wait for "Continue" (or a timer when nobody at the table is human). */
   function reveal(v: Omit<PromptView, 'actions'>, autoMs: number | null): Promise<void> {
-    if (opts.fast && autoMs !== null) return Promise.resolve();
+    if (quick && autoMs !== null) return Promise.resolve();
     return new Promise(res => {
       let timer = 0;
       const done = () => { clearTimeout(timer); if (revealView?.done === done) revealView = null; res(); };
@@ -329,7 +359,11 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   function say(ev: GameEvent): void {
     const line = narrate(ev, st(), lang());
     // an arrival event is shown as a block on the space card, not repeated among the recent lines
-    if (line && (ev as { type: string }).type !== 'arrival') { recent.push(line); if (recent.length > 8) recent.shift(); }
+    const ty = (ev as { type: string }).type;
+    if (line && ty !== 'arrival') { recent.push(line); if (recent.length > 8) recent.shift(); }
+    // what happened at the stop just reached: everything narrated after the landing, except the
+    // landing line itself and the event text (both already on the card)
+    if (line && arrival && ty !== 'arrival' && ty !== 'landed' && ty !== 'arrived' && ty !== 'turn_started' && ty !== 'round_started') { arrival.lines.push(line); if (busy && !revealView) renderPrompt(); }
   }
 
   async function walk(ev: Extract<GameEvent, { type: 'moved' }>, passFx: Map<number, GameEvent[]>): Promise<void> {
@@ -384,6 +418,8 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     say(ev);
     switch (ev.type) {
       case 'round_started': v.round = ev.round; renderPlayers(); break;
+      // leave a computer's arrival card up long enough to read before the next turn starts
+      case 'turn_ended': if (session!.isBot(ev.seat) && arrival && arrival.seat === ev.seat) await wait(1300); break;
       case 'turn_started': {
         v.current = ev.seat; arrival = null; unlocked = null; follow = true;
         layout(); renderPlayers(); renderPrompt();
@@ -407,7 +443,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
       case 'landed':
       case 'arrived': {
         if (ev.type === 'landed' && ev.ignored) break;
-        arrival = { seat: ev.seat, space: ev.space };
+        arrival = { seat: ev.seat, space: ev.space, lines: [] };
         const m = layer.space(ev.space)!;
         layer.ring(m.x, m.y, seatColor(ev.seat));
         layout();
@@ -493,7 +529,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
         // against engines with and without those events
         const e = ev as unknown as { type: string; seat?: number; space?: string; place?: number; kleos?: number; by?: number; circuits?: number; required?: number; finalApproach?: boolean };
         if (e.type === 'arrival' && e.space !== undefined && e.seat !== undefined) {
-          arrival = { seat: e.seat, space: e.space };
+          if (!arrival || arrival.space !== e.space || arrival.seat !== e.seat) arrival = { seat: e.seat, space: e.space, lines: [] };
           renderPrompt();
           await wait(session!.isBot(e.seat) ? 1500 : 300);
         } else if (e.type === 'circuit_completed' && e.seat !== undefined) {
@@ -569,6 +605,8 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     if (s.result) { showScoring(); return; }
     const p = s.pending;
     if (!p) return;
+    // the only person at the table is bankrupt: ask before the computers play on alone
+    if (session.seats.some(x => !x.bot) && session.humans().length === 0 && outChoice !== 'watch') { outChoice = 'ask'; renderPrompt(); return; }
     const bot = p.seats.find(q => session!.isBot(q));
     if (bot === undefined) return;
     clearTimeout(botTimer);
@@ -577,7 +615,24 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
       let a: Action;
       try { a = session.botAction(bot); } catch { a = defaultAction(s, bot)!; }
       act(a);
-    }, opts.fast ? 0 : p.kind === 'manage' && p.stage === 'before_roll' ? 650 : 480);
+    }, quick ? 0 : p.kind === 'manage' && p.stage === 'before_roll' ? 650 : 480);
+  }
+
+  /** Let the computers finish the game without playback, then show the result. */
+  function skipToResult(): void {
+    if (!session || busy) return;
+    clearTimeout(botTimer);
+    for (let guard = 0; guard < 50000 && !session.state.result; guard++) {
+      const p = session.state.pending;
+      if (!p) break;
+      const seat = p.seats[0];
+      let a: Action;
+      try { a = session.botAction(seat); } catch { a = defaultAction(session.state, seat)!; }
+      try { session.apply(a); } catch { session.apply(defaultAction(session.state, seat)!); }
+    }
+    outChoice = null; arrival = null; recent = [];
+    syncView(); renderAll();
+    if (session.state.result) showScoring();
   }
 
   // ---- scoring -----------------------------------------------------------------------------
@@ -611,7 +666,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   function begin(sn: Session, fresh: boolean): void {
     clearTimeout(botTimer);
     modalRoot.querySelector('.scoring-back')?.remove();
-    session = sn; busy = false; arrival = null; recent = []; unlocked = null; revealView = null; promptKey = '';
+    session = sn; busy = false; arrival = null; recent = []; unlocked = null; revealView = null; promptKey = ''; outChoice = null; quick = opts.fast;
     walking.clear(); layer.tokens = [];
     syncView();
     if (drawerTab === null && map.camera.w >= 1180) drawerTab = 'log';
@@ -628,6 +683,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
       onStart: (cfg: SetupConfig) => { closeSetup = null; begin(Session.start({ ...cfg, circuits: opts.circuits }), true); },
       onResume: () => { closeSetup = null; const sn = Session.load(); if (sn) begin(sn, false); else openSetupDialog('setup'); },
       onExplore: () => { closeSetup = null; renderAll(); },
+      rules: () => session?.state.rules ?? null,
     }, step);
     closeSetup = () => { close(); closeSetup = null; };
     renderPrompt();
