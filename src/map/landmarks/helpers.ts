@@ -16,6 +16,7 @@ export interface TempleOpts {
 /** A peripteral temple on a stepped base: colonnade, cella, entablature with frieze, gabled roof. */
 export function temple(k: Kit, o: TempleOpts): void {
   const col = o.col ?? MARBLE, z = o.z ?? 0, ns = o.steps ?? 3, sr = 0.5;
+  k.shadowBox(-o.hl, -o.hw, o.hl, o.hw, o.colH + o.entH + ns * sr + o.rise * 0.5, z);
   k.steps(-o.hl, -o.hw, o.hl, o.hw, z, ns, sr, 0.7, col, 0);
   const zs = z + ns * sr, inset = o.colR + 0.5;
   const a0 = -o.hl + inset, a1 = o.hl - inset, b0 = -o.hw + inset, b1 = o.hw - inset;
@@ -80,6 +81,7 @@ export interface BlockOpts { floors?: number; bay?: number; winW?: number; wall:
 /** A neoclassical block: rusticated base, rows of tall windows, string courses, cornice. */
 export function block(k: Kit, a0: number, b0: number, a1: number, b1: number, z0: number, h: number, o: BlockOpts): void {
   const L = o.layer ?? 0, floors = o.floors ?? Math.max(1, Math.round(h / 4.5)), fh = h / floors;
+  if (z0 === 0) k.shadowBox(a0, b0, a1, b1, h);
   k.add(L, (a0 + a1) / 2, (b0 + b1) / 2, () => {
     k.boxNow(a0, b0, a1, b1, z0, z0 + h, o.wall, o.roof ?? 0xd9d0bc);
     if (k.lod >= 2) for (const f of k.boxFaces(a0, b0, a1, b1)) {
