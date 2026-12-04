@@ -69,6 +69,18 @@ Stages 1A, 1B and 1C run in parallel. They cannot collide because each owns disj
 | 1C Map renderer | everything else at the root (`package.json`, `index.html`, `vite.config.*`, `src/**`, `tests/**`) | `claude/athens-map-renderer` |
 | Orchestrator | `docs/PLAN.md`, `docs/DATA_CONTRACT.md` | `claude/great-mendel-eywmax` |
 
+Current ownership (2026-12-04, after stages 1A to 2A merged; the table above is history):
+
+| Session | Owns | Branch |
+|---|---|---|
+| Design and engine: finish space, an arrival event on every space, Acropolis sunset hold | `content/**`, `docs/game/**`, `src/game/**`, `tests/game/**` | `claude/athens-finish-events` |
+| Play UI and street route (one human against bots first) | `src/play/**`, `src/map/**`, `src/main.ts`, `src/ui.ts`, `tests/e2e/**`, `tests/unit/**`, `scripts/build-route.ts`, `public/data/route.json`, `index.html`, `package.json` | `claude/peripatos-play-ui` |
+| Deploy | `vercel.json`, `scripts/deploy/**`, `docs/DEPLOY.md` | `claude/peripatos-deploy` |
+| Coordinator | `docs/PLAN.md`, `docs/DATA_CONTRACT.md`, merges | `claude/great-mendel-eywmax` |
+
+Current goal (owner, 2026-12-04): one human plays a whole game against bots on the Athens map,
+from a clearly marked start (Syntagma) to a designated finish, with an event at every space.
+
 If a contract in `docs/DATA_CONTRACT.md` needs to change, do not edit it: write the proposed
 change in your final report and message the orchestrator.
 
