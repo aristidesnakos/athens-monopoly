@@ -59,9 +59,9 @@ Columns: what happens when you land (and when you pass, where anything happens),
 | # | Place | Type | Price | When you land | Decision | Other players / bots |
 |---|---|---|---|---|---|---|
 | 0 | Syntagma Square | **Start** | – | **Collect your pay**: +₯150. *Passing:* +₯150. | No | Nothing |
-| 1 | Voukourestiou Street | Property (Kolonaki) | ₯360 | Free: buy it for ₯360. Someone else's: pay rent (₯44, ₯88 with the whole district, ₯170–₯750 built). Then **Stop at the jewellers' windows**: Choose: pay ₯100 for +2 Kleos, or just look. Owner: +₯100 instead. | Buy? (if free); Pick one | The owner collects rent |
-| 2 | Kolonaki Square | Property (Kolonaki) | ₯400 | Free: buy it for ₯400. Someone else's: pay rent (₯48, ₯96 with the whole district, ₯190–₯830 built). Then **Have coffee and be seen**: Pay ₯30 to each other player. +2 Kleos. | Buy? (if free) | The owner collects rent; each other player is paid |
-| 3 | Dexameni Square | Property (Kolonaki) | ₯320 | Free: buy it for ₯320. Someone else's: pay rent (₯38, ₯76 with the whole district, ₯150–₯670 built). Then **Catch the late show**: Choose: skip your next turn for +2 Kleos, or walk on. | Buy? (if free); Pick one | The owner collects rent |
+| 1 | Voukourestiou Street | Property (Kolonaki) | ₯360 | Free: buy it for ₯360. Someone else's: pay rent (₯44, ₯88 with the whole district, ₯170–₯750 built). Then **Stop at the jewellers' windows**: Choose: pay ₯50 for +1 Kleos, or just look. Owner: +₯100 instead. | Buy? (if free); Pick one | The owner collects rent |
+| 2 | Kolonaki Square | Property (Kolonaki) | ₯400 | Free: buy it for ₯400. Someone else's: pay rent (₯48, ₯96 with the whole district, ₯190–₯830 built). Then **Have coffee and be seen**: Pay ₯30 to each other player. +1 Kleos. | Buy? (if free) | The owner collects rent; each other player is paid |
+| 3 | Dexameni Square | Property (Kolonaki) | ₯320 | Free: buy it for ₯320. Someone else's: pay rent (₯38, ₯76 with the whole district, ₯150–₯670 built). Then **Catch the late show**: Choose: skip your next turn for +1 Kleos, or walk on. | Buy? (if free); Pick one | The owner collects rent |
 | 4 | Mount Lycabettus | Event | – | **Climb Lycabettus**: Choose: +1 Kleos, or go straight to the Acropolis (no salary). | Pick one | Nothing |
 | 5 | Neapoli | Property (Exarcheia & Neapoli) | ₯100 | Free: buy it for ₯100. Someone else's: pay rent (₯12, ₯24 with the whole district, ₯50–₯210 built). Then **Take the steps up Lycabettus**: Move back 1 space, to Mount Lycabettus. | Buy? (if free) | The owner collects rent |
 | 6 | Strefi Hill | Card | – | **Climb Strefi Hill**: Draw a Polis card. | No (the card may ask) | Some cards involve the others |
@@ -74,7 +74,7 @@ Columns: what happens when you land (and when you pass, where anything happens),
 | 13 | Psyrri Square | Property (Central Market & Psyrri) | ₯160 | Free: buy it for ₯160. Someone else's: pay rent (₯20, ₯40 with the whole district, ₯80–₯330 built). Then **Go out in Psyrri**: Pay ₯60. Owner: +₯100 instead. | Buy? (if free) | The owner collects rent |
 | 14 | Kerameikos | Event | – | **Write a name on a potsherd**: Everyone writes a name; the most-named player may be exiled for 2 turns (−1 Kleos). | All write a name | Everyone writes a name in secret; bots name the richest rival ahead of them |
 | 15 | Gazi Square | Property (Gazi) | ₯160 | Free: buy it for ₯160. Someone else's: pay rent (₯20, ₯40 with the whole district, ₯80–₯330 built). Then **Take the metro from Gazi**: You may pay ₯20 to ride to another station or to Syntagma. | Buy? (if free); Ride or stay | The owner collects rent |
-| 16 | Persefonis Street & Technopolis | Property (Gazi) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯90–₯370 built). Then **Join the festival at Technopolis**: +2 Kleos. | Buy? (if free) | The owner collects rent |
+| 16 | Persefonis Street & Technopolis | Property (Gazi) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯90–₯370 built). Then **Join the festival at Technopolis**: +1 Kleos. | Buy? (if free) | The owner collects rent |
 | 17 | Apostolou Pavlou Street | Property (Thiseio & Monastiraki) | ₯260 | Free: buy it for ₯260. Someone else's: pay rent (₯32, ₯64 with the whole district, ₯120–₯540 built). Then **Walk down to the Agora**: Move forward 1 space, into the Ancient Agora (market day). | Buy? (if free) | The owner collects rent |
 | 18 | Ancient Agora | Event | – | **Go to market**: You may buy any free property, or force a rival to sell you one for ×1.5. | Buy, force a sale or pass | A rival may be forced to sell |
 | 19 | Ifestou Street | Property (Thiseio & Monastiraki) | ₯220 | Free: buy it for ₯220. Someone else's: pay rent (₯26, ₯52 with the whole district, ₯110–₯460 built). Then **Find a bargain at the flea market**: +₯60. | Buy? (if free) | The owner collects rent |
@@ -91,12 +91,12 @@ Columns: what happens when you land (and when you pass, where anything happens),
 | 30 | Dimitrakopoulou Street | Property (Koukaki) | ₯220 | Free: buy it for ₯220. Someone else's: pay rent (₯26, ₯52 with the whole district, ₯110–₯460 built). Then **Shop at the Friday market**: +₯80. | Buy? (if free) | The owner collects rent |
 | 31 | Makrygianni Street | Property (Makrygianni) | ₯340 | Free: buy it for ₯340. Someone else's: pay rent (₯40, ₯80 with the whole district, ₯160–₯710 built). Then **Read the general's Memoirs**: Draw a Mythos card. | Buy? (if free) | The owner collects rent |
 | 32 | Akropoli (metro) | Metro | – | **Ride the metro**: You may pay ₯20 to ride to another station or to Syntagma. | Ride or stay | Nothing |
-| 33 | Dionysiou Areopagitou | Property (Makrygianni) | ₯400 | Free: buy it for ₯400. Someone else's: pay rent (₯48, ₯96 with the whole district, ₯190–₯830 built). Then **Visit the Acropolis Museum**: Pay ₯50. +2 Kleos. | Buy? (if free) | The owner collects rent |
+| 33 | Dionysiou Areopagitou | Property (Makrygianni) | ₯400 | Free: buy it for ₯400. Someone else's: pay rent (₯48, ₯96 with the whole district, ₯190–₯830 built). Then **Visit the Acropolis Museum**: Pay ₯30. +1 Kleos. | Buy? (if free) | The owner collects rent |
 | 34 | Theatre of Dionysus | Event | – | **Stage a play**: Choose: +1 Kleos, or the leader (if ahead of you) pays you ₯80. | Pick one | The leader may pay you |
 | 35 | Tripodon Street | Property (Plaka) | ₯300 | Free: buy it for ₯300. Someone else's: pay rent (₯36, ₯72 with the whole district, ₯140–₯620 built). Then **Make the leader pay for the chorus**: The leader pays ₯150 and gains 1 Kleos (if that is you, you pay). | Buy? (if free) | The owner collects rent; the leader pays |
 | 36 | Kydathineon Street | Property (Plaka) | ₯280 | Free: buy it for ₯280. Someone else's: pay rent (₯34, ₯68 with the whole district, ₯130–₯580 built). Then **Mock the leader**: The leader, if ahead of you, pays you ₯80. | Buy? (if free) | The owner collects rent; the leader may pay you |
 | 37 | Temple of Olympian Zeus | Tax | – | **Pay for public works**: Pay ₯20 plus ₯25 per upgrade you own. | No | Nothing |
-| 38 | Markou Mousourou, Mets | Property (Mets & Pangrati) | ₯200 | Free: buy it for ₯200. Someone else's: pay rent (₯24, ₯48 with the whole district, ₯100–₯420 built). Then **Visit the First Cemetery**: +2 Kleos. | Buy? (if free) | The owner collects rent |
+| 38 | Markou Mousourou, Mets | Property (Mets & Pangrati) | ₯200 | Free: buy it for ₯200. Someone else's: pay rent (₯24, ₯48 with the whole district, ₯100–₯420 built). Then **Visit the First Cemetery**: +1 Kleos. | Buy? (if free) | The owner collects rent |
 | 39 | Varnava Square | Property (Mets & Pangrati) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯90–₯370 built). Then **Run on to the stadium**: Go to the Panathenaic Stadium and race. | Buy? (if free) | The owner collects rent |
 | 40 | Spyrou Merkouri Street | Property (Mets & Pangrati) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯90–₯370 built). Then **Collect the mayor's grant**: +₯100. | Buy? (if free) | The owner collects rent |
 | 41 | Panathenaic Stadium | Event | – | **Run the race**: Everyone free races (+1 on your first roll); the winner takes ₯100 and 1 Kleos. | No | Everyone not held runs and rolls a die |
@@ -236,10 +236,10 @@ learnable set of kinds.
 | **A metro station** (1) | Gazi (Kerameikos station, opened 2007) | A real decision with no extra rules to learn. |
 | **A card** (2) | Exarcheia (bookshops: Mythos), Makrygianni (the Memoirs: Mythos) | Surprise, from decks that are already curated. |
 | **It builds for you** (1) | Adrianou (Hadrian the builder: one free upgrade, else +1 Kleos) | The biggest gift on the board, and the most Hadrian thing to do. |
-| **A held turn, if you want it** (1) | Dexameni (stay for the late show: skip a turn, **+2** Kleos, raised from 1 so that staying is a real temptation) | Holds stay rare and chosen (see below). |
-| **A choice** (1) | Voukourestiou (buy a gold owl, ₯100 for 2 Kleos, or just look; the owner collects ₯100) | Cash now or glory later: the choice gets sharper as the finish nears. |
-| **The other players** (4) | Kolonaki Sq (treat the table: ₯30 each, +2 Kleos); Kallidromiou (Saturday market: everyone pays you ₯30); Tripodon (the choregia: the leader pays ₯150, +1 Kleos); Kydathineon (Aristophanes: the leader, if ahead, pays you ₯80) | Things that happen *between* players, not just to you. Two of them pull the leader back, as Athens did to its rich. |
-| **Glory** (3) | Persefonis (Technopolis, +2 Kleos); Mets (the First Cemetery, +2 Kleos); Dionysiou Areopagitou (the Acropolis Museum, ₯50 for +2 Kleos) | Worth ₯100 of score each, and Kleos is permanent: it cannot be lost to rent or bankruptcy. |
+| **A held turn, if you want it** (1) | Dexameni (stay for the late show: skip a turn, +1 Kleos) | Holds stay rare and chosen (see below). |
+| **A choice** (1) | Voukourestiou (buy a gold owl, ₯50 for 1 Kleos, or just look; the owner collects ₯100) | Cash now or glory later: the choice gets sharper as the finish nears. |
+| **The other players** (4) | Kolonaki Sq (treat the table: ₯30 each, +1 Kleos); Kallidromiou (Saturday market: everyone pays you ₯30); Tripodon (the choregia: the leader pays ₯150, +1 Kleos); Kydathineon (Aristophanes: the leader, if ahead, pays you ₯80) | Things that happen *between* players, not just to you. Two of them pull the leader back, as Athens did to its rich. |
+| **Glory** (3) | Persefonis (Technopolis, +1 Kleos); Mets (the First Cemetery, +1 Kleos); Dionysiou Areopagitou (the Acropolis Museum, ₯30 for +1 Kleos) | Kleos is permanent: it cannot be lost to rent or bankruptcy: it cannot be lost to rent or bankruptcy. |
 | **Money worth noticing** (5) | Ifestou (a flea-market find, +₯60; it was a card, changed to end a 4-landing chain Anafiotika → Tower of the Winds → Boreas → Ifestou → a moving card); Psyrri (₯60, owner +₯100); Veikou (rooms for visitors: ₯20 per property you own); Dimitrakopoulou (Friday market, +₯80); Spyrou Merkouri (the mayor's grant, +₯100) | Half a salary or more: enough to buy a street or to hurt. Two scale with what you own or favour the owner. |
 
 **Prompts.** A turn asks the human at most one or two questions. Street events with a prompt:
@@ -260,12 +260,12 @@ rich are standard; the "gold owl" and the street performer are game fiction set 
 ground. Every new fact carries a source in `board.json`.
 
 **Size.** The owner asked for bigger events, not ₯10 tolls. Every street event is now worth at
-least about ₯60 of score to someone (₯50 per Kleos): sums of ₯60 to ₯150, swings of 2 Kleos,
+least about ₯50 of score to someone (₯50 per Kleos): sums of ₯60 to ₯150, a Kleos,
 a move onto another event, a card or a choice. Against a ₯1,300 start and a ₯150 salary they
 are felt, but none can bankrupt a player on its own.
 
-**Balance.** Averaged over the table, street events now add about ₯2 per player per circuit from
-the bank (before: about ₯0) and about 1.5 Kleos (before: 0.6), so Kleos weighs more in the final
-score: the engine's re-simulation gives Kleos 16% (6 players) to 28% (2 players) of the winner's score. If playtests find the glory route too strong, the lever is trimming the +2 Kleos street events to +1. The swings are larger both ways; the
-free upgrade at Adrianou and the moves (Athinas skips 8 tiles) change rent flow. The engine
-session should re-run the simulation (see `TILES_STATUS.md`).
+**Balance.** Averaged over the table, street events add about ₯17 per player per circuit from
+the bank (small next to the ₯150 salary) and about 0.85 Kleos (the first pass: ₯0 and 0.64).
+The owner had the six +2 Kleos street events trimmed to +1 (2026-12-04) after the
+re-simulation showed Kleos at 28% of the winner's score with 2 players; the owl and the
+museum got cheaper to match. The engine session re-runs the simulation on each change.

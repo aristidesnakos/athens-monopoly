@@ -192,12 +192,12 @@
           "el": "Σταμάτα στις βιτρίνες των κοσμηματοπωλείων"
         },
         "text": {
-          "en": "Voukourestiou is the street of Athens' jewellers. Buy a gold owl, Athena's bird, for ₯100 and wear your glory (gain 2 Kleos), or just look. If the street is yours, the shops' rent brings you ₯100 instead.",
-          "el": "Η Βουκουρεστίου είναι ο δρόμος των κοσμηματοπωλών της Αθήνας. Αγόρασε μια χρυσή κουκουβάγια, το πουλί της Αθηνάς, για ₯100 και φόρεσε τη δόξα σου (κερδίζεις 2 Κλέος), ή απλώς κοίτα. Αν ο δρόμος είναι δικός σου, τα ενοίκια των καταστημάτων σού φέρνουν ₯100."
+          "en": "Voukourestiou is the street of Athens' jewellers. Buy a gold owl, Athena's bird, for ₯50 and wear your glory (gain 1 Kleos), or just look. If the street is yours, the shops' rent brings you ₯100 instead.",
+          "el": "Η Βουκουρεστίου είναι ο δρόμος των κοσμηματοπωλών της Αθήνας. Αγόρασε μια χρυσή κουκουβάγια, το πουλί της Αθηνάς, για ₯50 και φόρεσε τη δόξα σου (κερδίζεις 1 Κλέος), ή απλώς κοίτα. Αν ο δρόμος είναι δικός σου, τα ενοίκια των καταστημάτων σού φέρνουν ₯100."
         },
         "outcome": {
-          "en": "Choose: pay ₯100 for +2 Kleos, or just look. Owner: +₯100 instead.",
-          "el": "Διάλεξε: πλήρωσε ₯100 για +2 Κλέος ή απλώς κοίτα. Ιδιοκτήτης: +₯100."
+          "en": "Choose: pay ₯50 for +1 Kleos, or just look. Owner: +₯100 instead.",
+          "el": "Διάλεξε: πλήρωσε ₯50 για +1 Κλέος ή απλώς κοίτα. Ιδιοκτήτης: +₯100."
         },
         "effect": {
           "type": "if_owner",
@@ -210,18 +210,18 @@
             "options": [
               {
                 "id": "owl",
-                "en": "Buy a gold owl: pay ₯100, gain 2 Kleos",
-                "el": "Αγόρασε μια χρυσή κουκουβάγια: πλήρωσε ₯100, κέρδισε 2 Κλέος",
+                "en": "Buy a gold owl: pay ₯50, gain 1 Kleos",
+                "el": "Αγόρασε μια χρυσή κουκουβάγια: πλήρωσε ₯50, κέρδισε 1 Κλέος",
                 "effect": {
                   "type": "seq",
                   "effects": [
                     {
                       "type": "pay",
-                      "amount": 100
+                      "amount": 50
                     },
                     {
                       "type": "kleos",
-                      "amount": 2
+                      "amount": 1
                     }
                   ]
                 }
@@ -271,12 +271,12 @@
           "el": "Κέρασε καφέ και δείξου"
         },
         "text": {
-          "en": "Athens comes to Kolonaki Square to drink coffee and be seen. You treat the whole table: pay ₯30 to each other player, and the city talks about it for weeks: gain 2 Kleos.",
-          "el": "Η Αθήνα έρχεται στην πλατεία Κολωνακίου για να πιει καφέ και να τη δουν. Κερνάς όλο το τραπέζι: πλήρωσε ₯30 σε κάθε άλλον παίκτη, και η πόλη μιλά γι' αυτό για εβδομάδες: κερδίζεις 2 Κλέος."
+          "en": "Athens comes to Kolonaki Square to drink coffee and be seen. You treat the whole table: pay ₯30 to each other player, and the city talks about it for weeks: gain 1 Kleos.",
+          "el": "Η Αθήνα έρχεται στην πλατεία Κολωνακίου για να πιει καφέ και να τη δουν. Κερνάς όλο το τραπέζι: πλήρωσε ₯30 σε κάθε άλλον παίκτη, και η πόλη μιλά γι' αυτό για εβδομάδες: κερδίζεις 1 Κλέος."
         },
         "outcome": {
-          "en": "Pay ₯30 to each other player. +2 Kleos.",
-          "el": "Πλήρωσε ₯30 σε κάθε άλλον παίκτη. +2 Κλέος."
+          "en": "Pay ₯30 to each other player. +1 Kleos.",
+          "el": "Πλήρωσε ₯30 σε κάθε άλλον παίκτη. +1 Κλέος."
         },
         "effect": {
           "type": "seq",
@@ -288,7 +288,7 @@
             },
             {
               "type": "kleos",
-              "amount": 2
+              "amount": 1
             }
           ]
         }
@@ -327,20 +327,20 @@
           "el": "Πρόλαβε τη βραδινή προβολή"
         },
         "text": {
-          "en": "On summer nights the open-air Cine Dexameni screens films on the square, over Hadrian's old reservoir. Stay for the late show (skip your next turn, gain 2 Kleos) or walk on.",
-          "el": "Τις καλοκαιρινές νύχτες ο θερινός Σινέ Δεξαμενή προβάλλει ταινίες στην πλατεία, πάνω από την παλιά δεξαμενή του Αδριανού. Μείνε για τη βραδινή προβολή (χάνεις την επόμενη σειρά σου, κερδίζεις 2 Κλέος) ή συνέχισε τον δρόμο σου."
+          "en": "On summer nights the open-air Cine Dexameni screens films on the square, over Hadrian's old reservoir. Stay for the late show (skip your next turn, gain 1 Kleos) or walk on.",
+          "el": "Τις καλοκαιρινές νύχτες ο θερινός Σινέ Δεξαμενή προβάλλει ταινίες στην πλατεία, πάνω από την παλιά δεξαμενή του Αδριανού. Μείνε για τη βραδινή προβολή (χάνεις την επόμενη σειρά σου, κερδίζεις 1 Κλέος) ή συνέχισε τον δρόμο σου."
         },
         "outcome": {
-          "en": "Choose: skip your next turn for +2 Kleos, or walk on.",
-          "el": "Διάλεξε: χάνεις την επόμενη σειρά σου για +2 Κλέος ή συνεχίζεις."
+          "en": "Choose: skip your next turn for +1 Kleos, or walk on.",
+          "el": "Διάλεξε: χάνεις την επόμενη σειρά σου για +1 Κλέος ή συνεχίζεις."
         },
         "effect": {
           "type": "choice",
           "options": [
             {
               "id": "stay",
-              "en": "Stay for the late show: skip your next turn, gain 2 Kleos",
-              "el": "Μείνε για τη βραδινή προβολή: χάνεις την επόμενη σειρά σου, κερδίζεις 2 Κλέος",
+              "en": "Stay for the late show: skip your next turn, gain 1 Kleos",
+              "el": "Μείνε για τη βραδινή προβολή: χάνεις την επόμενη σειρά σου, κερδίζεις 1 Κλέος",
               "effect": {
                 "type": "seq",
                 "effects": [
@@ -350,7 +350,7 @@
                   },
                   {
                     "type": "kleos",
-                    "amount": 2
+                    "amount": 1
                   }
                 ]
               }
@@ -977,16 +977,16 @@
           "el": "Μπες στο φεστιβάλ της Τεχνόπολης"
         },
         "text": {
-          "en": "The gas holders of Technopolis glow over a cultural festival, and you are on stage: gain 2 Kleos.",
-          "el": "Τα γκαζόμετρα της Τεχνόπολης φωτίζουν ένα πολιτιστικό φεστιβάλ, κι εσύ είσαι στη σκηνή: κερδίζεις 2 Κλέος."
+          "en": "The gas holders of Technopolis glow over a cultural festival, and you are on stage: gain 1 Kleos.",
+          "el": "Τα γκαζόμετρα της Τεχνόπολης φωτίζουν ένα πολιτιστικό φεστιβάλ, κι εσύ είσαι στη σκηνή: κερδίζεις 1 Κλέος."
         },
         "outcome": {
-          "en": "+2 Kleos.",
-          "el": "+2 Κλέος."
+          "en": "+1 Kleos.",
+          "el": "+1 Κλέος."
         },
         "effect": {
           "type": "kleos",
-          "amount": 2
+          "amount": 1
         }
       }
     },
@@ -1804,23 +1804,23 @@
           "el": "Επισκέψου το Μουσείο της Ακρόπολης"
         },
         "text": {
-          "en": "You take the full tour of the Acropolis Museum, from the glass floors above the ancient houses to the Parthenon gallery: pay ₯50, gain 2 Kleos.",
-          "el": "Κάνεις την πλήρη ξενάγηση στο Μουσείο της Ακρόπολης, από τα γυάλινα δάπεδα πάνω από τα αρχαία σπίτια ως την αίθουσα του Παρθενώνα: πλήρωσε ₯50, κερδίζεις 2 Κλέος."
+          "en": "You take the full tour of the Acropolis Museum, from the glass floors above the ancient houses to the Parthenon gallery: pay ₯30, gain 1 Kleos.",
+          "el": "Κάνεις την πλήρη ξενάγηση στο Μουσείο της Ακρόπολης, από τα γυάλινα δάπεδα πάνω από τα αρχαία σπίτια ως την αίθουσα του Παρθενώνα: πλήρωσε ₯30, κερδίζεις 1 Κλέος."
         },
         "outcome": {
-          "en": "Pay ₯50. +2 Kleos.",
-          "el": "Πλήρωσε ₯50. +2 Κλέος."
+          "en": "Pay ₯30. +1 Kleos.",
+          "el": "Πλήρωσε ₯30. +1 Κλέος."
         },
         "effect": {
           "type": "seq",
           "effects": [
             {
               "type": "pay",
-              "amount": 50
+              "amount": 30
             },
             {
               "type": "kleos",
-              "amount": 2
+              "amount": 1
             }
           ]
         }
@@ -2067,16 +2067,16 @@
           "el": "Επισκέψου το Πρώτο Νεκροταφείο"
         },
         "text": {
-          "en": "Mets lies beside the First Cemetery, the oldest of modern Athens, where Heinrich Schliemann rests in a temple-tomb carved with scenes of Troy. You pay your respects to the city's great: gain 2 Kleos.",
-          "el": "Το Μετς βρίσκεται δίπλα στο Πρώτο Νεκροταφείο, το παλαιότερο της σύγχρονης Αθήνας, όπου ο Ερρίκος Σλήμαν αναπαύεται σε ναόσχημο μαυσωλείο με σκηνές από την Τροία. Αποτίεις φόρο τιμής στους μεγάλους της πόλης: κερδίζεις 2 Κλέος."
+          "en": "Mets lies beside the First Cemetery, the oldest of modern Athens, where Heinrich Schliemann rests in a temple-tomb carved with scenes of Troy. You pay your respects to the city's great: gain 1 Kleos.",
+          "el": "Το Μετς βρίσκεται δίπλα στο Πρώτο Νεκροταφείο, το παλαιότερο της σύγχρονης Αθήνας, όπου ο Ερρίκος Σλήμαν αναπαύεται σε ναόσχημο μαυσωλείο με σκηνές από την Τροία. Αποτίεις φόρο τιμής στους μεγάλους της πόλης: κερδίζεις 1 Κλέος."
         },
         "outcome": {
-          "en": "+2 Kleos.",
-          "el": "+2 Κλέος."
+          "en": "+1 Kleos.",
+          "el": "+1 Κλέος."
         },
         "effect": {
           "type": "kleos",
-          "amount": 2
+          "amount": 1
         },
         "sources": [
           "https://en.wikipedia.org/wiki/First_Cemetery_of_Athens"
