@@ -91,8 +91,16 @@ export interface BoardSpace {
   sources?: string[];
 }
 
+export interface BoardTitle {
+  en: string;
+  el: string;
+  subtitle?: Lang;
+}
+
+/** Unknown optional top-level keys are tolerated (ignored by the engine). */
 export interface BoardContent {
   version: number;
+  title?: BoardTitle;
   start: string;
   currency: { en: string; el: string; symbol: string };
   settings: BoardSettings;
@@ -157,6 +165,8 @@ export interface RuleCard {
 
 export interface Rules {
   version: number;
+  /** The game's name from board.json `title`, when present. */
+  title: BoardTitle | null;
   settings: BoardSettings;
   /** Indexed by `order`. */
   spaces: RuleSpace[];
@@ -463,6 +473,19 @@ function compile(board: unknown, cards: unknown): Rules {
     if (s.order !== i) out.push(`board.spaces: order must run 0..N-1 without gaps (found ${s.order} at position ${i})`);
     index[s.id] = s.order;
   });
+  let title: BoardTitle | null = null;
+  if (board.title !== undefined) {
+    const t = board.title;
+    if (!isObj(t) || !isStr(t.en) || !isStr(t.el)) out.push('board.title: needs non-empty en and el');
+    else if (t.subtitle !== undefined && (!isObj(t.subtitle) || !isStr(t.subtitle.en) || !isStr(t.subtitle.el)))
+      out.push('board.title.subtitle: needs non-empty en and el');
+    else
+      title = {
+        en: t.en,
+        el: t.el,
+        ...(isObj(t.subtitle) ? { subtitle: { en: String(t.subtitle.en), el: String(t.subtitle.el) } } : {}),
+      };
+  }
   if (!isStr(board.start) || index[board.start] !== 0) out.push('board.start: must name the space with order 0');
   if (spaces[0] && spaces[0].kind !== 'start') out.push('board.spaces: order 0 must be of kind start');
   for (const s of spaces) if (s.kind === 'property' && s.group && groups[s.group]) groups[s.group].members.push(s.id);
@@ -500,6 +523,7 @@ function compile(board: unknown, cards: unknown): Rules {
   if (out.length) throw new ContentError(out);
   return deepFreeze({
     version: isInt(board.version) ? board.version : 1,
+    title,
     settings: { ...(S as unknown as BoardSettings) },
     spaces,
     index,

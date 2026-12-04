@@ -3,7 +3,9 @@
 This is the complete rule set, written so it can be implemented as a deterministic state
 machine. Numbers in **bold** are read from `content/board.json` (`settings`, `groups`,
 `spaces`) and `content/cards.json`; the values shown here are the shipped defaults. Where
-this document and `content/tools/simulate.py` disagree, this document is right.
+this document and `content/tools/simulate.py` disagree, this document is right. The engine
+(`src/game/**`) implements this text; its readings of earlier ambiguities are recorded in
+`ENGINE_NOTES.md` §1 and were confirmed by the designer on 2026-12-04.
 
 Terms: a **player** is a seat at the table. **Active** means not bankrupt. **₯** is the
 drachma. **Kleos** (κλέος, "glory") is a second, non-tradeable score. "The bank" has
@@ -28,9 +30,11 @@ Game state is fully described by:
 
 Everything random comes from one seeded PRNG, consumed in this order and nowhere else:
 (1) at setup, shuffle each deck with Fisher–Yates in the order the decks appear in
-`cards.json`; (2) each dice roll draws one integer in 1..6 per die, in seat order where
-several players roll at once (§8.4, §8.6). Two games with the same seed and the same player
-decisions are identical.
+`cards.json`; (2) every die the game rolls (movement, trial dice §8.5a, race heats §8.6)
+draws one integer in 1..6, at the moment it is rolled, in seat order where several players
+roll at once. Integers in 1..6 are drawn by rejection sampling (no modulo bias). An optional
+random seat order is drawn before the decks are shuffled. Two games with the same seed and
+the same player decisions are identical.
 
 ## 2. Setup
 
@@ -61,8 +65,10 @@ START ─┬─ hold > 0 ──► HELD: [MANAGE unless exiled] ; hold -= 1 ; if
 - **LAND**: resolve the space reached (§4).
 - **END**: the next active seat becomes `current`. After the last seat, `round += 1`.
 
-The game ends (§11) when only one player is active, checked after every turn, or when
-round **R** has been completed.
+The game ends (§11) when only one player is active, or when round **R** has been completed.
+Both are checked when a turn ends: if another player goes bankrupt during your turn and only
+you remain, your turn still finishes first; if you go bankrupt, your turn ends at once
+(§10.3) and the check follows.
 
 A player who is **held** (`hold > 0`) does not roll or move. Being held never stops a player
 collecting rent, and never stops them voting, racing or being chosen by others, except where
@@ -74,7 +80,7 @@ Resolve the space by `kind`:
 
 | kind | resolution |
 |---|---|
-| `property`, unowned | The player may buy it for its `price` if they can pay in cash. If they decline it stays unowned. There is no auction. |
+| `property`, unowned | The player may buy it for its `price` if they can pay in cash. If they cannot afford it they are not asked; if they decline it stays unowned. There is no auction. |
 | `property`, owned by another active player, not pledged | The player pays that owner the rent (§6). |
 | `property`, own, pledged, or owner bankrupt | Nothing. |
 | `start` | Apply `effect` (collect the salary, **₯150**). |
@@ -82,8 +88,9 @@ Resolve the space by `kind`:
 
 Landing is the only time a space's `effect` applies; passing applies `pass_effect`.
 A space reached by an effect is "landed on" exactly as if by dice, unless the effect says
-otherwise. To prevent loops, landings caused by effects nest at most 3 deep; a fourth
-nested landing does nothing.
+otherwise. To prevent loops, landings nest at most 3 deep: the dice landing is depth 0,
+landings caused by effects resolve at depths 1, 2 and 3, and a landing at depth 4 does
+nothing. (The shipped content cannot reach depth 4 except through contrived chains.)
 
 ## 5. Passing
 
@@ -145,24 +152,31 @@ whose landing, passing or card caused the effect.
 **Targets.** Where an effect takes `who`, it means:
 `"self"` (default) you; `"all"` every active player, you first then in seat order after
 you; `"others"` every other active player in seat order after you; `"leader"` every active
-player whose score (§11) equals the highest score (ties: all of them).
+player whose score (§11) equals the highest score (ties: all of them). Inside a `seq`, the
+leaders are determined **once, when the `seq` starts**, and every step uses that same set
+(so in the Trierarchy the leader who pays is the leader who gains the Kleos).
 
-**Paying.** Any payment that the payer cannot cover in cash goes through §10 (raising
-money, then bankruptcy). Payments by several players are made one at a time in target
-order.
+**Paying.** A **compulsory** payment (rent, taxes, cards, fines, Crito's bribe, any `pay`
+or `collect from` effect) that the payer cannot cover in cash goes through §10 (raising
+money, then bankruptcy). **Voluntary** spending (buying on landing, a metro fare, an Agora
+purchase, upgrades, unpledging, cash offered in a trade) must be covered by cash in hand: a
+player is only offered what they can afford, and a ride or market prompt with nothing
+affordable is skipped. Payments by several players are made one at a time in target order.
 
-**Rounding.** All computed amounts are whole drachmas; any fraction is rounded up to the
-next ₯10 unless a rule says otherwise.
+**Rounding.** A computed amount that is not a whole number of drachmas is rounded up to
+the next ₯10; whole-drachma results stay as they are (a ₯35 upgrade refund is ₯35). Explicit
+rules win: unpledging and compulsory purchase always round up to ₯10, a race split rounds
+down to ₯10.
 
 ### 8.1 Contract types
 
 | type | parameters | semantics |
 |---|---|---|
 | `collect` | `amount` (default 0), `per_property` (default 0), `who` (default self), `from` (default `"bank"`) | For each target: compute `amount + per_property × properties the target owns`. `from: "bank"`: the bank pays the target. `from: "each_other"`: every other active player pays the target that sum. `from: "leader_ahead"`: let L be the other active player with the highest score (ties: the first in seat order after the target); if L's score is strictly higher than the target's, L pays the target the sum, otherwise nothing happens. |
-| `pay` | `amount`, `per_property`, `per_level` (all default 0), `who` (default self), `to` (default `"bank"`) | For each target: compute `amount + per_property × properties owned + per_level × total upgrade levels owned`. `to: "bank"`: pay the bank. `to: "each_other"`: pay that sum to every other active player. A sum of 0 does nothing. |
-| `hold` | `turns` | `hold := max(hold, turns)`. The player sits out that many of their following turns (§3). Their current turn continues normally. |
+| `pay` | `amount`, `per_property`, `per_level` (all default 0), `who` (default self), `to` (default `"bank"`) | For each target: compute `amount + per_property × properties owned + per_level × total upgrade levels owned`. `to: "bank"`: pay the bank. `to: "each_other"`: pay that sum to every other active player; this is one debt of `sum × number of creditors`, and if it is unpayable the creditor is "several players" (§10.2). A sum of 0 does nothing. |
+| `hold` | `turns` | Applies to the acting player only (no `who`). `hold := max(hold, turns)`. The player sits out that many of their following turns (§3). Their current turn continues normally. |
 | `move_to` | `target` (space id, or `"next:<kind>"`), `pass` (default true) | Move forward to the target: the distance is `(target − pos) mod N`, or `N` if that is 0. `"next:transit"` is the first space of that kind strictly ahead. If `pass` is true, pass effects apply on the way (§5), including the salary; if false, none do. Then land on the target (§4). |
-| `draw` | `deck` | Take the top card of the deck, apply its `effect` as if it were yours, and put the card at the bottom of that deck. |
+| `draw` | `deck` | Take the top card of the deck and put it at the bottom of that deck **immediately**, then apply its `effect` as if it were yours. |
 | `toll` | `space`, `multiplier` (default 1) | If the named property is owned by another active player and not pledged, pay its owner its current rent × `multiplier`. Otherwise nothing. (Defined for content authors; not used by the shipped decks.) |
 | `choice` | `options`: list of `{id, en, el, effect}` | You choose exactly one option and its effect is applied. Every shipped choice has an option you can always take. |
 
@@ -172,10 +186,10 @@ next ₯10 unless a rule says otherwise.
 |---|---|---|
 | `kleos` | `amount` (may be negative), `who` (default self) | Each target's Kleos changes by `amount`, floored at 0. |
 | `move` | `steps` (non-zero integer) | Positive: move forward that many spaces; pass effects apply. Negative: move backward that many spaces (wrapping below 0 to the end of the board); nothing is passed, no salary. Then land. |
-| `seq` | `effects`: list | Apply each effect in order. If you go bankrupt part-way, stop. |
+| `seq` | `effects`: list | Apply each effect in order, with `leader` bound once at the start (§8, Targets). If you go bankrupt part-way, stop. |
 | `none` | — | Nothing happens. |
 | `release_pledges` | `who` (default self) | Every pledged property owned by each target becomes unpledged at no cost. |
-| `free_upgrade` | `fallback` (effect) | You may add one level to one property you could legally upgrade (§9) without paying. If you have none, apply `fallback` instead. |
+| `free_upgrade` | `fallback` (effect) | You may add one level to one property you could legally upgrade (§9: majority, none of your properties in that district pledged, below level 3), without paying. If you have none, apply `fallback` instead. If you have one and decline, nothing happens (the fallback does not apply). |
 | `ride` | `fare` | §8.3 |
 | `vote` | `decrees`: list of `{id, en, el, effect}` | §8.4 |
 | `trial` | `fine`, `penalty` | §8.5a |
@@ -185,17 +199,19 @@ next ₯10 unless a rule says otherwise.
 
 ### 8.3 `ride` — the metro (Omonia, Monastiraki, Akropoli)
 
-You may decline, or pay **₯20** to the bank and ride to any other `transit` space or to the
-start space. You move forward along the board to it. The salary is collected if you pass
-or arrive at Syntagma (once); no other pass effect applies (you are underground).
-Arriving at another station does not offer another ride; arriving at Syntagma applies its
-landing effect (the salary), counted once with the passing.
+You may decline, or pay **₯20** in cash (voluntary spending, §8) to the bank and ride to
+any other `transit` space or to the start space. If you cannot pay the fare you are not
+asked. You move forward along the board to the destination. Underground, only the start
+space's `pass_effect` applies (the salary, if you pass Syntagma); the Acropolis gives
+nothing. Arriving at another station is **not** a landing: nothing happens and no further
+ride is offered. Arriving at Syntagma **is** a landing (one level deeper, §4): its effect
+pays the salary, and passing it is not counted on top.
 
 ### 8.4 `vote` — the Pnyx assembly
 
 1. You choose one decree from the list.
-2. Every active player who is not exiled votes yes or no, including you. The engine
-   collects votes privately and reveals them together.
+2. Every active player who is not exiled votes yes or no, including you, in any order. The
+   engine collects votes privately and reveals them together.
 3. If yes votes are strictly more than no votes, the decree's effect is applied with you as
    the acting player; otherwise nothing happens.
 
@@ -218,31 +234,39 @@ Shipped decrees: **Theorikon** (every player collects ₯50), **Eisphora** (ever
 ### 8.5 `ostracism` — Kerameikos
 
 1. **Voters** are the active players who are not exiled, including you. **Candidates** are
-   the active players who are not held (`hold == 0`; you always qualify) and are not
-   **returning**: a player is returning from the moment a held turn brings their `hold` to
-   0 until the end of their next turn. Nobody can therefore be held for more than 2 turns
+   the active players who are not held (`hold == 0`; you, the lander, are never held at this
+   point) and are not **returning**; a returning player is immune even when the ostracism
+   is on their own landing. Exiled players are held, so never candidates. A player is **returning** from the moment a
+   held turn brings their `hold` to 0 until the end of their next turn. Nobody can therefore be held for more than 2 turns
    in a row by the shipped content.
-2. With **3 or more voters**: every voter privately writes the name of one candidate other
-   than themselves, or abstains. Votes are revealed together. The candidate with the most
+2. The number of voters (after removing exiled players) decides the procedure. With **3 or
+   more voters**: every voter privately writes the name of one candidate other than
+   themselves, or abstains; a voter whose only candidate would be themselves abstains
+   automatically and is not asked. Votes are revealed together. The candidate with the most
    votes is ostracised if they have strictly more votes than any other candidate **and** at
    least ⌈voters ÷ 2⌉ votes (3 voters: 2; 4: 2; 5: 3; 6: 3). Otherwise nobody is.
 3. With **2 voters or fewer**: you alone may ostracise one other candidate, but only one
    whose score (§11) is strictly higher than yours. (In a two-player game this makes
    ostracism a weapon of the trailing player only.)
 4. The ostracised player (who may be you): `hold := max(hold, 2)`, `exiled := true`, and
-   Kleos changes by `kleos` (**−1**).
+   Kleos changes by `kleos` (**−1**). If it is you, your turn continues but your
+   after-landing MANAGE is skipped (exiles take no MANAGE), and your next 2 turns are held.
 5. **Exile**: while exiled a player keeps all property and still collects rent (Athenian
    law did not confiscate an ostracised man's property), but does not take MANAGE phases,
    cannot be offered or accept trades, does not vote, sit on juries or race, and cannot be a
    candidate for another ostracism. Exile ends when `hold` reaches 0.
+6. **Who gets exiled.** Ostracism is a vote of the table, not an automatic penalty on the
+   leader. A leader who is held, returning or already exiled is not a candidate, so the vote
+   can fall on the next player instead. This is intended (see DESIGN.md §5).
 
 ### 8.6 `race` — Panathenaic Stadium
 
 1. The field is every active player whose `hold` is 0, plus you.
 2. Each runner rolls one die, in seat order starting with you; you add **+1** (you chose to
-   enter).
+   enter) in the first heat only.
 3. The single highest total wins `prize` (**₯100**) from the bank and `kleos` (**1**).
-4. If several share the highest total, only they roll again (no bonus), up to 2 re-rolls.
+4. If several share the highest total, only they roll again (no bonus, seat order starting
+   with you), up to 2 re-rolls (3 heats in all).
    If still tied, each of them collects `prize ÷ number tied`, rounded **down** to ₯10, and
    no Kleos.
 
@@ -286,12 +310,15 @@ During MANAGE (never while exiled), in any order, any number of times:
 
 When a player owes more than their cash:
 
-1. They must raise money by selling upgrades and pledging properties (in any order they
-   choose; the engine may offer "auto": sell upgrades highest level first, cheapest district
-   first, then pledge level-0 properties cheapest first) until they can pay.
-2. If, with every upgrade sold and every property pledged, they still cannot pay, they are
+1. If cash plus the full liquidation value (every upgrade sold, every property pledged)
+   covers the debt, they must raise money by selling upgrades and pledging properties, in any
+   order they choose (the engine may offer "auto": sell upgrades highest level first,
+   cheapest district first, then pledge level-0 properties cheapest first). The payment is
+   made as soon as their cash covers it. The debtor may not be the current player.
+2. If even full liquidation cannot cover the debt, they are not asked: they are liquidated
+   automatically (all upgrades sold, everything pledged, the bank paying them) and are
    **bankrupt**: they pay all their cash to the creditor. If the creditor is one player,
-   that player receives all their properties as they stand (pledged ones stay pledged). If
+   that player receives all their properties, pledged and at level 0. If
    the creditor is the bank, or several players, the properties return to the bank
    (unowned, unpledged, level 0) and the cash is split equally among the creditor players,
    rounded down, remainder to the bank.
@@ -305,15 +332,19 @@ pledged properties + Σ levels × the district's upgrade cost + Kleos × **50**.
 
 Score is public and recomputed whenever needed ("leader", "ahead of you").
 
-The game ends after round **R**, or as soon as only one player is active. The winner is the
-active player with the highest score; ties go to more Kleos, then remain shared. Bankrupt
-players rank below all active players, later bankruptcies above earlier ones.
+The game ends after round **R**, or when only one player is active (checked at the end of a turn, §3). The winner is the
+active player with the highest score; ties go to more Kleos, then remain shared (tied
+players get the same rank). Bankrupt players have no score (−1 in the engine) and rank below
+all active players, later bankruptcies above earlier ones.
 
 ## 12. Trading
 
-During their own MANAGE phase the current player may propose any trade to one other
-active, non-exiled player: any combination of cash and properties, each side. Kleos and
-hold turns cannot be traded. Upgraded properties cannot be traded (sell the upgrades first).
+During any of their own MANAGE prompts (before rolling, after landing, or in a held turn
+when not exiled) the current player may propose any trade to one other active, non-exiled
+player (a held partner may trade): any combination of cash and properties, each side.
+Offered cash must be in hand when proposed and is checked again on acceptance. Kleos and
+hold turns cannot be traded. Upgraded properties cannot be traded (sell the upgrades first); level-0 properties in a
+district that has upgrades elsewhere can.
 Pledged properties can, and stay pledged. The other player accepts or rejects; there is no
 counter-offer inside one proposal (they can make their own on their turn). Trades are
 otherwise unrestricted.
@@ -345,5 +376,8 @@ For implementers, the complete list of inputs a player gives:
   `free_upgrade.fallback`), is one of §8.1–8.2.
 - Every space and card has non-empty `en` and `el` names/titles, `lore.en`, `lore.el` and
   at least one source.
+- `content/howto.json` (the in-game "how to play") has 1 to 8 sections with unique ids, each
+  with an English and Greek title and a plain-text body of at most 120 words; it summarises
+  this document and must not contradict it.
 - Every coordinate lies inside the map extent (lat 37.9520–37.9960, lon 23.7020–23.7640),
   and consecutive spaces (including last → first) are at most about 700 m apart.

@@ -1,0 +1,19 @@
+{
+  "name": "Peripatos",
+  "variants": ["PERIPATOS", "Περίπατος", "ΠΕΡΙΠΑΤΟΣ", "Peripatos: A walk through Athens", "Περίπατος: Ένας περίπατος στην Αθήνα"],
+  "description": "Property-trading board game played along a route through real central Athens, with cultural events (votes, trials, ostracism) and bilingual EN/EL content.",
+  "product_type": "game (digital first; physical edition possible later)",
+  "platforms": ["web (hot-seat, one device)", "iOS/Android possible later", "physical board game possible later"],
+  "markets": ["EU", "GR", "US", "UK"],
+  "kids_audience": null,
+  "legal_owner": {"name": null, "entity_type": null, "jurisdiction": null, "address": null},
+  "first_use": [],
+  "assets": [
+    {"name": "board and card text (EN/EL lore)", "type": "text", "ai_generated": true, "tool": "Claude (Claude Code), human-directed"},
+    {"name": "rules and design documents", "type": "text", "ai_generated": true, "tool": "Claude (Claude Code), human-directed"},
+    {"name": "game code (engine, renderer)", "type": "code", "ai_generated": true, "tool": "Claude (Claude Code), in progress"}
+  ],
+  "budget_usd": null,
+  "launch_date": null,
+  "decisions": [{"date": "2026-12-04", "decision": "Use Peripatos as the game name (owner)."}]
+}

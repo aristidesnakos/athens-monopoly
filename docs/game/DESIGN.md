@@ -1,7 +1,7 @@
 # Peripatos — game design
 
 **Peripatos** (Περίπατος), *A walk through Athens / Ένας περίπατος στην Αθήνα*, is the
-name chosen by the owner (§8). This document is the
+working title; the final name is still open (§8). This document is the
 design rationale; `RULES.md` is the implementable specification and `content/board.json`
 and `content/cards.json` are the data.
 
@@ -57,9 +57,9 @@ The genre is familiar on purpose (buy, rent, build, trade, go broke). What is ne
    and come late. There is no "cheap side" and "expensive side".
 3. **Fixed length and a score, not elimination.** The game ends after R rounds (16 to 38
    depending on player count), so it reliably fits an evening slot. Bankruptcy still
-   happens (0.3–0.9 per game), but the usual ending is a count.
+   happens (0.2–0.7 per game), but the usual ending is a count.
 4. **Two currencies.** Drachmas and Kleos (worth ₯50 each at the end). Kleos cannot be
-   bought or traded, so the cultural spaces matter to the winner (6–15% of the winner's
+   bought or traded, so the cultural spaces matter to the winner (7–15% of the winner's
    score in simulation).
 5. **Majority, not monopoly.** You may build in a district once you hold more than half of
    it (2 of 2, or 2 of 3). Rent doubles only for a whole district. Without this rule the
@@ -95,7 +95,7 @@ Every special space's rule follows from what the place is or was.
 | **Prison of Socrates** | You are held. Choose: *accept the verdict* (2 turns, +2 Kleos) or *Crito's offer* (bribe the guards ₯60, 1 turn). | Socrates refused Crito's plan to bribe the guards and escape. Lore says plainly that the attribution of these rock-cut rooms is traditional. |
 | **Pnyx** | Propose one of four decrees (Theorikon, Eisphora, Trierarchy, Seisachtheia); every player votes; strict majority passes. | The Assembly met here; "Who wishes to speak?" |
 | **Areopagus** | Accuse a rival; the other players are the jury; a tie acquits; a failed prosecution costs you. | Athens's homicide court; in Aeschylus, Athena presides at Orestes' trial. Athenian prosecutors were penalised for frivolous cases; we keep the spirit (₯50). |
-| **Kerameikos** | Ostracism: every player writes a name; the most-named (with a quorum) is exiled for 2 turns, loses 1 Kleos, but keeps property and rent. | Thousands of ostraka were found here and in the Agora; ostracised Athenians kept their property. It is the table's brake on a runaway leader: the leader was the target in 85–95% of simulated ostracisms. |
+| **Kerameikos** | Ostracism: every player writes a name; the most-named (with a quorum) is exiled for 2 turns, loses 1 Kleos, but keeps property and rent. | Thousands of ostraka were found here and in the Agora; ostracised Athenians kept their property. It is the table's brake on a runaway leader: the leader was exiled in 81–100% of simulated ostracisms that exiled anyone (see §5). |
 | **Ancient Agora** | Market day: buy any unowned property anywhere, or force-buy a rival's undeveloped property for 150% (not one that completes their own district). | The marketplace of the city; the Stoa of Attalos was a colonnade of shops. |
 | **Panathenaic Stadium** | Everyone races (one die each, lander +1); winner takes ₯100 and 1 Kleos. | The stadium of the Panathenaic Games and of the 1896 Olympics. |
 | **Tower of the Winds** | Draw from the eight-card *Anemoi* deck, one card per wind carved on the tower, each acting in character (Boreas pushes you back, Kaikias brings hail damage per building, Zephyros brings spring). | Andronikos' clock tower with the eight wind reliefs. |
@@ -127,12 +127,24 @@ Measured (2,000 games each): no player was ever held more than **2 turns in a ro
 turns held per player per game: 2.4 (2 players, 38 rounds), 1.8 (4p), 1.3 (6p), i.e.
 about 6–8% of a player's turns.
 
+**Ostracism and the held leader (designer decision, 2026-12-04).** Because held, returning
+and exiled players are not candidates, a leader sitting in the Prison of Socrates or just
+back from exile cannot be ostracised, and the table's vote may then fall on the next player.
+In simulation this happens in 2% (3 players), 11% (4p), 16% (5p) and 19% (6p) of ostracisms
+that exile anyone; the engine's own bots measured 13% at 4 players. **This is intended.**
+Ostracism is a vote of the table, not an automatic tax on the leader: real players can
+abstain, and the quorum (⌈voters ÷ 2⌉) means a non-leader is only exiled if half the table
+agrees. The leader's temporary immunity is the price of the two-turn cap, and it gives the
+prison a second, strategic use (accepting Socrates' verdict keeps you off the potsherds).
+The bots' rate overstates it, because they always name the richest candidate.
+
 ## 6. Balance: method and results
 
 `content/tools/simulate.py` plays complete games with simple bot players that follow
 `RULES.md`: buy when they can keep a ₯80 reserve, build whenever they hold a majority,
-trade to complete districts, vote by self-interest, ostracise and accuse the leader,
-choose options by rough value. It reads `board.json` and `cards.json` directly, so any
+offer trades to complete districts (the partner accepts only if the trade is worth it to
+them, by the same rule as the engine's `heuristicBot`), vote by self-interest, ostracise
+and accuse the leader, choose options by rough value. It reads `board.json` and `cards.json` directly, so any
 content change can be re-tested in seconds. Bots are not people: they trade less
 cleverly and vote more predictably, so treat the numbers as the shape of the game, not a
 forecast.
@@ -143,33 +155,36 @@ read aloud, +8 s per choice, +45 s per table-wide vote (Pnyx, Areopagus, ostraci
 +20 s per race, +30 s per trade, small amounts for building and pledging. These are
 assumptions for a hot-seat game on one device, to be checked in a real playtest.
 
-### Results (seed 1, 2,000 games per player count)
+### Results (seed 1, 2,000 games per player count; simulator aligned with the engine, 2026-12-04)
 
 | Players | Rounds R | Median minutes (p10–p90) | Ended by bankruptcy | Bankruptcies/game | Win rate by seat | Kleos share of winner's score |
 |---|---|---|---|---|---|---|
-| 2 | 38 | 42 (31–45) | 24% | 0.26 | 49 / 51 | 15% |
-| 3 | 27 | 45 (41–49) | 4% | 0.47 | 32 / 35 / 33 | 12% |
-| 4 | 22 | 50 (46–53) | 1% | 0.71 | 25 / 24 / 28 / 24 | 9% |
-| 5 | 19 | 54 (50–57) | 0% | 0.86 | 19 / 21 / 21 / 21 / 18 | 8% |
-| 6 | 16 | 55 (52–58) | 0% | 0.85 | 16 / 16 / 18 / 19 / 17 / 14 | 6% |
+| 2 | 38 | 42 (33–45) | 22% | 0.23 | 49 / 51 | 15% |
+| 3 | 27 | 45 (41–48) | 4% | 0.44 | 32 / 36 / 32 | 12% |
+| 4 | 22 | 49 (46–53) | 1% | 0.61 | 24 / 26 / 25 / 25 | 9% |
+| 5 | 19 | 54 (50–57) | 0% | 0.72 | 20 / 21 / 22 / 21 / 17 | 8% |
+| 6 | 16 | 55 (52–58) | 0% | 0.71 | 15 / 16 / 18 / 19 / 17 / 16 | 7% |
+
+These agree with the engine's own bot run (`ENGINE_NOTES.md` §2: 1,000 games, bankruptcies
+0.24 / 0.38 / 0.65 / 0.75 / 0.67 per game for 2–6 players) to within sampling noise.
 
 **District dominance.** Probability that the player holding a district's majority at the
 end wins, with the fair share (1/players) for comparison:
 
 | District | 2p (50%) | 3p (33%) | 4p (25%) | 5p (20%) | 6p (17%) | majority held by end, 4p | rent collected/game, 4p |
 |---|---|---|---|---|---|---|---|
-| Exarcheia & Neapoli | 67% | 53% | 42% | 34% | 30% | 95% | ₯580 |
-| Central Market & Psyrri | 65% | 48% | 39% | 32% | 25% | 63% | ₯267 |
-| Gazi | 63% | 49% | 42% | 35% | 28% | 60% | ₯317 |
-| Mets & Pangrati | 70% | 51% | 41% | 35% | 30% | 70% | ₯287 |
-| Koukaki | 67% | 48% | 39% | 34% | 27% | 48% | ₯211 |
-| Thiseio & Monastiraki | 70% | 56% | 47% | 42% | 37% | 83% | ₯674 |
-| Plaka | 71% | 51% | 45% | 40% | 35% | 69% | ₯437 |
-| Makrygianni | 67% | 45% | 42% | 34% | 30% | 39% | ₯224 |
-| Kolonaki | 64% | 53% | 43% | 39% | 32% | 58% | ₯306 |
+| Exarcheia & Neapoli | 65% | 51% | 42% | 33% | 27% | 95% | ₯606 |
+| Central Market & Psyrri | 68% | 48% | 38% | 32% | 28% | 66% | ₯296 |
+| Gazi | 64% | 47% | 38% | 32% | 28% | 61% | ₯318 |
+| Mets & Pangrati | 70% | 49% | 39% | 36% | 28% | 69% | ₯284 |
+| Koukaki | 64% | 49% | 40% | 36% | 27% | 49% | ₯225 |
+| Thiseio & Monastiraki | 66% | 53% | 44% | 38% | 35% | 80% | ₯554 |
+| Plaka | 67% | 51% | 42% | 37% | 33% | 64% | ₯343 |
+| Makrygianni | 71% | 52% | 38% | 34% | 28% | 42% | ₯246 |
+| Kolonaki | 66% | 51% | 42% | 37% | 36% | 50% | ₯273 |
 
 Holding any majority roughly doubles your chances (that is the point of building), but no
-district stands out: in a 4-player game the spread is 39% to 47%. Thiseio & Monastiraki
+district stands out: in a 4-player game the spread is 38% to 44%. Thiseio & Monastiraki
 and Plaka are a little stronger, because they sit right before the Acropolis and Areopagus
 cluster where many tokens slow down; Exarcheia is the cheapest and the most often
 consolidated. None exceeds about twice the fair share.
@@ -180,11 +195,11 @@ from Lycabettus by Athena's rock) and the Exarcheia stretch (3.1%: positions 5�
 most likely first rolls from Syntagma). The least-landed are Voukourestiou, the Zappeion,
 Mets and Varnava (1.8–1.9%).
 
-**Civic events (4p, per 2,000 games):** ostracism exiled the leader 3,418 times, another
-player 214, nobody 42; trials went guilty 2,212, acquitted 19, declined 1,207 (bots are
-envious jurors; people will acquit more); Pnyx decrees passed: Trierarchy 1,202, Eisphora
-654 (failed 633), Theorikon 555, Seisachtheia 8 (failed 195); the Agora was used for
-2,288 purchases and 92 compulsory purchases.
+**Civic events (4p, per 2,000 games):** ostracism exiled the leader 3,137 times, another
+player 397, nobody 85; trials went guilty 2,347, acquitted 33, declined 1,168 (bots are
+envious jurors; people will acquit more); Pnyx decrees passed: Trierarchy 1,238 (failed
+21), Eisphora 660 (failed 624), Theorikon 579, Seisachtheia 4 (failed 188); the Agora was
+used for 2,346 purchases and 105 compulsory purchases. Trades: 4.1 per game.
 
 ### Tuning history (what changed and why)
 
@@ -197,6 +212,7 @@ envious jurors; people will acquit more); Pnyx decrees passed: Trierarchy 1,202,
 | 5 | Seat bonus (₯0 → ₯75 → ₯100 per seat) | 6p seat 0 vs seat 5 win rate from 20% / 12% to 16% / 14%. |
 | 6 | Kolonaki raised to 320/360/400 | It is the dearest district, as in the city. |
 | 7 | Returning players immune to ostracism | Longest consecutive hold from 4 (1.2% of players) to 2. |
+| 8 | Simulator aligned with the engine's rulings (`ENGINE_NOTES.md`): Trierarchy binds the leader once; landings nest 3 deep; trade partners decide; fares need cash | Bankruptcies down 10–15% (fewer completed districts once partners can refuse), ostracism of a non-leader up from 6% to 11% at 4 players. No content numbers changed. |
 
 Reproduce with `python3 content/tools/simulate.py` (about 35 seconds for all five player
 counts); `--players 4 --games 500` for a quick check; `--json` for raw numbers.
@@ -218,8 +234,9 @@ counts); `--players 4 --games 500` for a quick check; `--json` for raw numbers.
 
 ## 8. Name
 
-**Decided: Peripatos** (owner's decision, 2026-12-04). The candidates considered are kept
-below for the record.
+**Status: parked (2026-12-04).** Peripatos was chosen, then screened **red** (a live Android
+game with the same name and theme). It remains the working title until the owner decides;
+see `docs/game/brand/README.md` for the clearance notes and the clean shortlist.
 
 "Monopoly" is out, and so is any "-opoly" name (Hasbro treats the suffix as part of its brand). Candidates:
 
@@ -237,9 +254,9 @@ done and should be before anything is published.
 
 ## 9. Decisions for the owner
 
-1. ~~**Name**~~: decided, **Peripatos** (§8).
+1. **Name**: parked. Peripatos is red; see `docs/game/brand/README.md` (§8).
 2. **Kleos value** (₯50). Higher makes the cultural route a real alternative strategy;
-   lower makes it seasoning. Simulation: 6–15% of the winner's score at ₯50.
+   lower makes it seasoning. Simulation: 7–15% of the winner's score at ₯50.
 3. **Ostracism strength.** As shipped it is a mild brake (2 turns, −1 Kleos, keep rent).
    Historically exile was 10 years; if playtests show runaway leaders, make it 3 turns
    (the 2-turn cap on holds would then need an exception).

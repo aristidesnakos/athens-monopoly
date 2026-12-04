@@ -6,7 +6,7 @@ const m = (en: string, el: string, tier: number, r: number, h: number, clear: nu
   ({ en, el, tier, r, h, clear, flood, front, prio });
 
 export const LANDMARK_META: Record<string, LandmarkMeta> = {
-  parthenon: m('Parthenon', 'Παρθενώνας', 1, 40, 20, 38, true, 10),
+  parthenon: m('Parthenon', 'Παρθενώνας', 0, 40, 20, 46, true, 10),
   erechtheion: m('Erechtheion', 'Ερέχθειο', 2, 16, 12, 16, true, 6, 200),
   propylaea: m('Propylaea', 'Προπύλαια', 2, 22, 14, 22, true, 5, 257),
   athena_nike: m('Temple of Athena Nike', 'Ναός Αθηνάς Νίκης', 2, 7, 8, 7, true, 3),

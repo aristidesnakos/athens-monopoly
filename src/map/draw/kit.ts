@@ -3,6 +3,7 @@
 // clockwise from it, c = up. Primitives are queued and painted back to front.
 import { K, rotX, rotY } from '../projection';
 import type { Shader } from '../palette';
+import { convexHull } from '../geom';
 
 /** Brightness (0..1) for a unit normal given in view-rotated space. Light from the upper left. */
 export function bright(nx: number, ny: number, nz: number): number {
@@ -294,6 +295,22 @@ export class Kit {
     const ctx = this.ctx;
     ctx.beginPath(); ctx.ellipse(this.U(a, b), this.V(a, b, z), rad * this.s * 0.7071, rad * this.s * 0.3536, 0, 0, Math.PI * 2);
     ctx.fillStyle = css ?? this.sh.lit(col, bb); ctx.fill();
+  }
+
+  /** Ground shadow of a local box of height h, drawn before everything else in the landmark. */
+  shadowBox(a0: number, b0: number, a1: number, b1: number, h: number, z = 0.03): void {
+    if (this.night) return;
+    this.q.push({ layer: -2, depth: 0, fn: () => {
+      // shadow direction is fixed in view space; bring it into the local frame
+      const len = this.sh.pal.shadowLen * h, vx = 0.385 * len, vy = -0.923 * len;
+      const da = vx * this.arx + vy * this.ary, db = vx * this.brx + vy * this.bry;
+      const pts: [number, number][] = [];
+      for (const [a, b] of [[a0, b0], [a1, b0], [a1, b1], [a0, b1]]) pts.push([a, b], [a + da, b + db]);
+      const hull = convexHull(pts);
+      const ctx = this.ctx;
+      ctx.beginPath(); hull.forEach((p, i) => { const u = this.U(p[0], p[1]), v = this.V(p[0], p[1], z); if (i) ctx.lineTo(u, v); else ctx.moveTo(u, v); });
+      ctx.closePath(); ctx.fillStyle = this.sh.pal.shadowCss; ctx.fill();
+    } });
   }
 
   // ---- queued versions ------------------------------------------------------------------

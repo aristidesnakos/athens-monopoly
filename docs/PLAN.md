@@ -1,8 +1,11 @@
 # Peripatos — project plan
 
 **Peripatos** (Περίπατος, "a walk"), subtitle "A walk through Athens", is the game's name,
-chosen by the owner on 2026-12-04. It is an original property-trading game set on a real map
-of Athens. No trademark search has been done on the name yet.
+chosen by the owner on 2026-12-04 as the **working title**. It is an original property-trading game
+set on a real map of Athens. A first trademark and app-store screen the same day found a live
+Android game with the same name and a similar theme, so the name is **not cleared for public
+use** and the owner has parked the naming decision. Do not launch publicly, list in a store or
+advertise under it. See `docs/game/brand/README.md`.
 
 Owner decisions on the same date: keep the designer's defaults for Kleos value (₯50),
 ostracism (2 turns), fixed-round game end, the 2-player fallbacks, and the ₯100-per-seat

@@ -375,7 +375,7 @@ export class Scene {
     for (let i = 0; i < nl; i++, n++) {
       const l = this.landmarks[i];
       const u = isoU(l.x, l.y, r), v = isoV(l.x, l.y, l.z0, r);
-      const s = l.tier === 1 ? 3.4 : 2.4; // maximum icon scale at city zoom
+      const s = l.tier <= 1 ? 3.4 : 2.4; // maximum icon scale at city zoom
       ix.type[n] = T_LANDMARK; ix.ref[n] = i;
       ix.u0[n] = u - l.r * s; ix.u1[n] = u + l.r * s; ix.v0[n] = v - (l.h * K + l.r * 0.5) * s; ix.v1[n] = v + l.r * 0.6 * s;
       ix.depth[n] = depth(l.x, l.y, r) + 2;

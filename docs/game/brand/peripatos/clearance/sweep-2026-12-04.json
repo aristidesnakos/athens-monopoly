@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-04",
+  "method": "Round 1: web search. Round 2 (after the owner allowed register hosts): USPTO search API, Google Play search pages. TMview and the UK IPO rejected automated access (firewall / bot check) and were not worked around.",
+  "not_searched": [
+    {
+      "database": "EUIPO eSearch plus",
+      "url": "https://euipo.europa.eu/eSearch/",
+      "reason": "network blocked"
+    },
+    {
+      "database": "TMview (EU national offices incl. Greece OBI)",
+      "url": "https://www.tmview.org",
+      "reason": "reachable, but the site's firewall rejects automated requests (Request Rejected)"
+    },
+    {
+      "database": "WIPO Global Brand Database",
+      "url": "https://branddb.wipo.int",
+      "reason": "network blocked"
+    },
+    {
+      "database": "UK IPO trade mark search",
+      "url": "https://trademarks.ipo.gov.uk",
+      "reason": "reachable, but behind a Cloudflare bot check"
+    },
+    {
+      "database": "Greek Industrial Property Organisation (OBI)",
+      "url": "https://www.obi.gr",
+      "reason": "network blocked"
+    },
+    {
+      "database": "Apple App Store",
+      "url": "https://apps.apple.com",
+      "reason": "search page returns no results without JavaScript; not checked"
+    },
+    {
+      "database": "BoardGameGeek",
+      "url": "https://boardgamegeek.com",
+      "reason": "network blocked"
+    },
+    {
+      "database": "Greek business register (GEMI), UK Companies House",
+      "reason": "not attempted (network blocked)"
+    }
+  ],
+  "queries": [
+    {
+      "query": "\"Peripatos\" trademark",
+      "results": 9
+    },
+    {
+      "query": "\"Peripatos\" board game",
+      "results": 24
+    },
+    {
+      "query": "\"Peripatos\" app OR game OR software",
+      "results": 17
+    },
+    {
+      "query": "Peripatos Athens cultural company heritage events peripatos.net",
+      "results": 19
+    },
+    {
+      "query": "\"PERIPATOS\" EUIPO OR \"trade mark\" OR tmview OR USPTO OR \"serial number\"",
+      "results": 9
+    },
+    {
+      "query": "\"Peripatos\" app store OR google play OR steam OR itch.io",
+      "results": 15
+    },
+    {
+      "query": "trademarks.justia.com peripatos",
+      "results": 10
+    },
+    {
+      "query": "\"Περίπατος\" επιτραπέζιο παιχνίδι OR εφαρμογή OR εταιρεία σήμα",
+      "results": 9
+    },
+    {
+      "query": "\"Peripatetic\" OR \"Peripatos\" game Kickstarter OR BoardGameGeek",
+      "results": 17
+    },
+    {
+      "database": "USPTO (tmsearch API)",
+      "query": "peripatos",
+      "results": 3
+    },
+    {
+      "database": "USPTO (tmsearch API)",
+      "query": "peripatus",
+      "results": 0
+    },
+    {
+      "database": "USPTO (tmsearch API)",
+      "query": "peripato",
+      "results": 0
+    },
+    {
+      "database": "USPTO (tmsearch API)",
+      "query": "peripatetic",
+      "results": 5
+    },
+    {
+      "database": "USPTO (tmsearch API)",
+      "query": "peripeteia",
+      "results": 1
+    },
+    {
+      "database": "USPTO (tmsearch API)",
+      "query": "περιπατος",
+      "results": 0
+    },
+    {
+      "database": "Google Play search",
+      "query": "peripatos",
+      "results": "1 exact-name app"
+    },
+    {
+      "database": "USPTO (tmsearch API)",
+      "query": "ostraka / ostrakon / kleos",
+      "results": "0 / 1 / 33"
+    },
+    {
+      "database": "Google Play search",
+      "query": "ostraka / kleos",
+      "results": "0 / 7 titles containing Kleos"
+    }
+  ],
+  "hits": [
+    {
+      "source": "Google Play",
+      "mark_text": "Peripatos",
+      "owner": "Ukrapka (developer; site ukrapka.com/peripatos)",
+      "goods_services": "Android game (Adventure): 'a quiet walking game' about philosophy; worlds include Diogenes in Corinth, an evening road from Piraeus to Athens, Plato's Cave, Ephesus",
+      "market": "global (Google Play)",
+      "status": "LIVE, updated 2026-11-30, 5+ downloads, rated 12+",
+      "url": "https://play.google.com/store/apps/details?id=com.ukrapka.peripatos",
+      "evidence": "screenshots/googleplay-peripatos-ukrapka-2026-12-04.png"
+    },
+    {
+      "source": "USPTO",
+      "record_id": "50138139",
+      "mark_text": "PERIPATOS",
+      "status": "live, new application filed 2026-09-30",
+      "owner": "Beckham Enterprises, LLC (Texas) dba Peripatos Partners",
+      "classes": [
+        "035"
+      ],
+      "goods_services": "Business management consultancy; business consultation",
+      "url": "https://tsdr.uspto.gov/#caseNumber=50138139&caseType=SERIAL_NO&searchType=statusSearch"
+    },
+    {
+      "source": "USPTO",
+      "record_id": "50138082 / 50138244",
+      "mark_text": "PERIPATOS PARTNERS",
+      "status": "live, new applications filed 2026-09-30",
+      "owner": "Beckham Enterprises, LLC (Texas)",
+      "classes": [
+        "035"
+      ],
+      "goods_services": "Business management consultancy"
+    },
+    {
+      "source": "USPTO",
+      "record_id": "99342081",
+      "mark_text": "MINDFUL PERIPETEIA",
+      "status": "live, notice of allowance",
+      "owner": "Mind Peripeteia LLC (Texas)",
+      "classes": [
+        "044",
+        "041"
+      ],
+      "goods_services": "hypnotherapy, mental-health counselling, related education"
+    },
+    {
+      "source": "USPTO",
+      "mark_text": "PERIPATETIC (5 records)",
+      "status": "all dead",
+      "classes": [
+        "018",
+        "020",
+        "025",
+        "041",
+        "042"
+      ]
+    },
+    {
+      "source": "web",
+      "mark_text": "Peripatos",
+      "owner": "Peripatos (private cultural company, Vrilissia, Athens, founded 2015)",
+      "goods_services": "heritage management and consultancy, cultural events, educational programmes",
+      "market": "GR / EU",
+      "status": "trading name; trademark status unknown",
+      "url": "https://peripatos.net/en/peripatos-en/",
+      "related_urls": [
+        "https://museotek.net/en/?p=7923",
+        "https://dev.annalindhfoundation.org/node/13277"
+      ]
+    },
+    {
+      "source": "web",
+      "mark_text": "Peripatos - Education Network",
+      "owner": "unknown",
+      "goods_services": "peer-to-peer education network and marketplace (blockchain-based)",
+      "market": "online",
+      "status": "trading name; trademark status unknown",
+      "url": "https://www.peripatos.network/"
+    },
+    {
+      "source": "web",
+      "mark_text": "Peripatos",
+      "owner": "unknown (Transylvanian film company)",
+      "goods_services": "film production",
+      "market": "RO / EU",
+      "status": "trading name; trademark status unknown",
+      "url": "https://peripatos.ro/"
+    },
+    {
+      "source": "web",
+      "mark_text": "PERIPATOS LLC",
+      "owner": "Florida LLC (one inactive filing, one name reservation)",
+      "goods_services": "unknown",
+      "market": "US (Florida)",
+      "status": "state business-entity record, not a trademark",
+      "url": "https://search.sunbiz.org/"
+    },
+    {
+      "source": "web",
+      "mark_text": "Peripatos Enterprise",
+      "owner": "unknown (YouTube channel)",
+      "goods_services": "unknown",
+      "market": "online",
+      "status": "channel name",
+      "url": "https://www.youtube.com/channel/UCuk_jvmz80kbtJKGcZ9VJ0g"
+    },
+    {
+      "source": "web",
+      "mark_text": "Peripatos (fictional figure)",
+      "owner": "Brad's Basement (fiction wiki)",
+      "goods_services": "fiction setting",
+      "market": "online",
+      "status": "not commercial use as a mark",
+      "url": "https://www.bradsbasement.org/chronicles-of-peripatos/notable-figures/peripatos"
+    },
+    {
+      "source": "web",
+      "mark_text": "Peripeteia",
+      "owner": "Ninth Exodus / Top Hat Studios",
+      "goods_services": "first-person video game (PC, consoles)",
+      "market": "global",
+      "status": "published game; trademark status unknown",
+      "url": "https://gamingtrend.com/news/after-a-successful-kickstarter-peripeteia-an-homage-to-deus-ex-and-system-shock-announces-console-releases"
+    },
+    {
+      "source": "web",
+      "mark_text": "Peripatos (Acropolis of Athens)",
+      "owner": "n/a",
+      "goods_services": "ancient walkway around the Acropolis",
+      "market": "n/a",
+      "status": "place name, not a mark",
+      "url": "https://en.wikipedia.org/wiki/Peripatos_(Acropolis_of_Athens)"
+    }
+  ],
+  "no_hits": [
+    "No board game, video game or app named Peripatos was found in web results (incl. App Store, itch.io, Kickstarter, BoardGameGeek pages indexed by the search engine).",
+    "No trademark record for PERIPATOS surfaced via Justia or web search. This is NOT evidence that none exists: the registers themselves were not searched."
+  ]
+}

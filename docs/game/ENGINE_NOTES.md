@@ -34,6 +34,8 @@ engine follows RULES.md (which says it wins).
 | 20 | §11 bankrupt ranking | Score of bankrupt players. | `scoreOf` returns −1 for bankrupt players; the ranking puts every bankrupt player below every active one, later bankruptcies above earlier. Shared places get the same `rank`. |
 | 21 | §8.1 `pay` to `each_other` when it bankrupts the payer | One debt or several? | One debt of `sum × creditors`. If unpayable, the creditor is "several players" (§10.2): cash split equally rounded down, remainder to the bank, properties back to the bank. Same as the simulator. |
 
+`board.json` may carry an optional top-level `title` (`{en, el, subtitle?{en, el}}`), exposed as `rules.title` (null when absent). Unknown optional top-level keys in either file are ignored.
+
 No contradictions were found between RULES.md and board.json/cards.json: every number the
 rules quote matches the data, and the content passes the engine's validator.
 
@@ -122,9 +124,6 @@ guilty 2,490, acquitted 30, declined 1,060 (2,212 / 19 / 1,207).
 - **Sandbox:** `debugApplyEffect(state, effect, seat?)` applies any effect at a MANAGE prompt
   (tests, tutorials). Not for normal play.
 
-**Running the tests.** The root `vite.config.ts` only includes `tests/unit/**`, which the
-rules engine may not edit. Until its `test.include` gains `'tests/game/**/*.test.ts'`, run:
-
-```
-npx vitest run -c tests/game/vitest.config.ts
-```
+**Running the tests.** `npm test` runs the engine tests (`tests/game/**`) together with the
+renderer's unit tests; the root `vite.config.ts` includes both, with a 10-minute test timeout
+for the 1,000-game simulation (about 15 s in practice).
