@@ -5,6 +5,9 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
 `content/tools/tiles.py` (with `content/tools/tiles_notes.md`). Updated at each push.
 
 ## Done
+- **The six +2 Kleos street events trimmed to +1 (owner, 2026-12-04):** Kolonaki Sq, Persefonis,
+  Mets, Dionysiou Areopagitou (now ₯30 for +1), the Voukourestiou owl (now ₯50 for +1), the
+  Dexameni late show (skip a turn, +1).
 - `content/howto.json` "How to win": circuits now "5 to 11" (EN/EL), matching the engine's re-tune (11/9/7/6/5).
 - **Ifestou** is now a flea-market find (+₯60) instead of a Polis card: this ends the 4-landing chain the engine flagged (Anafiotika → Tower of the Winds → Boreas back 3 → Ifestou → a moving Polis card), which hit the nesting cap about 0.03 times a game.
 - **`docs/game/TILES.md`**, generated from the data by `content/tools/tiles.py`
@@ -16,9 +19,9 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
 - **Designer's review, acted on** (TILES.md §5). 14 of the 23 street events were ₯10–30 tolls
   or gifts. Now: 5 move you onto an event tile (Neapoli, Athinas, Apostolou Pavlou,
   Anafiotika, Varnava), 1 metro station (Gazi, Kerameikos station), 2 cards (Exarcheia,
-  Makrygianni), 1 free upgrade (Adrianou), 1 chosen hold (Dexameni, now +2 Kleos),
+  Makrygianni), 1 free upgrade (Adrianou), 1 chosen hold (Dexameni, +1 Kleos),
   1 choice (Voukourestiou), 4 involve the other players (Kolonaki Sq, Kallidromiou,
-  Tripodon, Kydathineon), 3 worth 2 Kleos, 5 larger money events (₯60–150). A second pass, on the owner's "bigger, not ₯10 tolls", raised every remaining small amount. Every new fact sourced.
+  Tripodon, Kydathineon), 3 worth 1 Kleos, 5 larger money events (₯60–150). A second pass, on the owner's "bigger, not ₯10 tolls", raised every remaining small amount. Every new fact sourced.
   Non-property effects are unchanged.
 - **Every one of the 44 arrival cards** now has a short imperative title, a text that says
   what happens and why here, and a new one-line **`outcome`** (EN and EL), e.g.
@@ -31,6 +34,9 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
   street events in 5bbac07, now merged here).
 
 ## Decisions and why
+- **Kleos trimmed: the owner's decision (2026-12-04).** "Trim the +2 Kleos street events to +1",
+  answering the re-sim's Kleos share of 28% (2p) / 24% (3p). Paid Kleos got cheaper to stay
+  worth taking (owl ₯100→₯50, museum ₯50→₯30).
 - **Both leader-pays streets stay: the owner's decision (2026-12-04).** Tripodon (the choregia:
   the leader pays ₯150, +1 Kleos) and Kydathineon (the leader, if ahead, pays you ₯80).
 - **Owner, via the coordinator: "make the street events bigger, not ₯10 tolls".** Done: no street
@@ -52,16 +58,24 @@ All four earlier requests are done by the engine session (5bbac07; see `STATUS.m
 tests decoupled from street events, `arrival.outcome` compiled, balance re-run (circuits
 11/9/7/6/5, upgraded rents 0.48/1.28/2.08 × price), DESIGN.md §4 points at TILES.md.
 
-For the record, street-event money and Kleos per player per circuit (table average, estimated
-from the effects, 4 players): first arrival pass ≈ −₯0.3 / +0.64 Kleos; now ≈ +₯10.9 / +1.55
-Kleos (Ifestou's +₯60 replaced a card). The re-sim gives Kleos 16–28% of the winner's score.
+**New: please re-run the simulation** for two changes since 5bbac07:
+- the six +2 Kleos street events are now +1 (owl ₯50, museum ₯30);
+- Ifestou is a +₯60 find instead of a Polis card.
 
-New: **please re-run once more** for the Ifestou change (+₯60 instead of a Polis card): about +₯8.6 per
-player per circuit from the bank, small next to the ₯150 salary.
+Street-event money and Kleos per player per circuit (table average, estimated from the
+effects, 4 players; 1/7 landing per space per circuit, choices averaged):
+
+| | Bank cash | Kleos |
+|---|---|---|
+| First arrival pass (`4933f94`) | ≈ −₯0.3 | ≈ +0.64 |
+| Bigger events, as simulated in 5bbac07 | ≈ +₯2.4 | ≈ +1.55 |
+| Now | ≈ +₯16.8 | ≈ +0.85 |
+
+Expect the Kleos share of the winner to fall back towards the first pass (25/21/17/15/13%) and
+slightly more cash in play.
 
 **Watch items from the re-sim (no change yet, by the owner's "bigger events"):**
-- Kleos heavy at 2–3 players (28% / 24% of the winner's score). Lever if playtests agree: the
-  +2 Kleos street events to +1.
+- ~~Kleos heavy at 2–3 players~~: addressed by the trim above; to be confirmed by the re-run.
 - Exarcheia & Neapoli strongest at 2–4 players (Neapoli sends you back to Lycabettus, the
   most-landed space). Within 2× fair.
 

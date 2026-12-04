@@ -24,10 +24,10 @@ learnable set of kinds.
 | **A metro station** (1) | Gazi (Kerameikos station, opened 2007) | A real decision with no extra rules to learn. |
 | **A card** (2) | Exarcheia (bookshops: Mythos), Makrygianni (the Memoirs: Mythos) | Surprise, from decks that are already curated. |
 | **It builds for you** (1) | Adrianou (Hadrian the builder: one free upgrade, else +1 Kleos) | The biggest gift on the board, and the most Hadrian thing to do. |
-| **A held turn, if you want it** (1) | Dexameni (stay for the late show: skip a turn, **+2** Kleos, raised from 1 so that staying is a real temptation) | Holds stay rare and chosen (see below). |
-| **A choice** (1) | Voukourestiou (buy a gold owl, ₯100 for 2 Kleos, or just look; the owner collects ₯100) | Cash now or glory later: the choice gets sharper as the finish nears. |
-| **The other players** (4) | Kolonaki Sq (treat the table: ₯30 each, +2 Kleos); Kallidromiou (Saturday market: everyone pays you ₯30); Tripodon (the choregia: the leader pays ₯150, +1 Kleos); Kydathineon (Aristophanes: the leader, if ahead, pays you ₯80) | Things that happen *between* players, not just to you. Two of them pull the leader back, as Athens did to its rich. |
-| **Glory** (3) | Persefonis (Technopolis, +2 Kleos); Mets (the First Cemetery, +2 Kleos); Dionysiou Areopagitou (the Acropolis Museum, ₯50 for +2 Kleos) | Worth ₯100 of score each, and Kleos is permanent: it cannot be lost to rent or bankruptcy. |
+| **A held turn, if you want it** (1) | Dexameni (stay for the late show: skip a turn, +1 Kleos) | Holds stay rare and chosen (see below). |
+| **A choice** (1) | Voukourestiou (buy a gold owl, ₯50 for 1 Kleos, or just look; the owner collects ₯100) | Cash now or glory later: the choice gets sharper as the finish nears. |
+| **The other players** (4) | Kolonaki Sq (treat the table: ₯30 each, +1 Kleos); Kallidromiou (Saturday market: everyone pays you ₯30); Tripodon (the choregia: the leader pays ₯150, +1 Kleos); Kydathineon (Aristophanes: the leader, if ahead, pays you ₯80) | Things that happen *between* players, not just to you. Two of them pull the leader back, as Athens did to its rich. |
+| **Glory** (3) | Persefonis (Technopolis, +1 Kleos); Mets (the First Cemetery, +1 Kleos); Dionysiou Areopagitou (the Acropolis Museum, ₯30 for +1 Kleos) | Kleos is permanent: it cannot be lost to rent or bankruptcy: it cannot be lost to rent or bankruptcy. |
 | **Money worth noticing** (5) | Ifestou (a flea-market find, +₯60; it was a card, changed to end a 4-landing chain Anafiotika → Tower of the Winds → Boreas → Ifestou → a moving card); Psyrri (₯60, owner +₯100); Veikou (rooms for visitors: ₯20 per property you own); Dimitrakopoulou (Friday market, +₯80); Spyrou Merkouri (the mayor's grant, +₯100) | Half a salary or more: enough to buy a street or to hurt. Two scale with what you own or favour the owner. |
 
 **Prompts.** A turn asks the human at most one or two questions. Street events with a prompt:
@@ -48,12 +48,12 @@ rich are standard; the "gold owl" and the street performer are game fiction set 
 ground. Every new fact carries a source in `board.json`.
 
 **Size.** The owner asked for bigger events, not ₯10 tolls. Every street event is now worth at
-least about ₯60 of score to someone (₯50 per Kleos): sums of ₯60 to ₯150, swings of 2 Kleos,
+least about ₯50 of score to someone (₯50 per Kleos): sums of ₯60 to ₯150, a Kleos,
 a move onto another event, a card or a choice. Against a ₯1,300 start and a ₯150 salary they
 are felt, but none can bankrupt a player on its own.
 
-**Balance.** Averaged over the table, street events now add about ₯2 per player per circuit from
-the bank (before: about ₯0) and about 1.5 Kleos (before: 0.6), so Kleos weighs more in the final
-score: the engine's re-simulation gives Kleos 16% (6 players) to 28% (2 players) of the winner's score. If playtests find the glory route too strong, the lever is trimming the +2 Kleos street events to +1. The swings are larger both ways; the
-free upgrade at Adrianou and the moves (Athinas skips 8 tiles) change rent flow. The engine
-session should re-run the simulation (see `TILES_STATUS.md`).
+**Balance.** Averaged over the table, street events add about ₯17 per player per circuit from
+the bank (small next to the ₯150 salary) and about 0.85 Kleos (the first pass: ₯0 and 0.64).
+The owner had the six +2 Kleos street events trimmed to +1 (2026-12-04) after the
+re-simulation showed Kleos at 28% of the winner's score with 2 players; the owl and the
+museum got cheaper to match. The engine session re-runs the simulation on each change.
