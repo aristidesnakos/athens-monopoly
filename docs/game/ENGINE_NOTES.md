@@ -124,9 +124,6 @@ guilty 2,490, acquitted 30, declined 1,060 (2,212 / 19 / 1,207).
 - **Sandbox:** `debugApplyEffect(state, effect, seat?)` applies any effect at a MANAGE prompt
   (tests, tutorials). Not for normal play.
 
-**Running the tests.** The root `vite.config.ts` only includes `tests/unit/**`, which the
-rules engine may not edit. Until its `test.include` gains `'tests/game/**/*.test.ts'`, run:
-
-```
-npx vitest run -c tests/game/vitest.config.ts
-```
+**Running the tests.** `npm test` runs the engine tests (`tests/game/**`) together with the
+renderer's unit tests; the root `vite.config.ts` includes both, with a 10-minute test timeout
+for the 1,000-game simulation (about 15 s in practice).

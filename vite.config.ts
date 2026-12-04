@@ -34,5 +34,5 @@ export default defineConfig({
   server: { port: 5173, host: '127.0.0.1' },
   preview: { port: 4173, host: '127.0.0.1' },
   build: { target: 'es2022' },
-  test: { include: ['tests/unit/**/*.test.ts', 'tests/game/**/*.test.ts'], environment: 'node', testTimeout: 600_000 },
+  test: { include: ['tests/unit/**/*.test.ts', 'tests/game/**/*.test.ts'], testTimeout: 600_000, environment: 'node' },
 });
