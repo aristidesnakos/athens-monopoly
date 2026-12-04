@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "method": "Web search (search engine, US index) only. Direct access to every trademark register, app store and BoardGameGeek was refused by this environment's network proxy (HTTP 403).",
+  "not_searched": [
+    {"database": "USPTO Trademark Search", "url": "https://tmsearch.uspto.gov", "reason": "network blocked"},
+    {"database": "EUIPO eSearch plus", "url": "https://euipo.europa.eu/eSearch/", "reason": "network blocked"},
+    {"database": "TMview (EU national offices incl. Greece OBI)", "url": "https://www.tmview.org", "reason": "network blocked"},
+    {"database": "WIPO Global Brand Database", "url": "https://branddb.wipo.int", "reason": "network blocked"},
+    {"database": "UK IPO trade mark search", "url": "https://trademarks.ipo.gov.uk", "reason": "network blocked"},
+    {"database": "Greek Industrial Property Organisation (OBI)", "url": "https://www.obi.gr", "reason": "network blocked"},
+    {"database": "Apple App Store", "url": "https://apps.apple.com", "reason": "network blocked (only indirect web-search results)"},
+    {"database": "Google Play", "url": "https://play.google.com", "reason": "network blocked"},
+    {"database": "BoardGameGeek", "url": "https://boardgamegeek.com", "reason": "network blocked"},
+    {"database": "Greek business register (GEMI), UK Companies House", "reason": "not attempted (network blocked)"}
+  ],
+  "queries": [
+    {"query": "\"Peripatos\" trademark", "results": 9},
+    {"query": "\"Peripatos\" board game", "results": 24},
+    {"query": "\"Peripatos\" app OR game OR software", "results": 17},
+    {"query": "Peripatos Athens cultural company heritage events peripatos.net", "results": 19},
+    {"query": "\"PERIPATOS\" EUIPO OR \"trade mark\" OR tmview OR USPTO OR \"serial number\"", "results": 9},
+    {"query": "\"Peripatos\" app store OR google play OR steam OR itch.io", "results": 15},
+    {"query": "trademarks.justia.com peripatos", "results": 10},
+    {"query": "\"Περίπατος\" επιτραπέζιο παιχνίδι OR εφαρμογή OR εταιρεία σήμα", "results": 9},
+    {"query": "\"Peripatetic\" OR \"Peripatos\" game Kickstarter OR BoardGameGeek", "results": 17}
+  ],
+  "hits": [
+    {"source": "web", "mark_text": "Peripatos", "owner": "Peripatos (private cultural company, Vrilissia, Athens, founded 2015)", "goods_services": "heritage management and consultancy, cultural events, educational programmes", "market": "GR / EU", "status": "trading name; trademark status unknown", "url": "https://peripatos.net/en/peripatos-en/", "related_urls": ["https://museotek.net/en/?p=7923", "https://dev.annalindhfoundation.org/node/13277"]},
+    {"source": "web", "mark_text": "Peripatos - Education Network", "owner": "unknown", "goods_services": "peer-to-peer education network and marketplace (blockchain-based)", "market": "online", "status": "trading name; trademark status unknown", "url": "https://www.peripatos.network/"},
+    {"source": "web", "mark_text": "Peripatos", "owner": "unknown (Transylvanian film company)", "goods_services": "film production", "market": "RO / EU", "status": "trading name; trademark status unknown", "url": "https://peripatos.ro/"},
+    {"source": "web", "mark_text": "PERIPATOS LLC", "owner": "Florida LLC (one inactive filing, one name reservation)", "goods_services": "unknown", "market": "US (Florida)", "status": "state business-entity record, not a trademark", "url": "https://search.sunbiz.org/"},
+    {"source": "web", "mark_text": "Peripatos Enterprise", "owner": "unknown (YouTube channel)", "goods_services": "unknown", "market": "online", "status": "channel name", "url": "https://www.youtube.com/channel/UCuk_jvmz80kbtJKGcZ9VJ0g"},
+    {"source": "web", "mark_text": "Peripatos (fictional figure)", "owner": "Brad's Basement (fiction wiki)", "goods_services": "fiction setting", "market": "online", "status": "not commercial use as a mark", "url": "https://www.bradsbasement.org/chronicles-of-peripatos/notable-figures/peripatos"},
+    {"source": "web", "mark_text": "Peripeteia", "owner": "Ninth Exodus / Top Hat Studios", "goods_services": "first-person video game (PC, consoles)", "market": "global", "status": "published game; trademark status unknown", "url": "https://gamingtrend.com/news/after-a-successful-kickstarter-peripeteia-an-homage-to-deus-ex-and-system-shock-announces-console-releases"},
+    {"source": "web", "mark_text": "Peripatos (Acropolis of Athens)", "owner": "n/a", "goods_services": "ancient walkway around the Acropolis", "market": "n/a", "status": "place name, not a mark", "url": "https://en.wikipedia.org/wiki/Peripatos_(Acropolis_of_Athens)"}
+  ],
+  "no_hits": [
+    "No board game, video game or app named Peripatos was found in web results (incl. App Store, itch.io, Kickstarter, BoardGameGeek pages indexed by the search engine).",
+    "No trademark record for PERIPATOS surfaced via Justia or web search. This is NOT evidence that none exists: the registers themselves were not searched."
+  ]
+}
