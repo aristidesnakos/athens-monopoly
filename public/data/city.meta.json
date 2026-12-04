@@ -1,0 +1,353 @@
+{
+ "generated_at": "2026-12-04T18:13:20Z",
+ "bytes": 2577470,
+ "bytes_per_key": {
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "attribution": 30,
+  "land": 57,
+  "districts": 4252,
+  "water": 393,
+  "green": 66462,
+  "roads": 364294,
+  "rail": 4002,
+  "stations": 1529,
+  "buildings": 2099554,
+  "trees": 16475,
+  "hills": 10071,
+  "landmarks": 9623
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "generated_at": 20,
+  "attribution": 28,
+  "land": 1,
+  "districts": 19,
+  "water": 7,
+  "green": 3,
+  "roads": 10282,
+  "rail": 66,
+  "stations": 21,
+  "buildings": 17237,
+  "trees": 1396,
+  "hills": 8,
+  "landmarks": 37
+ },
+ "building_stats": {
+  "civic": 426,
+  "h_default": 14114,
+  "museum": 55,
+  "res": 15445,
+  "h_levels": 1674,
+  "com": 899,
+  "ancient": 67,
+  "h_height": 1449,
+  "church": 141,
+  "other": 204,
+  "merged_from": 50138
+ },
+ "districts": {
+  "syntagma": "voronoi of fallback coordinate",
+  "plaka": "voronoi of place node n952120095",
+  "anafiotika": "voronoi of place node n3828340298",
+  "monastiraki": "voronoi of place node n2096080283",
+  "psyrri": "voronoi of place node n2096026721",
+  "thiseio": "voronoi of place node n2096194561",
+  "kerameikos": "voronoi of place node n2096172464",
+  "gazi": "voronoi of place node n2096164822",
+  "omonia": "voronoi of place node n2096082898",
+  "exarcheia": "osm polygon r8405749",
+  "kolonaki": "voronoi of place node n661193231",
+  "mets": "osm polygon w583517959",
+  "pangrati": "voronoi of place node n6451400978",
+  "koukaki": "voronoi of place node n2096167765",
+  "makrygianni": "osm polygon w286686923",
+  "acropolis": "osm-derived polygon (hill/site outline)",
+  "lycabettus": "osm-derived polygon (hill/site outline)",
+  "philopappos": "osm-derived polygon (hill/site outline)",
+  "strefi": "osm-derived polygon (hill/site outline)"
+ },
+ "hills": {
+  "acropolis": {
+   "peak_elevation": "sourced: OSM relation 4423249 ele=156 (peak placed at polygon centroid)",
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from r4423249",
+   "n_rings": 5
+  },
+  "lycabettus": {
+   "peak_elevation": "sourced: OSM natural=peak node 835178426 ele=277",
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from pk70",
+   "n_rings": 6
+  },
+  "philopappos": {
+   "peak_elevation": "sourced: OSM natural=peak node 2119688714 ele=147",
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from w442128059, pk40",
+   "n_rings": 5
+  },
+  "areopagus": {
+   "peak_elevation": "sourced: OSM natural=peak node 3242492950 ele=102",
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from w317915131, pk14",
+   "n_rings": 3
+  },
+  "pnyx": {
+   "peak_elevation": "sourced: OSM natural=peak node 4763895701 ele=94",
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from w317915132",
+   "n_rings": 3
+  },
+  "nymphs": {
+   "peak_elevation": "sourced: OSM natural=peak node 4763812123 ele=85",
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from pk28",
+   "n_rings": 3
+  },
+  "strefi": {
+   "peak_elevation": "sourced: OSM natural=peak node 13521404738 ele=159",
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: inward from OSM polygon w26976357",
+   "n_rings": 4
+  },
+  "ardittos": {
+   "peak_elevation": "sourced: OSM natural=peak node 8729317295 ele=133",
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: inward from OSM polygon w25111600",
+   "n_rings": 4
+  }
+ },
+ "landmarks": {
+  "parthenon": {
+   "source": "osm",
+   "geometry": "w910010406",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "erechtheion": {
+   "source": "osm",
+   "geometry": "w910010334",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "propylaea": {
+   "source": "osm",
+   "geometry": "r12352555",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "athena_nike": {
+   "source": "osm",
+   "geometry": "r12352554",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "herodes_atticus": {
+   "source": "osm",
+   "geometry": "r13249184",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "theatre_dionysus": {
+   "source": "osm",
+   "geometry": "w10973697",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "acropolis_museum": {
+   "source": "osm",
+   "geometry": "w983921252",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "hephaestus": {
+   "source": "osm",
+   "geometry": "w27917370",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "stoa_attalos": {
+   "source": "osm",
+   "geometry": "w975219800",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "areopagus": {
+   "source": "osm",
+   "geometry": "w317915131",
+   "anchor": "n3242492950",
+   "footprint": true
+  },
+  "pnyx": {
+   "source": "osm",
+   "geometry": "w317915132",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "philopappos_monument": {
+   "source": "osm",
+   "geometry": "w442128059",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "socrates_prison": {
+   "source": "osm",
+   "geometry": "w1567821501",
+   "anchor": "n778533784",
+   "footprint": true
+  },
+  "tower_of_winds": {
+   "source": "osm",
+   "geometry": "r11199493",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "roman_agora": {
+   "source": "osm",
+   "geometry": "r11197557",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "hadrians_library": {
+   "source": "osm",
+   "geometry": "w729674865",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "monastiraki_sq": {
+   "source": "osm",
+   "geometry": "r6354054",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "kerameikos": {
+   "source": "osm",
+   "geometry": "r2903266",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "technopolis": {
+   "source": "osm",
+   "geometry": "w215710614",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "omonia_sq": {
+   "source": "osm",
+   "geometry": "r12317186",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "polytechnic": {
+   "source": "osm",
+   "geometry": "r21301931",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "national_arch_museum": {
+   "source": "osm",
+   "geometry": "r2828",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "academy": {
+   "source": "osm",
+   "geometry": "r11640079",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "university": {
+   "source": "osm",
+   "geometry": "w846736983",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "national_library": {
+   "source": "osm",
+   "geometry": "r11628142",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "syntagma_sq": {
+   "source": "osm",
+   "geometry": "r16363966",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "parliament": {
+   "source": "osm",
+   "geometry": "r2150086",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "national_garden": {
+   "source": "osm",
+   "geometry": "r11505137",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "zappeion": {
+   "source": "osm",
+   "geometry": "r9919585",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "hadrians_arch": {
+   "source": "osm",
+   "geometry": "w175107932",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "olympieion": {
+   "source": "osm",
+   "geometry": "w63765671",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "panathenaic_stadium": {
+   "source": "osm",
+   "geometry": "r19023844",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "lycabettus_chapel": {
+   "source": "osm",
+   "geometry": "w391814751",
+   "anchor": "n778661727",
+   "footprint": true
+  },
+  "lycabettus_funicular": {
+   "source": "osm",
+   "geometry": "w421626322",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "mitropoli": {
+   "source": "osm",
+   "geometry": "w713354220",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "kapnikarea": {
+   "source": "osm",
+   "geometry": "w771404754",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "lysicrates": {
+   "source": "osm",
+   "geometry": "w157180174",
+   "anchor": "footprint centroid",
+   "footprint": true
+  }
+ },
+ "road_class_counts": {
+  "0": 26,
+  "1": 140,
+  "2": 494,
+  "3": 7552,
+  "4": 2070
+ }
+}
