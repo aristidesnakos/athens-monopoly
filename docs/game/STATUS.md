@@ -24,7 +24,7 @@ keep the engine, tests, simulator, validator, balance (prices, rents, circuits, 
 and will check that branch's `docs/game/TILES_STATUS.md` for engine requests at each push.
 
 ## Combined branch (2026-12-04): tile-events content + engine
-This branch now contains `claude/athens-tile-events` at 278ed62 (the bigger street events,
+This branch now contains `claude/athens-tile-events` up to 4cab577 (the bigger street events,
 with `outcome` on all 44 cards) and `claude/great-mendel-eywmax` (the UI). Green on the
 combined build; this is the branch to merge next.
 
@@ -59,7 +59,7 @@ Holds: never more than 2 turns in a row; 7–10% of players ever held 3 of 4 tur
 1,000-game run agrees (4p: 28 min, 0.72 bankruptcies). Every game ends; cap never hit.
 
 **Suggestions for the tile-events session (not applied: their content):**
-- *howto.json* "goal" still says "6 to 9" circuits ("6 έως 9"); with these counts it should say
+- *howto.json* "goal" says "5 to 9" circuits ("5 έως 9"); with these counts it should say
   "5 to 11" ("5 έως 11").
 - *Kleos is getting heavy at 2–3 players* (28% / 24% of the winner's score; 20% at 4p). If
   playtests find the glory route too strong, trimming the +2 Kleos street events (Kolonaki Sq,
