@@ -218,8 +218,9 @@ export class AthensMap {
 
   // ---- internals ------------------------------------------------------------------------
 
+  private dprCap = 2;
   private resize(): void {
-    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    const dpr = Math.min(this.dprCap, window.devicePixelRatio || 1);
     const w = Math.max(1, this.canvas.clientWidth), h = Math.max(1, this.canvas.clientHeight);
     this.dpr = dpr;
     if (this.canvas.width !== Math.round(w * dpr) || this.canvas.height !== Math.round(h * dpr)) {
@@ -335,6 +336,10 @@ export class AthensMap {
     const ftList = this.frameTimes; ftList.push(ft); if (ftList.length > 120) ftList.shift();
     this.stats.frame = ft; this.stats.avg = ftList.reduce((a, b) => a + b, 0) / ftList.length; this.stats.max = Math.max(...ftList);
     this.stats.tiles = this.cache.size; this.stats.pending = this.cache.pending; this.stats.tileMs = this.cache.lastRenderMs;
+    // adaptive resolution: if plain blitting cannot hold the frame rate, render at a lower pixel ratio
+    if (this.cache.pending === 0 && now - this.idleSince > 400 && ft > 24 && this.dpr > 1) {
+      if (++this.slow > 45) { this.slow = 0; this.dprCap = Math.max(1, this.dpr - 0.5); this.cache.clear(); this.resize(); this.frameTimes.length = 0; }
+    } else if (ft < 12) this.slow = Math.max(0, this.slow - 1);
   };
 
   private update(dt: number, now: number): void {
@@ -414,7 +419,9 @@ export class AthensMap {
     for (let ty = cur.ty0; ty <= cur.ty1; ty++) for (let tx = cur.tx0; tx <= cur.tx1; tx++) {
       if (!this.cache.get(r, pal.name, band, tx, ty)) { const dx = (tx + 0.5) * TILE - cu * bz, dy = (ty + 0.5) * TILE - cv * bz; missing.push([tx, ty, dx * dx + dy * dy]); }
     }
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = scale > 0.86 ? 'low' : 'medium';
+    const camKey = cam.cx * 3 + cam.cy * 7 + cam.zoom * 1000 + r;
+    if (camKey !== this.camKey) { this.camKey = camKey; this.idleSince = now; }
     if (missing.length) {
       // stand-ins from coarser, then finer bands while the right ones are painted
       for (let b = band - 6; b < band; b++) blit(b, true);
@@ -458,6 +465,8 @@ export class AthensMap {
   }
 
   private idleSince = 0;
+  private camKey = 0;
+  private slow = 0;
   private prebake(r: number, pal: Palette, band: number, cu: number, cv: number, dz: number, W: number, H: number, now: number): void {
     for (const [b, margin] of [[band, 1], [band - 1, 0], [band + 1, 0]] as [number, number][]) {
       const z = TileCache.bandZoom(b), s = dz / z;

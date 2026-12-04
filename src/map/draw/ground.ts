@@ -20,6 +20,19 @@ function ringPath(p: Path2D, r: Ring): void {
   for (let i = 1; i < r.length; i++) p.lineTo(r[i][0], r[i][1]);
   p.closePath();
 }
+interface Culled { path: Path2D; bb: number[] }
+/** One Path2D per polygon with its bbox, so a tile only fills what it can see. */
+function culled(polys: Ring[][]): Culled[] {
+  const out: Culled[] = [];
+  for (const poly of polys ?? []) { if (!poly[0] || poly[0].length < 3) continue; out.push({ path: polysPath([poly]), bb: bbox(poly[0]) }); }
+  return out;
+}
+function fillCulled(ctx: CanvasRenderingContext2D, list: Culled[], wb: number[], stroke = false): void {
+  for (const c of list) {
+    if (c.bb[0] > wb[2] || c.bb[2] < wb[0] || c.bb[1] > wb[3] || c.bb[3] < wb[1]) continue;
+    if (stroke) ctx.stroke(c.path); else ctx.fill(c.path, 'evenodd');
+  }
+}
 function polysPath(polys: Ring[][]): Path2D {
   const p = new Path2D();
   for (const poly of polys ?? []) for (const ring of poly) if (ring.length > 2) ringPath(p, ring);
@@ -34,7 +47,8 @@ interface TerraceDraw { t: Terrace; path: Path2D; sg: number[]; masonry: boolean
 interface RegionDraw { bb: number[]; top: number; terraces: TerraceDraw[]; roads: (Path2D | null)[]; park: Path2D; arch: Path2D; hasPark: boolean; hasArch: boolean }
 
 export class Ground {
-  private land: Path2D; private park: Path2D; private cem: Path2D; private arch: Path2D; private water: Path2D;
+  private land: Path2D; private park: Culled[]; private cem: Culled[]; private arch: Culled[]; private water: Culled[];
+  private districtBB: number[][] = [];
   private roadCells = new Map<number, (Path2D | null)[]>();
   private bldCells = new Map<number, [Path2D, Path2D]>(); // [flat roofs, tile roofs]
   private districtPaths: Path2D[] = [];
@@ -48,9 +62,9 @@ export class Ground {
     this.land = polysPath(c.land);
     for (const poly of c.land ?? []) if (poly[0]) this.landRings.push(poly[0]);
     const g = c.green ?? { park: [], cem: [], arch: [] };
-    this.park = polysPath(g.park); this.cem = polysPath(g.cem); this.arch = polysPath(g.arch);
-    this.water = polysPath(c.water);
-    for (const d of scene.districts) this.districtPaths.push(polysPath(d.rings));
+    this.park = culled(g.park); this.cem = culled(g.cem); this.arch = culled(g.arch);
+    this.water = culled(c.water);
+    for (const d of scene.districts) { this.districtPaths.push(polysPath(d.rings)); this.districtBB.push(d.bb); }
     for (const [kind, line] of c.rail ?? []) { if (line.length < 2) continue; const p = new Path2D(); linePath(p, line); this.rail.push({ kind, path: p }); }
 
     // roads into cells, split so no piece is larger than a cell
@@ -169,16 +183,18 @@ export class Ground {
 
     // districts: strong tints and glowing outlines at city zoom, fading as buildings take over
     const dA = lod === 0 ? 0.62 : lod === 1 ? Math.max(0.12, 0.5 - zoomCss * 0.3) : 0.06;
+    const seen = (i: number) => { const q = this.districtBB[i]; return !(q[0] > wb[2] || q[2] < wb[0] || q[1] > wb[3] || q[3] < wb[1]); };
     this.scene.districts.forEach((d, i) => {
+      if (!seen(i)) return;
       ctx.globalAlpha = dA; ctx.fillStyle = sh.flat(DISTRICT_HUES[d.hue % DISTRICT_HUES.length]); ctx.fill(this.districtPaths[i], 'evenodd');
     });
     ctx.globalAlpha = 1;
 
-    ctx.fillStyle = sh.flat(M.arch); ctx.fill(this.arch, 'evenodd');
-    ctx.fillStyle = sh.flat(M.cem); ctx.fill(this.cem, 'evenodd');
-    ctx.fillStyle = sh.flat(M.park); ctx.fill(this.park, 'evenodd');
-    if (lod >= 1) { ctx.strokeStyle = sh.flat(M.parkDark); ctx.lineWidth = Math.max(1.2, pw); ctx.stroke(this.park); }
-    ctx.fillStyle = sh.flat(M.water); ctx.fill(this.water, 'evenodd');
+    ctx.fillStyle = sh.flat(M.arch); fillCulled(ctx, this.arch, wb);
+    ctx.fillStyle = sh.flat(M.cem); fillCulled(ctx, this.cem, wb);
+    ctx.fillStyle = sh.flat(M.park); fillCulled(ctx, this.park, wb);
+    if (lod >= 1) { ctx.strokeStyle = sh.flat(M.parkDark); ctx.lineWidth = Math.max(1.2, pw); fillCulled(ctx, this.park, wb, true); }
+    ctx.fillStyle = sh.flat(M.water); fillCulled(ctx, this.water, wb);
     if (lod >= 2) this.flecks(ctx, sh, wb, 0, pw);
 
     this.strokeRoads(ctx, sh, lod, pw, key => this.roadCells.get(key), wb);
@@ -210,7 +226,7 @@ export class Ground {
       this.applyGround(ctx, base, r, 0);
       // re-tint the fabric so each district keeps its colour identity at city zoom
       ctx.globalAlpha = zoomCss < 0.36 ? 0.34 : 0.2;
-      this.scene.districts.forEach((d, i) => { ctx.fillStyle = sh.flat(DISTRICT_HUES[d.hue % DISTRICT_HUES.length]); ctx.fill(this.districtPaths[i], 'evenodd'); });
+      this.scene.districts.forEach((d, i) => { if (!seen(i)) return; ctx.fillStyle = sh.flat(DISTRICT_HUES[d.hue % DISTRICT_HUES.length]); ctx.fill(this.districtPaths[i], 'evenodd'); });
       ctx.globalAlpha = 1;
     }
 
@@ -219,6 +235,7 @@ export class Ground {
       const a = lod === 0 ? 1 : Math.max(0, 0.9 - zoomCss * 0.55);
       if (a > 0.02) {
         this.scene.districts.forEach((d, i) => {
+          if (!seen(i)) return;
           const hue = DISTRICT_HUES[d.hue % DISTRICT_HUES.length];
           ctx.globalAlpha = a * 0.3; ctx.strokeStyle = sh.pal.glow; ctx.lineWidth = pw * 9; ctx.stroke(this.districtPaths[i]);
           ctx.globalAlpha = a * 0.75; ctx.lineWidth = pw * 3.4; ctx.stroke(this.districtPaths[i]);
