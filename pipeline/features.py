@@ -1,5 +1,5 @@
 """Layer extraction: buildings, roads, rail, green, water, trees, stations."""
-import re
+import re, random
 from collections import defaultdict
 from shapely.geometry import LineString, Polygon
 from shapely.ops import linemerge, unary_union
@@ -7,7 +7,7 @@ import shapely
 
 import geo
 from geo import proj, way_pts, way_polygon, rel_polygon, clip_polys, polys_of, lines_of, ring_q, ring_area, q
-from translit import en_name
+from translit import en_name, translit, is_greek
 
 # ---------------------------------------------------------------- buildings
 CHURCH_B = {"church", "chapel", "cathedral", "monastery", "temple", "synagogue", "mosque", "shrine"}
@@ -93,7 +93,7 @@ def estimate_height(osm_id, kind, area, district):
     return max(4, int(round(h)))
 
 
-def buildings(o, district_of, tol=1.5, min_area=12):
+def buildings(o, district_of, ruin_zone=None, tol=1.5, min_area=12):
     """One entry per OSM footprint, compact delta form [kIdx, h, x0, y0, dx1, dy1, ...]."""
     out, stats = [], defaultdict(int)
     items = []     # (osm_id, polygon, tags)
@@ -118,7 +118,13 @@ def buildings(o, district_of, tol=1.5, min_area=12):
         explicit, src = building_height(t, kind)
         for n, p in enumerate(clip_polys(g, tol, min_area=min_area, hole_min=1e12)):
             ring = p[0]
-            if src == "default":
+            if src == "default" and ruin_zone is not None and kind in ("res", "com", "other") \
+                    and ruin_zone.contains(Polygon(ring).representative_point()):
+                # untagged footprint inside an archaeological site / the Acropolis plateau: treat as low ruin
+                kind = "ancient"
+                h = 2 + int(random.Random(oid * 8 + n).random() * 3)
+                stats["ruin_zone_lowered"] += 1
+            elif src == "default":
                 c = Polygon(ring).representative_point()
                 h = estimate_height(oid * 8 + n, kind, geo.ring_area(ring), district_of(c.x, c.y))
                 stats["h_estimated"] += 1
@@ -142,6 +148,16 @@ CLS = {"motorway": 0, "motorway_link": 0, "trunk": 0, "trunk_link": 0,
 KEEP_PED = re.compile(r"ermou|ερμού|dionysiou|διονυσίου αρεοπαγίτου|apostolou pavlou|απόστολου παύλου|adrianou|αδριανού", re.I)
 
 
+def bilingual(t):
+    """'English|Ελληνικά'; either side may be empty. English: name:en, int_name, else transliterated name."""
+    en = t.get("name:en") or t.get("int_name") or ""
+    nm = t.get("name", "")
+    if not en and nm:
+        en = translit(nm) if is_greek(nm) else nm
+    el = t.get("name:el") or nm
+    return "%s|%s" % (en, el)
+
+
 def roads(o, tol=3.0):
     groups = defaultdict(list)   # (cls, name) -> [LineString]
     for wid, (refs, t) in o.ways.items():
@@ -161,7 +177,9 @@ def roads(o, tol=3.0):
         if len(pts) < 2:
             continue
         name = en_name(t)
-        keep_name = name if (cls <= 2 or (cls == 4 and KEEP_PED.search((t.get("name", "") + " " + (name or ""))))) else None
+        keep_name = bilingual(t) if (cls <= 2 or (cls == 4 and KEEP_PED.search((t.get("name", "") + " " + (name or ""))))) else None
+        if keep_name == "|":
+            keep_name = None
         if cls == 3 and name is None:
             pass
         groups[(cls, keep_name)].append(LineString(pts))

@@ -185,7 +185,14 @@ def main():
                 return dids[i]
         return None
     log("buildings ...")
-    bl, bstats = features.buildings(o, district_of)
+    import shapely
+    zone = [Polygon(p[0], p[1:]).buffer(0) for p in ar["arch"]]
+    acro = geo.rel_polygon(o, 4423249)
+    if acro is not None:
+        zone.append(acro.buffer(0))
+    ruin_zone = unary_union(zone)
+    shapely.prepare(ruin_zone)
+    bl, bstats = features.buildings(o, district_of, ruin_zone)
     log("landmarks ...")
     lms, lprov = landmarks.resolve(o, ground_z)
     st = build_stations(o, features.stations(o))

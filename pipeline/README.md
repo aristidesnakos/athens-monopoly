@@ -37,10 +37,11 @@ Provenance for every landmark, district and hill is written to `public/data/city
   seeded from the OSM id (`features.estimate_height`, relation ids offset by 2^40): Plaka/Anafiotika/Thiseio/Psyrri 2 to 4 floors;
   Kolonaki/Omonia/Syntagma/Exarcheia/Pangrati/Koukaki 5 to 8 (bigger footprints taller); elsewhere 3 to 7; churches 8 to 16 m,
   ancient 3 to 7 m, museums 10 to 16 m, civic about 10 to 20 m, sheds 3 to 5 m. Heights are deterministic on rerun. Estimated heights are not real.
+- **Archaeological sites.** Untagged footprints (no height/levels, kind res/com/other) inside `green.arch` polygons or the Acropolis plateau are reclassified `ancient` and given 2 to 4 m (46 of them); tagged structures keep their own kind and height.
 - **Kinds.** Untagged `building=yes` is classified `res` (assumption); `other` is only sheds, roofs, huts and similar.
 - **Roads.** Tunnels, parking aisles, driveways and sidewalk/crossing footways are dropped. Segments are merged per (class, name)
   and simplified at 3 m. Unnamed local streets under 12 m and unnamed footways under 35 m are dropped. Names are `name:en`, else
-  transliterated `name` (`translit.py`), kept for classes 0 to 2 and Ermou, Dionysiou Areopagitou, Apostolou Pavlou, Adrianou.
+  as `"English|Ελληνικά"` (English: `name:en`, else `int_name`, else transliterated `name`; Greek: `name:el`, else `name`), kept for classes 0 to 2 and Ermou, Dionysiou Areopagitou, Apostolou Pavlou, Adrianou.
 - **Rail.** Surface metro, tram, heavy rail only. Station `lines` come from OSM route relations (M1/M2/M3/T6); funicular is `F`.
 - **Trees.** Only OSM `natural=tree` nodes (1,396).
 

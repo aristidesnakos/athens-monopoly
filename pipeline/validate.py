@@ -95,8 +95,8 @@ def main(path=PATH):
         if not (isinstance(r, list) and len(r) in (2, 3) and r[0] in (0, 1, 2, 3, 4)):
             err("road %d malformed" % i); continue
         check_ring(r[1], bb, "road %d" % i, minlen=2)
-        if len(r) == 3 and not isinstance(r[2], str):
-            err("road %d name not str" % i)
+        if len(r) == 3 and not (isinstance(r[2], str) and r[2].count("|") == 1 and r[2] != "|"):
+            err("road %d name must be 'English|Greek' (one pipe): %r" % (i, r[2]))
     for i, r in enumerate(d["rail"]):
         if r[0] not in ("metro", "tram", "train"):
             err("rail %d kind" % i)

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04T18:43:37Z",
- "bytes": 2633131,
+ "generated_at": "2026-12-04T18:44:44Z",
+ "bytes": 2647495,
  "bytes_per_key": {
   "proj": 38,
   "bb": 23,
@@ -10,11 +10,11 @@
   "districts": 9855,
   "water": 393,
   "green": 66462,
-  "roads": 364294,
+  "roads": 372030,
   "rail": 4002,
   "stations": 1529,
   "bk": 57,
-  "buildings": 2148127,
+  "buildings": 2148091,
   "trees": 16475,
   "hills": 11493,
   "landmarks": 9623
@@ -28,7 +28,7 @@
   "districts": 19,
   "water": 7,
   "green": 3,
-  "roads": 10282,
+  "roads": 10289,
   "rail": 66,
   "stations": 21,
   "bk": 7,
@@ -38,16 +38,17 @@
   "landmarks": 37
  },
  "building_stats": {
-  "h_estimated": 50513,
+  "h_estimated": 50467,
   "church": 142,
   "h_levels": 1678,
   "civic": 426,
   "museum": 55,
-  "res": 51676,
-  "com": 1033,
+  "res": 51635,
+  "com": 1032,
   "h_height": 1449,
-  "ancient": 70,
-  "other": 238
+  "ancient": 116,
+  "other": 234,
+  "ruin_zone_lowered": 46
  },
  "districts": {
   "syntagma": "voronoi of fallback coordinate, snapped to roads",
@@ -415,9 +416,9 @@
  },
  "road_class_counts": {
   "0": 26,
-  "1": 140,
-  "2": 494,
+  "1": 143,
+  "2": 499,
   "3": 7552,
-  "4": 2070
+  "4": 2069
  }
 }
