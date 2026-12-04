@@ -1106,20 +1106,20 @@
       "arrival": {
         "id": "flea_market_find",
         "title": {
-          "en": "Rummage through the flea market",
-          "el": "Ψάξε στο παζάρι"
+          "en": "Find a bargain at the flea market",
+          "el": "Βρες ευκαιρία στο παζάρι"
         },
         "text": {
-          "en": "Ifestou is the spine of the Monastiraki flea market. Somewhere among the copper pots and old records, modern Athens has something for you: draw a Polis card.",
-          "el": "Η Ηφαίστου είναι η ραχοκοκαλιά του παζαριού στο Μοναστηράκι. Κάπου ανάμεσα στα χάλκινα σκεύη και τους παλιούς δίσκους, η σύγχρονη Αθήνα έχει κάτι για σένα: τράβηξε μια κάρτα Πόλις."
+          "en": "Ifestou is the spine of the Monastiraki flea market. Among the copper pots and old records you spot a print worth far more than the dealer thinks, and sell it on the same afternoon: collect ₯60.",
+          "el": "Η Ηφαίστου είναι η ραχοκοκαλιά του παζαριού στο Μοναστηράκι. Ανάμεσα στα χάλκινα σκεύη και τους παλιούς δίσκους εντοπίζεις μια γκραβούρα που αξίζει πολύ περισσότερα απ' όσα νομίζει ο έμπορος, και την ξαναπουλάς το ίδιο απόγευμα: εισπράττεις ₯60."
         },
         "outcome": {
-          "en": "Draw a Polis card.",
-          "el": "Τράβηξε μια κάρτα Πόλις."
+          "en": "+₯60.",
+          "el": "Εισπράττεις ₯60."
         },
         "effect": {
-          "type": "draw",
-          "deck": "polis"
+          "type": "collect",
+          "amount": 60
         }
       }
     },

@@ -5,7 +5,8 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
 `content/tools/tiles.py` (with `content/tools/tiles_notes.md`). Updated at each push.
 
 ## Done
-- `content/howto.json` "How to win": circuits now "5 to 9" (EN/EL), after the engine's c7b77ab.
+- `content/howto.json` "How to win": circuits now "5 to 11" (EN/EL), matching the engine's re-tune (11/9/7/6/5).
+- **Ifestou** is now a flea-market find (+₯60) instead of a Polis card: this ends the 4-landing chain the engine flagged (Anafiotika → Tower of the Winds → Boreas back 3 → Ifestou → a moving Polis card), which hit the nesting cap about 0.03 times a game.
 - **`docs/game/TILES.md`**, generated from the data by `content/tools/tiles.py`
   (`--check` exits 1 if TILES.md is stale or an arrival card has no outcome line). Contents:
   the turn flow step by step (start, passing, landing, the event, after landing, the finish),
@@ -14,10 +15,10 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
   the card decks one line each, and the designer's notes (§5).
 - **Designer's review, acted on** (TILES.md §5). 14 of the 23 street events were ₯10–30 tolls
   or gifts. Now: 5 move you onto an event tile (Neapoli, Athinas, Apostolou Pavlou,
-  Anafiotika, Varnava), 1 metro station (Gazi, Kerameikos station), 3 cards (Exarcheia,
-  Ifestou, Makrygianni), 1 free upgrade (Adrianou), 1 chosen hold (Dexameni, now +2 Kleos),
+  Anafiotika, Varnava), 1 metro station (Gazi, Kerameikos station), 2 cards (Exarcheia,
+  Makrygianni), 1 free upgrade (Adrianou), 1 chosen hold (Dexameni, now +2 Kleos),
   1 choice (Voukourestiou), 4 involve the other players (Kolonaki Sq, Kallidromiou,
-  Tripodon, Kydathineon), 3 worth 2 Kleos, 4 larger money events (₯60–150). A second pass, on the owner's "bigger, not ₯10 tolls", raised every remaining small amount. Every new fact sourced.
+  Tripodon, Kydathineon), 3 worth 2 Kleos, 5 larger money events (₯60–150). A second pass, on the owner's "bigger, not ₯10 tolls", raised every remaining small amount. Every new fact sourced.
   Non-property effects are unchanged.
 - **Every one of the 44 arrival cards** now has a short imperative title, a text that says
   what happens and why here, and a new one-line **`outcome`** (EN and EL), e.g.
@@ -25,11 +26,9 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
 - `content/howto.json` "Your turn" now says what events do (move, card, choice, money, Kleos).
 
 ## Checks on this push
-- `content/tools/validate`: OK (after merging `a63a0a8`). `content/tools/tiles.py --check`: OK.
-- `npm run typecheck`: clean.
-- `npm test`: **5 failures, all engine tests that hard-code the old content of three
-  streets** (no engine bug; I may not edit `tests/**`). Exact changes for the engine session
-  are in "Requests for the engine" below. 124 other tests pass, including the 1,000-game sim.
+- `content/tools/validate`: OK. `content/tools/tiles.py --check`: OK.
+- `npm run typecheck`: clean. `npm test`: all 132 pass (the engine decoupled its tests from the
+  street events in 5bbac07, now merged here).
 
 ## Decisions and why
 - **Both leader-pays streets stay: the owner's decision (2026-12-04).** Tripodon (the choregia:
@@ -49,38 +48,22 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
 None open. Both answered on 2026-12-04 (see Decisions).
 
 ## Requests for the engine session (via the coordinator)
-1. **Fix 5 content-coupled tests** (content changed on purpose):
-   - `tests/game/economy.test.ts:20-36` uses `neapoli` expecting a +₯20 gift and no prompt; Neapoli
-     now moves you back to Lycabettus (a choice prompt). Use `spyrou_merkouri` (₯180, then +₯100,
-     no prompt): bought cash `1300 - 180 + 100`; cannot-afford with cash 179.
-   - `tests/game/finish.test.ts:84-92` same: use `spyrou_merkouri`, card id `mayors_grant`, cash
-     `1300 - 180 + 100`.
-   - `tests/game/finish.test.ts:95-104` uses `voukourestiou` (visitor −₯30 / owner +₯30). Use
-     `psyrri_sq`: the visitor pays rent ₯20 to the owner then ₯60 to the bank; the owner landing
-     collects ₯100 from the bank.
-   - `tests/game/finish.test.ts:120-124` Dexameni's late show is now `hold 1, kleos 2`.
-   Better still: read the expected amounts from `content/board.json` so content edits stop
-   breaking engine tests.
-2. ~~Compile `arrival.outcome`~~ **done by the engine session** (`a63a0a8`):
-   `rules.spaces[i].arrival.outcome` ({en, el} or null). All 44 cards now carry one; the
-   validator's Greek check caught three EL outcomes written only as numbers, fixed.
-3. **Re-run the balance simulation.** After the owner's "make the street events bigger, not ₯10
-   tolls" (relayed by the coordinator), the street events are larger. Estimate from
-   street-event effects only, 4 players, each space landed ≈ 1/7 times per circuit, choices
-   averaged, owner 15% of landings, 5 properties / 2 upgrades held:
+All four earlier requests are done by the engine session (5bbac07; see `STATUS.md`):
+tests decoupled from street events, `arrival.outcome` compiled, balance re-run (circuits
+11/9/7/6/5, upgraded rents 0.48/1.28/2.08 × price), DESIGN.md §4 points at TILES.md.
 
-   | Per player per circuit (table average) | Bank cash | Kleos |
-   |---|---|---|
-   | Before (first arrival pass, `4933f94`) | ≈ −₯0.3 | ≈ +0.64 |
-   | After (this branch) | ≈ +₯2.4 | ≈ +1.55 |
+For the record, street-event money and Kleos per player per circuit (table average, estimated
+from the effects, 4 players): first arrival pass ≈ −₯0.3 / +0.64 Kleos; now ≈ +₯10.9 / +1.55
+Kleos (Ifestou's +₯60 replaced a card). The re-sim gives Kleos 16–28% of the winner's score.
 
-   Money in from the bank is nearly flat, but the swings are bigger: Psyrri −₯60 (owner +₯100),
-   Kolonaki Sq −₯30 to each player, Kallidromiou +₯30 from each, Spyrou Merkouri +₯100,
-   Dimitrakopoulou +₯80, Tripodon the leader −₯150. Kleos roughly +5 per player per
-   6-circuit game (4 players, circuits now 9/7/6/5/5), so the Kleos share of the winner will rise. Also: Adrianou's free upgrade,
-   Athinas skipping 8 tiles, the Gazi metro ride. Please report median length, bankruptcies (to
-   the bank in particular) and the Kleos share. If Kleos inflates too much I will trim the +2s.
-4. Update DESIGN.md §4 "Arrival events" table to match (or point it at TILES.md).
+New: **please re-run once more** for the Ifestou change (+₯60 instead of a Polis card): about +₯8.6 per
+player per circuit from the bank, small next to the ₯150 salary.
+
+**Watch items from the re-sim (no change yet, by the owner's "bigger events"):**
+- Kleos heavy at 2–3 players (28% / 24% of the winner's score). Lever if playtests agree: the
+  +2 Kleos street events to +1.
+- Exarcheia & Neapoli strongest at 2–4 players (Neapoli sends you back to Lycabettus, the
+  most-landed space). Within 2× fair.
 
 ## For the UI session: what the player should see at each step
 The owner played and could not tell what happens where; the only visible action was the money
@@ -109,6 +92,6 @@ trade button. In order of importance:
 9. **Multi-player events** (vote, trial, ostracism, race): a panel that names who is voting or
    rolling and shows the bots' votes revealing together; the human's own decision is the only
    button.
-10. **Progress to the finish**: "Circuit 3 of 8" and, on the final approach, "N tiles to the
+10. **Progress to the finish**: "Circuit 3 of 7" and, on the final approach, "N tiles to the
     Acropolis" (from `viewFor().progress`), with the start (Syntagma) and the finish (the
     Acropolis gate) marked on the map.

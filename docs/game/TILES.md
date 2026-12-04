@@ -77,7 +77,7 @@ Columns: what happens when you land (and when you pass, where anything happens),
 | 16 | Persefonis Street & Technopolis | Property (Gazi) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯90–₯370 built). Then **Join the festival at Technopolis**: +2 Kleos. | Buy? (if free) | The owner collects rent |
 | 17 | Apostolou Pavlou Street | Property (Thiseio & Monastiraki) | ₯260 | Free: buy it for ₯260. Someone else's: pay rent (₯32, ₯64 with the whole district, ₯120–₯540 built). Then **Walk down to the Agora**: Move forward 1 space, into the Ancient Agora (market day). | Buy? (if free) | The owner collects rent |
 | 18 | Ancient Agora | Event | – | **Go to market**: You may buy any free property, or force a rival to sell you one for ×1.5. | Buy, force a sale or pass | A rival may be forced to sell |
-| 19 | Ifestou Street | Property (Thiseio & Monastiraki) | ₯220 | Free: buy it for ₯220. Someone else's: pay rent (₯26, ₯52 with the whole district, ₯110–₯460 built). Then **Rummage through the flea market**: Draw a Polis card. | Buy? (if free) | The owner collects rent |
+| 19 | Ifestou Street | Property (Thiseio & Monastiraki) | ₯220 | Free: buy it for ₯220. Someone else's: pay rent (₯26, ₯52 with the whole district, ₯110–₯460 built). Then **Find a bargain at the flea market**: +₯60. | Buy? (if free) | The owner collects rent |
 | 20 | Monastiraki (metro) | Metro | – | **Ride the metro**: You may pay ₯20 to ride to another station or to Syntagma. | Ride or stay | Nothing |
 | 21 | Adrianou Street | Property (Thiseio & Monastiraki) | ₯240 | Free: buy it for ₯240. Someone else's: pay rent (₯28, ₯56 with the whole district, ₯120–₯500 built). Then **Build like Hadrian**: Upgrade one property free; if you can't, +1 Kleos. | Buy? (if free); Which property | The owner collects rent |
 | 22 | Tower of the Winds | Card | – | **See which way the wind blows**: Draw an Anemoi card. | No (the card may ask) | Some cards involve the others |
@@ -180,7 +180,7 @@ and keep walking.
 - **Capital of Greece**: The government moves in. Collect ₯150.
 - **The Thirty Tyrants**: Your goods are seized: pay ₯100.
 
-### Polis (16 cards; drawn at Strefi Hill, Ifestou Street, Zappeion)
+### Polis (16 cards; drawn at Strefi Hill, Zappeion)
 
 - **Laiki**: You sell your crop at the neighbourhood street market: collect ₯40.
 - **The Kiosk Ticket**: The lottery ticket you bought at the kiosk wins: collect ₯80.
@@ -234,13 +234,13 @@ learnable set of kinds.
 |---|---|---|
 | **It moves you** (5) | Neapoli → back up the steps to Lycabettus; Athinas → down the street to Monastiraki station; Apostolou Pavlou → into the Agora; Anafiotika → lost, back to the Tower of the Winds; Varnava → the Stadium | Every one lands you on an event tile, so a move is a chain: one landing becomes two things happening. Each follows real geography (Athinas does run from Omonia to Monastiraki; Neapoli does climb Lycabettus). |
 | **A metro station** (1) | Gazi (Kerameikos station, opened 2007) | A real decision with no extra rules to learn. |
-| **A card** (3) | Exarcheia (bookshops: Mythos), Ifestou (flea market: Polis), Makrygianni (the Memoirs: Mythos) | Surprise, from decks that are already curated. |
+| **A card** (2) | Exarcheia (bookshops: Mythos), Makrygianni (the Memoirs: Mythos) | Surprise, from decks that are already curated. |
 | **It builds for you** (1) | Adrianou (Hadrian the builder: one free upgrade, else +1 Kleos) | The biggest gift on the board, and the most Hadrian thing to do. |
 | **A held turn, if you want it** (1) | Dexameni (stay for the late show: skip a turn, **+2** Kleos, raised from 1 so that staying is a real temptation) | Holds stay rare and chosen (see below). |
 | **A choice** (1) | Voukourestiou (buy a gold owl, ₯100 for 2 Kleos, or just look; the owner collects ₯100) | Cash now or glory later: the choice gets sharper as the finish nears. |
 | **The other players** (4) | Kolonaki Sq (treat the table: ₯30 each, +2 Kleos); Kallidromiou (Saturday market: everyone pays you ₯30); Tripodon (the choregia: the leader pays ₯150, +1 Kleos); Kydathineon (Aristophanes: the leader, if ahead, pays you ₯80) | Things that happen *between* players, not just to you. Two of them pull the leader back, as Athens did to its rich. |
 | **Glory** (3) | Persefonis (Technopolis, +2 Kleos); Mets (the First Cemetery, +2 Kleos); Dionysiou Areopagitou (the Acropolis Museum, ₯50 for +2 Kleos) | Worth ₯100 of score each, and Kleos is permanent: it cannot be lost to rent or bankruptcy. |
-| **Money worth noticing** (4) | Psyrri (₯60, owner +₯100); Veikou (rooms for visitors: ₯20 per property you own); Dimitrakopoulou (Friday market, +₯80); Spyrou Merkouri (the mayor's grant, +₯100) | Half a salary or more: enough to buy a street or to hurt. Two scale with what you own or favour the owner. |
+| **Money worth noticing** (5) | Ifestou (a flea-market find, +₯60; it was a card, changed to end a 4-landing chain Anafiotika → Tower of the Winds → Boreas → Ifestou → a moving card); Psyrri (₯60, owner +₯100); Veikou (rooms for visitors: ₯20 per property you own); Dimitrakopoulou (Friday market, +₯80); Spyrou Merkouri (the mayor's grant, +₯100) | Half a salary or more: enough to buy a street or to hurt. Two scale with what you own or favour the owner. |
 
 **Prompts.** A turn asks the human at most one or two questions. Street events with a prompt:
 Voukourestiou, Dexameni, Gazi (ride or not), Adrianou (which property, only when you can
@@ -266,6 +266,6 @@ are felt, but none can bankrupt a player on its own.
 
 **Balance.** Averaged over the table, street events now add about ₯2 per player per circuit from
 the bank (before: about ₯0) and about 1.5 Kleos (before: 0.6), so Kleos weighs more in the final
-score (roughly +5 Kleos per player over a 6-circuit, 4-player game). The swings are larger both ways; the
+score: the engine's re-simulation gives Kleos 16% (6 players) to 28% (2 players) of the winner's score. If playtests find the glory route too strong, the lever is trimming the +2 Kleos street events to +1. The swings are larger both ways; the
 free upgrade at Adrianou and the moves (Athinas skips 8 tiles) change rent flow. The engine
 session should re-run the simulation (see `TILES_STATUS.md`).
