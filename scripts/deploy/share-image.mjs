@@ -1,11 +1,11 @@
-// Renders public/og.png (1200x630) from the real app: golden-hour Acropolis plus a title plate.
+// Renders public/og.jpg (1200x630) from the real app: golden-hour Acropolis plus a title plate.
 // Usage: node scripts/deploy/share-image.mjs [baseURL]   (default: starts nothing; point at a running dev/preview server)
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 const base = process.argv[2] || 'http://127.0.0.1:5173';
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-await page.goto(`${base}/?palette=golden&still&ui=0`);
+await page.goto(`${base}/?palette=golden&still&ui=0&board=0`);
 await page.waitForFunction(() => window.athensMap?.settled, null, { timeout: 90000 });
 await page.evaluate(() => {
   const m = window.athensMap, p = m.scene.city.landmarks.parthenon.p;
@@ -25,7 +25,8 @@ await page.evaluate(() => {
   a.style.cssText = 'position:fixed;right:14px;bottom:10px;font:12px sans-serif;color:#fff;text-shadow:0 1px 2px #000;z-index:99';
   document.body.append(a);
 });
-await page.evaluate(() => document.fonts.ready);
+await page.evaluate(async () => { await Promise.all([document.fonts.load("64px 'GFS Didot'", 'ΠΕΡΙΠΑΤΟΣ'), document.fonts.load("500px 'Commissioner Variable'", 'Peripatos')]); await document.fonts.ready; });
+await page.waitForTimeout(200);
 fs.mkdirSync('public', { recursive: true });
-await page.screenshot({ path: 'public/og.png' });
+await page.screenshot({ path: 'public/og.jpg', type: 'jpeg', quality: 72 });
 await browser.close();
