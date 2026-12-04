@@ -42,36 +42,30 @@ combined build; this is the branch to merge next.
 rents changed); `tiles.py --check` passes.
 
 ## Balance on the new content (simulator, 2,000 games per count; bot turn 9 s)
-The bigger events shortened games (forward jumps) and paid out more: with circuits 9/7/6/5/5
-a 4-player game took 25 minutes with only 0.17 bankruptcies. Re-tuned to **circuits 11 / 9 / 7
-/ 6 / 5** and **upgraded rents 0.48 / 1.28 / 2.08 × price** (raised halfway back):
+Re-run after the owner's trim (+2 Kleos street events → +1; Ifestou +₯60 instead of a card),
+tile-events up to its latest push. Circuits **11 / 9 / 7 / 6 / 5** and upgraded rents
+**0.48 / 1.28 / 2.08 × price** are unchanged: the trim moved length, bankruptcies and seats
+only within noise, so no re-tuning was needed.
 
 | Players | Circuits | Turns per player | 1 human + bots, median min (p10–p90) | Bankruptcies/game | Win rate by seat | Kleos share of winner |
 |---|---|---|---|---|---|---|
-| 2 | 11 | 46.7 | 29 (23–34) | 0.18 | 48 / 52 | 28% |
-| 3 | 9 | 38.2 | 30 (24–34) | 0.48 | 31 / 35 / 34 | 24% |
-| 4 | 7 | 30.1 | 28 (23–32) | 0.71 | 25 / 26 / 25 / 24 | 20% |
-| 5 | 6 | 25.9 | 28 (23–33) | 0.93 | 21 / 19 / 22 / 19 / 19 | 18% |
-| 6 | 5 | 21.8 | 27 (22–32) | 0.97 | 17 / 17 / 18 / 16 / 16 / 16 | 16% |
+| 2 | 11 | 47.7 | 30 (24–34) | 0.19 | 51 / 49 | 25% |
+| 3 | 9 | 39.4 | 30 (24–35) | 0.46 | 33 / 35 / 32 | 21% |
+| 4 | 7 | 30.9 | 28 (24–33) | 0.70 | 24 / 26 / 26 / 23 | 18% |
+| 5 | 6 | 26.5 | 29 (23–33) | 0.93 | 20 / 20 / 21 / 19 / 20 | 15% |
+| 6 | 5 | 22.5 | 28 (23–32) | 0.94 | 17 / 18 / 17 / 15 / 17 / 14 | 14% |
 
-4 players: about 120 turns per game, 32 rounds. Bankruptcies to the bank: 0–0.03 per game.
-Holds: never more than 2 turns in a row; 7–10% of players ever held 3 of 4 turns. The engine's
-1,000-game run agrees (4p: 28 min, 0.72 bankruptcies). Every game ends; cap never hit.
+4 players: about 124 turns per game, 33 rounds. Bankruptcies to the bank 0–0.04 per game.
+Holds never more than 2 turns in a row; 7–10% of players ever held 3 of 4 turns. The long
+Anafiotika chain is gone (0 nesting-cap landings in 6,000 games). Engine 1,000-game run
+agrees (4p 29 min, 0.66 bankruptcies; a separate 1,000-game 4p run: seats 26/26/24/24).
+Every game ends; cap never hit.
 
-**Suggestions for the tile-events session (not applied: their content):**
+**Remaining notes for the tile-events session (their content, not applied):**
 - *howto.json* "goal" says "5 to 9" circuits ("5 έως 9"); with these counts it should say
   "5 to 11" ("5 έως 11").
-- *Kleos is getting heavy at 2–3 players* (28% / 24% of the winner's score; 20% at 4p). If
-  playtests find the glory route too strong, trimming the +2 Kleos street events (Kolonaki Sq,
-  Persefonis, Mets, Dionysiou Areopagitou, the Voukourestiou owl, the Dexameni late show) to
-  +1 is the lever; I would re-run then.
-- *A long chain*: Anafiotika (back 1) → Tower of the Winds → a wind card to Ifestou → Ifestou's
-  Polis card moves you again; it reaches the nesting cap about 0.03 times per game (the 4th
-  landing is ignored by rule). No loop, but a 4-card narration. Making Ifestou's event
-  anything that does not draw a moving card would end it.
-- *Exarcheia & Neapoli* is now the strongest district at 2–4 players (46% win rate for its
-  majority holder at 4p against 25% fair), because Neapoli sends you back to Lycabettus, now
-  the most-landed space (5.7%). Within 2× fair; a playtest watch item.
+- *Exarcheia & Neapoli* and *Kolonaki* are the strongest districts at 4p (44% for the majority
+  holder against 25% fair), within 2× fair; playtest watch items.
 
 ## Done (all checks green on the last push)
 - **Finish**: Syntagma → N circuits → final approach → the **Acropolis at sunset** (order 24).
@@ -90,8 +84,8 @@ Holds: never more than 2 turns in a row; 7–10% of players ever held 3 of 4 tur
   `finishOrder`, `viewFor().progress`, `if_owner`, events `arrival`, `circuit_completed`,
   `finished`, `finale_started`, `moved.finish`. Legacy fixed-round boards still work.
   New tests: `tests/game/finish.test.ts` (16).
-- **Balance** (DESIGN.md §6): 1 human + bots plays in a median 27–30 min (p90 ≤ 34) at 2–6
-  players; seats within 3 points of fair; 0.18–0.97 bankruptcies per game, almost all rent;
+- **Balance** (DESIGN.md §6): 1 human + bots plays in a median 28–30 min (p90 ≤ 35) at 2–6
+  players; seats within 3 points of fair; 0.19–0.94 bankruptcies per game, almost all rent;
   every game terminates (cap never hit). Circuits 11/9/7/6/5; upgraded rents 0.48/1.28/2.08 × price.
 - Simulator, validator (arrival on every space, finish exists), RULES.md, DESIGN.md,
   howto.json (start, finish, how to win) updated. Removed two stale `__pycache__` files that
