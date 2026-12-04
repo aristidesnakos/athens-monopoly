@@ -32,14 +32,14 @@ export class Session {
     return s;
   }
 
-  static peek(): { round: number; rounds: number | null; names: string[]; over: boolean } | null {
+  static peek(): { round: number; rounds: number | null; laps: boolean; names: string[]; over: boolean } | null {
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return null;
       const f = JSON.parse(raw) as SaveFile;
       if (f.v !== 1) return null;
       const st = JSON.parse(f.engine) as GameState;
-      return { round: st.round, rounds: st.options.rounds, names: st.players.map(p => p.name), over: !!st.result };
+      return { round: st.round, rounds: st.options.rounds, laps: !!(st.options as { circuits?: number | null }).circuits, names: st.players.map(p => p.name), over: !!st.result };
     } catch { return null; }
   }
 

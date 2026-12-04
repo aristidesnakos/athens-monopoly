@@ -1,6 +1,6 @@
 // Plain-language lines for the event log, in the current language.
 import type { GameEvent, GameState } from '../game';
-import { card, pick, space, spaceName } from './content';
+import { arrivalOf, card, pick, space, spaceName } from './content';
 import { money, t, type Lang } from './i18n';
 
 export function narrate(ev: GameEvent, s: GameState, lang: Lang): string | null {
@@ -55,7 +55,16 @@ export function narrate(ev: GameEvent, s: GameState, lang: Lang): string | null 
     case 'bankrupt': return t(lang, 'n_bankrupt', { p: P(ev.seat) });
     case 'property_transferred': return ev.reason === 'bankruptcy' ? (ev.to === null ? t(lang, 'n_transfer_bank', { s: S(ev.space) }) : t(lang, 'n_transfer', { s: S(ev.space), q: P(ev.to) })) : null;
     case 'game_over': return t(lang, 'n_game_over');
-    default: return null;
+    default: {
+      // events added by the finish-and-arrival contract (ENGINE_NOTES.md §4); typed loosely so
+      // the UI builds against engines with and without them
+      const e = ev as unknown as { type: string; seat?: number; space?: string; place?: number; kleos?: number; by?: number; circuits?: number; required?: number; finalApproach?: boolean };
+      if (e.type === 'arrival' && e.space) { const a = arrivalOf(s.rules, e.space); return a ? t(lang, 'n_arrival', { t: a.title[lang], x: a.text[lang] }) : null; }
+      if (e.type === 'finished') return t(lang, 'n_finished', { p: P(e.seat ?? 0), n: e.place ?? 1, k: e.kleos ?? 0 });
+      if (e.type === 'finale_started') return t(lang, 'n_finale', { p: P(e.by ?? 0) });
+      if (e.type === 'circuit_completed') return e.finalApproach ? t(lang, 'n_circuit_final', { p: P(e.seat ?? 0) }) : t(lang, 'n_circuit', { p: P(e.seat ?? 0), n: e.circuits ?? 0, N: e.required ?? 0 });
+      return null;
+    }
   }
 }
 

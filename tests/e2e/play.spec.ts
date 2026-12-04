@@ -219,7 +219,7 @@ test('autosave: a reload offers to resume and restores the same game', async ({ 
 test('Greek: the whole flow and the Prison of Socrates card are in Greek', async ({ page }) => {
   const errors = await start(page, { players: 2, greek: true, query: 'palette=golden&fast&seed=socrates' });
   await expect(page.locator('[data-act=roll]')).toHaveText('Ρίξε τα ζάρια');
-  await expect(page.locator('.turnline')).toContainText('Γύρος 1 / 38');
+  await expect(page.locator('.turnline')).toContainText('Γύρος 1');
   await page.evaluate(() => { void window.peripatos.sandbox({ type: 'move_to', target: 'socrates_prison' }); });
   await expect(page.locator('.prompt.kind-choice')).toBeVisible();
   await expect(page.locator('.prompt')).toContainText('Φυλακή του Σωκράτη');
@@ -228,11 +228,12 @@ test('Greek: the whole flow and the Prison of Socrates card are in Greek', async
   await page.locator('[data-act="choose:accept"]').click();
   await idle(page);
   const s = await st(page);
-  expect(s.players[0].hold).toBe(2);
+  // the length of the hold is content (2 turns, or 1 with the finish-and-arrival rules)
+  expect(s.players[0].hold).toBeGreaterThanOrEqual(1);
   expect(s.players[0].kleos).toBeGreaterThanOrEqual(2);
   await expect(page.locator('.prow[data-seat="0"]')).toContainText('κρατείται');
   // toggling back switches everything, including the log
   await page.locator('.bar [data-act=lang]').click();
-  await expect(page.locator('.turnline')).toContainText('Round 1 / 38');
+  await expect(page.locator('.turnline')).toContainText('Round 1');
   expect(errors).toEqual([]);
 });

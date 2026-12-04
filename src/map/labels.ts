@@ -134,9 +134,13 @@ export class Labels {
         if (sx < -40 || sx > W + 40 || sy < -40 || sy > H + 40) continue;
         const name = lang === 'el' ? st.el : st.en;
         if (!place(name, sx, sy + 15, font, 11, 0, 3)) continue;
-        ctx.beginPath(); ctx.arc(sx, sy - 2, 7.5, 0, Math.PI * 2); ctx.fillStyle = '#1f5f8b'; ctx.fill();
+        const funicular = st.lines.length > 0 && st.lines.every(l => l === 'F');
+        ctx.beginPath(); ctx.arc(sx, sy - 2, 7.5, 0, Math.PI * 2); ctx.fillStyle = funicular ? '#8a4b2a' : '#1f5f8b'; ctx.fill();
         ctx.lineWidth = 1.6; ctx.strokeStyle = '#fff'; ctx.stroke();
-        ctx.font = `700 9.5px ${FONT_TEXT}`; ctx.fillStyle = '#fff'; ctx.fillText('M', sx, sy - 1.5);
+        if (funicular) { // a cable car on its inclined track, not a metro roundel
+          ctx.beginPath(); ctx.moveTo(sx - 5, sy + 1.2); ctx.lineTo(sx + 5, sy - 4.6); ctx.lineWidth = 1.3; ctx.stroke();
+          ctx.save(); ctx.translate(sx, sy - 2.6); ctx.rotate(-0.53); ctx.fillStyle = '#fff'; ctx.fillRect(-3.4, -4.2, 6.8, 3.6); ctx.restore();
+        } else { ctx.font = `700 9.5px ${FONT_TEXT}`; ctx.fillStyle = '#fff'; ctx.fillText('M', sx, sy - 1.5); }
         text(name, sx, sy + 15, font, pal.labelInk, 3.2);
       }
     }
