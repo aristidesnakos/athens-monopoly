@@ -1,0 +1,66 @@
+{
+ "ostraka": [],
+ "ostrakon": [
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "99199008",
+   "score": 140.76405,
+   "source": {
+    "alive": true,
+    "filedDate": "2025-05-23T00:00:00",
+    "registrationDate": "2025-12-30",
+    "goodsAndServices": [
+     "IC 020: Bathroom furniture; Bedside tables; Chairs adapted for use by those with mobility difficulties; Cupboards for tea-things (chadansu); Dining chairs; Fishing stools; Folding chairs; Furniture, namely, dressers; Hammock stands."
+    ],
+    "internationalClass": [
+     "IC 020"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) Liang Jiang (INDIVIDUAL; China); No.55, Beicheng Street, Gongshu District, Hangzhou, Zhejiang, 310015, CHINA"
+    ],
+    "wordmark": "OSTRAKON",
+    "statusDescription": "REGISTERED",
+    "registrationId": "8086230",
+    "id": "99199008",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  }
+ ],
+ "ostraca": [],
+ "ostracon": [
+  {
+   "index": "tmsearch-index-v2",
+   "type": "_doc",
+   "id": "90600557",
+   "score": 140.79742,
+   "source": {
+    "alive": true,
+    "filedDate": "2021-03-24T00:00:00",
+    "registrationDate": "2022-11-08",
+    "goodsAndServices": [
+     "IC 009: Downloadable computer programs for use in database management in the field of Internet communication services for virtual currency transactions; downloadable computer programs using artificial intelligence for virtual currency transactions.",
+     "IC 042: Computer programming in the field of virtual currency transactions; maintenance of computer software in the field of virtual currency transactions; programming of telecommunications software in the field of virtual currency transactions; development and testing of computer software for computing methods and algorithms in the field of virtual currency transactions; updating of computer software in the field of virtual currency transactions; design and development of computer software in the field of virtual currency transactions; providing temporary use of non- downloadable computer software for virtual currency transactions; providing temporary use of on-line non-downloadable programmes for use on mobile telephones in the field of virtual currency transactions."
+    ],
+    "internationalClass": [
+     "IC 009",
+     "IC 042"
+    ],
+    "ownerFullText": [
+     "(REGISTRANT) LINE CORPORATION (CORPORATION; JAPAN); 1-6-1 YOTSUYA, SHINJUKU-KU, TOKYO, JAPAN",
+     "(LAST LISTED OWNER) LY CORPORATION (CORPORATION; JAPAN); KIOI TOWER, 1-3 KIOICHO, CHIYODA-KU, TOKYO, JAPAN"
+    ],
+    "wordmark": "OSTRACON",
+    "statusDescription": "REGISTERED",
+    "registrationId": "6891914",
+    "id": "90600557",
+    "abandonDate": null,
+    "cancelDate": null
+   }
+  }
+ ],
+ "ostracism": [],
+ "ostrakismos": [],
+ "\u03bf\u03c3\u03c4\u03c1\u03b1\u03ba\u03b1": []
+}
