@@ -109,7 +109,7 @@ export function newGame(board: unknown, cards: unknown, cfg: CreateGameConfig): 
   const rounds = opt.rounds !== undefined ? opt.rounds : defaultRounds;
   if (rounds !== null && (!Number.isInteger(rounds) || rounds < 1)) throw new RangeError('options.rounds must be a positive integer or null');
   const s: GameState = {
-    schema: 1,
+    schema: 2,
     rules,
     seed: cfg.seed,
     rng,

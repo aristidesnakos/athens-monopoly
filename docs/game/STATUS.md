@@ -3,6 +3,42 @@
 Updated at each push. **The UI contract is `ENGINE_NOTES.md` §4** (board.json shapes, state,
 view, events, the one new effect type). No new prompt kinds.
 
+## Ready to merge: yes (as of the push that added this line)
+- `npm run typecheck`: clean.
+- `npm test`: all files pass, including the 1,000-game bot simulation and 300 fuzz games
+  (exact counts in "Checks on the last push" below).
+- `content/tools/validate`: OK.
+- **Save format changed**: `schema` 1 → 2. Old autosaves are rejected cleanly with
+  `SaveFormatError` (tested: schema-1 save, unreadable JSON, missing fields), never a crash.
+  The UI should catch it, drop the save and start a new game (ENGINE_NOTES §4.5a).
+
+## Ownership (coordinator, 2026-12-04)
+The per-tile event content (`arrival` and `effect` blocks in board.json, cards.json,
+howto.json, docs/game/TILES.md) now belongs to the session on `claude/athens-tile-events`. I
+keep the engine, tests, simulator, validator, balance (prices, rents, circuits, settings,
+`finish`), RULES.md, DESIGN.md, ENGINE_NOTES.md. I have stopped editing those content blocks
+and will check that branch's `docs/game/TILES_STATUS.md` for engine requests at each push.
+
+## Why 9 / 8 / 8 / 6 / 6 circuits (coordinator's question)
+Measured, 4 players, with the shipped settings: **39.5 turns per player, about 158 turns
+per game, median 42 rounds** (simulator, 2,000 games); engine run: 39.8 turns per player,
+median 42 rounds.
+
+- **1 human + 3 bots: median 27 minutes (p10 22, p90 31)** in the simulator; 28 (23–32) in the
+  engine run. Timing per the brief: human 25 s a turn, bot 4 s, plus extras for the human's
+  decisions, cards and table votes (DESIGN.md §6).
+- The old "22 rounds = 49 minutes" figure used the **hot-seat** model: every turn a human
+  at 22 s plus 45 s per table vote. With 3 bots most turns take 4 s, so a round is about
+  40 s, not 2+ minutes. I measured it: 4 circuits (about 23 rounds, 21 turns per player, close
+  to the live game's 22 rounds) gives **15 minutes** for 1 human + 3 bots, well under target.
+  Reaching 25–40 minutes with those timings takes about 40 rounds.
+- So the circuit counts are not an error, they follow from the brief's per-turn timings. The
+  same settings give 89 minutes for 4 humans at one device; that mode should pass
+  `options.circuits: 3` (40 minutes measured).
+- If you think the per-turn timings are too fast (for example bots at 8 s with longer
+  animations), then about 5 circuits at 4 players would land near 25 minutes. That is a
+  one-line data change I can make.
+
 ## Done (all checks green on the last push)
 - **Finish**: Syntagma → N circuits → final approach → the **Acropolis at sunset** (order 24).
   Loop order and every space id and lat/lon unchanged: no space moved, so `route.json` stays
@@ -29,7 +65,7 @@ view, events, the one new effect type). No new prompt kinds.
   were committed under `content/tools/`.
 
 ## Checks on the last push
-- `npm run typecheck`: clean. `npm test`: 11 files, 127 tests passed (incl. the 1,000-game
+- `npm run typecheck`: clean. `npm test`: 11 files, 128 tests passed (incl. the 1,000-game
   bot simulation and the UI session's unit tests).
 - `content/tools/validate`: OK (44 arrival cards, finish at acropolis).
 - `python3 content/tools/simulate.py`: results in DESIGN.md §6.
