@@ -20,17 +20,34 @@
     "kleos_value": 50,
     "dice": 2,
     "seat_bonus": 100,
-    "rounds_by_players": {
-      "2": 38,
-      "3": 27,
-      "4": 22,
-      "5": 19,
-      "6": 16
-    },
     "pledge_rate": 0.5,
     "unpledge_rate": 0.55,
     "upgrade_refund_rate": 0.5,
     "max_level": 3
+  },
+  "finish": {
+    "space": "acropolis",
+    "circuits_by_players": {
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 3,
+      "6": 3
+    },
+    "kleos": [
+      4,
+      3,
+      2
+    ],
+    "max_rounds": 60,
+    "title": {
+      "en": "Sunset at the Acropolis",
+      "el": "Ηλιοβασίλεμα στην Ακρόπολη"
+    },
+    "text": {
+      "en": "Your walk through Athens ends where the Panathenaic procession ended, at the gate of the Acropolis, as the sun goes down. The first to arrive gains 4 Kleos, the second 3, everyone after 2. When the first player arrives, everyone else has one last turn.",
+      "el": "Ο περίπατός σου στην Αθήνα τελειώνει εκεί όπου τελείωνε και η Παναθηναϊκή πομπή, στην πύλη της Ακρόπολης, καθώς δύει ο ήλιος. Όποιος φτάσει πρώτος κερδίζει 4 Κλέος, ο δεύτερος 3, όλοι οι επόμενοι 2. Μόλις φτάσει ο πρώτος, όλοι οι άλλοι παίζουν μία τελευταία φορά."
+    }
   },
   "groups": [
     {
@@ -126,7 +143,18 @@
         "https://en.wikipedia.org/wiki/Syntagma_Square",
         "https://en.wikipedia.org/wiki/3_September_1843_Revolution",
         "https://en.wikipedia.org/wiki/Old_Royal_Palace"
-      ]
+      ],
+      "arrival": {
+        "id": "misthos",
+        "title": {
+          "en": "Payday",
+          "el": "Ημέρα πληρωμής"
+        },
+        "text": {
+          "en": "Every lap of the city begins and ends under Parliament. Collect your citizen's pay, ₯150.",
+          "el": "Κάθε γύρος της πόλης αρχίζει και τελειώνει κάτω από τη Βουλή. Εισέπραξε τον μισθό του πολίτη, ₯150."
+        }
+      }
     },
     {
       "id": "voukourestiou",
@@ -152,7 +180,29 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Kolonaki"
-      ]
+      ],
+      "arrival": {
+        "id": "jewellers_windows",
+        "title": {
+          "en": "The jewellers' windows",
+          "el": "Οι βιτρίνες των κοσμηματοπωλείων"
+        },
+        "text": {
+          "en": "Voukourestiou's jewellers are hard to walk past: pay ₯30 for a little something. If the street is yours, the shops' takings bring you ₯30 instead.",
+          "el": "Δύσκολα προσπερνάς τα κοσμηματοπωλεία της Βουκουρεστίου: πλήρωσε ₯30 για ένα μικρό δώρο. Αν ο δρόμος είναι δικός σου, οι εισπράξεις των καταστημάτων σού φέρνουν αντί γι' αυτό ₯30."
+        },
+        "effect": {
+          "type": "if_owner",
+          "then": {
+            "type": "collect",
+            "amount": 30
+          },
+          "else": {
+            "type": "pay",
+            "amount": 30
+          }
+        }
+      }
     },
     {
       "id": "kolonaki_sq",
@@ -178,7 +228,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Kolonaki"
-      ]
+      ],
+      "arrival": {
+        "id": "coffee_and_be_seen",
+        "title": {
+          "en": "Coffee, and be seen",
+          "el": "Καφές για να σε δουν"
+        },
+        "text": {
+          "en": "Athens comes to Kolonaki Square to drink coffee and be seen. Pay ₯20 for a café table.",
+          "el": "Η Αθήνα έρχεται στην πλατεία Κολωνακίου για να πιει καφέ και να τη δουν. Πλήρωσε ₯20 για ένα τραπέζι στο καφέ."
+        },
+        "effect": {
+          "type": "pay",
+          "amount": 20
+        }
+      }
     },
     {
       "id": "dexameni",
@@ -205,7 +270,52 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Hadrian",
         "https://en.wikipedia.org/wiki/Kolonaki"
-      ]
+      ],
+      "arrival": {
+        "id": "cine_dexameni",
+        "title": {
+          "en": "Cine Dexameni",
+          "el": "Σινέ Δεξαμενή"
+        },
+        "text": {
+          "en": "On summer nights the open-air Cine Dexameni screens films on the square, over Hadrian's old reservoir. Stay for the late show (skip your next turn, gain 1 Kleos) or walk on.",
+          "el": "Τις καλοκαιρινές νύχτες ο θερινός κινηματογράφος Δεξαμενή προβάλλει ταινίες στην πλατεία, πάνω από την παλιά δεξαμενή του Αδριανού. Μείνε για τη βραδινή προβολή (χάνεις την επόμενη σειρά σου, κερδίζεις 1 Κλέος) ή συνέχισε τον δρόμο σου."
+        },
+        "effect": {
+          "type": "choice",
+          "options": [
+            {
+              "id": "stay",
+              "en": "Stay for the late show: skip your next turn, gain 1 Kleos",
+              "el": "Μείνε για τη βραδινή προβολή: χάνεις την επόμενη σειρά σου, κερδίζεις 1 Κλέος",
+              "effect": {
+                "type": "seq",
+                "effects": [
+                  {
+                    "type": "hold",
+                    "turns": 1
+                  },
+                  {
+                    "type": "kleos",
+                    "amount": 1
+                  }
+                ]
+              }
+            },
+            {
+              "id": "walk_on",
+              "en": "Walk on",
+              "el": "Συνέχισε τον δρόμο σου",
+              "effect": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "sources": [
+          "https://www.thisisathens.org/arts-entertainment/cine-dexameni"
+        ]
+      }
     },
     {
       "id": "lycabettus",
@@ -250,7 +360,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Mount_Lycabettus",
         "https://en.wikipedia.org/wiki/Erichthonius_of_Athens"
-      ]
+      ],
+      "arrival": {
+        "id": "lycabettus_choice",
+        "title": {
+          "en": "The chapel or the rock",
+          "el": "Το εκκλησάκι ή ο βράχος"
+        },
+        "text": {
+          "en": "Climb to the chapel of Saint George for the view (gain 1 Kleos), or carry Athena's rock straight to the Acropolis.",
+          "el": "Ανέβα στο εκκλησάκι του Αγίου Γεωργίου για τη θέα (κέρδισε 1 Κλέος) ή κουβάλησε τον βράχο της Αθηνάς κατευθείαν στην Ακρόπολη."
+        }
+      }
     },
     {
       "id": "neapoli",
@@ -276,7 +397,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Neapoli,_Athens"
-      ]
+      ],
+      "arrival": {
+        "id": "housewarming",
+        "title": {
+          "en": "Housewarming",
+          "el": "Καλωσόρισμα"
+        },
+        "text": {
+          "en": "In the 'New Town' everybody was new once. The neighbours bring you a housewarming gift: collect ₯20.",
+          "el": "Στη «Νέα Πόλη» όλοι υπήρξαν κάποτε καινούργιοι. Οι γείτονες σού φέρνουν δώρο καλωσορίσματος: εισέπραξε ₯20."
+        },
+        "effect": {
+          "type": "collect",
+          "amount": 20
+        }
+      }
     },
     {
       "id": "strefi",
@@ -300,7 +436,18 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Strefi_Hill"
-      ]
+      ],
+      "arrival": {
+        "id": "strefi_polis",
+        "title": {
+          "en": "Up Strefi Hill",
+          "el": "Στον λόφο του Στρέφη"
+        },
+        "text": {
+          "en": "From the pines of the old quarry hill you look down on the modern city: draw a Polis card.",
+          "el": "Από τα πεύκα του παλιού λατομείου κοιτάζεις από ψηλά τη σύγχρονη πόλη: τράβηξε μια κάρτα Πόλης."
+        }
+      }
     },
     {
       "id": "kallidromiou",
@@ -326,7 +473,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Exarcheia"
-      ]
+      ],
+      "arrival": {
+        "id": "balcony_concert",
+        "title": {
+          "en": "A balcony concert",
+          "el": "Συναυλία στα μπαλκόνια"
+        },
+        "text": {
+          "en": "Musicians are playing on the balconies over Kallidromiou. Leave them a tip: pay ₯10.",
+          "el": "Μουσικοί παίζουν στα μπαλκόνια πάνω από την Καλλιδρομίου. Άφησέ τους ένα φιλοδώρημα: πλήρωσε ₯10."
+        },
+        "effect": {
+          "type": "pay",
+          "amount": 10
+        }
+      }
     },
     {
       "id": "exarcheia_sq",
@@ -352,7 +514,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Exarcheia"
-      ]
+      ],
+      "arrival": {
+        "id": "secondhand_books",
+        "title": {
+          "en": "Second-hand books",
+          "el": "Μεταχειρισμένα βιβλία"
+        },
+        "text": {
+          "en": "In the quarter of bookshops you sell your old textbooks to a second-hand dealer: collect ₯20.",
+          "el": "Στη γειτονιά των βιβλιοπωλείων πουλάς τα παλιά σου συγγράμματα σε ένα παλαιοβιβλιοπωλείο: εισέπραξε ₯20."
+        },
+        "effect": {
+          "type": "collect",
+          "amount": 20
+        }
+      }
     },
     {
       "id": "polytechnic",
@@ -405,7 +582,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Athens_Polytechnic_uprising",
         "https://en.wikipedia.org/wiki/National_Technical_University_of_Athens"
-      ]
+      ],
+      "arrival": {
+        "id": "bread_education_freedom",
+        "title": {
+          "en": "Bread, Education, Freedom",
+          "el": "Ψωμί, Παιδεία, Ελευθερία"
+        },
+        "text": {
+          "en": "Choose which of the three you take with you: ₯60, a Mythos card, or 1 Kleos.",
+          "el": "Διάλεξε ποιο από τα τρία παίρνεις μαζί σου: ₯60, μια κάρτα Μύθου ή 1 Κλέος."
+        }
+      }
     },
     {
       "id": "archaeological_museum",
@@ -430,7 +618,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/National_Archaeological_Museum,_Athens",
         "https://en.wikipedia.org/wiki/Antikythera_mechanism"
-      ]
+      ],
+      "arrival": {
+        "id": "museum_mythos",
+        "title": {
+          "en": "In the museum",
+          "el": "Στο μουσείο"
+        },
+        "text": {
+          "en": "Among the gold of Mycenae and the gears of Antikythera, a story catches your eye: draw a Mythos card.",
+          "el": "Ανάμεσα στο χρυσάφι των Μυκηνών και στα γρανάζια των Αντικυθήρων, μια ιστορία σού τραβά το βλέμμα: τράβηξε μια κάρτα Μύθου."
+        }
+      }
     },
     {
       "id": "omonia",
@@ -455,7 +654,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Omonoia_Square",
         "https://en.wikipedia.org/wiki/Omonia_metro_station"
-      ]
+      ],
+      "arrival": {
+        "id": "omonia_metro",
+        "title": {
+          "en": "Take the metro",
+          "el": "Πάρε το μετρό"
+        },
+        "text": {
+          "en": "At Omonia station you may pay ₯20 and ride underground to another station or to Syntagma.",
+          "el": "Στον σταθμό Ομόνοια μπορείς να πληρώσεις ₯20 και να ταξιδέψεις υπογείως σε άλλον σταθμό ή στο Σύνταγμα."
+        }
+      }
     },
     {
       "id": "athinas",
@@ -481,7 +691,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Athinas_Street"
-      ]
+      ],
+      "arrival": {
+        "id": "varvakeios_bargain",
+        "title": {
+          "en": "A bargain at the Varvakeios",
+          "el": "Παζάρι στη Βαρβάκειο"
+        },
+        "text": {
+          "en": "Under the iron roof of the central market you haggle hard with the butchers and fishmongers and come out ahead: collect ₯20.",
+          "el": "Κάτω από τη σιδερένια στέγη της Κεντρικής Αγοράς παζαρεύεις σκληρά με χασάπηδες και ψαράδες και βγαίνεις κερδισμένος: εισέπραξε ₯20."
+        },
+        "effect": {
+          "type": "collect",
+          "amount": 20
+        }
+      }
     },
     {
       "id": "psyrri_sq",
@@ -507,7 +732,29 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Psyri"
-      ]
+      ],
+      "arrival": {
+        "id": "psyrri_night",
+        "title": {
+          "en": "A night in Psyrri",
+          "el": "Μια νύχτα στου Ψυρρή"
+        },
+        "text": {
+          "en": "Dinner and live music in Psyrri: pay ₯20. If the square is yours, your tavernas are full tonight: collect ₯40 instead.",
+          "el": "Φαγητό και ζωντανή μουσική στου Ψυρρή: πλήρωσε ₯20. Αν η πλατεία είναι δική σου, οι ταβέρνες σου είναι γεμάτες απόψε: εισέπραξε αντί γι' αυτό ₯40."
+        },
+        "effect": {
+          "type": "if_owner",
+          "then": {
+            "type": "collect",
+            "amount": 40
+          },
+          "else": {
+            "type": "pay",
+            "amount": 20
+          }
+        }
+      }
     },
     {
       "id": "kerameikos",
@@ -534,7 +781,18 @@
         "https://en.wikipedia.org/wiki/Kerameikos",
         "https://en.wikipedia.org/wiki/Ostracism",
         "https://en.wikipedia.org/wiki/Panathenaic_Way"
-      ]
+      ],
+      "arrival": {
+        "id": "ostraka",
+        "title": {
+          "en": "Write a name on a potsherd",
+          "el": "Γράψε ένα όνομα σε όστρακο"
+        },
+        "text": {
+          "en": "The table votes on ostraka. Whoever gets the most names, with enough votes, is exiled for 2 turns and loses 1 Kleos.",
+          "el": "Το τραπέζι ψηφίζει σε όστρακα. Όποιος συγκεντρώσει τα περισσότερα ονόματα, με αρκετές ψήφους, εξορίζεται για 2 γύρους και χάνει 1 Κλέος."
+        }
+      }
     },
     {
       "id": "gazi_sq",
@@ -560,7 +818,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Gazi,_Athens"
-      ]
+      ],
+      "arrival": {
+        "id": "gazi_nights",
+        "title": {
+          "en": "Gazi nights",
+          "el": "Νύχτες στο Γκάζι"
+        },
+        "text": {
+          "en": "The old gasworks district is the liveliest place in town after dark. The night out costs you ₯20.",
+          "el": "Η παλιά συνοικία του Γκαζιού είναι το πιο ζωντανό μέρος της πόλης μετά τη δύση. Η έξοδος σού κοστίζει ₯20."
+        },
+        "effect": {
+          "type": "pay",
+          "amount": 20
+        }
+      }
     },
     {
       "id": "persefonis",
@@ -587,7 +860,22 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Technopolis_(Gazi)",
         "https://en.wikipedia.org/wiki/Gazi,_Athens"
-      ]
+      ],
+      "arrival": {
+        "id": "technopolis_festival",
+        "title": {
+          "en": "A festival at Technopolis",
+          "el": "Φεστιβάλ στην Τεχνόπολη"
+        },
+        "text": {
+          "en": "The gas holders of Technopolis glow over a cultural festival, and you are part of it: gain 1 Kleos.",
+          "el": "Τα γκαζόμετρα της Τεχνόπολης φωτίζουν ένα φεστιβάλ πολιτισμού, κι εσύ είσαι μέρος του: κέρδισε 1 Κλέος."
+        },
+        "effect": {
+          "type": "kleos",
+          "amount": 1
+        }
+      }
     },
     {
       "id": "apostolou_pavlou",
@@ -615,7 +903,22 @@
         "https://en.wikipedia.org/wiki/Thiseio",
         "https://en.wikipedia.org/wiki/Temple_of_Hephaestus",
         "https://en.wikipedia.org/wiki/Dionysiou_Areopagitou_Street"
-      ]
+      ],
+      "arrival": {
+        "id": "down_to_the_agora",
+        "title": {
+          "en": "Down to the Agora",
+          "el": "Κάτω στην Αγορά"
+        },
+        "text": {
+          "en": "The promenade curves down below the Temple of Hephaestus and carries you along with the crowd: move forward 1 space, into the Ancient Agora.",
+          "el": "Ο πεζόδρομος κατηφορίζει κάτω από τον ναό του Ηφαίστου και σε παρασύρει με το πλήθος: προχώρησε 1 θέση, μέσα στην Αρχαία Αγορά."
+        },
+        "effect": {
+          "type": "move",
+          "steps": 1
+        }
+      }
     },
     {
       "id": "agora",
@@ -640,7 +943,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Ancient_Agora_of_Athens",
         "https://en.wikipedia.org/wiki/Stoa_of_Attalos"
-      ]
+      ],
+      "arrival": {
+        "id": "market_day",
+        "title": {
+          "en": "Market day",
+          "el": "Μέρα αγοράς"
+        },
+        "text": {
+          "en": "Buy any free property on the board, or force a rival to sell you an unbuilt one for half as much again.",
+          "el": "Αγόρασε οποιοδήποτε ελεύθερο ακίνητο ή ανάγκασε έναν αντίπαλο να σου πουλήσει ένα άχτιστο, πληρώνοντας μιάμιση φορά την τιμή του."
+        }
+      }
     },
     {
       "id": "ifestou",
@@ -667,7 +981,22 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Monastiraki",
         "https://en.wikipedia.org/wiki/Temple_of_Hephaestus"
-      ]
+      ],
+      "arrival": {
+        "id": "flea_market_find",
+        "title": {
+          "en": "A flea-market find",
+          "el": "Ένα εύρημα στο παζάρι"
+        },
+        "text": {
+          "en": "Among the copper pots and old records on the pavement of the flea market you spot a real bargain: collect ₯30.",
+          "el": "Ανάμεσα στα μπακιρένια σκεύη και τους παλιούς δίσκους στο πεζοδρόμιο του παζαριού εντοπίζεις μια πραγματική ευκαιρία: εισέπραξε ₯30."
+        },
+        "effect": {
+          "type": "collect",
+          "amount": 30
+        }
+      }
     },
     {
       "id": "monastiraki",
@@ -692,7 +1021,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Monastiraki",
         "https://en.wikipedia.org/wiki/Monastiraki_metro_station"
-      ]
+      ],
+      "arrival": {
+        "id": "monastiraki_metro",
+        "title": {
+          "en": "Take the metro",
+          "el": "Πάρε το μετρό"
+        },
+        "text": {
+          "en": "At Monastiraki station you may pay ₯20 and ride underground to another station or to Syntagma.",
+          "el": "Στον σταθμό Μοναστηράκι μπορείς να πληρώσεις ₯20 και να ταξιδέψεις υπογείως σε άλλον σταθμό ή στο Σύνταγμα."
+        }
+      }
     },
     {
       "id": "adrianou",
@@ -720,7 +1060,22 @@
         "https://en.wikipedia.org/wiki/Plaka",
         "https://en.wikipedia.org/wiki/Hadrian's_Library",
         "https://en.wikipedia.org/wiki/Arch_of_Hadrian_(Athens)"
-      ]
+      ],
+      "arrival": {
+        "id": "citizen_hadrian",
+        "title": {
+          "en": "Citizen Hadrian",
+          "el": "Ο πολίτης Αδριανός"
+        },
+        "text": {
+          "en": "Walking past Hadrian's Library you remember the emperor who loved Athens enough to become one of its citizens. So do you: gain 1 Kleos.",
+          "el": "Περνώντας από τη Βιβλιοθήκη του Αδριανού θυμάσαι τον αυτοκράτορα που αγάπησε τόσο την Αθήνα ώστε έγινε πολίτης της. Το ίδιο κι εσύ: κέρδισε 1 Κλέος."
+        },
+        "effect": {
+          "type": "kleos",
+          "amount": 1
+        }
+      }
     },
     {
       "id": "tower_of_winds",
@@ -745,7 +1100,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Tower_of_the_Winds",
         "https://en.wikipedia.org/wiki/Andronicus_of_Cyrrhus"
-      ]
+      ],
+      "arrival": {
+        "id": "draw_a_wind",
+        "title": {
+          "en": "Which way the wind blows",
+          "el": "Από πού φυσάει ο άνεμος"
+        },
+        "text": {
+          "en": "Eight winds are carved on the tower. Draw one and see where it blows you.",
+          "el": "Οκτώ άνεμοι είναι σκαλισμένοι στον πύργο. Τράβηξε έναν και δες πού σε πάει."
+        }
+      }
     },
     {
       "id": "anafiotika",
@@ -771,7 +1137,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Anafiotika"
-      ]
+      ],
+      "arrival": {
+        "id": "lost_in_the_lanes",
+        "title": {
+          "en": "Lost in the lanes",
+          "el": "Χαμένος στα σοκάκια"
+        },
+        "text": {
+          "en": "The lanes of Anafiotika are so small they have no names, and you take a wrong turn: move back 1 space, to the Tower of the Winds.",
+          "el": "Τα σοκάκια των Αναφιώτικων είναι τόσο μικρά που δεν έχουν όνομα, κι εσύ στρίβεις λάθος: γύρισε 1 θέση πίσω, στους Αέρηδες."
+        },
+        "effect": {
+          "type": "move",
+          "steps": -1
+        }
+      }
     },
     {
       "id": "acropolis",
@@ -786,8 +1167,17 @@
       "price": null,
       "rent": null,
       "effect": {
-        "type": "kleos",
-        "amount": 2
+        "type": "seq",
+        "effects": [
+          {
+            "type": "hold",
+            "turns": 1
+          },
+          {
+            "type": "kleos",
+            "amount": 2
+          }
+        ]
       },
       "pass_effect": {
         "type": "kleos",
@@ -802,7 +1192,18 @@
         "https://en.wikipedia.org/wiki/Panathenaia",
         "https://en.wikipedia.org/wiki/Propylaea_(Acropolis_of_Athens)",
         "https://en.wikipedia.org/wiki/Panathenaic_Way"
-      ]
+      ],
+      "arrival": {
+        "id": "sunset_from_the_rock",
+        "title": {
+          "en": "Sunset from the Acropolis",
+          "el": "Ηλιοβασίλεμα από την Ακρόπολη"
+        },
+        "text": {
+          "en": "You reach the gate of the Acropolis as the sun goes down, and you cannot leave until it has set. Skip your next turn and gain 2 Kleos.",
+          "el": "Φτάνεις στην πύλη της Ακρόπολης καθώς δύει ο ήλιος και δεν μπορείς να φύγεις πριν βασιλέψει. Χάνεις την επόμενη σειρά σου και κερδίζεις 2 Κλέος."
+        }
+      }
     },
     {
       "id": "areopagus",
@@ -828,7 +1229,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Areopagus",
         "https://en.wikipedia.org/wiki/The_Eumenides"
-      ]
+      ],
+      "arrival": {
+        "id": "bring_a_charge",
+        "title": {
+          "en": "Bring a charge",
+          "el": "Κατηγόρησε έναν αντίπαλο"
+        },
+        "text": {
+          "en": "Accuse a rival before the jury of the other players: guilty pays you ₯100, a tie acquits and you pay ₯50.",
+          "el": "Κατηγόρησε έναν αντίπαλο μπροστά στους άλλους παίκτες-δικαστές: αν κριθεί ένοχος σου πληρώνει ₯100· η ισοψηφία αθωώνει και πληρώνεις εσύ ₯50."
+        }
+      }
     },
     {
       "id": "pnyx",
@@ -903,7 +1315,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Pnyx",
         "https://en.wikipedia.org/wiki/Ecclesia_(ancient_Athens)"
-      ]
+      ],
+      "arrival": {
+        "id": "who_wishes_to_speak",
+        "title": {
+          "en": "Who wishes to speak?",
+          "el": "Τις αγορεύειν βούλεται;"
+        },
+        "text": {
+          "en": "Propose a decree and the whole table votes on it; a strict majority passes it.",
+          "el": "Πρότεινε ένα ψήφισμα και ψηφίζει όλο το τραπέζι· περνά με απόλυτη πλειοψηφία."
+        }
+      }
     },
     {
       "id": "socrates_prison",
@@ -922,14 +1345,14 @@
         "options": [
           {
             "id": "accept",
-            "en": "Accept the verdict, as Socrates did: stay 2 turns, gain 2 Kleos",
-            "el": "Αποδέξου την ετυμηγορία, όπως ο Σωκράτης: μένεις 2 γύρους, κερδίζεις 2 Κλέος",
+            "en": "Accept the verdict, as Socrates did: stay 1 turn, gain 2 Kleos",
+            "el": "Δέξου την ετυμηγορία, όπως ο Σωκράτης: μένεις 1 γύρο, κερδίζεις 2 Κλέος",
             "effect": {
               "type": "seq",
               "effects": [
                 {
                   "type": "hold",
-                  "turns": 2
+                  "turns": 1
                 },
                 {
                   "type": "kleos",
@@ -940,20 +1363,11 @@
           },
           {
             "id": "crito",
-            "en": "Take Crito's offer: bribe the guards with ₯60 and stay only 1 turn",
-            "el": "Δέξου την πρόταση του Κρίτωνα: δωροδόκησε τους φύλακες με ₯60 και μείνε μόνο 1 γύρο",
+            "en": "Take Crito's offer: bribe the guards with ₯60 and walk out",
+            "el": "Δέξου την πρόταση του Κρίτωνα: δωροδόκησε τους φύλακες με ₯60 και φύγε",
             "effect": {
-              "type": "seq",
-              "effects": [
-                {
-                  "type": "pay",
-                  "amount": 60
-                },
-                {
-                  "type": "hold",
-                  "turns": 1
-                }
-              ]
+              "type": "pay",
+              "amount": 60
             }
           }
         ]
@@ -966,7 +1380,18 @@
         "https://en.wikipedia.org/wiki/Trial_of_Socrates",
         "https://en.wikipedia.org/wiki/Crito",
         "https://en.wikipedia.org/wiki/Philopappos_Monument"
-      ]
+      ],
+      "arrival": {
+        "id": "the_verdict",
+        "title": {
+          "en": "The verdict",
+          "el": "Η ετυμηγορία"
+        },
+        "text": {
+          "en": "Accept the verdict as Socrates did (stay 1 turn, gain 2 Kleos), or take Crito's offer and bribe the guards (pay ₯60 and walk out).",
+          "el": "Δέξου την ετυμηγορία όπως ο Σωκράτης (μένεις 1 γύρο, κερδίζεις 2 Κλέος) ή δέξου την πρόταση του Κρίτωνα και δωροδόκησε τους φύλακες (πληρώνεις ₯60 και φεύγεις)."
+        }
+      }
     },
     {
       "id": "philopappos",
@@ -991,7 +1416,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Philopappos_Monument",
         "https://en.wikipedia.org/wiki/Philopappou"
-      ]
+      ],
+      "arrival": {
+        "id": "hill_of_the_muses",
+        "title": {
+          "en": "Hill of the Muses",
+          "el": "Λόφος των Μουσών"
+        },
+        "text": {
+          "en": "On the old Hill of the Muses a story finds you: draw a Mythos card.",
+          "el": "Στον αρχαίο Λόφο των Μουσών σε βρίσκει μια ιστορία: τράβηξε μια κάρτα Μύθου."
+        }
+      }
     },
     {
       "id": "veikou",
@@ -1017,7 +1453,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Koukaki"
-      ]
+      ],
+      "arrival": {
+        "id": "corner_bakery",
+        "title": {
+          "en": "The corner bakery",
+          "el": "Ο φούρνος της γωνίας"
+        },
+        "text": {
+          "en": "A quiet street, a warm bougatsa from the corner bakery for the walk: pay ₯10.",
+          "el": "Ένας ήσυχος δρόμος και μια ζεστή μπουγάτσα από τον φούρνο της γωνίας για τον δρόμο: πλήρωσε ₯10."
+        },
+        "effect": {
+          "type": "pay",
+          "amount": 10
+        }
+      }
     },
     {
       "id": "dimitrakopoulou",
@@ -1043,7 +1494,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Koukaki"
-      ]
+      ],
+      "arrival": {
+        "id": "friday_market",
+        "title": {
+          "en": "Friday street market",
+          "el": "Η λαϊκή της Παρασκευής"
+        },
+        "text": {
+          "en": "It is Friday and the street market fills the road. At closing time the stallholders sell off what is left: collect ₯20 in bargains.",
+          "el": "Είναι Παρασκευή και η λαϊκή γεμίζει τον δρόμο. Στο σχόλασμα οι πάγκοι ξεπουλάνε ό,τι έμεινε: εισέπραξε ₯20 σε ευκαιρίες."
+        },
+        "effect": {
+          "type": "collect",
+          "amount": 20
+        }
+      }
     },
     {
       "id": "makrygianni_st",
@@ -1071,7 +1537,22 @@
         "https://en.wikipedia.org/wiki/Makrygianni,_Athens",
         "https://en.wikipedia.org/wiki/Ioannis_Makriyannis",
         "https://en.wikipedia.org/wiki/3_September_1843_Revolution"
-      ]
+      ],
+      "arrival": {
+        "id": "general_memoirs",
+        "title": {
+          "en": "The general's Memoirs",
+          "el": "Τα Απομνημονεύματα του στρατηγού"
+        },
+        "text": {
+          "en": "Makrygiannis taught himself to write so that he could tell his own story. Pick up a story of your own: draw a Mythos card.",
+          "el": "Ο Μακρυγιάννης έμαθε μόνος του γράμματα για να γράψει την ιστορία του. Διάλεξε κι εσύ μια ιστορία: τράβηξε μια κάρτα Μύθου."
+        },
+        "effect": {
+          "type": "draw",
+          "deck": "mythos"
+        }
+      }
     },
     {
       "id": "akropoli",
@@ -1096,7 +1577,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Acropolis_metro_station",
         "https://en.wikipedia.org/wiki/Melina_Mercouri"
-      ]
+      ],
+      "arrival": {
+        "id": "akropoli_metro",
+        "title": {
+          "en": "Take the metro",
+          "el": "Πάρε το μετρό"
+        },
+        "text": {
+          "en": "At Akropoli station you may pay ₯20 and ride underground to another station or to Syntagma.",
+          "el": "Στον σταθμό Ακρόπολη μπορείς να πληρώσεις ₯20 και να ταξιδέψεις υπογείως σε άλλον σταθμό ή στο Σύνταγμα."
+        }
+      }
     },
     {
       "id": "dionysiou_areopagitou",
@@ -1123,7 +1615,31 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Dionysiou_Areopagitou_Street",
         "https://en.wikipedia.org/wiki/Acropolis_Museum"
-      ]
+      ],
+      "arrival": {
+        "id": "acropolis_museum",
+        "title": {
+          "en": "The Acropolis Museum",
+          "el": "Το Μουσείο της Ακρόπολης"
+        },
+        "text": {
+          "en": "You buy a ticket to the Acropolis Museum and walk on its glass floors above the ancient houses: pay ₯20, gain 1 Kleos.",
+          "el": "Βγάζεις εισιτήριο για το Μουσείο της Ακρόπολης και περπατάς στα γυάλινα δάπεδά του πάνω από τα αρχαία σπίτια: πλήρωσε ₯20, κέρδισε 1 Κλέος."
+        },
+        "effect": {
+          "type": "seq",
+          "effects": [
+            {
+              "type": "pay",
+              "amount": 20
+            },
+            {
+              "type": "kleos",
+              "amount": 1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "theatre_dionysus",
@@ -1169,7 +1685,18 @@
         "https://en.wikipedia.org/wiki/Theatre_of_Dionysus",
         "https://en.wikipedia.org/wiki/Aristophanes",
         "https://en.wikipedia.org/wiki/Dionysia"
-      ]
+      ],
+      "arrival": {
+        "id": "tragedy_or_comedy",
+        "title": {
+          "en": "Tragedy or comedy",
+          "el": "Τραγωδία ή κωμωδία"
+        },
+        "text": {
+          "en": "Stage a tragedy (gain 1 Kleos) or a comedy: the leader, if ahead of you, pays you ₯80.",
+          "el": "Ανέβασε τραγωδία (κέρδισε 1 Κλέος) ή κωμωδία: ο πρώτος, αν είναι μπροστά σου, σου πληρώνει ₯80."
+        }
+      }
     },
     {
       "id": "tripodon",
@@ -1196,7 +1723,31 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Choragic_Monument_of_Lysicrates",
         "https://en.wikipedia.org/wiki/Plaka"
-      ]
+      ],
+      "arrival": {
+        "id": "choregic_monument",
+        "title": {
+          "en": "A monument to victory",
+          "el": "Ένα μνημείο νίκης"
+        },
+        "text": {
+          "en": "Like Lysicrates, you pay for a chorus and it wins: pay ₯30 for the bronze tripod, gain 1 Kleos.",
+          "el": "Όπως ο Λυσικράτης, χρηματοδοτείς έναν χορό και νικάει: πλήρωσε ₯30 για τον χάλκινο τρίποδα, κέρδισε 1 Κλέος."
+        },
+        "effect": {
+          "type": "seq",
+          "effects": [
+            {
+              "type": "pay",
+              "amount": 30
+            },
+            {
+              "type": "kleos",
+              "amount": 1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "kydathineon",
@@ -1223,7 +1774,23 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Cydathenaeum",
         "https://en.wikipedia.org/wiki/Aristophanes"
-      ]
+      ],
+      "arrival": {
+        "id": "aristophanes_deme",
+        "title": {
+          "en": "Aristophanes' street",
+          "el": "Ο δρόμος του Αριστοφάνη"
+        },
+        "text": {
+          "en": "In the comic poet's home deme a street performer lampoons the most powerful citizen: the leader, if ahead of you, pays you ₯20.",
+          "el": "Στον δήμο του κωμωδιογράφου ένας πλανόδιος καλλιτέχνης σατιρίζει τον πιο ισχυρό πολίτη: ο πρώτος, αν είναι μπροστά σου, σου πληρώνει ₯20."
+        },
+        "effect": {
+          "type": "collect",
+          "amount": 20,
+          "from": "leader_ahead"
+        }
+      }
     },
     {
       "id": "olympieion",
@@ -1249,7 +1816,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens",
         "https://en.wikipedia.org/wiki/Arch_of_Hadrian_(Athens)"
-      ]
+      ],
+      "arrival": {
+        "id": "public_works",
+        "title": {
+          "en": "Public works",
+          "el": "Δημόσια έργα"
+        },
+        "text": {
+          "en": "Great works are paid for by those who build: pay ₯20 plus ₯25 for every upgrade you own.",
+          "el": "Τα μεγάλα έργα τα πληρώνουν όσοι χτίζουν: πλήρωσε ₯20 συν ₯25 για κάθε αναβάθμιση που έχεις."
+        }
+      }
     },
     {
       "id": "mets",
@@ -1275,7 +1853,23 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Mets,_Athens"
-      ]
+      ],
+      "arrival": {
+        "id": "a_round_at_mets",
+        "title": {
+          "en": "A round at Mets",
+          "el": "Κερασμένη μπίρα στο Μετς"
+        },
+        "text": {
+          "en": "The neighbourhood is named after a Bavarian brewery. Buy the table a round: pay ₯10 to each other player.",
+          "el": "Η γειτονιά πήρε το όνομά της από μια βαυαρική ζυθοποιία. Κέρασε όλο το τραπέζι: πλήρωσε ₯10 σε κάθε άλλον παίκτη."
+        },
+        "effect": {
+          "type": "pay",
+          "amount": 10,
+          "to": "each_other"
+        }
+      }
     },
     {
       "id": "varnava",
@@ -1301,7 +1895,22 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Pangrati"
-      ]
+      ],
+      "arrival": {
+        "id": "strength_of_herakles",
+        "title": {
+          "en": "The strength of Herakles",
+          "el": "Η δύναμη του Ηρακλή"
+        },
+        "text": {
+          "en": "Pangrati is named after a sanctuary of Herakles, 'the all-powerful'. Borrow his strength and run on to the Panathenaic Stadium.",
+          "el": "Το Παγκράτι πήρε το όνομά του από ιερό του Ηρακλή, του «παντοδύναμου». Δανείσου τη δύναμή του και τρέξε ως το Παναθηναϊκό Στάδιο."
+        },
+        "effect": {
+          "type": "move_to",
+          "target": "stadium"
+        }
+      }
     },
     {
       "id": "spyrou_merkouri",
@@ -1328,7 +1937,22 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Pangrati",
         "https://en.wikipedia.org/wiki/Melina_Mercouri"
-      ]
+      ],
+      "arrival": {
+        "id": "mayors_grant",
+        "title": {
+          "en": "The mayor's grant",
+          "el": "Η επιχορήγηση του δημάρχου"
+        },
+        "text": {
+          "en": "The street remembers a long-serving mayor of Athens. City Hall approves your grant: collect ₯30.",
+          "el": "Ο δρόμος θυμίζει έναν δήμαρχο της Αθήνας που υπηρέτησε πολλά χρόνια. Το Δημαρχείο εγκρίνει την επιχορήγησή σου: εισέπραξε ₯30."
+        },
+        "effect": {
+          "type": "collect",
+          "amount": 30
+        }
+      }
     },
     {
       "id": "stadium",
@@ -1354,7 +1978,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/Panathenaic_Stadium",
         "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
-      ]
+      ],
+      "arrival": {
+        "id": "to_the_line",
+        "title": {
+          "en": "To the starting line",
+          "el": "Στη γραμμή εκκίνησης"
+        },
+        "text": {
+          "en": "Everyone who is free runs (you get +1 on the first roll); the winner takes ₯100 and 1 Kleos.",
+          "el": "Όλοι όσοι είναι ελεύθεροι τρέχουν (εσύ παίρνεις +1 στην πρώτη ζαριά)· ο νικητής παίρνει ₯100 και 1 Κλέος."
+        }
+      }
     },
     {
       "id": "zappeion",
@@ -1378,7 +2013,18 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/Zappeion"
-      ]
+      ],
+      "arrival": {
+        "id": "zappeion_polis",
+        "title": {
+          "en": "In the Zappeion",
+          "el": "Στο Ζάππειο"
+        },
+        "text": {
+          "en": "Under the marble atrium where Greece joined Europe, modern Athens has a turn for you: draw a Polis card.",
+          "el": "Κάτω από το μαρμάρινο αίθριο όπου η Ελλάδα μπήκε στην Ευρώπη, η σύγχρονη Αθήνα σού επιφυλάσσει κάτι: τράβηξε μια κάρτα Πόλης."
+        }
+      }
     },
     {
       "id": "national_garden",
@@ -1401,7 +2047,18 @@
       },
       "sources": [
         "https://en.wikipedia.org/wiki/National_Garden,_Athens"
-      ]
+      ],
+      "arrival": {
+        "id": "rest_in_the_shade",
+        "title": {
+          "en": "Rest in the shade",
+          "el": "Ξεκούραση στη σκιά"
+        },
+        "text": {
+          "en": "Peacocks, ducks and turtles: nothing can touch you here. Nothing happens.",
+          "el": "Παγώνια, πάπιες και χελώνες: τίποτα δεν σε αγγίζει εδώ. Δεν συμβαίνει τίποτα."
+        }
+      }
     }
   ]
 }

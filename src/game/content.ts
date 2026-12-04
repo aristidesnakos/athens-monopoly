@@ -39,14 +39,15 @@ export type Effect =
   | { type: 'trial'; fine: number; penalty: number }
   | { type: 'ostracism'; turns: number; kleos: number }
   | { type: 'race'; prize: number; kleos: number }
-  | { type: 'market'; premium: number };
+  | { type: 'market'; premium: number }
+  | { type: 'if_owner'; then?: Effect; else?: Effect };
 
 export type EffectType = Effect['type'];
 
 export const EFFECT_TYPES: readonly EffectType[] = [
   'collect', 'pay', 'hold', 'move_to', 'draw', 'toll', 'choice',
   'kleos', 'move', 'seq', 'none', 'release_pledges', 'free_upgrade',
-  'ride', 'vote', 'trial', 'ostracism', 'race', 'market',
+  'ride', 'vote', 'trial', 'ostracism', 'race', 'market', 'if_owner',
 ];
 
 export type SpaceKind = 'start' | 'property' | 'transit' | 'event' | 'card' | 'tax' | 'rest';
@@ -58,7 +59,8 @@ export interface BoardSettings {
   kleos_value: number;
   dice: number;
   seat_bonus: number;
-  rounds_by_players: Record<string, number>;
+  /** Only used when the board has no `finish` (fixed-round game). */
+  rounds_by_players?: Record<string, number>;
   pledge_rate: number;
   unpledge_rate: number;
   upgrade_refund_rate: number;
@@ -87,8 +89,27 @@ export interface BoardSpace {
   rent: number[] | null;
   effect: Effect | null;
   pass_effect?: Effect | null;
+  arrival?: BoardArrival;
   lore?: Lang;
   sources?: string[];
+}
+
+/** The card shown when a token stops on a space (`effect` only on properties). */
+export interface BoardArrival {
+  id: string;
+  title: Lang;
+  text: Lang;
+  effect?: Effect;
+  sources?: string[];
+}
+
+export interface BoardFinish {
+  space: string;
+  circuits_by_players: Record<string, number>;
+  kleos: number[];
+  max_rounds: number;
+  title: Lang;
+  text: Lang;
 }
 
 export interface BoardTitle {
@@ -104,6 +125,7 @@ export interface BoardContent {
   start: string;
   currency: { en: string; el: string; symbol: string };
   settings: BoardSettings;
+  finish?: BoardFinish;
   groups: BoardGroup[];
   spaces: BoardSpace[];
 }
@@ -144,6 +166,25 @@ export interface RuleSpace {
   rent: number[] | null;
   effect: Effect | null;
   passEffect: Effect | null;
+  /** The arrival card; `effect` is resolved (property arrival effect, or the space's effect). */
+  arrival: RuleArrival;
+}
+
+export interface RuleArrival {
+  id: string;
+  title: Lang;
+  text: Lang;
+  effect: Effect | null;
+}
+
+export interface RuleFinish {
+  space: string;
+  order: number;
+  circuits: Record<string, number>;
+  kleos: number[];
+  maxRounds: number;
+  title: Lang;
+  text: Lang;
 }
 
 export interface RuleGroup {
@@ -168,6 +209,8 @@ export interface Rules {
   /** The game's name from board.json `title`, when present. */
   title: BoardTitle | null;
   settings: BoardSettings;
+  /** The designated finish, or null for a fixed-round game. */
+  finish: RuleFinish | null;
   /** Indexed by `order`. */
   spaces: RuleSpace[];
   /** Space id → order. */
@@ -329,6 +372,10 @@ function checkEffect(e: unknown, path: string, refs: Refs, out: string[]): void 
     case 'market':
       reqNum('premium');
       break;
+    case 'if_owner':
+      if (e.then !== undefined) checkEffect(e.then, `${path}.then`, refs, out);
+      if (e.else !== undefined) checkEffect(e.else, `${path}.else`, refs, out);
+      break;
   }
 }
 
@@ -376,8 +423,10 @@ function compile(board: unknown, cards: unknown): Rules {
   for (const k of ['pledge_rate', 'unpledge_rate', 'upgrade_refund_rate']) {
     if (!isNum(S[k]) || (S[k] as number) < 0) out.push(`board.settings.${k}: required non-negative number`);
   }
-  if (!isObj(S.rounds_by_players)) out.push('board.settings.rounds_by_players: required');
-  else
+  const hasFinish = board.finish !== undefined && board.finish !== null;
+  if (!isObj(S.rounds_by_players)) {
+    if (!hasFinish) out.push('board.settings.rounds_by_players: required when the board has no finish');
+  } else
     for (let n = 2; n <= 6; n++) {
       const r = (S.rounds_by_players as Record<string, unknown>)[String(n)];
       if (!isInt(r) || r < 1) out.push(`board.settings.rounds_by_players.${n}: required positive integer`);
@@ -425,6 +474,7 @@ function compile(board: unknown, cards: unknown): Rules {
   const refs: Refs = { spaceIds, kinds, deckIds: new Set(deckIdsList), propertyIds };
 
   const spaces: RuleSpace[] = [];
+  const arrivalIds = new Set<string>();
   const index: Record<string, number> = {};
   rawSpaces.forEach((s, i) => {
     const p = `board.spaces[${i}]${isObj(s) && isStr(s.id) ? `(${s.id})` : ''}`;
@@ -453,6 +503,35 @@ function compile(board: unknown, cards: unknown): Rules {
       else checkEffect(s.effect, `${p}.effect`, refs, out);
     }
     if (s.pass_effect != null) checkEffect(s.pass_effect, `${p}.pass_effect`, refs, out);
+    let arrival: RuleArrival | null = null;
+    const a = s.arrival;
+    if (a !== undefined) {
+      if (!isObj(a) || !isStr(a.id)) out.push(`${p}.arrival.id: required`);
+      else {
+        if (arrivalIds.has(a.id)) out.push(`${p}.arrival.id: duplicate arrival id ${a.id}`);
+        arrivalIds.add(a.id);
+        const t = isObj(a.title) ? a.title : {};
+        const x = isObj(a.text) ? a.text : {};
+        if (!isStr(t.en) || !isStr(t.el)) out.push(`${p}.arrival.title: needs non-empty en and el`);
+        if (!isStr(x.en) || !isStr(x.el)) out.push(`${p}.arrival.text: needs non-empty en and el`);
+        let eff: Effect | null = null;
+        if (s.kind === 'property') {
+          if (a.effect != null) {
+            checkEffect(a.effect, `${p}.arrival.effect`, refs, out);
+            eff = a.effect as Effect;
+          }
+        } else if (a.effect != null) out.push(`${p}.arrival.effect: only properties carry an arrival effect (the space effect is used)`);
+        else eff = (s.effect as Effect) ?? null;
+        arrival = { id: a.id, title: { en: String(t.en ?? ''), el: String(t.el ?? '') }, text: { en: String(x.en ?? ''), el: String(x.el ?? '') }, effect: eff };
+      }
+    }
+    if (!arrival)
+      arrival = {
+        id: isStr(s.id) ? s.id : `space_${i}`,
+        title: { en: String(s.en ?? ''), el: String(s.el ?? '') },
+        text: { en: '', el: '' },
+        effect: s.kind === 'property' ? null : ((s.effect as Effect) ?? null),
+      };
     if (isStr(s.id) && isInt(s.order)) {
       spaces.push({
         id: s.id,
@@ -465,6 +544,7 @@ function compile(board: unknown, cards: unknown): Rules {
         rent,
         effect: s.kind === 'property' ? null : ((s.effect as Effect) ?? null),
         passEffect: (s.pass_effect as Effect) ?? null,
+        arrival,
       });
     }
   });
@@ -485,6 +565,41 @@ function compile(board: unknown, cards: unknown): Rules {
         el: t.el,
         ...(isObj(t.subtitle) ? { subtitle: { en: String(t.subtitle.en), el: String(t.subtitle.el) } } : {}),
       };
+  }
+  let finish: RuleFinish | null = null;
+  if (hasFinish) {
+    const f = board.finish;
+    const fp = 'board.finish';
+    if (!isObj(f)) out.push(`${fp}: must be an object`);
+    else {
+      if (!isStr(f.space) || index[f.space] === undefined) out.push(`${fp}.space: must name a space`);
+      else if (index[f.space] === 0) out.push(`${fp}.space: cannot be the start space`);
+      const circuits: Record<string, number> = {};
+      if (!isObj(f.circuits_by_players)) out.push(`${fp}.circuits_by_players: required`);
+      else
+        for (let n = 2; n <= 6; n++) {
+          const c = (f.circuits_by_players as Record<string, unknown>)[String(n)];
+          if (!isInt(c) || c < 0) out.push(`${fp}.circuits_by_players.${n}: required non-negative integer`);
+          else circuits[String(n)] = c;
+        }
+      if (!Array.isArray(f.kleos) || !f.kleos.length || !f.kleos.every((k) => isInt(k) && k >= 0))
+        out.push(`${fp}.kleos: must be a non-empty list of non-negative integers`);
+      if (!isInt(f.max_rounds) || f.max_rounds < 1) out.push(`${fp}.max_rounds: required positive integer`);
+      const t = isObj(f.title) ? f.title : {};
+      const x = isObj(f.text) ? f.text : {};
+      if (!isStr(t.en) || !isStr(t.el)) out.push(`${fp}.title: needs non-empty en and el`);
+      if (!isStr(x.en) || !isStr(x.el)) out.push(`${fp}.text: needs non-empty en and el`);
+      if (isStr(f.space) && index[f.space] !== undefined)
+        finish = {
+          space: f.space,
+          order: index[f.space],
+          circuits,
+          kleos: Array.isArray(f.kleos) ? (f.kleos as number[]) : [0],
+          maxRounds: isInt(f.max_rounds) ? f.max_rounds : 60,
+          title: { en: String(t.en ?? ''), el: String(t.el ?? '') },
+          text: { en: String(x.en ?? ''), el: String(x.el ?? '') },
+        };
+    }
   }
   if (!isStr(board.start) || index[board.start] !== 0) out.push('board.start: must name the space with order 0');
   if (spaces[0] && spaces[0].kind !== 'start') out.push('board.spaces: order 0 must be of kind start');
@@ -525,6 +640,7 @@ function compile(board: unknown, cards: unknown): Rules {
     version: isInt(board.version) ? board.version : 1,
     title,
     settings: { ...(S as unknown as BoardSettings) },
+    finish,
     spaces,
     index,
     groups,

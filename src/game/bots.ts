@@ -14,6 +14,7 @@ import { legalActions, reduce, waitingFor } from './engine';
 import {
   canUpgrade,
   ceil10,
+  finishTarget,
   hasMajority,
   levelsOf,
   othersAfter,
@@ -83,7 +84,12 @@ const RESERVE_BUY = 80;
 const RESERVE_BUILD = 150;
 const RESERVE_MARKET = 100;
 
-function late(s: GameState): boolean {
+function late(s: GameState, seat?: Seat): boolean {
+  const target = finishTarget(s);
+  if (target !== null) {
+    const q = s.players[seat ?? s.current];
+    return q.steps > 0.6 * target || s.finale !== null;
+  }
   return s.options.rounds !== null && s.round > 0.6 * s.options.rounds;
 }
 
@@ -107,7 +113,9 @@ function effectValue(s: GameState, seat: Seat, e: Effect, depth = 0): number {
     case 'kleos':
       return e.amount * kv;
     case 'hold':
-      return (late(s) ? 20 : -10) * e.turns;
+      return (late(s, seat) ? 20 : -10) * e.turns;
+    case 'if_owner':
+      return 0;
     case 'move_to': {
       if (depth > 1 || e.target.startsWith('next:')) return 20;
       const t = spaceById(s, e.target);

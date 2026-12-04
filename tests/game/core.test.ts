@@ -88,12 +88,14 @@ describe('content loading', () => {
 });
 
 describe('setup', () => {
-  it('gives each seat starting cash plus the seat bonus, on Syntagma, and the round limit by count', () => {
+  it('gives each seat starting cash plus the seat bonus, on Syntagma, and the circuits by count', () => {
     for (let n = 2; n <= 6; n++) {
       const s = game(n, 3);
       expect(s.players.map((p) => p.cash)).toEqual(Array.from({ length: n }, (_, i) => 1300 + 100 * i));
       expect(s.players.every((p) => p.pos === 0 && p.kleos === 0 && p.hold === 0)).toBe(true);
-      expect(s.options.rounds).toBe({ 2: 38, 3: 27, 4: 22, 5: 19, 6: 16 }[n]);
+      expect(s.options.circuits).toBe(board.finish.circuits_by_players[String(n) as '2']);
+      expect(s.options.rounds).toBe(board.finish.max_rounds);
+      expect(s.players.every((p) => p.steps === 0 && p.finished === null)).toBe(true);
       expect(s.pending).toMatchObject({ kind: 'manage', seats: [0], stage: 'before_roll' });
     }
   });

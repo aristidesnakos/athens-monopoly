@@ -22,7 +22,7 @@ describe('landing on property', () => {
     expect(r.state.pending).toMatchObject({ kind: 'buy', space: 'neapoli', price: 100 });
     const b = act(r, { type: 'buy', seat: 0 });
     expect(b.state.props.neapoli.owner).toBe(0);
-    expect(b.state.players[0].cash).toBe(1200);
+    expect(b.state.players[0].cash).toBe(1200 + 20); // ₯100 price, then the housewarming arrival gift
     const d = act(r, { type: 'decline', seat: 0 });
     expect(d.state.props.neapoli.owner).toBeNull();
     expect(d.state.pending).toMatchObject({ kind: 'manage' });
