@@ -14,7 +14,7 @@ import {
   viewFor,
   type GameState,
 } from '../../src/game';
-import { act, board, cards, evs, fx, game, order, own, tweak, type Run } from './helpers';
+import { act, board, cards, evs, fixtureGame, fx, game, order, own, tweak, type Run } from './helpers';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const clone = (x: unknown): any => JSON.parse(JSON.stringify(x));
@@ -96,8 +96,8 @@ describe('content: finish and arrival cards', () => {
 
 describe('arrival events', () => {
   it('property: buy prompt first, then the arrival effect; the arrival event names the card', () => {
-    const r = fx(game(4, 1), { type: 'move_to', target: 'neapoli', pass: false });
-    expect(evs(r, 'arrival')).toEqual([{ type: 'arrival', seat: 0, space: 'neapoli', card: 'housewarming', owner: null }]);
+    const r = fx(fixtureGame(4, 1), { type: 'move_to', target: 'neapoli', pass: false });
+    expect(evs(r, 'arrival')).toEqual([{ type: 'arrival', seat: 0, space: 'neapoli', card: 'fixture_gift', owner: null }]);
     expect(r.state.pending).toMatchObject({ kind: 'buy', space: 'neapoli' });
     expect(r.state.players[0].cash).toBe(1300);
     const b = act(r, { type: 'buy', seat: 0 });
@@ -107,7 +107,7 @@ describe('arrival events', () => {
   });
 
   it('fires for the owner too; if_owner gives the owner the other side', () => {
-    const s = tweak(game(4, 1), (c) => own(c, 1, 'voukourestiou'));
+    const s = tweak(fixtureGame(4, 1), (c) => own(c, 1, 'voukourestiou'));
     const visitor = fx(s, { type: 'move_to', target: 'voukourestiou', pass: false }, 0);
     const money = evs(visitor, 'money');
     expect(money.map((m) => [m.from, m.to, m.amount, m.reason])).toEqual([
@@ -132,8 +132,8 @@ describe('arrival events', () => {
   });
 
   it('a property arrival choice uses the choice prompt with the arrival in ctx.source', () => {
-    const r = act(fx(game(4, 1), { type: 'move_to', target: 'dexameni', pass: false }), { type: 'decline', seat: 0 });
-    expect(r.state.pending).toMatchObject({ kind: 'choice', ctx: { source: { space: 'dexameni', arrival: 'cine_dexameni' } } });
+    const r = act(fx(fixtureGame(4, 1), { type: 'move_to', target: 'dexameni', pass: false }), { type: 'decline', seat: 0 });
+    expect(r.state.pending).toMatchObject({ kind: 'choice', ctx: { source: { space: 'dexameni', arrival: 'fixture_choice' } } });
     const stay = act(r, { type: 'choose', seat: 0, option: 'stay' });
     expect(stay.state.players[0]).toMatchObject({ hold: 1, kleos: 1 });
   });

@@ -48,7 +48,7 @@ the same player decisions are identical.
 4. **Where it starts and where it ends.** Everyone starts on **Syntagma Square** (order 0).
    The walk ends at the **finish**, the **Acropolis** (`finish.space`, order 24), at sunset.
    Before a player may finish they must complete **C** full circuits of the board (back to
-   Syntagma), by player count: 2→**9**, 3→**7**, 4→**6**, 5→**5**, 6→**5**
+   Syntagma), by player count: 2→**11**, 3→**9**, 4→**7**, 5→**6**, 6→**5**
    (`finish.circuits_by_players`). After the C-th circuit they are on the **final approach**:
    Syntagma → Acropolis, the last stretch of the Panathenaic procession (§11).
    A safety cap of **120** rounds (`finish.max_rounds`) ends the game by score if it is ever
@@ -140,9 +140,9 @@ its properties: 2 of 2, or 2 or 3 of 3. Majority, not the whole district, is wha
 building (§9). This is deliberate (DESIGN.md §3.4): it makes three-property districts
 contestable and keeps games short.
 
-Prices and rents (₯): `rent = [0.12, 0.36, 0.96, 1.56] × price`, rounded (r0 to 2, others
+Prices and rents (₯): `rent = [0.12, 0.48, 1.28, 2.08] × price`, rounded (r0 to 2, others
 to 10). Upgrade cost is per district. (The upgraded rents were 0.60/1.60/2.60 × price in the
-fixed-round game; they were lowered when games grew to 40 turns a player, DESIGN.md §6.)
+fixed-round game; they were lowered for the longer walk to the finish, DESIGN.md §6.)
 
 | District | Properties (price) | Upgrade |
 |---|---|---|

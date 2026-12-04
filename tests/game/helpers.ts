@@ -59,3 +59,38 @@ export function own(c: GameState, seat: Seat, ...spaces: string[]): void {
 }
 
 export const order = (id: string) => board.spaces.find((s) => s.id === id)!.order;
+
+/**
+ * A copy of the shipped board whose arrival effects on three streets are pinned, so engine
+ * tests of arrival semantics do not break when the street events are rewritten (the content
+ * belongs to the tile-events session). Everything else is the shipped content.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const fixtureBoard: any = (() => {
+  const b = JSON.parse(JSON.stringify(board));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const sp = (id: string) => b.spaces.find((s: any) => s.id === id);
+  sp('neapoli').arrival = { ...sp('neapoli').arrival, id: 'fixture_gift', effect: { type: 'collect', amount: 20 } };
+  sp('voukourestiou').arrival = {
+    ...sp('voukourestiou').arrival,
+    id: 'fixture_owner',
+    effect: { type: 'if_owner', then: { type: 'collect', amount: 30 }, else: { type: 'pay', amount: 30 } },
+  };
+  sp('dexameni').arrival = {
+    ...sp('dexameni').arrival,
+    id: 'fixture_choice',
+    effect: {
+      type: 'choice',
+      options: [
+        { id: 'stay', en: 'Stay', el: 'Μείνε', effect: { type: 'seq', effects: [{ type: 'hold', turns: 1 }, { type: 'kleos', amount: 1 }] } },
+        { id: 'walk_on', en: 'Walk on', el: 'Συνέχισε', effect: { type: 'none' } },
+      ],
+    },
+  };
+  return b;
+})();
+
+/** A game on `fixtureBoard`. */
+export function fixtureGame(players = 4, seed: number | string = 1, options: GameOptions = {}): GameState {
+  return createGame(fixtureBoard, cards, { players, seed, options });
+}
