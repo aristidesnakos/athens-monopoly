@@ -34,9 +34,16 @@ consumers may rely on it.
                                         //     3 residential/local, 4 pedestrian/footway/steps
   "rail": [[kind, polyline], ...],     // kind "metro" (surface sections) | "tram" | "train"
   "stations": [{ "en": "", "el": "", "p": [x, y], "lines": ["M1"] }],
-  "buildings": [{ "p": ring, "h": 12, "k": "res" }],
-                                        // h metres (from height / building:levels*3.2 / default by k)
-                                        // k: res | com | civic | church | ancient | museum | other
+  "bk": ["res", "com", "civic", "church", "ancient", "museum", "other"],
+  "buildings": [[kIdx, h, x0, y0, dx1, dy1, dx2, dy2, ...], ...],
+                                        // v2 compact form, all integers. One entry per real OSM
+                                        // footprint: do NOT merge neighbouring lots into blocks.
+                                        // kIdx indexes "bk". h = whole metres. The ring is
+                                        // delta-encoded: first vertex absolute, each later vertex
+                                        // is an offset from the previous one.
+                                        // h comes from height, else building:levels*3.2, else an
+                                        // estimate that VARIES deterministically per building by
+                                        // kind and district (see below), never one flat default.
   "trees": [[x, y], ...],
   "hills": [{ "id": "acropolis", "en": "", "el": "", "peak": [x, y], "h": 156,
               "base": 70, "contours": [{ "z": 90, "ring": ring }] }],
@@ -49,8 +56,19 @@ consumers may rely on it.
 }
 ```
 
-Target size under 2.5 MB uncompressed. Simplify geometry (about 1.5 m tolerance for
-buildings, 3 m for roads) rather than dropping features.
+Target size under 4.5 MB uncompressed (it is served compressed). Simplify geometry (about
+1.5 m tolerance for buildings, 3 m for roads) rather than dropping or merging features. Only
+footprints under 12 m² may be dropped.
+
+Estimated building heights, when OSM has no height or levels: seed a PRNG from the building's
+OSM id. Plaka, Anafiotika, Thiseio and Psyrri are low (2 to 4 floors); Kolonaki, Omonia,
+Syntagma, Exarcheia, Pangrati and Koukaki are apartment-block districts (5 to 8 floors, larger
+footprints taller); elsewhere 3 to 7. Churches, ancient and museum kinds get kind-specific
+heights.
+
+Optional keys consumers may ignore: `"src"` on district and hill entries (`"osm"` |
+`"derived"`). Landmark `fp` may be a large area polygon (gardens, squares, archaeological
+sites); consumers must not assume it is a building.
 
 Landmark ids the pipeline must provide, at minimum: `parthenon`, `erechtheion`,
 `propylaea`, `athena_nike`, `herodes_atticus`, `theatre_dionysus`, `acropolis_museum`,
