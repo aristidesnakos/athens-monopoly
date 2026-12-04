@@ -60,7 +60,7 @@ export class TileRenderer {
         if ((ix.flag[i] === 1) !== (stage === 1)) continue;
         const ty_ = ix.type[i], ref = ix.ref[i];
         if (ty_ === T_BUILDING) { if (lod >= 1) drawBuilding(ctx, scene.buildings[ref], r, sh, lod, px); }
-        else if (ty_ === T_TREE) { if (lod >= 1 && (lod >= 2 || (scene.trees[ref].seed & 1))) drawTree(ctx, scene.trees[ref], r, sh, lod, px); }
+        else if (ty_ === T_TREE) { const t = scene.trees[ref]; if (lod >= 1 && (lod >= 2 || (t.seed & 1)) && !(lod >= 3 && t.live)) drawTree(ctx, t, r, sh, lod, px); }
         else if (ty_ === T_LANDMARK) {
           const L = scene.landmarks[ref];
           this.kit.begin(ctx, L.flood ? shFlood : sh, r, px, lod);

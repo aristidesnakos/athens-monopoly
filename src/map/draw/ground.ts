@@ -319,7 +319,7 @@ export class Ground {
           }
         }
         const wallCol = td.masonry ? M.masonry : mixc(M.rockDark, M.cliff, td.frac);
-        for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.fillStyle = (bi >= 8 ? shFlood : sh).lit(wallCol, (bi & 7) / 7); ctx.fill(buckets[bi]); }
+        for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.fillStyle = (bi >= 8 ? shFlood : sh).lit(wallCol, bi >= 8 && !td.masonry ? ((bi & 7) / 7) * 0.55 * td.frac : (bi & 7) / 7); ctx.fill(buckets[bi]); }
         if (td.masonry && lod >= 2) { // coursing line
           for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.strokeStyle = (bi >= 8 ? shFlood : sh).lit(M.rockDark, (bi & 7) / 7); ctx.lineWidth = Math.max(px * 0.6, 0.12); ctx.stroke(buckets[bi]); }
         }

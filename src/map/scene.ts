@@ -3,7 +3,7 @@ import type { BuildingKind, City, Pt, Ring } from './types';
 import { Terrain, STEP } from './terrain';
 import { bbox, centroid, orientedBox, pointInRing, signedArea, type OBB } from './geom';
 import { hash3 } from './prng';
-import { K, depth, isoU, isoV, rotX, rotY } from './projection';
+import { K, depth, isoInverse, isoU, isoV, rotX, rotY } from './projection';
 import { M } from './palette';
 import { LANDMARK_META, landmarkMeta } from './landmarks/meta';
 
@@ -14,7 +14,7 @@ export interface BItem {
   idx: number; ring: Ring; sg: number; cx: number; cy: number; z0: number; h: number; kind: BuildingKind;
   style: Style; wall: number; roof: number; trim: number; seed: number; obb: OBB; area: number; floors: number; shop: boolean;
 }
-export interface TItem { x: number; y: number; z0: number; sp: Species; size: number; seed: number }
+export interface TItem { x: number; y: number; z0: number; sp: Species; size: number; seed: number; live: boolean }
 export interface LItem { id: string; x: number; y: number; z0: number; rot: number; fp?: Ring; r: number; h: number; tier: number; flood: boolean; front?: number }
 
 export const T_BUILDING = 0, T_TREE = 1, T_LANDMARK = 2;
@@ -194,9 +194,43 @@ export class Scene {
       const size = sp === Species.Orange ? 1.7 + v * 0.7 : sp === Species.Cypress ? 1.3 + v * 0.5 : sp === Species.Olive ? 2.4 + v * 1.2 : 3.2 + v * 1.8;
       let near = false;
       for (const l of clear) if (Math.hypot(x - l.x, y - l.y) < landmarkMeta(l.id).clear * 0.8) { near = true; break; }
-      if (!near) this.trees.push({ x, y, z0, sp, size, seed });
+      if (!near) this.trees.push({ x, y, z0, sp, size, seed, live: false });
     }
+    this.markLiveTrees();
   }
+
+  /** Trees with no building close by can be drawn live (and sway) without depth errors. */
+  private markLiveTrees(): void {
+    const G = 24, grid = new Set<number>();
+    for (const b of this.buildings) {
+      const r = Math.max(b.obb.hl, 6) + b.h * 0.8;
+      for (let i = Math.floor((b.cx - r) / G); i <= Math.floor((b.cx + r) / G); i++) for (let j = Math.floor((b.cy - r) / G); j <= Math.floor((b.cy + r) / G); j++) grid.add((i + 2048) * 4096 + j + 2048);
+    }
+    for (const l of this.landmarks) {
+      const r = l.r * 1.1;
+      for (let i = Math.floor((l.x - r) / G); i <= Math.floor((l.x + r) / G); i++) for (let j = Math.floor((l.y - r) / G); j <= Math.floor((l.y + r) / G); j++) grid.add((i + 2048) * 4096 + j + 2048);
+    }
+    for (const t of this.trees) t.live = t.z0 === 0 && !grid.has((Math.floor(t.x / G) + 2048) * 4096 + Math.floor(t.y / G) + 2048);
+  }
+
+  /** True if a point is hidden behind a building or a hill from the current rotation. */
+  occludedAt(x: number, y: number, z: number, r: number): boolean {
+    const ix = this.index(r);
+    const u = isoU(x, y, r), v = isoV(x, y, z, r), d = depth(x, y, r);
+    const items = ix.query(u - 0.1, v - 0.1, u + 0.1, v + 0.1, this.tmp);
+    for (const i of items) {
+      if (ix.type[i] !== T_BUILDING || ix.depth[i] <= d + 1) continue;
+      const b = this.buildings[ix.ref[i]];
+      for (const zz of [b.z0 + b.h, b.z0 + b.h * 0.5, b.z0]) { const w = isoInverse(u, v, zz, r); if (pointInRing(w[0], w[1], b.ring)) return true; }
+    }
+    const t = this.terrain;
+    if (t.maxH > 0) {
+      const vx = rotX(1, 1, (4 - r) % 4) / Math.SQRT2, vy = rotY(1, 1, (4 - r) % 4) / Math.SQRT2;
+      for (let dd = 8; dd < 200; dd += 8) if (t.height(x + vx * dd, y + vy * dd) - z > 0.57 * dd + 3) return true;
+    }
+    return false;
+  }
+  private tmp: number[] = [];
 
   /** Per-rotation spatial index in iso space (lazy). */
   index(r: number): RotIndex {
