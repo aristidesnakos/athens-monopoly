@@ -1,6 +1,7 @@
-# Game design
+# Peripatos — game design
 
-Working title: **Peripatos** (see §8 for the naming decision). This document is the
+**Peripatos** (Περίπατος), *A walk through Athens / Ένας περίπατος στην Αθήνα*, is the
+name chosen by the owner (§8). This document is the
 design rationale; `RULES.md` is the implementable specification and `content/board.json`
 and `content/cards.json` are the data.
 
@@ -217,23 +218,26 @@ counts); `--players 4 --games 500` for a quick check; `--json` for raw numbers.
 
 ## 8. Name
 
+**Decided: Peripatos** (owner's decision, 2026-12-04). The candidates considered are kept
+below for the record.
+
 "Monopoly" is out, and so is any "-opoly" name (Hasbro treats the suffix as part of its brand). Candidates:
 
 | Name | For | Against |
 |---|---|---|
-| **Peripatos** (Περίπατος) — *recommended* | Means "a walk, a stroll" in everyday modern Greek; in antiquity Aristotle's school at the Lyceum in Athens was known simply as the Peripatos, the 'walkway'. Says exactly what the game is: a walk through the city. Easy in both languages. | Not self-explanatory to non-Greek speakers; needs a subtitle ("a walk through Athens"). |
+| **Peripatos** (Περίπατος) — *chosen* | Means "a walk, a stroll" in everyday modern Greek; in antiquity Aristotle's school at the Lyceum in Athens was known simply as the Peripatos, the 'walkway'. Says exactly what the game is: a walk through the city. Easy in both languages. | Not self-explanatory to non-Greek speakers; needs a subtitle ("a walk through Athens"). |
 | **Ostraka** | Memorable, tied to the signature mechanic, unusual word. | Sounds punitive; describes one mechanic, not the whole game. |
 | **Kleos** | Short; names the second score; elegant. | Abstract; there may be existing games with this name. |
 | **Agora** | Instantly Greek, means market and gathering. | Very common name for products and existing board games: weak trademark. |
 | **Drachma** | Clear money game. | Sounds like a finance app; little sense of place. |
 
-Recommendation: **Peripatos**, subtitled "A walk through Athens / Ένας περίπατος στην
+Chosen: **Peripatos**, subtitled "A walk through Athens / Ένας περίπατος στην
 Αθήνα". A trademark search (EUIPO, USPTO, the Greek registry, app stores) has not been
 done and should be before anything is published.
 
 ## 9. Decisions for the owner
 
-1. **Name**: Peripatos or a runner-up (§8).
+1. ~~**Name**~~: decided, **Peripatos** (§8).
 2. **Kleos value** (₯50). Higher makes the cultural route a real alternative strategy;
    lower makes it seasoning. Simulation: 6–15% of the winner's score at ₯50.
 3. **Ostracism strength.** As shipped it is a mild brake (2 turns, −1 Kleos, keep rent).

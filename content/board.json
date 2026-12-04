@@ -1,5 +1,13 @@
 {
   "version": 1,
+  "title": {
+    "en": "Peripatos",
+    "el": "Περίπατος",
+    "subtitle": {
+      "en": "A walk through Athens",
+      "el": "Ένας περίπατος στην Αθήνα"
+    }
+  },
   "start": "syntagma",
   "currency": {
     "en": "drachma",

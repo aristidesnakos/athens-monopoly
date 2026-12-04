@@ -4,10 +4,11 @@ import { athensClock } from './map/palette';
 import { LANDMARK_META } from './map/landmarks/meta';
 import { createBoardOverlay, type BoardPin } from './map/overlay';
 import { DISTRICT_HUES, hex } from './map/palette';
+import { routeLoop } from './map/route';
 
 const T = {
-  en: { title: 'Athens', sub: 'an isometric map of the city', now: 'Athens now', day: 'Day', golden: 'Golden hour', night: 'Night', auto: 'Live', board: 'Sample board', building: 'Building', district: 'District', space: 'Board space', height: 'm tall', help: 'Drag to pan · scroll to zoom · Q / E to rotate', zoomIn: 'Zoom in', zoomOut: 'Zoom out', rotL: 'Rotate left', rotR: 'Rotate right', home: 'Whole city', fly: 'Go there' },
-  el: { title: 'Αθήνα', sub: 'ισομετρικός χάρτης της πόλης', now: 'Αθήνα τώρα', day: 'Ημέρα', golden: 'Χρυσή ώρα', night: 'Νύχτα', auto: 'Ζωντανά', board: 'Δείγμα ταμπλό', building: 'Κτίριο', district: 'Συνοικία', space: 'Θέση ταμπλό', height: 'μ. ύψος', help: 'Σύρετε για μετακίνηση · ρόδα για ζουμ · Q / E για περιστροφή', zoomIn: 'Μεγέθυνση', zoomOut: 'Σμίκρυνση', rotL: 'Περιστροφή αριστερά', rotR: 'Περιστροφή δεξιά', home: 'Όλη η πόλη', fly: 'Πήγαινε' },
+  en: { title: 'Peripatos', sub: 'A walk through Athens', now: 'Athens now', day: 'Day', golden: 'Golden hour', night: 'Night', auto: 'Live', board: 'Board', building: 'Building', district: 'District', space: 'Board space', height: 'm tall', help: 'Drag to pan · scroll to zoom · Q / E to rotate', zoomIn: 'Zoom in', zoomOut: 'Zoom out', rotL: 'Rotate left', rotR: 'Rotate right', home: 'Whole city', fly: 'Go there' },
+  el: { title: 'Περίπατος', sub: 'Ένας περίπατος στην Αθήνα', now: 'Αθήνα τώρα', day: 'Ημέρα', golden: 'Χρυσή ώρα', night: 'Νύχτα', auto: 'Ζωντανά', board: 'Ταμπλό', building: 'Κτίριο', district: 'Συνοικία', space: 'Θέση ταμπλό', height: 'μ. ύψος', help: 'Σύρετε για μετακίνηση · ρόδα για ζουμ · Q / E για περιστροφή', zoomIn: 'Μεγέθυνση', zoomOut: 'Σμίκρυνση', rotL: 'Περιστροφή αριστερά', rotR: 'Περιστροφή δεξιά', home: 'Όλη η πόλη', fly: 'Πήγαινε' },
 };
 const KIND = { en: { res: 'Residential', com: 'Commercial', civic: 'Civic', church: 'Church', ancient: 'Ancient', museum: 'Museum', other: 'Building' }, el: { res: 'Κατοικίες', com: 'Εμπορικό', civic: 'Δημόσιο', church: 'Εκκλησία', ancient: 'Αρχαίο', museum: 'Μουσείο', other: 'Κτίριο' } };
 
@@ -18,7 +19,16 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
-export function mountUI(map: AthensMap, source: string): void {
+export interface BoardData {
+  groups: { id: string; en: string; el: string; color: string }[];
+  spaces: { id: string; order: number; kind: NonNullable<BoardPin['kind']>; en: string; el: string; lat: number; lon: number; landmark?: string | null; group?: string | null; lore?: { en: string; el: string } }[];
+}
+const KINDS: Record<'en' | 'el', Record<string, string>> = {
+  en: { start: 'Start', property: 'Property', transit: 'Transit', event: 'Event', card: 'Card', tax: 'Tax', rest: 'Rest' },
+  el: { start: 'Αφετηρία', property: 'Ιδιοκτησία', transit: 'Συγκοινωνία', event: 'Γεγονός', card: 'Κάρτα', tax: 'Φόρος', rest: 'Στάση' },
+};
+
+export function mountUI(map: AthensMap, source: string, boardData: BoardData | null = null): void {
   const root = document.getElementById('ui')!;
   const q = new URLSearchParams(location.search);
   root.innerHTML = '';
@@ -48,11 +58,17 @@ export function mountUI(map: AthensMap, source: string): void {
   const mini = el('canvas', 'mini') as HTMLCanvasElement;
   root.append(head, tools, bar, info, help, mini);
 
-  // ---- sample board: a handful of spaces to show the pin and route styles ------------------
+  // ---- board overlay: the real content/board.json when present, else a few sample spaces ----
   const lm = map.scene.city.landmarks ?? {};
+  const groupOf = new Map((boardData?.groups ?? []).map(g => [g.id, g]));
+  const spaceOf = new Map((boardData?.spaces ?? []).map(sp => [sp.id, sp]));
   const sample: [string, BoardPin['kind'], number][] = [['syntagma_sq', 'start', 0], ['parliament', 'property', 2], ['zappeion', 'property', 2], ['olympieion', 'property', 4], ['hadrians_arch', 'card', 4], ['theatre_dionysus', 'property', 0], ['parthenon', 'property', 0], ['socrates_prison', 'event', 5], ['hephaestus', 'property', 6], ['monastiraki_sq', 'transit', 7], ['kapnikarea', 'property', 7]];
-  const pins = (): BoardPin[] => sample.filter(([id]) => lm[id]).map(([id, kind, hue], i) => ({ id, x: lm[id].p[0], y: lm[id].p[1], order: i, kind, color: hex(DISTRICT_HUES[hue] ? shade(DISTRICT_HUES[hue]) : 0x1f5f8b), label: (map.lang === 'el' ? LANDMARK_META[id]?.el : LANDMARK_META[id]?.en) ?? id }));
-  const overlay = createBoardOverlay(pins());
+  const pins = (): BoardPin[] => boardData
+    ? boardData.spaces.slice().sort((p, q) => p.order - q.order).map(sp => { const w = map.lonLatToWorld(sp.lat, sp.lon); return { id: sp.id, x: w[0], y: w[1], order: sp.order, kind: sp.kind, color: (sp.group && groupOf.get(sp.group)?.color) || '#3d4a5c', label: map.lang === 'el' ? sp.el : sp.en }; })
+    : sample.filter(([id]) => lm[id]).map(([id, kind, hue], i) => ({ id, x: lm[id].p[0], y: lm[id].p[1], order: i, kind, color: hex(DISTRICT_HUES[hue] ? shade(DISTRICT_HUES[hue]) : 0x1f5f8b), label: (map.lang === 'el' ? LANDMARK_META[id]?.el : LANDMARK_META[id]?.en) ?? id }));
+  // the loop follows streets where the road graph connects; straight legs otherwise (proper snapping is stage 3)
+  const line = boardData ? routeLoop(map.scene.city, pins().map(p => [p.x, p.y] as [number, number])) : undefined;
+  const overlay = createBoardOverlay(pins(), { line });
   let removeOverlay: (() => void) | null = null;
   const setBoard = (on: boolean) => {
     if (on && !removeOverlay) removeOverlay = map.addOverlay(overlay.draw, overlay.hit);
@@ -60,7 +76,7 @@ export function mountUI(map: AthensMap, source: string): void {
     board.classList.toggle('on', on);
   };
   board.onclick = () => setBoard(!removeOverlay);
-  setBoard(q.get('board') === '1');
+  setBoard(boardData ? q.get('board') !== '0' : q.get('board') === '1');
 
   // ---- info card ---------------------------------------------------------------------------
   let last: PickResult = null;
@@ -70,6 +86,17 @@ export function mountUI(map: AthensMap, source: string): void {
     if (!p) { info.classList.add('hidden'); map.setHighlight([]); overlay.setActive(null); return; }
     info.classList.remove('hidden'); info.innerHTML = '';
     const k = el('div', 'kicker'), n = el('div', 'name'), s = el('div', 'second');
+    const sp = p.type === 'space' ? spaceOf.get(p.id) : undefined;
+    if (sp) {
+      const g = sp.group ? groupOf.get(sp.group) : undefined;
+      k.textContent = `${sp.order} · ${KINDS[map.lang][sp.kind] ?? sp.kind}${g ? ' · ' + (map.lang === 'el' ? g.el : g.en) : ''}`;
+      n.textContent = map.lang === 'el' ? sp.el : sp.en; s.textContent = map.lang === 'el' ? sp.en : sp.el;
+      map.setHighlight(sp.landmark ? [sp.landmark] : []); overlay.setActive(sp.id);
+      info.append(k, n, s);
+      const lore = sp.lore?.[map.lang];
+      if (lore) info.append(el('div', 'lore', lore));
+      return;
+    }
     if (p.type === 'landmark' || p.type === 'space') {
       const m = LANDMARK_META[p.id];
       k.textContent = p.type === 'space' ? t.space : (map.lang === 'el' ? 'Μνημείο' : 'Landmark');
@@ -124,7 +151,8 @@ export function mountUI(map: AthensMap, source: string): void {
   function render(): void {
     const t = T[map.lang];
     document.documentElement.lang = map.lang;
-    title.textContent = map.lang === 'el' ? 'ΑΘΗΝΑ' : 'ATHENS'; sub.textContent = t.sub;
+    title.textContent = map.lang === 'el' ? 'ΠΕΡΙΠΑΤΟΣ' : 'PERIPATOS'; sub.textContent = t.sub;
+    document.title = `${t.title} — ${t.sub}`;
     clock.textContent = `${t.now} · ${athensClock()} · ${t[map.palette]}`;
     segBtns.forEach((b, i) => { b.textContent = t[modes[i]]; b.classList.toggle('on', map.paletteMode === modes[i]); b.setAttribute('aria-pressed', String(map.paletteMode === modes[i])); });
     lang.textContent = map.lang === 'en' ? 'Ελληνικά' : 'English';

@@ -1,0 +1,426 @@
+{
+ "generated_at": "2026-12-04T18:46:10Z",
+ "bytes": 2644269,
+ "bytes_per_key": {
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "attribution": 30,
+  "land": 57,
+  "districts": 9855,
+  "water": 393,
+  "green": 66462,
+  "roads": 372030,
+  "rail": 4002,
+  "stations": 1529,
+  "bk": 57,
+  "buildings": 2144865,
+  "trees": 16475,
+  "hills": 11493,
+  "landmarks": 9623
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "generated_at": 20,
+  "attribution": 28,
+  "land": 1,
+  "districts": 19,
+  "water": 7,
+  "green": 3,
+  "roads": 10289,
+  "rail": 66,
+  "stations": 21,
+  "bk": 7,
+  "buildings": 53600,
+  "trees": 1396,
+  "hills": 8,
+  "landmarks": 37
+ },
+ "building_stats": {
+  "zone_ancient": 75,
+  "ancient": 96,
+  "h_levels": 1676,
+  "civic": 419,
+  "museum": 53,
+  "h_estimated": 49898,
+  "res": 51157,
+  "com": 1017,
+  "h_height": 1448,
+  "dropped_landmark_overlap": 40,
+  "church": 136,
+  "zone_other": 503,
+  "other": 722
+ },
+ "districts": {
+  "syntagma": "voronoi of fallback coordinate, snapped to roads",
+  "plaka": "voronoi of place node n952120095, snapped to roads",
+  "anafiotika": "voronoi of place node n3828340298, snapped to roads",
+  "monastiraki": "voronoi of place node n2096080283, snapped to roads",
+  "psyrri": "voronoi of place node n2096026721, snapped to roads",
+  "thiseio": "voronoi of place node n2096194561, snapped to roads",
+  "kerameikos": "voronoi of place node n2096172464, snapped to roads",
+  "gazi": "voronoi of place node n2096164822, snapped to roads",
+  "omonia": "voronoi of place node n2096082898, snapped to roads",
+  "exarcheia": "osm polygon r8405749",
+  "kolonaki": "voronoi of place node n661193231, snapped to roads",
+  "mets": "osm polygon w583517959",
+  "pangrati": "voronoi of place node n6451400978, snapped to roads",
+  "koukaki": "voronoi of place node n2096167765, snapped to roads",
+  "makrygianni": "osm polygon w286686923",
+  "acropolis": "derived from hill contours",
+  "lycabettus": "osm polygon",
+  "philopappos": "osm polygon",
+  "strefi": "osm polygon"
+ },
+ "district_snap": {
+  "snap_distance_m": 120.0,
+  "shared_boundary_m": 10203,
+  "shared_boundary_on_road_pct": 60
+ },
+ "hills": {
+  "acropolis": {
+   "peak_elevation": "sourced: OSM relation 4423249 ele=156 (peak placed at polygon centroid)",
+   "osm_ele": 156.0,
+   "elevation_check": {
+    "status": "conflict, kept OSM",
+    "value": null,
+    "note": "Wikipedia (Acropolis of Athens) says the rock 'rises 150 m above sea level'; OSM relation says 156. Kept OSM 156 (highest point vs rock top)",
+    "url": "https://en.wikipedia.org/wiki/Acropolis_of_Athens"
+   },
+   "final_h": 156,
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from r4423249",
+   "n_rings": 5
+  },
+  "lycabettus": {
+   "peak_elevation": "sourced: OSM natural=peak node 835178426 ele=277",
+   "osm_ele": 277.0,
+   "elevation_check": {
+    "status": "verified",
+    "value": 277,
+    "note": "Wikipedia (Lycabettus): 277 m (908 ft) above sea level; matches OSM",
+    "url": "https://en.wikipedia.org/wiki/Lycabettus"
+   },
+   "final_h": 277,
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: inward from OSM polygon r1928453",
+   "n_rings": 6
+  },
+  "philopappos": {
+   "peak_elevation": "sourced: OSM natural=peak node 2119688714 ele=147",
+   "osm_ele": 147.0,
+   "elevation_check": {
+    "status": "unverified, kept OSM",
+    "value": null,
+    "note": "Wikipedia (Philopappos Hill / Monument) article gives no elevation; OSM 147 kept",
+    "url": "https://en.wikipedia.org/wiki/Philopappos_Hill"
+   },
+   "final_h": 147,
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from w442128059, pk40",
+   "n_rings": 5
+  },
+  "areopagus": {
+   "peak_elevation": "sourced: OSM natural=peak node 3242492950 ele=102",
+   "osm_ele": 102.0,
+   "elevation_check": {
+    "status": "unverified, kept OSM",
+    "value": null,
+    "note": "Wikipedia (Areopagus) gives no elevation; OSM 102 kept",
+    "url": "https://en.wikipedia.org/wiki/Areopagus"
+   },
+   "final_h": 102,
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from w317915131, pk14",
+   "n_rings": 3
+  },
+  "pnyx": {
+   "peak_elevation": "sourced: OSM natural=peak node 4763895701 ele=94",
+   "osm_ele": 94.0,
+   "elevation_check": {
+    "status": "unverified, kept OSM",
+    "value": null,
+    "note": "Wikipedia (Pnyx) article text has no elevation; OSM 94 kept",
+    "url": "https://en.wikipedia.org/wiki/Pnyx"
+   },
+   "final_h": 94,
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from w317915132",
+   "n_rings": 3
+  },
+  "nymphs": {
+   "peak_elevation": "sourced: OSM natural=peak node 4763812123 ele=85",
+   "osm_ele": 85.0,
+   "elevation_check": {
+    "status": "unverified, kept OSM",
+    "value": null,
+    "note": "Wikipedia 'Hill of the Nymphs' redirects to the Philopappos Hill article, which gives no elevation; OSM 85 kept",
+    "url": "https://en.wikipedia.org/wiki/Philopappos_Hill"
+   },
+   "final_h": 85,
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: outward from pk28",
+   "n_rings": 3
+  },
+  "strefi": {
+   "peak_elevation": "sourced: OSM natural=peak node 13521404738 ele=159; replaced by Wikipedia value 150",
+   "osm_ele": 159.0,
+   "elevation_check": {
+    "status": "corrected from Wikipedia",
+    "value": 150,
+    "note": "Wikipedia (Strefi Hill): 'approximately 150 meters above sea level'; OSM said 159, replaced by 150",
+    "url": "https://en.wikipedia.org/wiki/Strefi_Hill"
+   },
+   "final_h": 150,
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: inward from OSM polygon w26976357",
+   "n_rings": 4
+  },
+  "ardittos": {
+   "peak_elevation": "sourced: OSM natural=peak node 8729317295 ele=133",
+   "osm_ele": 133.0,
+   "elevation_check": {
+    "status": "verified",
+    "value": 133,
+    "note": "Wikipedia (Ardittos Hill): 'height of 133 meters'; matches OSM",
+    "url": "https://en.wikipedia.org/wiki/Ardittos_Hill"
+   },
+   "final_h": 133,
+   "base": "estimated (street level at foot)",
+   "contours": "derived/approximate: inward from OSM polygon w25111600",
+   "n_rings": 4
+  }
+ },
+ "landmarks": {
+  "parthenon": {
+   "source": "osm",
+   "geometry": "w910010406",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "erechtheion": {
+   "source": "osm",
+   "geometry": "w910010334",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "propylaea": {
+   "source": "osm",
+   "geometry": "r12352555",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "athena_nike": {
+   "source": "osm",
+   "geometry": "r12352554",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "herodes_atticus": {
+   "source": "osm",
+   "geometry": "r13249184",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "theatre_dionysus": {
+   "source": "osm",
+   "geometry": "w10973697",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "acropolis_museum": {
+   "source": "osm",
+   "geometry": "w983921252",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "hephaestus": {
+   "source": "osm",
+   "geometry": "w27917370",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "stoa_attalos": {
+   "source": "osm",
+   "geometry": "w975219800",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "areopagus": {
+   "source": "osm",
+   "geometry": "w317915131",
+   "anchor": "n3242492950",
+   "footprint": true
+  },
+  "pnyx": {
+   "source": "osm",
+   "geometry": "w317915132",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "philopappos_monument": {
+   "source": "osm",
+   "geometry": "w442128059",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "socrates_prison": {
+   "source": "osm",
+   "geometry": "w1567821501",
+   "anchor": "n778533784",
+   "footprint": true
+  },
+  "tower_of_winds": {
+   "source": "osm",
+   "geometry": "r11199493",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "roman_agora": {
+   "source": "osm",
+   "geometry": "r11197557",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "hadrians_library": {
+   "source": "osm",
+   "geometry": "w729674865",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "monastiraki_sq": {
+   "source": "osm",
+   "geometry": "r6354054",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "kerameikos": {
+   "source": "osm",
+   "geometry": "r2903266",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "technopolis": {
+   "source": "osm",
+   "geometry": "w215710614",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "omonia_sq": {
+   "source": "osm",
+   "geometry": "r12317186",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "polytechnic": {
+   "source": "osm",
+   "geometry": "r21301931",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "national_arch_museum": {
+   "source": "osm",
+   "geometry": "r2828",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "academy": {
+   "source": "osm",
+   "geometry": "r11640079",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "university": {
+   "source": "osm",
+   "geometry": "w846736983",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "national_library": {
+   "source": "osm",
+   "geometry": "r11628142",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "syntagma_sq": {
+   "source": "osm",
+   "geometry": "r16363966",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "parliament": {
+   "source": "osm",
+   "geometry": "r2150086",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "national_garden": {
+   "source": "osm",
+   "geometry": "r11505137",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "zappeion": {
+   "source": "osm",
+   "geometry": "r9919585",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "hadrians_arch": {
+   "source": "osm",
+   "geometry": "w175107932",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "olympieion": {
+   "source": "osm",
+   "geometry": "w63765671",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "panathenaic_stadium": {
+   "source": "osm",
+   "geometry": "r19023844",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "lycabettus_chapel": {
+   "source": "osm",
+   "geometry": "w391814751",
+   "anchor": "n778661727",
+   "footprint": true
+  },
+  "lycabettus_funicular": {
+   "source": "osm",
+   "geometry": "w421626322",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "mitropoli": {
+   "source": "osm",
+   "geometry": "w713354220",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "kapnikarea": {
+   "source": "osm",
+   "geometry": "w771404754",
+   "anchor": "footprint centroid",
+   "footprint": true
+  },
+  "lysicrates": {
+   "source": "osm",
+   "geometry": "w157180174",
+   "anchor": "footprint centroid",
+   "footprint": true
+  }
+ },
+ "road_class_counts": {
+  "0": 26,
+  "1": 143,
+  "2": 499,
+  "3": 7552,
+  "4": 2069
+ }
+}

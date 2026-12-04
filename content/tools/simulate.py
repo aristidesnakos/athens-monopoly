@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monte-Carlo balance simulator for the Athens board game.
+"""Monte-Carlo balance simulator for Peripatos, the Athens board game.
 
 It is a reference implementation of docs/game/RULES.md driven by simple bot
 players, reading content/board.json and content/cards.json. It is a tuning tool,

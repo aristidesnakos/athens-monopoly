@@ -4,7 +4,10 @@ import { K, isoInverse, rotX, rotY } from './projection';
 import { Shader, type Palette } from './palette';
 import { Scene, T_BUILDING, T_LANDMARK, T_TREE, type RotIndex } from './scene';
 import { Ground } from './draw/ground';
-import { drawBuilding, drawTree } from './draw/buildings';
+import { drawBuilding, drawBuildingFar, drawTree } from './draw/buildings';
+import { M } from './palette';
+import { Species } from './scene';
+import { isoU, isoV } from './projection';
 import { Kit } from './draw/kit';
 import { drawLandmark, landmarkScale } from './landmarks';
 import { convexHull } from './geom';
@@ -13,7 +16,7 @@ import type { Pt } from './types';
 export const TILE = 512;
 
 export function lodFor(zoomCss: number): number {
-  return zoomCss < 0.42 ? 0 : zoomCss < 1.45 ? 1 : zoomCss < 3.1 ? 2 : 3;
+  return zoomCss < 0.55 ? 0 : zoomCss < 1.45 ? 1 : zoomCss < 3.1 ? 2 : 3;
 }
 
 export class TileRenderer {
@@ -52,14 +55,23 @@ export class TileRenderer {
     const items = ix.query(u0, v0, u1, v1, this.scratch);
     items.sort((a, b) => ix.depth[a] - ix.depth[b]);
 
-    if (lod >= 1) this.shadows(ctx, r, sh, ix, u0, v0, u1, v1, lod);
+    const far = lod === 1 && zoomCss < 1.2;
+    if (lod >= 1 && !far) this.shadows(ctx, r, sh, ix, u0, v0, u1, v1, lod);
+    const treePaths: (Path2D | undefined)[] = [];
 
     const paint = (stage: number) => {
       for (const i of items) {
         if (ix.flag[i] === 2) continue;
         if ((ix.flag[i] === 1) !== (stage === 1)) continue;
         const ty_ = ix.type[i], ref = ix.ref[i];
-        if (ty_ === T_BUILDING) { if (lod >= 1) drawBuilding(ctx, scene.buildings[ref], r, sh, lod, px); }
+        if (ty_ === T_BUILDING) { if (far) drawBuildingFar(ctx, scene.buildings[ref], r, sh); else if (lod >= 1) drawBuilding(ctx, scene.buildings[ref], r, sh, lod, px); }
+        else if (ty_ === T_TREE && far) {
+          const t = scene.trees[ref];
+          if (!(t.seed & 1) && zoomCss < 0.6) continue;
+          const p = treePaths[t.sp] ??= new Path2D();
+          const u = isoU(t.x, t.y, r), v = isoV(t.x, t.y, t.z0 + t.size + 1.5, r), rr = t.sp === Species.Cypress ? t.size * 0.8 : t.size * 0.85;
+          p.moveTo(u + rr, v); p.arc(u, v, rr, 0, 6.2832);
+        }
         else if (ty_ === T_TREE) { const t = scene.trees[ref]; if (lod >= 1 && (lod >= 2 || (t.seed & 1)) && !(lod >= 3 && t.live)) drawTree(ctx, t, r, sh, lod, px); }
         else if (ty_ === T_LANDMARK) {
           const L = scene.landmarks[ref];
@@ -71,6 +83,10 @@ export class TileRenderer {
     paint(1);
     this.ground.drawTerraces(ctx, r, sh, shFlood, lod, px, ib, wb);
     paint(0);
+    if (far) {
+      const cols = [M.orange, M.pine, M.cypress, M.olive, M.plane];
+      for (let i = 0; i < 5; i++) if (treePaths[i]) { ctx.fillStyle = sh.lit(cols[i], 0.66); ctx.fill(treePaths[i]!); }
+    }
   }
 
   private shadows(ctx: CanvasRenderingContext2D, r: number, sh: Shader, ix: RotIndex, u0: number, v0: number, u1: number, v1: number, lod: number): void {
