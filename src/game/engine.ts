@@ -1243,3 +1243,21 @@ export function waitingFor(s: GameState): Seat[] {
 }
 
 export type { ChoiceOption, ManageStage };
+
+/**
+ * Scenario/debug helper (tests, tutorials, a UI sandbox): while `seat` (default: the seat
+ * in MANAGE) is at a MANAGE prompt, apply `effect` as if that player had caused it, then
+ * return to the same MANAGE prompt. Not part of normal play.
+ */
+export function debugApplyEffect(state: GameState, effect: Effect, seat?: Seat): StepResult {
+  const p = state.pending;
+  if (!p || p.kind !== 'manage') throw new IllegalActionError('debugApplyEffect needs a MANAGE prompt');
+  const s = cloneState(state);
+  const ev: Ev = [];
+  const actor = seat ?? p.seats[0];
+  s.stack.push({ t: 'manage', seat: p.seats[0], stage: p.stage });
+  s.stack.push({ t: 'effect', e: effect, ctx: { actor, depth: 0 } });
+  s.pending = null;
+  run(s, ev);
+  return { state: s, events: ev };
+}

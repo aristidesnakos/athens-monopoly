@@ -12,6 +12,7 @@ export {
   defaultAction,
   waitingFor,
   tradeProblem,
+  debugApplyEffect,
   IllegalActionError,
   type CreateGameConfig,
   type PlayerSetup,
