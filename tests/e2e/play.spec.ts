@@ -237,3 +237,15 @@ test('Greek: the whole flow and the Prison of Socrates card are in Greek', async
   await expect(page.locator('.turnline')).toContainText('Round 1');
   expect(errors).toEqual([]);
 });
+
+test('a save the engine cannot load is dropped: no resume offer, a new game starts cleanly', async ({ page }) => {
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('peripatos.save.v1', JSON.stringify({ v: 1, engine: JSON.stringify({ schema: 0, players: [] }), seats: [], log: [], seed: 'x' })); } });
+  const errors = await open(page, 'palette=day&fast&seed=old-save');
+  await expect(page.locator('[data-act=new]')).toBeVisible();
+  await expect(page.locator('[data-act=resume]')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('peripatos.save.v1'))).toBeNull();
+  await page.locator('[data-act=new]').click();
+  await page.locator('[data-act=start]').click();
+  await expect(page.locator('[data-act=roll]')).toBeVisible();
+  expect(errors).toEqual([]);
+});

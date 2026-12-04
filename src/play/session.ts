@@ -38,9 +38,11 @@ export class Session {
       if (!raw) return null;
       const f = JSON.parse(raw) as SaveFile;
       if (f.v !== 1) return null;
-      const st = JSON.parse(f.engine) as GameState;
+      // the engine validates the save (and rejects older save formats cleanly); a save it will
+      // not load is dropped here, so "Resume" is only offered for a game that can resume
+      const st = deserialize(f.engine);
       return { round: st.round, rounds: st.options.rounds, laps: !!(st.options as { circuits?: number | null }).circuits, names: st.players.map(p => p.name), over: !!st.result };
-    } catch { return null; }
+    } catch { Session.clear(); return null; }
   }
 
   static load(): Session | null {
