@@ -1,6 +1,7 @@
 // The welcome and setup dialog: player count, names, tokens, bots for empty seats, language.
 import { BOARD, boardFinish, gameTitle, spaceName } from './content';
 import { h } from './dom';
+import { guideContent } from './guide';
 import { t, type Lang } from './i18n';
 import { Session, type SetupConfig } from './session';
 import { SEAT_COLORS, TOKENS, tokenSvg } from './tokens';
@@ -12,11 +13,12 @@ export interface SetupHooks {
   onResume(): void;
   onExplore(): void;
   seed(): number | string;
+  rules(): unknown;
 }
 
 interface SeatDraft { name: string; touched: boolean; token: string; bot: boolean }
 
-export function openSetup(root: HTMLElement, hooks: SetupHooks, step: 'welcome' | 'setup' = 'welcome'): () => void {
+export function openSetup(root: HTMLElement, hooks: SetupHooks, step: 'welcome' | 'setup' | 'guide' = 'welcome'): () => void {
   const back = h('div', { class: 'modal-back' });
   const dlg = h('div', { class: 'modal card setup', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'setup-title' });
   back.append(dlg); root.append(back);
@@ -33,6 +35,11 @@ export function openSetup(root: HTMLElement, hooks: SetupHooks, step: 'welcome' 
     dlg.append(h('div', { class: 'setup-top' },
       h('div', null, h('h1', { id: 'setup-title', class: 'setup-title' }, gameTitle(lang).name.toLocaleUpperCase(lang === 'el' ? 'el-GR' : 'en-US')), h('div', { class: 'setup-sub' }, gameTitle(lang).sub || t(lang, 'welcome'))),
       langBtn));
+    if (step === 'guide') {
+      dlg.append(guideContent(lang, hooks.rules()));
+      dlg.append(h('div', { class: 'setup-actions' }, h('button', { class: 'btn primary', 'data-act': 'guide-back', onclick: () => { step = 'welcome'; render(); } }, t(lang, 'back'))));
+      return;
+    }
     if (step === 'welcome') {
       dlg.append(h('p', { class: 'setup-blurb' }, t(lang, 'blurb')));
       const saved = Session.peek();
@@ -42,6 +49,7 @@ export function openSetup(root: HTMLElement, hooks: SetupHooks, step: 'welcome' 
           h('span', { class: 'btn-sub' }, saved.laps ? `${t(lang, 'roundPlain', { r: saved.round })} · ${saved.names.join(', ')}` : t(lang, 'resumeInfo', { r: saved.round, R: saved.rounds ?? '∞', names: saved.names.join(', ') }))));
       }
       col.append(h('button', { class: saved && !saved.over ? 'btn' : 'btn primary', 'data-act': 'new', onclick: () => { step = 'setup'; render(); } }, t(lang, 'newGame')));
+      col.append(h('button', { class: 'btn ghost', 'data-act': 'setup-guide', onclick: () => { step = 'guide'; render(); } }, t(lang, 'guide')));
       col.append(h('button', { class: 'btn ghost', 'data-act': 'explore', onclick: () => { close(); hooks.onExplore(); } }, t(lang, 'explore')));
       dlg.append(col);
       (col.querySelector('.primary') as HTMLElement | null)?.focus();

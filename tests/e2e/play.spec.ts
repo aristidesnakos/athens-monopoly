@@ -301,3 +301,120 @@ test('rarely met prompts: free upgrade, two-player ostracism, raising money for 
   expect(s.props.athinas.level === 0 || s.props.athinas.pledged || s.props.psyrri_sq.pledged).toBe(true);
   expect(errors).toEqual([]);
 });
+
+// ---- the flow, made legible (rendered from engine data) ----------------------------------
+
+const hasFinish = (page: Page) => page.evaluate(() => !!window.peripatos.state.rules.finish);
+
+test('a turn reads plainly: one primary action, an arrival card saying what happened, tile info and the board guide', async ({ page }) => {
+  const errors = await start(page, { players: 4, bots: [1, 2, 3] });
+  // idle card: one obvious action and a one-line hint; manage and trade are quiet links
+  await expect(page.locator('.prompt .btn.primary')).toHaveCount(1);
+  await expect(page.locator('[data-act=roll]')).toBeVisible();
+  await expect(page.locator('.prompt .hint')).toContainText('Roll, walk');
+  await page.locator('[data-act=roll]').click();
+  await idle(page);
+  const buy = page.locator('.prompt [data-act=buy]');
+  if (await buy.isVisible()) { await buy.click(); await idle(page); }
+  // the arrival card names the place and lists what happened there
+  const s = await st(page);
+  const here = await page.evaluate(() => { const st = window.peripatos.state; return st.rules.spaces[st.players[0].pos]; });
+  if (s.pending.kind === 'manage' && s.pending.stage === 'after_land') {
+    await expect(page.locator('.prompt .spacecard .name')).toHaveText(here.en);
+    if (here.arrival) await expect(page.locator('.prompt .arrival .kicker')).toHaveText(here.arrival.title.en);
+  }
+  await shot(page, '20-arrival-card');
+  // board guide: how a turn works and every stop in walking order, from the data
+  await page.locator('[data-act=guide]').click();
+  await expect(page.locator('.drawer .howturn li')).toHaveCount(5);
+  const n = await page.evaluate(() => window.peripatos.state.rules.spaces.length);
+  await expect(page.locator('.drawer .stop')).toHaveCount(n);
+  await shot(page, '21-board-guide');
+  // any tile: "what happens here"
+  await page.locator('.drawer [data-stop=pnyx]').click();
+  await expect(page.locator('.info .spacecard .name')).toHaveText('Pnyx');
+  const pnyx = await page.evaluate(() => { const st = window.peripatos.state; return st.rules.spaces[st.rules.index.pnyx].arrival ?? null; });
+  if (pnyx) await expect(page.locator('.info .arrival')).toContainText(pnyx.title.en);
+  await shot(page, '22-tile-info');
+  // the trade dialog explains itself
+  await page.keyboard.press('Escape');
+  if (await page.locator('[data-act=trade]').isVisible()) {
+    await page.locator('[data-act=trade]').click();
+    await expect(page.locator('.prompt .hint')).toContainText('optional');
+    await expect(page.locator('.prompt .hint')).toContainText('properties');
+  }
+  expect(errors).toEqual([]);
+});
+
+test('landing on the Acropolis mid-game shows the sunset card', async ({ page }) => {
+  const errors = await start(page, { players: 2, bots: [1] });
+  test.skip(!(await hasFinish(page)), 'needs the finish-and-arrival engine');
+  const arr = await page.evaluate(() => { const st = window.peripatos.state; return st.rules.spaces[st.rules.index.acropolis].arrival; });
+  await page.evaluate(() => { void window.peripatos.sandbox({ type: 'move_to', target: 'acropolis' }); });
+  await idle(page);
+  await expect(page.locator('.prompt .arrival.golden')).toBeVisible();
+  await expect(page.locator('.prompt .arrival.golden .kicker')).toHaveText(arr.title.en);
+  await expect(page.locator('.prompt .happened')).toContainText('held');
+  await expect(page.locator('.prompt .happened')).toContainText('Kleos');
+  const s = await st(page);
+  expect(s.players[0].hold).toBeGreaterThanOrEqual(1);
+  await shot(page, '23-acropolis-sunset');
+  expect(errors).toEqual([]);
+});
+
+test('reaching the finish: finish card, the finale, last turns, the result', async ({ page }) => {
+  const errors = await start(page, { players: 2, bots: [1], query: 'palette=golden&fast&seed=finish&circuits=1' });
+  test.skip(!(await hasFinish(page)), 'needs the finish-and-arrival engine');
+  // start and finish are flagged on the map, and the HUD shows progress
+  expect(await page.evaluate(() => window.peripatos.layer.finishId)).toBe('acropolis');
+  await expect(page.locator('.turnline [data-lap]')).toContainText('Lap 1 of 1');
+  await expect(page.locator('.prow[data-seat="0"] .pbar')).toBeVisible();
+  // walk the one lap back to Syntagma, then the final approach to the Acropolis
+  await page.evaluate(() => { void window.peripatos.sandbox({ type: 'move_to', target: 'syntagma' }); });
+  await idle(page);
+  await expect(page.locator('.turnline [data-lap]')).toContainText('Final approach');
+  const p0 = Number(await page.locator('.prow[data-seat="0"] .pbar').getAttribute('data-progress'));
+  expect(p0).toBeGreaterThan(0.5);
+  await page.evaluate(() => { void window.peripatos.sandbox({ type: 'move_to', target: 'acropolis' }); });
+  const fin = await page.evaluate(() => window.peripatos.state.rules.finish);
+  await expect(page.locator('.prompt.reveal .p-title')).toHaveText(fin.title.en);
+  await expect(page.locator('.prompt.reveal')).toContainText('finishes in place 1');
+  await shot(page, '24-finish-card');
+  await page.locator('[data-act=continue]').click();
+  await expect(page.locator('.prompt.reveal .p-title')).toHaveText('The finale');
+  await expect(page.locator('.prompt.reveal')).toContainText('one last turn');
+  await shot(page, '25-finale-card');
+  await page.locator('[data-act=continue]').click();
+  // finish whatever the sandbox MANAGE prompt still asks, then the bot's last turn ends the game
+  for (let g = 0; g < 40 && !(await page.locator('.scoring').isVisible()); g++) {
+    const b = page.locator('[data-act=continue], .prompt [data-default]').first();
+    if (await b.isVisible().catch(() => false)) await b.click({ timeout: 2000 }).catch(() => undefined); else await page.waitForTimeout(100);
+  }
+  await expect(page.locator('.scoring')).toBeVisible();
+  const s = await st(page);
+  expect(s.result.reason).toBe('finish');
+  expect(s.players[0].finished).toBe(1);
+  await expect(page.locator('.scoring .kicker')).toContainText('reached its finish');
+  await shot(page, '26-finish-result');
+  expect(errors).toEqual([]);
+});
+
+test('when the only person is bankrupt: a "you are out" card, then skip to the result', async ({ page }) => {
+  const errors = await start(page, { players: 3, bots: [1, 2] });
+  await page.evaluate(() => { void window.peripatos.sandbox({ type: 'pay', amount: 999999 }); });
+  await expect(page.locator('.prompt.out')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.prompt.out')).toContainText('You are out of the game');
+  await expect(page.locator('[data-act=out-watch]')).toBeVisible();
+  await expect(page.locator('[data-act=out-new]')).toBeVisible();
+  await shot(page, '27-you-are-out');
+  // the computers do not play on until the person chooses
+  const turn = (await st(page)).turn;
+  await page.waitForTimeout(400);
+  expect((await st(page)).turn).toBe(turn);
+  await page.locator('[data-act=out-skip]').click();
+  await expect(page.locator('.scoring')).toBeVisible({ timeout: 30_000 });
+  const s = await st(page);
+  expect(s.result).not.toBeNull();
+  expect(s.players[0].bankrupt).toBe(true);
+  expect(errors).toEqual([]);
+});
