@@ -37,7 +37,8 @@ Provenance for every landmark, district and hill is written to `public/data/city
   seeded from the OSM id (`features.estimate_height`, relation ids offset by 2^40): Plaka/Anafiotika/Thiseio/Psyrri 2 to 4 floors;
   Kolonaki/Omonia/Syntagma/Exarcheia/Pangrati/Koukaki 5 to 8 (bigger footprints taller); elsewhere 3 to 7; churches 8 to 16 m,
   ancient 3 to 7 m, museums 10 to 16 m, civic about 10 to 20 m, sheds 3 to 5 m. Heights are deterministic on rerun. Estimated heights are not real.
-- **Archaeological sites.** Untagged footprints (no height/levels, kind res/com/other) inside `green.arch` polygons or the Acropolis plateau are reclassified `ancient` and given 2 to 4 m (46 of them); tagged structures keep their own kind and height.
+- **Zones.** Untagged footprints (no height/levels) inside `green.arch` or the Acropolis plateau become `ancient` (2 to 5 m); those inside a hill's outermost contour or a park polygon over 2,000 m² become `other` (2 to 5 m), seeded. Footprints overlapping a building-sized landmark `fp` by more than 50% are dropped (the renderer draws the landmark); area-type landmarks (gardens, squares, campuses, Kerameikos, Pnyx, stadium) are exempt. This also drops tagged duplicates such as the Odeon, church and museum footprints that coincide with their landmark (flip `features.AREA_LANDMARKS` or the check if undesired). `validate.py` fails on any res/com building above 8 m inside an archaeological polygon.
+- **Archaeological sites (older note).** Untagged footprints (no height/levels, kind res/com/other) inside `green.arch` polygons or the Acropolis plateau are reclassified `ancient` and given 2 to 4 m (46 of them); tagged structures keep their own kind and height.
 - **Kinds.** Untagged `building=yes` is classified `res` (assumption); `other` is only sheds, roofs, huts and similar.
 - **Roads.** Tunnels, parking aisles, driveways and sidewalk/crossing footways are dropped. Segments are merged per (class, name)
   and simplified at 3 m. Unnamed local streets under 12 m and unnamed footways under 35 m are dropped. Names are `name:en`, else
@@ -78,7 +79,7 @@ made from a real OSM outline, and their `z` is a linear interpolation between `b
 
 Elevations. Peaks come from OSM `ele` tags, cross-checked against en.wikipedia.org (details and URLs in `city.meta.json` under `hills.*.elevation_check`):
 verified: Lycabettus 277, Ardittos 133. **Corrected:** Strefi OSM 159 -> 150 (Wikipedia, "approximately 150 m"). Conflict, kept OSM: Acropolis 156
-(Wikipedia says the rock rises 150 m). Could not verify, kept OSM: Philopappos 147, Areopagus 102, Pnyx 94, Hill of the Nymphs 85 (the Wikipedia articles give no elevation).
+(Wikipedia says the rock rises 150 m). Unverified (no more Wikipedia retries; treat as OSM-only): Philopappos 147, Areopagus 102, Pnyx 94, Hill of the Nymphs 85 (the Wikipedia articles give no elevation).
 **Estimated:** every hill's `base` (street level at the foot: 64 to 125 m), and every landmark `z` that is not a peak.
 Landmark `z` comes from `terrain.py`: inside a hill it is interpolated between contours, elsewhere it is an inverse-distance blend
 of about 20 hand-estimated street spot heights (95 m at Syntagma, 60 m at Kerameikos, ...). Treat landmark `z` as +/- 10 m.

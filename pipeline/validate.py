@@ -129,6 +129,25 @@ def main(path=PATH):
         if top > 0.2:
             err("height distribution too flat: %.0f%% of buildings share one height" % (100 * top))
         print("heights: %d distinct values, most common share %.1f%%" % (len(hs), 100 * top))
+    try:
+        from shapely.geometry import Polygon, Point
+        from shapely.ops import unary_union
+        import shapely
+        arch = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in d["green"]["arch"]])
+        shapely.prepare(arch)
+        bad = 0
+        for row in d["buildings"]:
+            if d["bk"][row[0]] in ("res", "com") and row[1] > 8:
+                x, y = row[2], row[3]; pts = [(x, y)]
+                for j in range(4, len(row), 2):
+                    x += row[j]; y += row[j + 1]; pts.append((x, y))
+                if arch.contains(Polygon(pts).representative_point()):
+                    bad += 1
+        if bad:
+            err("%d res/com buildings taller than 8 m inside archaeological polygons" % bad)
+        print("res/com > 8 m inside arch polygons: %d" % bad)
+    except ImportError:
+        pass
     for i, t in enumerate(d["trees"]):
         if not is_pt(t) or not (bb[0] <= t[0] <= bb[2] and bb[1] <= t[1] <= bb[3]):
             err("tree %d bad" % i)

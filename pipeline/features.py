@@ -93,7 +93,14 @@ def estimate_height(osm_id, kind, area, district):
     return max(4, int(round(h)))
 
 
-def buildings(o, district_of, ruin_zone=None, tol=1.5, min_area=12):
+AREA_LANDMARKS = {"national_garden", "kerameikos", "syntagma_sq", "omonia_sq", "monastiraki_sq", "polytechnic",
+                  "technopolis", "roman_agora", "pnyx", "panathenaic_stadium", "areopagus"}   # area-type fp: not dropped from buildings
+
+
+def buildings(o, district_of, zones=None, lm_fps=None, tol=1.5, min_area=12):
+    """zones: dict(arch=, hill=, park=) prepared shapely geometries. lm_fps: [(id, Polygon)] building-sized landmark footprints
+    (the renderer draws those itself, so buildings overlapping them by more than 50% are dropped)."""
+    zones = zones or {}
     """One entry per OSM footprint, compact delta form [kIdx, h, x0, y0, dx1, dy1, ...]."""
     out, stats = [], defaultdict(int)
     items = []     # (osm_id, polygon, tags)
@@ -113,29 +120,56 @@ def buildings(o, district_of, ruin_zone=None, tol=1.5, min_area=12):
         if g is not None:
             items.append((wid, g, t))
     items.sort(key=lambda it: it[0])
+    lm_tree = None
+    if lm_fps:
+        from shapely.strtree import STRtree
+        lm_geoms = [g for _, g in lm_fps]
+        lm_tree = STRtree(lm_geoms)
     for oid, g, t in items:
         kind = building_kind(t)
         explicit, src = building_height(t, kind)
         for n, p in enumerate(clip_polys(g, tol, min_area=min_area, hole_min=1e12)):
             ring = p[0]
-            if src == "default" and ruin_zone is not None and kind in ("res", "com", "other") \
-                    and ruin_zone.contains(Polygon(ring).representative_point()):
-                # untagged footprint inside an archaeological site / the Acropolis plateau: treat as low ruin
-                kind = "ancient"
-                h = 2 + int(random.Random(oid * 8 + n).random() * 3)
-                stats["ruin_zone_lowered"] += 1
+            poly = Polygon(ring)
+            if not poly.is_valid:
+                poly = poly.buffer(0)
+            if lm_tree is not None:
+                dropped = False
+                for i in lm_tree.query(poly):
+                    if poly.intersection(lm_geoms[i]).area > 0.5 * poly.area:
+                        dropped = True
+                        break
+                if dropped:
+                    stats["dropped_landmark_overlap"] += 1
+                    continue
+            rp = poly.representative_point()
+            k = kind
+            if src == "default" and zones:
+                rng = random.Random(oid * 8 + n)
+                in_arch = zones["arch"].contains(rp)
+                if in_arch or t.get("historic") in ("ruins", "archaeological_site") or t.get("building") == "ruins":
+                    k, h = "ancient", 2 + int(rng.random() * 4)
+                    stats["zone_ancient"] += 1
+                elif k in ("res", "com", "other") and (zones["hill"].contains(rp) or zones["park"].contains(rp)):
+                    k, h = "other", 2 + int(rng.random() * 4)
+                    stats["zone_other"] += 1
+                else:
+                    h = None
+            else:
+                h = None
+            if h is not None:
+                pass
             elif src == "default":
-                c = Polygon(ring).representative_point()
-                h = estimate_height(oid * 8 + n, kind, geo.ring_area(ring), district_of(c.x, c.y))
+                h = estimate_height(oid * 8 + n, k, geo.ring_area(ring), district_of(rp.x, rp.y))
                 stats["h_estimated"] += 1
             else:
                 h = max(2, int(round(explicit)))
                 stats["h_" + src] += 1
-            row = [BK.index(kind), h, ring[0][0], ring[0][1]]
+            row = [BK.index(k), h, ring[0][0], ring[0][1]]
             for i in range(1, len(ring)):
                 row += [ring[i][0] - ring[i - 1][0], ring[i][1] - ring[i - 1][1]]
             out.append(row)
-            stats[kind] += 1
+            stats[k] += 1
     return out, dict(stats)
 
 

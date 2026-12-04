@@ -186,15 +186,21 @@ def main():
         return None
     log("buildings ...")
     import shapely
-    zone = [Polygon(p[0], p[1:]).buffer(0) for p in ar["arch"]]
-    acro = geo.rel_polygon(o, 4423249)
-    if acro is not None:
-        zone.append(acro.buffer(0))
-    ruin_zone = unary_union(zone)
-    shapely.prepare(ruin_zone)
-    bl, bstats = features.buildings(o, district_of, ruin_zone)
     log("landmarks ...")
     lms, lprov = landmarks.resolve(o, ground_z)
+    arch = [Polygon(p[0], p[1:]).buffer(0) for p in ar["arch"]]
+    acro = geo.rel_polygon(o, 4423249)
+    if acro is not None:
+        arch.append(acro.buffer(0))
+    zones = {
+        "arch": unary_union(arch),
+        "hill": unary_union([Polygon(h["contours"][0]["ring"]).buffer(0) for h in hills_out]),
+        "park": unary_union([Polygon(p[0], p[1:]).buffer(0) for p in ar["park"] if Polygon(p[0]).area >= 2000]),
+    }
+    for z in zones.values():
+        shapely.prepare(z)
+    lm_fps = [(k, Polygon(v["fp"]).buffer(0)) for k, v in lms.items() if v.get("fp") and k not in features.AREA_LANDMARKS]
+    bl, bstats = features.buildings(o, district_of, zones, lm_fps)
     st = build_stations(o, features.stations(o))
     city.update({
         "districts": dist,
