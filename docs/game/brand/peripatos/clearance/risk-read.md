@@ -1,60 +1,75 @@
-# Risk read: Peripatos (2026-12-04)
+# Risk read: Peripatos (2026-12-04, round 2)
 
 > **Not legal advice.** This is a research record of what was searched, when, and what was
-> found. It is not a clearance opinion, and the name is **not** "cleared".
+> found. It is not a clearance opinion, and no name here is "cleared".
 
-## What was and wasn't searched
+## Headline
 
-- **Searched:** web search only (9 queries, listed in `sweep-2026-12-04.json`).
-- **Not searched (blocked by this environment's network):** USPTO, EUIPO, TMview (which
-  includes the Greek OBI register), WIPO Global Brand Database, UK IPO, Apple App Store,
-  Google Play, BoardGameGeek, company registers. These are the searches that matter, and
-  none of them can be reported as clean.
+**Red: a live mobile game called "Peripatos" already exists.** It is on Google Play from
+developer *Ukrapka* (`com.ukrapka.peripatos`), described as "a quiet walking game where
+philosophy is not retold — you live it yourself". One of its worlds is "an evening road
+from Piraeus to Athens", and others include Diogenes in Corinth and Plato's Cave. It was
+updated on 30 November 2026, has 5+ downloads and is rated 12+. Evidence:
+`screenshots/googleplay-peripatos-ukrapka-2026-12-04.png`.
 
-## Findings
+It is the identical word, for the same goods (game software, class 9 and online games,
+class 41), on the same theme (ancient Greek philosophy, walking, Athens). Its owner has
+earlier use, which counts in the US and UK even without a registration. In the EU,
+registration goes to whoever files first, but a known earlier user in the same niche
+still means opposition, takedown and confusion risk. Even with no legal claim at all, two
+Greek-philosophy walking games called Peripatos would be confused in app stores and search.
 
-| # | Mark / name | Who, what | Market | Rating | Why |
-|---|---|---|---|---|---|
-| 1 | **Peripatos** | Athens cultural company (founded 2015): heritage consultancy, cultural events, **educational programmes** | Greece / EU | **Amber** | Identical word, same city, overlapping theme (Athenian heritage), and educational/cultural events sit in **class 41**, one of our classes. A game is different goods, but in Greece the overlap in subject matter raises confusion risk. Trademark status unknown: check TMview/OBI. |
-| 2 | Peripatos - Education Network | Online peer-to-peer education marketplace | Online | Amber (low) | Identical word; education services can be class 41 / 42. Different product. Status unknown. |
-| 3 | Peripeteia | Published first-person video game | Global | Amber (low) | Not identical, but close in sound and Greek origin, and in **class 9/41 games**. Probably distinguishable; worth an attorney's glance. |
-| 4 | Peripatos (film company) | Romanian film production | RO / EU | Green | Identical word, distant services (film production). |
-| 5 | PERIPATOS LLC | Florida business-entity record | US | Green | Company name, not a trademark; goods unknown. |
-| 6 | Peripatos Enterprise; fictional "Peripatos" | YouTube channel; fiction wiki | Online | Green | No trade use in games found. |
-| 7 | Peripatos (Acropolis walkway) | Ancient place name | – | Note | Supports the name's meaning; place names can't be monopolised, but this doesn't block a game mark. |
+Per the clearance procedure, **the filing path for Peripatos is stopped** until you decide.
 
-**No red conflicts were found**, but the registers were not searched, so a red conflict in
-classes 9, 28 or 41 cannot be ruled out.
+## What was searched
 
-## Distinctiveness
+| Source | Status | Result |
+|---|---|---|
+| Web search (9 queries) | Searched | No game; Athens cultural company "Peripatos" (heritage, education, events) |
+| USPTO (tmsearch API): peripatos, peripatus, peripato, peripatetic, peripeteia, περιπατος | Searched | PERIPATOS / PERIPATOS PARTNERS pending, class 35 only (business consulting, Texas, filed 2026-09-30); MINDFUL PERIPETEIA allowed, classes 41/44; PERIPATETIC records all dead |
+| Google Play | Searched | **Peripatos (Ukrapka), live game** |
+| TMview (EU + national offices incl. Greece) | **Not searched** | Firewall rejects automated requests; not worked around |
+| UK IPO | **Not searched** | Cloudflare bot check |
+| EUIPO eSearch, WIPO Brand DB, Greek OBI | **Not searched** | Not reached |
+| Apple App Store | **Not searched** | Search needs JavaScript; not checked |
 
-"Peripatos" is an everyday Greek word ("a walk"). For a game about walking through Athens,
-the Greek office (and EUIPO, which assesses all EU languages) could treat it as descriptive
-or weak, which can mean refusal or a narrow registration. In the US and UK it reads as an
-arbitrary foreign word, though the US doctrine of foreign equivalents translates common
-foreign words. A stylised logo or a compound mark (for example "Peripatos" plus a device)
-is more registrable than the bare word in Greece. Attorney question.
+## Ratings
 
-## App-store status
+| # | Mark | Owner, goods | Rating | Why |
+|---|---|---|---|---|
+| 1 | **Peripatos** | Ukrapka, Android philosophy walking game | **Red** | Identical word, identical goods, same theme, live, earlier use |
+| 2 | Peripatos | Athens cultural company: heritage, education, events | Amber | Identical word, same city and theme, class 41 overlap |
+| 3 | PERIPATOS (USPTO 50138139) | Texas business consultancy, class 35, pending | Green-amber | Identical word, unrelated class; would be cited if we filed in class 35 only |
+| 4 | Peripatos - Education Network | Online education marketplace | Amber (low) | Identical word, education services |
+| 5 | Peripeteia / MINDFUL PERIPETEIA | Video game; hypnotherapy | Green-amber | Different word, sound-alike |
+| 6 | Others (film company RO, Florida LLC, YouTube channel) | – | Green | Distant |
 
-Not checked directly. No "Peripatos" app surfaced in web-indexed App Store results.
+## Runner-up names (quick check, same day, USPTO + Google Play only)
+
+| Name | USPTO | Google Play | Read |
+|---|---|---|---|
+| **Ostraka** | 0 records ("Ostrakon": one registration, class 20 furniture) | no app | Cleanest so far; EU/UK/Greece not searched |
+| Kleos | 33 records, several live (spirits, jewellery, recruiting SaaS) | 7 apps incl. **"Kleos: Greek Myth Runner"** (a game) | Crowded; red-ish for games |
+
+## Distinctiveness note
+
+"Peripatos" is an everyday Greek word ("a walk"); for a walking game in Greece it would be
+weak or descriptive. "Ostraka" (potsherds, the ostracism ballots) is not descriptive of a
+property-trading game, so it should be more registrable.
 
 ## Open questions
 
-1. TMview / EUIPO / OBI search for PERIPATOS and ΠΕΡΙΠΑΤΟΣ in classes 9, 28, 41 (is the
-   Athens company's name registered?).
-2. USPTO and UK IPO search for PERIPATOS, PERIPATETIC, PERIPETEIA in classes 9, 28, 41.
-3. Direct App Store, Google Play and BoardGameGeek searches.
-4. Descriptiveness of a Greek common word in Greece/EU (attorney).
-5. Legal owner, budget and launch date (needed before any filing packet).
+1. Which name to go forward with (owner decision).
+2. EU, Greek and UK register searches for the chosen name: must be done by hand (or by an
+   attorney) because those registers block automated access. Checklist below.
+3. Apple App Store search by hand.
+4. Legal owner, budget, launch date: needed before any filing packet.
 
-## How to run the missing searches yourself (about 20 minutes)
+## Hand-search checklist (about 20 minutes per name)
 
-- **TMview** (tmview.org): search "peripatos", then "περιπατος"; filter Nice classes 9, 28,
-  41; include "Expired/Ended" status. Note any Greek (GR) or EU owner.
-- **USPTO** (tmsearch.uspto.gov): word search `peripatos`, then `peripat*` and `peripeteia`;
-  look at classes 009, 028, 041 and their coordinated classes.
-- **UK IPO** (trademarks.ipo.gov.uk): search "peripatos", similar marks on.
-- **WIPO Global Brand Database**: "peripatos", all designations.
-- **App Store / Google Play / BoardGameGeek**: search "Peripatos".
-Screenshot each results page with the date, and drop them in `clearance/screenshots/`.
+- **TMview** (tmview.org): search the name in Latin and Greek script; Nice classes 9, 28,
+  41; include ended records. Note Greek (GR), EU (EM) and UK (GB) owners.
+- **UK IPO** (trademarks.ipo.gov.uk): text search, similar marks on.
+- **WIPO Global Brand Database**: the name, all designations.
+- **Apple App Store, Steam, BoardGameGeek**: the name.
+Screenshot each results page with the date and add it to `screenshots/`.

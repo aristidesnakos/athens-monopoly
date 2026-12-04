@@ -3,3 +3,5 @@
 | Date | Decision | By |
 |---|---|---|
 | 2026-12-04 | Use Peripatos as the game name | Owner |
+| 2026-12-04 | Keep Peripatos as working name; no public launch or paid campaign until registers are checked | Owner |
+| 2026-12-04 | Close the register gap by allowing register hosts in this environment and searching them | Owner |
