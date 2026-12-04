@@ -78,11 +78,15 @@ test('switches palette and language, and shows the sample board overlay', async 
   const night = await page.evaluate(() => { const c = document.getElementById('map') as HTMLCanvasElement; const d = c.getContext('2d')!.getImageData(c.width / 2, c.height / 2, 1, 1).data; return d[0] + d[1] + d[2]; });
   expect(night).toBeLessThan(day);
   await page.getByRole('button', { name: 'Ελληνικά' }).click();
-  await expect(page.locator('.title')).toHaveText('ΑΘΗΝΑ');
+  await expect(page.locator('.title')).toHaveText('ΠΕΡΙΠΑΤΟΣ');
   const hit = await page.evaluate(() => {
-    const m = window.athensMap, L = m.scene.landmarks.find((l: any) => l.id === 'syntagma_sq');
-    m.flyTo(L.x, L.y, 2, 0);
-    return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => { const s = m.worldToScreen(L.x, L.y); r(m.pick(s[0], s[1] - 28)); })));
+    const m = window.athensMap;
+    m.flyTo(0, 0, 0.5, 0);
+    // scan the view for any board pin: the overlay's hit test must win over the city beneath it
+    return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => {
+      for (let y = 20; y < m.camera.h; y += 6) for (let x = 20; x < m.camera.w; x += 6) { const p = m.pick(x, y); if (p && p.type === 'space') return r(p); }
+      r(null);
+    })));
   });
-  expect(hit).toMatchObject({ type: 'space', id: 'syntagma_sq' });
+  expect(hit).toMatchObject({ type: 'space' });
 });

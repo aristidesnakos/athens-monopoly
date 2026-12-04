@@ -1,4 +1,6 @@
-# Athens — isometric city map (Stage 1C: renderer)
+# Peripatos (Περίπατος) — a walk through Athens
+
+Stage 1C: the isometric city map and renderer.
 
 A hand-written Canvas 2D isometric renderer for central Athens, built to host an original
 property-trading board game. No map library, no WebGL, no UI framework: Vite + TypeScript.
@@ -13,7 +15,7 @@ More screenshots in [`docs/screens/`](docs/screens).
 
 ```bash
 npm install
-npm run data:pull   # until the geodata branch is merged: copies its city.json into .cache/
+npm run data:pull   # until the branches are merged: copies city.json and board.json into .cache/
 npm run dev         # http://127.0.0.1:5173
 npm test            # Vitest: projection, PRNG, picking, labels, clock
 npm run e2e -- --trace off   # Playwright smoke test (starts the dev server itself)
@@ -22,12 +24,18 @@ npm run build
 
 Data source, in order: `?data=<url>` → `VITE_CITY_URL` → `/data/city.json` → the procedural
 fixture in `src/dev/fixture.ts` (`?data=fixture` forces it). Other query switches:
-`palette=day|golden|night`, `lang=el`, `rot=0..3`, `board=1` (sample pins and route),
+`palette=day|golden|night`, `lang=el`, `rot=0..3`, `board=0` (hide the board loop),
 `still` (reduced motion), `ui=0`, `debug` (frame statistics).
 
 Controls: drag / one-finger pan with inertia, wheel or pinch to zoom about the cursor,
 double-click to zoom, `Q` / `E` rotate in quarter turns, arrows or `WASD` pan, `+` / `-` zoom,
 `0` whole city.
+
+The loader (`src/map/loadCity.ts`) accepts both building encodings: v1 `{p, h, k}` objects and
+the compact v2 `bk` + delta tuples. With v1 (merged blocks, flat heights) the scene slices
+blocks into lots as a fallback; v2 footprints are used as they are. The board comes from
+`content/board.json` (bundled when present); its loop is routed along streets by
+`src/map/route.ts` where the road graph connects, with straight legs otherwise.
 
 ## How it draws
 

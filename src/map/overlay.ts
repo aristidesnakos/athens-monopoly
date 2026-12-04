@@ -21,7 +21,7 @@ export interface BoardOverlay {
 
 const GLYPH: Record<string, string> = { start: '★', transit: 'M', event: '!', card: '?', tax: '₯', rest: '☕' };
 
-export function createBoardOverlay(pins: BoardPin[], opts: { route?: boolean; closed?: boolean } = {}): BoardOverlay {
+export function createBoardOverlay(pins: BoardPin[], opts: { route?: boolean; closed?: boolean; line?: [number, number][] } = {}): BoardOverlay {
   let list = pins.slice();
   let active: string | null = null;
   const pos = new Map<string, [number, number, number]>();
@@ -32,7 +32,9 @@ export function createBoardOverlay(pins: BoardPin[], opts: { route?: boolean; cl
     // route: soft casing, then marching dashes in the group colours' neutral
     if (opts.route !== false && pts.length > 1) {
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      const path = () => { ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q.s[0], q.s[1]) : ctx.moveTo(q.s[0], q.s[1]))); if (opts.closed !== false) ctx.closePath(); };
+      // a street-following polyline when given, otherwise straight legs between pins
+      const line = opts.line ? opts.line.map(p => cam.worldToScreen(p[0], p[1], map.groundAt(p[0], p[1]))) : pts.map(q => q.s);
+      const path = () => { ctx.beginPath(); line.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); if (opts.closed !== false) ctx.closePath(); };
       path(); ctx.strokeStyle = night ? 'rgba(10,14,30,0.55)' : 'rgba(60,40,30,0.28)'; ctx.lineWidth = 9; ctx.stroke();
       path(); ctx.strokeStyle = night ? 'rgba(255,224,150,0.95)' : 'rgba(255,253,246,0.96)'; ctx.lineWidth = 5.5; ctx.stroke();
       path(); ctx.setLineDash([10, 12]); ctx.lineDashOffset = map.reducedMotion ? 0 : -(t / 45) % 22;
@@ -40,7 +42,7 @@ export function createBoardOverlay(pins: BoardPin[], opts: { route?: boolean; cl
     }
     // pins, far to near
     pts.sort((a, b) => a.s[1] - b.s[1]);
-    const R = Math.max(9, Math.min(15, 8 + z * 3.2));
+    const R = Math.max(7.5, Math.min(15, 6.5 + z * 3.2));
     pos.clear();
     for (const { p, s } of pts) {
       const [sx, sy] = s;
