@@ -12,6 +12,10 @@ view, events, the one new effect type). No new prompt kinds.
   `SaveFormatError` (tested: schema-1 save, unreadable JSON, missing fields), never a crash.
   The UI should catch it, drop the save and start a new game (ENGINE_NOTES §4.5a).
 
+## Engine requests from `claude/athens-tile-events`
+- Optional one-line `outcome` (EN/EL) on arrival cards: done. Validated (both languages if
+  present) and exposed as `rules.spaces[i].arrival.outcome` (null when absent).
+
 ## Ownership (coordinator, 2026-12-04)
 The per-tile event content (`arrival` and `effect` blocks in board.json, cards.json,
 howto.json, docs/game/TILES.md) now belongs to the session on `claude/athens-tile-events`. I
@@ -65,7 +69,7 @@ median 42 rounds.
   were committed under `content/tools/`.
 
 ## Checks on the last push
-- `npm run typecheck`: clean. `npm test`: 11 files, 128 tests passed (incl. the 1,000-game
+- `npm run typecheck`: clean. `npm test`: 11 files, 129 tests passed (incl. the 1,000-game
   bot simulation and the UI session's unit tests).
 - `content/tools/validate`: OK (44 arrival cards, finish at acropolis).
 - `python3 content/tools/simulate.py`: results in DESIGN.md §6.

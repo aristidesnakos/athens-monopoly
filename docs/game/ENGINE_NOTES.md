@@ -146,6 +146,7 @@ and then requires `settings.rounds_by_players`, which the shipped board no longe
   "id": "cine_dexameni",                 // unique across the board
   "title": { "en": "", "el": "" },
   "text":  { "en": "", "el": "" },       // says exactly what happens, with the numbers
+  "outcome": { "en": "", "el": "" },     // optional one-line result ("Skip a turn, +2 Kleos")
   "effect": { ... },                     // PROPERTIES ONLY. On other spaces the arrival's effect
                                          // is the space's own `effect` (not repeated here).
   "sources": ["https://..."]             // optional, when the text states a fact not in the space's sources
@@ -154,7 +155,7 @@ and then requires `settings.rounds_by_players`, which the shipped board no longe
 
 ### 4.2 Compiled rules (`state.rules`, also in `viewFor`)
 
-- `rules.spaces[i].arrival: { id, title: {en,el}, text: {en,el}, effect: Effect | null }`
+- `rules.spaces[i].arrival: { id, title: {en,el}, text: {en,el}, outcome: {en,el} | null, effect: Effect | null }`
   for every space; `effect` is already resolved (property arrival effect, or the space's
   effect). A UI renders an arrival card from this alone, no per-space code.
 - `rules.finish: { space, order, circuits: Record<'2'..'6', number>, kleos: number[],

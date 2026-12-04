@@ -99,6 +99,8 @@ export interface BoardArrival {
   id: string;
   title: Lang;
   text: Lang;
+  /** Optional one-line result for the UI ("Skip a turn, +2 Kleos"). */
+  outcome?: Lang;
   effect?: Effect;
   sources?: string[];
 }
@@ -174,6 +176,8 @@ export interface RuleArrival {
   id: string;
   title: Lang;
   text: Lang;
+  /** One-line result for the UI, or null when the card has none. */
+  outcome: Lang | null;
   effect: Effect | null;
 }
 
@@ -514,6 +518,12 @@ function compile(board: unknown, cards: unknown): Rules {
         const x = isObj(a.text) ? a.text : {};
         if (!isStr(t.en) || !isStr(t.el)) out.push(`${p}.arrival.title: needs non-empty en and el`);
         if (!isStr(x.en) || !isStr(x.el)) out.push(`${p}.arrival.text: needs non-empty en and el`);
+        let outcome: Lang | null = null;
+        if (a.outcome !== undefined) {
+          const o = isObj(a.outcome) ? a.outcome : {};
+          if (!isStr(o.en) || !isStr(o.el)) out.push(`${p}.arrival.outcome: needs non-empty en and el`);
+          else outcome = { en: o.en, el: o.el };
+        }
         let eff: Effect | null = null;
         if (s.kind === 'property') {
           if (a.effect != null) {
@@ -522,7 +532,7 @@ function compile(board: unknown, cards: unknown): Rules {
           }
         } else if (a.effect != null) out.push(`${p}.arrival.effect: only properties carry an arrival effect (the space effect is used)`);
         else eff = (s.effect as Effect) ?? null;
-        arrival = { id: a.id, title: { en: String(t.en ?? ''), el: String(t.el ?? '') }, text: { en: String(x.en ?? ''), el: String(x.el ?? '') }, effect: eff };
+        arrival = { id: a.id, title: { en: String(t.en ?? ''), el: String(t.el ?? '') }, text: { en: String(x.en ?? ''), el: String(x.el ?? '') }, outcome, effect: eff };
       }
     }
     if (!arrival)
@@ -530,6 +540,7 @@ function compile(board: unknown, cards: unknown): Rules {
         id: isStr(s.id) ? s.id : `space_${i}`,
         title: { en: String(s.en ?? ''), el: String(s.el ?? '') },
         text: { en: '', el: '' },
+        outcome: null,
         effect: s.kind === 'property' ? null : ((s.effect as Effect) ?? null),
       };
     if (isStr(s.id) && isInt(s.order)) {
