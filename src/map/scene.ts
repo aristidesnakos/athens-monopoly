@@ -92,6 +92,19 @@ export class Scene {
       const d = city.landmarks[id];
       const m = landmarkMeta(id);
       let rot = d.rot ?? 0;
+      const [x, y] = d.p;
+      if (m.front !== undefined) { const dd = (((rot + 90 - m.front) % 360) + 540) % 360 - 180; if (Math.abs(dd) > 90) rot += 180; }
+      if (m.orient === 'downhill') {
+        const th = ((rot + 90) * Math.PI) / 180, bx = Math.sin(th), by = -Math.cos(th);
+        if (t.height(x + bx * 40, y + by * 40) > t.height(x - bx * 40, y - by * 40)) rot += 180;
+      } else if (m.orient === 'gradient') {
+        let best = Infinity, bearing = rot + 90;
+        for (let a = 0; a < 360; a += 15) { const th = (a * Math.PI) / 180; const hh = t.height(x + Math.sin(th) * 30, y - Math.cos(th) * 30) - t.height(x - Math.sin(th) * 30, y + Math.cos(th) * 30); if (hh < best) { best = hh; bearing = a; } }
+        if (best < -1) rot = bearing - 90;
+      } else if (m.orient === 'open-origin') {
+        const th = (rot * Math.PI) / 180, ax = Math.sin(th), ay = -Math.cos(th);
+        if (Math.hypot(x - ax * 90, y - ay * 90) > Math.hypot(x + ax * 90, y + ay * 90)) rot += 180;
+      }
       this.landmarks.push({ id, x: d.p[0], y: d.p[1], z0: t.ground(d.p[0], d.p[1]), rot, fp: d.fp, r: m.r, h: m.h, tier: m.tier, flood: m.flood, front: m.front });
     }
     const clear = this.landmarks.filter(l => landmarkMeta(l.id).clear > 0);

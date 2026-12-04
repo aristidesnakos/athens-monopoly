@@ -215,6 +215,22 @@ export class Kit {
     for (const p of parts) this.poly(p[1], p[2]);
   }
 
+  /** Gable roof with the ridge along b (pediments face +/- b). */
+  gableBNow(a0: number, b0: number, a1: number, b1: number, z0: number, rise: number, col: number, endCol = col): void {
+    const am = (a0 + a1) / 2, zr = z0 + rise;
+    const parts: [number, number[], number][] = [
+      [this.D(a0, (b0 + b1) / 2), [a0, b0, z0, a0, b1, z0, am, b1, zr, am, b0, zr], col],
+      [this.D(a1, (b0 + b1) / 2), [a1, b0, z0, a1, b1, z0, am, b1, zr, am, b0, zr], col],
+    ];
+    if (this.facing(0, -1)) parts.push([this.D(am, b0) + 0.01, [a0, b0, z0, a1, b0, z0, am, b0, zr], endCol]);
+    if (this.facing(0, 1)) parts.push([this.D(am, b1) + 0.01, [a0, b1, z0, a1, b1, z0, am, b1, zr], endCol]);
+    parts.sort((x, y) => x[0] - y[0]);
+    for (const p of parts) this.poly(p[1], p[2]);
+  }
+  gableB(a0: number, b0: number, a1: number, b1: number, z0: number, rise: number, col: number, endCol = col, layer = 0, bias = 0): void {
+    this.add(layer, (a0 + a1) / 2, (b0 + b1) / 2, () => this.gableBNow(a0, b0, a1, b1, z0, rise, col, endCol), bias);
+  }
+
   /** Hip roof, ridge along a. */
   hipNow(a0: number, b0: number, a1: number, b1: number, z0: number, rise: number, col: number): void {
     const bm = (b0 + b1) / 2, zr = z0 + rise, hw = Math.abs(b1 - b0) / 2;

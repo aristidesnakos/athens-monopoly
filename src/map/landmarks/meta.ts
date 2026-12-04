@@ -1,6 +1,6 @@
 // Static facts about each landmark id: footprint radius, height, how much generic fabric to
 // clear around it, and (where the long axis alone is ambiguous) the compass bearing its front faces.
-export interface LandmarkMeta { en: string; el: string; tier: number; r: number; h: number; clear: number; flood: boolean; front?: number; prio: number }
+export interface LandmarkMeta { en: string; el: string; tier: number; r: number; h: number; clear: number; flood: boolean; front?: number; prio: number; orient?: 'downhill' | 'gradient' | 'open-origin' }
 
 const m = (en: string, el: string, tier: number, r: number, h: number, clear: number, flood: boolean, prio: number, front?: number): LandmarkMeta =>
   ({ en, el, tier, r, h, clear, flood, front, prio });
@@ -44,6 +44,12 @@ export const LANDMARK_META: Record<string, LandmarkMeta> = {
   kapnikarea: m('Kapnikarea', 'Καπνικαρέα', 2, 10, 11, 11, false, 4),
   lysicrates: m('Lysicrates Monument', 'Μνημείο Λυσικράτους', 2, 5, 10, 7, true, 3),
 };
+
+LANDMARK_META.herodes_atticus.orient = 'downhill';
+LANDMARK_META.theatre_dionysus.orient = 'downhill';
+LANDMARK_META.pnyx.orient = 'downhill';
+LANDMARK_META.socrates_prison.orient = 'gradient';
+LANDMARK_META.panathenaic_stadium.orient = 'open-origin';
 
 export function landmarkMeta(id: string): LandmarkMeta {
   return LANDMARK_META[id] ?? { en: id.replace(/_/g, ' '), el: id.replace(/_/g, ' '), tier: 3, r: 12, h: 10, clear: 0, flood: false, prio: 1 };

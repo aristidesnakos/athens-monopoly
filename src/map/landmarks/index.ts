@@ -3,8 +3,10 @@ import type { Kit } from '../draw/kit';
 import type { LItem, Scene } from '../scene';
 import { M } from '../palette';
 
-export type LandmarkDraw = (k: Kit, L: LItem, scene: Scene) => void;
-export const REGISTRY: Record<string, LandmarkDraw> = {};
+import { REGISTRY } from './registry';
+import './classical';
+import './modern';
+export { REGISTRY };
 
 /** Icons grow at city zoom so the monuments stay recognisable from across the map. */
 export function landmarkScale(tier: number, zoomCss: number): number {
