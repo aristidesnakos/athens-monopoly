@@ -205,3 +205,32 @@ body[data-palette='night'] .setup .setup-actions:not(.col) { background: #1b213f
 /* blurred card backdrops over a canvas that repaints every frame cost several ms per frame at
    high pixel ratios; opaque paper instead */
 .card { backdrop-filter: none; background: rgba(251, 246, 234, 0.965); }
+
+/* ---- flow legibility ---- */
+.hint { color: #4a4438; font-size: 13px; margin: 0; }
+.sidelinks { display: flex; gap: 16px; justify-content: center; flex-basis: 100%; }
+.btn.link { background: transparent; border: 0; min-height: 32px; padding: 4px 6px; font-weight: 550; font-size: 13px; color: #1f5f8b; text-decoration: underline; text-underline-offset: 3px; }
+.btn.link:hover:not(:disabled) { background: rgba(31, 95, 139, 0.08); }
+.p-actions .btn.primary.big { flex-basis: 100%; }
+.outcomeline { font-weight: 750 !important; font-size: 14.5px; }
+.arrtext { font-weight: 450 !important; }
+.arrival.golden { background: linear-gradient(180deg, #f7c56b 0%, #f3a45a 45%, #e98a5e 100%); border-color: #b5651d; color: #3a2210; }
+.arrival.golden .kicker { color: #6b2f0a; }
+.passline { margin-top: 6px; font-size: 12.5px; }
+.happened { margin-top: 8px; }
+.happened ul { list-style: none; margin: 3px 0 0; padding: 0; display: grid; gap: 2px; font-weight: 600; font-size: 13.5px; }
+.happened li::before { content: '→ '; color: #c8553a; }
+.pbar { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: rgba(60, 50, 40, 0.14); overflow: hidden; display: block; width: 100%; }
+.pbar i { display: block; height: 100%; background: var(--seat); border-radius: 3px; min-width: 3px; }
+.guide h3 { font: 700 12px 'Commissioner Variable', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #c8704a; margin: 10px 0 6px; }
+.howturn { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.45; display: grid; gap: 3px; }
+.stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.stop { display: flex; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; font: 400 12.5px/1.4 'Commissioner Variable', system-ui, sans-serif; color: inherit; padding: 5px 4px 5px 8px; border-left: 5px solid var(--district); border-radius: 0 7px 7px 0; }
+button.stop { cursor: pointer; } button.stop:hover { background: rgba(60, 50, 40, 0.07); } button.stop:focus-visible { outline: 3px solid #1f5f8b; }
+.stop-n { font-weight: 700; min-width: 18px; color: #6b6456; font-variant-numeric: tabular-nums; }
+.stop-main { display: block; min-width: 0; } .stop-main small { color: #6b6456; } .stop-ev { display: block; } .stop-ev i { font-style: normal; font-weight: 650; }
+.setup .guide { max-height: 60vh; overflow-y: auto; padding-right: 6px; margin-top: 10px; }
+body[data-palette='night'] .hint, body[data-palette='night'] .stop-n, body[data-palette='night'] .stop-main small { color: #b9b09a; } body[data-palette='night'] .btn.link { color: #9cc7ea; background: transparent; }
+@media (max-width: 720px) { .prow .pbar { order: 9; } }
+/* the tile card sits beside the player table, not under it */
+@media (min-width: 721px) { .info { left: 356px; top: 14px; max-width: min(340px, calc(100vw - 440px)); max-height: 46vh; overflow-y: auto; z-index: 5; } }
