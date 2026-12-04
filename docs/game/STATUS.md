@@ -62,8 +62,6 @@ agrees (4p 29 min, 0.66 bankruptcies; a separate 1,000-game 4p run: seats 26/26/
 Every game ends; cap never hit.
 
 **Remaining notes for the tile-events session (their content, not applied):**
-- *howto.json* "goal" says "5 to 9" circuits ("5 έως 9"); with these counts it should say
-  "5 to 11" ("5 έως 11").
 - *Exarcheia & Neapoli* and *Kolonaki* are the strongest districts at 4p (44% for the majority
   holder against 25% fair), within 2× fair; playtest watch items.
 
