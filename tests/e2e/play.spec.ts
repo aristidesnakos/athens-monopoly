@@ -14,6 +14,8 @@ interface Opts { players: number; bots?: number[]; query?: string; greek?: boole
 async function open(page: Page, query: string): Promise<string[]> {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
+  // a Content-Security-Policy violation is a failure (the deployed site forbids inline styles and scripts)
+  page.on('console', m => { if (m.type() === 'error' && /Content Security Policy/i.test(m.text())) errors.push(m.text()); });
   await page.goto('/?' + query);
   await page.waitForFunction(() => window.athensMap?.settled, null, { timeout: 90_000 });
   return errors;
