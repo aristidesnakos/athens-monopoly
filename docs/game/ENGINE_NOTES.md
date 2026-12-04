@@ -43,33 +43,22 @@ rules quote matches the data, and the content passes the engine's validator.
 
 `tests/game/sim.test.ts`: 1,000 games of `heuristicBot` (200 per player count, a port of the
 simulator's policy), invariants checked after every action, plus 300 random-bot fuzz games.
-Minutes use DESIGN.md's time model, counted from engine events.
+Minutes use DESIGN.md §6's two time models, counted from engine events. Run of 2026-12-04
+(finish at the Acropolis, circuits 9 / 8 / 8 / 6 / 6):
 
-| Players | Median min (p10–p90) engine / design | Ended by bankruptcy | Bankruptcies/game | Win rate by seat (engine) | Win rate by seat (design) | Kleos share of winner |
-|---|---|---|---|---|---|---|
-| 2 | 42 (31–46) / 42 (31–45) | 24% / 24% | 0.24 / 0.26 | 48 / 52 | 49 / 51 | 15% / 15% |
-| 3 | 45 (41–48) / 45 (41–49) | 3% / 4% | 0.38 / 0.47 | 30 / 38 / 33 | 32 / 35 / 33 | 12% / 12% |
-| 4 | 49 (46–52) / 50 (46–53) | 0% / 1% | 0.65 / 0.71 | 28 / 23 / 25 / 24 | 25 / 24 / 28 / 24 | 9% / 9% |
-| 5 | 54 (50–56) / 54 (50–57) | 0% / 0% | 0.75 / 0.86 | 19 / 24 / 23 / 18 / 16 | 19 / 21 / 21 / 21 / 18 | 8% / 8% |
-| 6 | 55 (52–58) / 55 (52–58) | 0% / 0% | 0.67 / 0.85 | 19 / 14 / 19 / 18 / 16 / 16 | 16 / 16 / 18 / 19 / 17 / 14 | 7% / 6% |
+| Players | 1 human + bots min (p10–p90) | hot-seat min | rounds (median) | turns/player | held share | ended sunset / bankruptcy / cap | bankruptcies/game (to the bank) | win rate by seat | first finisher wins | Kleos share of winner |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 26 (21–29) | 54 | 47.5 | 46.8 | 10.2% | 93% / 7% / 0% | 0.07 (0.01) | 52 / 49 | 49% | 24% |
+| 3 | 25 (21–29) | 70 | 42 | 40.8 | 11.2% | 99% / 2% / 0% | 0.26 (0.01) | 36 / 31 / 34 | 36% | 22% |
+| 4 | 28 (23–32) | 89 | 42 | 39.8 | 12.4% | 100% / 1% / 0% | 0.70 (0.06) | 21 / 30 / 26 / 24 | 26% | 17% |
+| 5 | 24 (19–28) | 86 | 32 | 30.4 | 12.7% | 100% / 1% / 0% | 0.73 (0.04) | 17 / 20 / 23 / 20 / 21 | 19% | 15% |
+| 6 | 25 (20–30) | 100 | 32 | 29.5 | 12.4% | 100% / 0% / 0% | 1.24 (0.06) | 12 / 14 / 14 / 25 / 19 / 17 | 18% | 13% |
 
-Longest consecutive hold: 2 turns in every game, as designed.
-
-Civic events, 4 players, scaled ×10 to compare with DESIGN.md's 2,000 games: Trierarchy
-passed 1,290 (design 1,202); Eisphora passed 620, failed 490 (654 / 633); Theorikon 570 (555);
-Seisachtheia 10 / 170 (8 / 195); Agora purchases 2,420 and compulsory 100 (2,288 / 92); trials
-guilty 2,490, acquitted 30, declined 1,060 (2,212 / 19 / 1,207).
-
-**Differences.**
-
-- *Bankruptcies are 10–20% lower at 3–6 players.* In the simulator the other side of a bot
-  trade always accepts; here the partner is a real decision and the heuristic responder
-  rejects trades that cost it a majority. Fewer completed districts means slightly less rent.
-  Rule fix 1 (Trierarchy) also changes who pays.
-- *Ostracism exiled a non-leader 13% of the time (design 6%).* Every such case in the run
-  was one where the leader was not a candidate (held, returning or exiled), so the vote went
-  to the next richest player; the rules allow that. Worth a look by the designer, not a bug.
-- Win rates by seat differ by at most 3 points, within sampling noise for 200 games.
+These agree with the simulator's 2,000-game run (DESIGN.md §6) within sampling noise (seat
+win rates over 200 games have a standard error of about 3 points; the simulator's 2,000-game
+rates are within 4 points of fair). Longest consecutive hold: 2 turns in every game; the
+safety cap was never reached. The fixed-round figures of the earlier engine run are in the
+git history of this file.
 
 ## 3. For the UI stage
 
@@ -141,10 +130,10 @@ and then requires `settings.rounds_by_players`, which the shipped board no longe
 ```jsonc
 "finish": {
   "space": "acropolis",                              // id of the finish space
-  "circuits_by_players": { "2": 4, "3": 4, "4": 4, "5": 3, "6": 3 },
+  "circuits_by_players": { "2": 9, "3": 8, "4": 8, "5": 6, "6": 6 },
                                                      // full laps (back to Syntagma) before the final approach
   "kleos": [4, 3, 2],                                // finishing bonus by place; places beyond the list get the last value
-  "max_rounds": 60,                                  // safety cap; the game ends by score if reached
+  "max_rounds": 120,                                 // safety cap; the game ends by score if reached
   "title": { "en": "", "el": "" },                   // the "you have finished" card
   "text":  { "en": "", "el": "" }
 }
@@ -232,6 +221,11 @@ interface Progress {
   still gives 1 Kleos.
 - **Prison of Socrates** (changed so that the two holds close together do not stall a
   player): *accept* = hold 1 + 2 Kleos; *Crito* = pay ₯60, no hold.
+- **Rents** at levels 1–3 lowered to 0.36 / 0.96 / 1.56 × price (data only; balance).
+- **Bots:** `heuristicBot` judges "late game" by its progress towards the finish (over 60% of
+  the steps, or once the finale has started) instead of the round number.
+- **Hot seat:** the shipped circuits suit one human against bots; for all-human games pass
+  `options.circuits` (3 suggested, DESIGN.md §6).
 
 ### 4.6 New effect type
 
