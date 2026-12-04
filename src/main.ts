@@ -49,7 +49,7 @@ async function main(): Promise<void> {
   // the precomputed street route belongs to the real city data, not to the procedural fixture
   mountPlay(map, source === 'fixture' ? null : route, {
     fast: q.has('fast'), explore: q.has('explore') || q.get('ui') === '0', seed: q.get('seed') ?? undefined, source,
-    board: q.get('board') !== '0',
+    board: q.get('board') !== '0', circuits: Number(q.get('circuits')) || undefined,
   });
   map.on('ready', () => document.getElementById('poster')?.classList.add('gone'));
   map.start();

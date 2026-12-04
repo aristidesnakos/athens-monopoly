@@ -27,7 +27,7 @@ Data source, in order: `?data=<url>` → `VITE_CITY_URL` → `/data/city.json` �
 fixture in `src/dev/fixture.ts` (`?data=fixture` forces it). Other query switches:
 `palette=day|golden|night`, `lang=el`, `rot=0..3`, `board=0` (hide the board loop),
 `still` (reduced motion), `ui=0`, `debug` (frame statistics), `explore` (skip the welcome
-dialog), `seed=<text>` (fixed dice and decks), `fast` (no animation or bot delay; for tests).
+dialog), `seed=<text>` (fixed dice and decks), `fast` (no animation or bot delay; for tests), `circuits=N` (a shorter game: N laps before the finish).
 
 Controls: drag / one-finger pan with inertia, wheel or pinch to zoom about the cursor,
 double-click to zoom, `Q` / `E` rotate in quarter turns, arrows or `WASD` pan, `+` / `-` zoom,
