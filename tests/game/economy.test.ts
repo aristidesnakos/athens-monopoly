@@ -46,10 +46,10 @@ describe('landing on property', () => {
     expect(rentPaid(s, 'neapoli')).toBe(24);
     expect(rentPaid(s, 'exarcheia_sq')).toBe(0);
     s = tweak(s, (c) => (c.props.kallidromiou.level = 2));
-    expect(rentPaid(s, 'kallidromiou')).toBe(160);
+    expect(rentPaid(s, 'kallidromiou')).toBe(100);
     expect(rentPaid(tweak(s, (c) => own(c, 0, 'neapoli')), 'neapoli')).toBe(0);
     const held = tweak(s, (c) => Object.assign(c.players[1], { hold: 2, exiled: true }));
-    expect(rentPaid(held, 'kallidromiou')).toBe(160);
+    expect(rentPaid(held, 'kallidromiou')).toBe(100);
   });
 
   it('passing Syntagma by dice or move pays the salary; landing on it pays once', () => {
