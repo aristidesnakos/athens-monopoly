@@ -7,8 +7,9 @@ and `content/cards.json` are the data.
 
 ## 1. The concept in one paragraph
 
-Two to six players walk a 44-stop circuit through real central Athens, starting and ending
-at Syntagma Square. Along the way they buy streets and squares in nine real districts,
+Two to six players walk a 44-stop circuit through real central Athens, starting at
+Syntagma Square and, after a set number of circuits, ending at the gate of the Acropolis
+at sunset. Along the way they buy streets and squares in nine real districts,
 from student Exarcheia to the marble pavements under the Acropolis, and build on them.
 But Athens was the city that invented the assembly vote, the jury and the ostracism, and
 here those institutions *are* the board: land on the Pnyx and you put a decree to the
@@ -16,8 +17,11 @@ vote of everyone at the table; land at the Areopagus and you can drag a rival to
 land in the Kerameikos and the table writes names on potsherds to send the leader into
 exile. Money is not the only score: **Kleos**, glory, is earned by walking under the
 Acropolis, accepting Socrates' fate, winning at the Panathenaic Stadium or staging a
-tragedy, and it counts at the end. The game ends after a fixed number of rounds and the
-richest-and-most-glorious citizen wins, in 45 to 60 minutes.
+tragedy, and it counts at the end. Something happens at every stop: each street has its own
+small arrival event (a coffee in Kolonaki, a bargain at the flea market, the open-air cinema
+at Dexameni). When the first walker reaches the Acropolis, everyone else has one last turn,
+and the richest-and-most-glorious citizen wins. One human against three bots plays in about
+25 to 30 minutes.
 
 ## 2. Player experience
 
@@ -35,9 +39,11 @@ civic event or a card.
 - *Middle.* Players hold majorities in districts and start building. The Agora lets a
   player force-buy the property that completes a majority; the Pnyx and Areopagus start
   to be used as weapons; the leader begins to be ostracised.
-- *End.* With a fixed round count, the last laps are a race for score: hoarding cash,
-  grabbing Kleos at the Acropolis and the Theatre, and choosing between the safety of
-  Socrates' prison and the risk of the streets.
+- *End.* The progress bar fills up: players on their final approach walk Syntagma →
+  Kolonaki → Exarcheia → the Agora → the Acropolis, the last stretch of the Panathenaic
+  procession, and the token stops at the gate whatever it rolls. The first to arrive takes
+  +4 Kleos and starts the sunset: everyone else gets one last turn to reach the gate too
+  (+3, then +2) or to squeeze out a last rent. Then the scores are counted.
 
 **Table moments we designed for:** the hush of the ostracism count; the 2-player
 Areopagus dice-off; a trailing player staging a comedy at the leader's expense; the
@@ -55,9 +61,10 @@ The genre is familiar on purpose (buy, rent, build, trade, go broke). What is ne
 2. **Prices follow the city, not the board position.** Kolonaki is dear and comes first;
    Exarcheia is cheap and comes next; Makrygianni and Plaka, under the Acropolis, are dear
    and come late. There is no "cheap side" and "expensive side".
-3. **Fixed length and a score, not elimination.** The game ends after R rounds (16 to 38
-   depending on player count), so it reliably fits an evening slot. Bankruptcy still
-   happens (0.2–0.7 per game), but the usual ending is a count.
+3. **A walk with a finish, and a score, not elimination.** You start at Syntagma and
+   your walk ends at the Acropolis after a set number of circuits (6 to 9 by player count).
+   The first arrival ends the game for everyone one turn later, so it reliably fits a slot.
+   Bankruptcy still happens (about 0.1–1.2 per game), but the usual ending is the sunset.
 4. **Two currencies.** Drachmas and Kleos (worth ₯50 each at the end). Kleos cannot be
    bought or traded, so the cultural spaces matter to the winner (7–15% of the winner's
    score in simulation).
@@ -91,8 +98,8 @@ Every special space's rule follows from what the place is or was.
 | Place | Rule | Why |
 |---|---|---|
 | **Syntagma Square** (start) | Passing or landing pays the salary, ₯150. | The square of the constitution and of Parliament: the state pays its citizens (the ancient *misthos*). |
-| **Acropolis** (Propylaea) | **Passing** gives 1 Kleos; **landing** gives 2. | The Panathenaic procession carried Athena's robe up through the Propylaea. You share the glory just by walking past. |
-| **Prison of Socrates** | You are held. Choose: *accept the verdict* (2 turns, +2 Kleos) or *Crito's offer* (bribe the guards ₯60, 1 turn). | Socrates refused Crito's plan to bribe the guards and escape. Lore says plainly that the attribution of these rock-cut rooms is traditional. |
+| **Acropolis** (Propylaea) | **Passing** gives 1 Kleos; **landing** keeps you to watch the sunset: skip your next turn, +2 Kleos. **The finish**: on your final approach the token stops here and your walk ends (+4 / +3 / +2 Kleos by place). | The Panathenaic procession carried Athena's robe up through the Propylaea: it is where the city's own procession ended, so it is where ours ends. The sunset hold is the owner's example: "you get stuck there because you end up just looking at the sunset." |
+| **Prison of Socrates** | Choose: *accept the verdict* (1 turn, +2 Kleos) or *Crito's offer* (bribe the guards ₯60 and walk out). | Socrates refused Crito's plan to bribe the guards and escape; taking it here is the cheaper, less glorious way out. Lore says plainly that the attribution of these rock-cut rooms is traditional. Softened from 2 / 1 turns because the Acropolis, three spaces earlier, now holds too (§5). |
 | **Pnyx** | Propose one of four decrees (Theorikon, Eisphora, Trierarchy, Seisachtheia); every player votes; strict majority passes. | The Assembly met here; "Who wishes to speak?" |
 | **Areopagus** | Accuse a rival; the other players are the jury; a tie acquits; a failed prosecution costs you. | Athens's homicide court; in Aeschylus, Athena presides at Orestes' trial. Athenian prosecutors were penalised for frivolous cases; we keep the spirit (₯50). |
 | **Kerameikos** | Ostracism: every player writes a name; the most-named (with a quorum) is exiled for 2 turns, loses 1 Kleos, but keeps property and rent. | Thousands of ostraka were found here and in the Agora; ostracised Athenians kept their property. It is the table's brake on a runaway leader: the leader was exiled in 81–100% of simulated ostracisms that exiled anyone (see §5). |
@@ -107,6 +114,36 @@ Every special space's rule follows from what the place is or was.
 | **National Garden** | Rest. Nothing happens. | The shady refuge. |
 | **Horos stones** | Pledging (mortgaging) is called setting a *horos*; the Pnyx decree *Seisachtheia* and the card *Solon Lifts the Burden* release them free. | Solon's reforms cancelled the debts the horoi marked. |
 
+### Arrival events: something happens at every stop
+
+Every one of the 44 spaces has an arrival card (`arrival` in `board.json`: id, EN/EL title
+and text, effect). On the 21 non-property spaces the card describes the space's own rule. On
+the 23 streets and squares it is a small event drawn from what the place is, applied
+**after** buying or paying rent and for **every** lander, owner included:
+
+| Street | Event | | Street | Event |
+|---|---|---|---|---|
+| Voukourestiou | jewellers: pay ₯30 (owner collects ₯30) | | Ifestou | flea-market find: +₯30 |
+| Kolonaki Sq | coffee, and be seen: pay ₯20 | | Adrianou | citizen Hadrian: +1 Kleos |
+| Dexameni | Cine Dexameni: *stay for the late show* (skip a turn, +1 Kleos) or walk on | | Anafiotika | lost in the nameless lanes: back 1, to the Tower of the Winds |
+| Neapoli | housewarming: +₯20 | | Veikou | corner bakery: pay ₯10 |
+| Kallidromiou | balcony concert: tip ₯10 | | Dimitrakopoulou | Friday street market: +₯20 |
+| Exarcheia Sq | second-hand books: +₯20 | | Makrygianni | the general's Memoirs: draw Mythos |
+| Athinas | bargain at the Varvakeios: +₯20 | | Dionysiou Areopagitou | Acropolis Museum: pay ₯20, +1 Kleos |
+| Psyrri Sq | dinner and music: pay ₯20 (owner collects ₯40) | | Tripodon | choregic monument: pay ₯30, +1 Kleos |
+| Gazi Sq | Gazi nights: pay ₯20 | | Kydathineon | Aristophanes' street: the leader, if ahead, pays you ₯20 |
+| Persefonis | Technopolis festival: +1 Kleos | | Mets | a round at the brewery: pay ₯10 to each other player |
+| Apostolou Pavlou | carried down to the Agora: forward 1 | | Varnava | strength of Herakles: run on to the Stadium |
+| | | | Spyrou Merkouri | the mayor's grant: +₯30 |
+
+Design rules: most resolve with no prompt (one choice, Dexameni); the money is small
+(₯10–40) and roughly balanced (the 23 events net about −₯1.5 per street landing for a visitor at 4 players); three
+move you on to a neighbouring civic space, which links the streets to the institutions next
+door; there is one hold, and it is voluntary. "After the business" keeps the purchase
+decision first and clean, and means a card that moves you cannot undo a purchase. Firing for
+the owner too keeps the board's text true for everyone ("something happens at every stop");
+`if_owner` gives two streets a landlord's side.
+
 Decks: **Mythos** (16 cards: myth, history, philosophy), **Polis** (16 cards: modern city
 life, from the laiki and name days to Ochi Day and the Authentic Marathon), **Anemoi**
 (8 cards, the winds).
@@ -116,16 +153,22 @@ life, from the laiki and name days to Ochi Day and the Authentic Marathon), **An
 The owner asked that the Prison of Socrates hold a player for a number of turns. Being
 removed from play is the least fun thing a board game can do, so:
 
-- Every hold is at most 2 turns (prison *accept*: 2; Crito: 1; plague card: 1; exile: 2).
+- Every hold is at most 2 turns (sunset at the Acropolis: 1; prison *accept*: 1; Cine
+  Dexameni, voluntary: 1; plague card: 1; exile: 2).
 - A held player still collects rent, still votes and still trades (except in exile), so
   they stay in the game.
 - A player just back from a hold cannot be ostracised before their next real turn. This
   rule was added after simulation found rare cases of 4 consecutive lost turns (released
   from exile, then immediately ostracised again).
 
-Measured (2,000 games each): no player was ever held more than **2 turns in a row**. Mean
-turns held per player per game: 2.4 (2 players, 38 rounds), 1.8 (4p), 1.3 (6p), i.e.
-about 6–8% of a player's turns.
+**The Acropolis and the prison, three spaces apart.** With the sunset hold added, the old
+prison (accept 2 turns, Crito 1) made a dull stretch common: in simulation (4 players,
+1,000 games) **21%** of players were held in 3 or more of 4 consecutive turns at least once.
+With the prison softened (accept 1 turn, Crito walks out) that falls to **12%**, the same as
+removing the Dexameni hold entirely would give (10%). The prison keeps its dilemma (glory
+and a lost turn, or ₯60 and freedom) and the sunset stays as the owner asked.
+
+Measured (2,000 games each, §6): no player was ever held more than **2 turns in a row**.
 
 **Ostracism and the held leader (designer decision, 2026-12-04).** Because held, returning
 and exiled players are not candidates, a leader sitting in the Prison of Socrates or just
@@ -149,57 +192,86 @@ content change can be re-tested in seconds. Bots are not people: they trade less
 cleverly and vote more predictably, so treat the numbers as the shape of the game, not a
 forecast.
 
-**Game-length model.** Minutes are estimated from what happens in each simulated game:
-22 s per normal turn, 6 s per held turn, +10 s per purchase decision, +15 s per card
-read aloud, +8 s per choice, +45 s per table-wide vote (Pnyx, Areopagus, ostracism),
-+20 s per race, +30 s per trade, small amounts for building and pledging. These are
-assumptions for a hot-seat game on one device, to be checked in a real playtest.
+**Game-length model.** Minutes are estimated from what happens in each simulated game, in
+two ways. *One human against bots* (the main mode, owner's brief): the human takes 25 s per
+turn (roll, watch the walk, read the arrival card, decide), each bot 4 s; a held turn 5 s /
+2 s; plus 5 s per purchase decision, 6 s per choice and 8 s per card read by the human, 3 s
+per card a bot draws, 10 s per table-wide vote and 5 s per race. *All at one table* (hot
+seat, the original model): 22 s per normal turn, 6 s per held turn, +10 s per purchase
+decision, +15 s per card read aloud, +8 s per choice, +45 s per table-wide vote, +20 s per
+race, +30 s per trade. Both are assumptions to be checked in a real playtest.
 
-### Results (seed 1, 2,000 games per player count; simulator aligned with the engine, 2026-12-04)
+### Results (seed 1, 2,000 games per player count, 2026-12-04, finish at the Acropolis)
 
-| Players | Rounds R | Median minutes (p10–p90) | Ended by bankruptcy | Bankruptcies/game | Win rate by seat | Kleos share of winner's score |
-|---|---|---|---|---|---|---|
-| 2 | 38 | 42 (33–45) | 22% | 0.23 | 49 / 51 | 15% |
-| 3 | 27 | 45 (41–48) | 4% | 0.44 | 32 / 36 / 32 | 12% |
-| 4 | 22 | 49 (46–53) | 1% | 0.61 | 24 / 26 / 25 / 25 | 9% |
-| 5 | 19 | 54 (50–57) | 0% | 0.72 | 20 / 21 / 22 / 21 / 17 | 8% |
-| 6 | 16 | 55 (52–58) | 0% | 0.71 | 15 / 16 / 18 / 19 / 17 / 16 | 7% |
+Circuits before the final approach: 2p **9**, 3p **8**, 4p **8**, 5p **6**, 6p **6**.
 
-These agree with the engine's own bot run (`ENGINE_NOTES.md` §2: 1,000 games, bankruptcies
-0.24 / 0.38 / 0.65 / 0.75 / 0.67 per game for 2–6 players) to within sampling noise.
+| Players | 1 human + bots, median min (p10–p90) | All at one table, median min | Turns per player | Ended by sunset / bankruptcy | Bankruptcies/game | Win rate by seat | First finisher wins | Kleos share of winner |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 25 (21–29) | 53 | 46.8 | 94% / 6% | 0.06 | 46 / 54 | 50% | 25% |
+| 3 | 25 (21–29) | 69 | 40.8 | 99% / 1% | 0.25 | 32 / 33 / 35 | 34% | 22% |
+| 4 | 27 (22–31) | 89 | 39.5 | 99% / 1% | 0.76 | 23 / 24 / 27 / 27 | 25% | 18% |
+| 5 | 24 (19–27) | 86 | 30.3 | 100% / 0% | 0.74 | 19 / 19 / 21 / 20 / 20 | 20% | 16% |
+| 6 | 25 (21–29) | 101 | 29.8 | 100% / 0% | 1.24 | 15 / 17 / 18 / 17 / 18 / 16 | 18% | 13% |
 
-**District dominance.** Probability that the player holding a district's majority at the
-end wins, with the fair share (1/players) for comparison:
+The safety cap (120 rounds) was never reached; every game terminated. The engine's own
+1,000-game bot run (`tests/game/sim.test.ts`, `ENGINE_NOTES.md` §2) agrees within sampling
+noise: 1 human + bots 26 / 25 / 28 / 24 / 25 minutes, bankruptcies 0.07 / 0.26 / 0.70 / 0.73
+/ 1.24 per game, at most 2 consecutive held turns.
 
-| District | 2p (50%) | 3p (33%) | 4p (25%) | 5p (20%) | 6p (17%) | majority held by end, 4p | rent collected/game, 4p |
+What the numbers say:
+
+- **Length.** One human with 1 to 5 bots plays in a median 24–27 minutes (p90 ≤ 31), the low
+  end of the 25–40 minute target; the game is long in turns (30–47 per player) because a
+  bot's turn is short. The economy, not the clock, set the ceiling: at 8 circuits with the
+  old rents, 4-player games had 1.9 bankruptcies and the human seat went bankrupt in half
+  of them; upgraded rents were lowered to bring that back to the old 0.7.
+- **The ending.** 94–100% of games end at the sunset. The first finisher wins about its fair
+  share (25% at 4 players, 50% at 2): the +4 Kleos rewards the arrival but does not decide
+  the game. On average 1.0–1.2 players finish (a second arrival on a last turn happens in
+  2% of 2-player games and up to 18% at 5–6 players).
+- **No runaway first player.** Seat win rates are within 2–4 points of fair at every count
+  (the ₯100-per-seat bonus is unchanged).
+- **No bankrupt-by-events spiral.** Bankruptcies to the bank (taxes, events, cards) are
+  0 to 0.06 per game in the engine run; almost all bankruptcies are rent.
+- **Holds.** 3.7–4.9 held turns per player per game (about 12% of turns, most of them the
+  fast sunset turns); 7–12% of players are ever held in 3 of 4 consecutive turns (§5).
+- **Hot seat** (everyone human at one device) is too long at these circuit counts (53–101
+  minutes). With 3 circuits (4 at 2 players, 2 at 6) it plays in 27–50 minutes with almost no
+  bankruptcies (measured, 1,000 games each); the UI can pass `options.circuits` for that mode.
+
+**District dominance.** Probability that the end-of-game majority holder wins, with the
+fair share in brackets, the share of games where someone holds the majority at the end, and
+rent collected per game at 4 players:
+
+| District | 2p (50%) | 3p (33%) | 4p (25%) | 5p (20%) | 6p (17%) | majority held by end, 4p | rent/game, 4p |
 |---|---|---|---|---|---|---|---|
-| Exarcheia & Neapoli | 65% | 51% | 42% | 33% | 27% | 95% | ₯606 |
-| Central Market & Psyrri | 68% | 48% | 38% | 32% | 28% | 66% | ₯296 |
-| Gazi | 64% | 47% | 38% | 32% | 28% | 61% | ₯318 |
-| Mets & Pangrati | 70% | 49% | 39% | 36% | 28% | 69% | ₯284 |
-| Koukaki | 64% | 49% | 40% | 36% | 27% | 49% | ₯225 |
-| Thiseio & Monastiraki | 66% | 53% | 44% | 38% | 35% | 80% | ₯554 |
-| Plaka | 67% | 51% | 42% | 37% | 33% | 64% | ₯343 |
-| Makrygianni | 71% | 52% | 38% | 34% | 28% | 42% | ₯246 |
-| Kolonaki | 66% | 51% | 42% | 37% | 36% | 50% | ₯273 |
+| Exarcheia & Neapoli | 52% | 39% | 37% | 28% | 28% | 98% | ₯841 |
+| Central Market & Psyrri | 56% | 44% | 37% | 30% | 26% | 90% | ₯502 |
+| Gazi | 58% | 43% | 38% | 28% | 26% | 87% | ₯519 |
+| Mets & Pangrati | 58% | 42% | 38% | 30% | 30% | 87% | ₯483 |
+| Koukaki | 59% | 42% | 36% | 30% | 28% | 73% | ₯405 |
+| Thiseio & Monastiraki | 65% | 49% | 47% | 41% | 43% | 95% | ₯1,192 |
+| Plaka | 62% | 48% | 44% | 33% | 36% | 81% | ₯629 |
+| Makrygianni | 63% | 48% | 40% | 31% | 33% | 57% | ₯441 |
+| Kolonaki | 56% | 44% | 42% | 34% | 34% | 70% | ₯517 |
 
-Holding any majority roughly doubles your chances (that is the point of building), but no
-district stands out: in a 4-player game the spread is 38% to 44%. Thiseio & Monastiraki
-and Plaka are a little stronger, because they sit right before the Acropolis and Areopagus
-cluster where many tokens slow down; Exarcheia is the cheapest and the most often
-consolidated. None exceeds about twice the fair share.
+Thiseio & Monastiraki is the strongest district, as before (it sits just before the
+Acropolis–Areopagus–Pnyx cluster where tokens slow down, and the Agora between its streets is
+now the most-landed space, 4.2%, because Apostolou Pavlou's arrival carries you there). It is
+under twice the fair share at 2–5 players but 2.6× at 6; a watch item for playtests (a ₯20
+price cut on its three streets would be the first lever).
 
-**Landing frequency** (4 players) is close to uniform, 1.8% to 4.1% per space against
-2.3% for perfect uniformity. The most-landed spaces are the Acropolis (4.1%, reached
-from Lycabettus by Athena's rock) and the Exarcheia stretch (3.1%: positions 5–8 are the
-most likely first rolls from Syntagma). The least-landed are Voukourestiou, the Zappeion,
-Mets and Varnava (1.8–1.9%).
+**Landing frequency** (4 players): 1.6% (Zappeion, Voukourestiou) to 4.2% (Agora), with the
+Stadium (4.1%, Varnava's arrival runs you there), the Acropolis (3.9%, Athena's rock) and the
+Tower of the Winds (3.8%, Anafiotika's arrival) above the 2.3% uniform share.
 
-**Civic events (4p, per 2,000 games):** ostracism exiled the leader 3,137 times, another
-player 397, nobody 85; trials went guilty 2,347, acquitted 33, declined 1,168 (bots are
-envious jurors; people will acquit more); Pnyx decrees passed: Trierarchy 1,238 (failed
-21), Eisphora 660 (failed 624), Theorikon 579, Seisachtheia 4 (failed 188); the Agora was
-used for 2,346 purchases and 105 compulsory purchases. Trades: 4.1 per game.
+**Civic events (4p, per 2,000 games):** ostracism exiled the leader 4,862 times, another
+player 1,098, nobody 492; trials guilty 4,297, acquitted 30, declined 1,957; decrees passed:
+Trierarchy 2,025, Eisphora 1,040 (failed 1,493), Theorikon 1,120, Seisachtheia 19 (failed 323);
+Agora purchases 6,394, compulsory 428. Trades: 4.6 per game.
+
+*Previous results (fixed rounds, before the finish):* 42–55 hot-seat minutes, bankruptcies
+0.23–0.72 per game; see the git history of this file.
 
 ### Tuning history (what changed and why)
 
@@ -213,6 +285,12 @@ used for 2,346 purchases and 105 compulsory purchases. Trades: 4.1 per game.
 | 6 | Kolonaki raised to 320/360/400 | It is the dearest district, as in the city. |
 | 7 | Returning players immune to ostracism | Longest consecutive hold from 4 (1.2% of players) to 2. |
 | 8 | Simulator aligned with the engine's rulings (`ENGINE_NOTES.md`): Trierarchy binds the leader once; landings nest 3 deep; trade partners decide; fares need cash | Bankruptcies down 10–15% (fewer completed districts once partners can refuse), ostracism of a non-leader up from 6% to 11% at 4 players. No content numbers changed. |
+
+| 9 | Finish at the Acropolis, arrival events on all 44 spaces, sunset hold (2026-12-04) | With 4 circuits: 15 minutes for 1 human + 3 bots, too short. |
+| 10 | Circuits raised to 9 / 8 / 8 / 6 / 6 | 25–28 minutes, but 1.9 bankruptcies per 4-player game (human seat bankrupt in ~50%). A higher salary did not help (bots build more). |
+| 11 | Upgraded rents lowered from 0.60/1.60/2.60 to 0.36/0.96/1.56 × price | Bankruptcies back to 0.76 per 4-player game, seat balance within noise. |
+| 12 | Prison of Socrates: accept 2 → 1 turn, Crito walks out | Players with 3 held turns in 4: 21% → 12% (§5). |
+| 13 | Safety cap 60 → 120 rounds | 2-player games with 9 circuits can pass 60 rounds. |
 
 Reproduce with `python3 content/tools/simulate.py` (about 35 seconds for all five player
 counts); `--players 4 --games 500` for a quick check; `--json` for raw numbers.
@@ -256,12 +334,21 @@ done and should be before anything is published.
 
 1. **Name**: parked. Peripatos is red; see `docs/game/brand/README.md` (§8).
 2. **Kleos value** (₯50). Higher makes the cultural route a real alternative strategy;
-   lower makes it seasoning. Simulation: 7–15% of the winner's score at ₯50.
+   lower makes it seasoning. Simulation: 13–25% of the winner's score at ₯50 (more than in
+   the fixed-round game: the finish bonus, the sunset and the arrival events all add Kleos).
 3. **Ostracism strength.** As shipped it is a mild brake (2 turns, −1 Kleos, keep rent).
    Historically exile was 10 years; if playtests show runaway leaders, make it 3 turns
    (the 2-turn cap on holds would then need an exception).
-4. **Round counts vs. play to the end.** We chose a fixed length for the 45–60 minute
-   target. An optional "play until one remains" mode is easy (ignore R).
+4. **The finish (designer default, 2026-12-04).** Start at Syntagma, finish at the
+   Acropolis at sunset after 9 / 8 / 8 / 6 / 6 circuits; the first arrival (+4 Kleos) gives
+   everyone else one last turn. Alternatives: a different finish space (any space id works
+   in `board.json`), "play until everyone has finished" (longer tail, finished players
+   idle), or fewer circuits for a shorter game (`finish.circuits_by_players`).
+7. **Hot-seat length.** The circuit counts are set for one human against bots (25–30
+   minutes). Everyone-human games at one device take 53–101 minutes at these counts; the UI
+   should offer a shorter walk (3 circuits: 27–50 minutes). Which modes should the game offer?
+8. **Thiseio & Monastiraki** wins more than its share at 6 players (§6). Leave it for
+   playtests, or cut its prices by ₯20 now?
 5. **2-player rules.** Votes and juries degenerate with two players; RULES.md gives
    2-player fallbacks (dice trial, trailing-player-only ostracism). Is 2-player a priority?
 6. **Seat bonus** (₯100 per seat) or a different equaliser (e.g. later seats start one

@@ -23,6 +23,10 @@ export interface Player {
   returning: boolean;
   /** 1 for the first player to go bankrupt, 2 for the second, …; null while active. */
   bankruptOrder: number | null;
+  /** Net spaces walked since the start (forward minus backward); `steps mod N == pos`. */
+  steps: number;
+  /** Finishing place (1 = first to reach the finish), or null. */
+  finished: number | null;
 }
 
 export interface PropState {
@@ -39,7 +43,7 @@ export interface EffectCtx {
   /** "leader" targets bound at the start of the enclosing seq (see ENGINE_NOTES.md). */
   leaders?: Seat[];
   /** Where the effect came from, for narration. */
-  source?: { space?: string; card?: string; deck?: string };
+  source?: { space?: string; card?: string; deck?: string; arrival?: string };
 }
 
 export type ManageStage = 'before_roll' | 'after_land' | 'held';
@@ -53,8 +57,9 @@ export type Task =
   | { t: 'manage'; seat: Seat; stage: ManageStage }
   | { t: 'roll'; seat: Seat }
   | { t: 'held_end'; seat: Seat }
-  | { t: 'walk'; seat: Seat; remaining: number; mode: WalkMode; arrive: 'land' | 'land_if_start'; depth: number }
+  | { t: 'walk'; seat: Seat; remaining: number; mode: WalkMode; arrive: 'land' | 'land_if_start'; depth: number; finish?: boolean }
   | { t: 'land'; seat: Seat; depth: number }
+  | { t: 'finish'; seat: Seat }
   | { t: 'effect'; e: Effect; ctx: EffectCtx }
   | { t: 'target'; e: Effect; target: Seat; ctx: EffectCtx }
   | { t: 'seq'; effects: Effect[]; i: number; ctx: EffectCtx }
@@ -175,7 +180,7 @@ export interface RankEntry {
 }
 
 export interface GameResult {
-  reason: 'rounds' | 'last_player';
+  reason: 'finish' | 'rounds' | 'last_player';
   round: number;
   /** Best first. Equal `rank` = shared place. */
   ranking: RankEntry[];
@@ -183,16 +188,20 @@ export interface GameResult {
 }
 
 export type GameEvent =
-  | { type: 'game_started'; players: number; rounds: number | null; seed: number | string }
+  | { type: 'game_started'; players: number; rounds: number | null; circuits: number | null; seed: number | string }
   | { type: 'round_started'; round: number }
   | { type: 'turn_started'; seat: Seat; round: number; held: boolean; exiled: boolean }
   | { type: 'turn_ended'; seat: Seat }
   | { type: 'manage_opened'; seat: Seat; stage: ManageStage }
   | { type: 'rolled'; seat: Seat; dice: number[]; total: number }
-  | { type: 'moved'; seat: Seat; from: number; to: number; path: number[]; via: 'dice' | 'move' | 'move_to' | 'ride'; backward: boolean }
+  | { type: 'moved'; seat: Seat; from: number; to: number; path: number[]; via: 'dice' | 'move' | 'move_to' | 'ride'; backward: boolean; finish?: boolean }
   | { type: 'passed'; seat: Seat; space: string }
   | { type: 'landed'; seat: Seat; space: string; depth: number; ignored: boolean }
   | { type: 'arrived'; seat: Seat; space: string }
+  | { type: 'arrival'; seat: Seat; space: string; card: string; owner: Seat | null }
+  | { type: 'circuit_completed'; seat: Seat; circuits: number; required: number | null; finalApproach: boolean }
+  | { type: 'finished'; seat: Seat; place: number; space: string; kleos: number }
+  | { type: 'finale_started'; by: Seat; lastTurns: Seat[] }
   | { type: 'money'; from: Party; to: Party; amount: number; reason: MoneyReason; space?: string }
   | { type: 'bought'; seat: Seat; space: string; price: number; via: 'landing' | 'market' | 'compulsory'; from?: Seat }
   | { type: 'declined'; seat: Seat; space: string }
@@ -232,8 +241,13 @@ export type GameEvent =
   | { type: 'game_over'; result: GameResult };
 
 export interface GameOptions {
-  /** Override the round limit; `null` plays until one player remains (DESIGN.md §9.4). */
+  /**
+   * Override the round limit: with a finish it is only a safety cap (default
+   * `finish.max_rounds`); without one it is the game length. `null` removes it.
+   */
   rounds?: number | null;
+  /** Override the circuits required before the final approach; `null` disables the finish. */
+  circuits?: number | null;
   /** Shuffle seat order with the PRNG before the decks are shuffled (RULES.md §2.1). */
   shuffleSeats?: boolean;
   /** Maximum nesting of effect-caused landings (RULES.md §4: 3). */
@@ -245,7 +259,7 @@ export interface GameState {
   rules: Rules;
   seed: number | string;
   rng: RngState;
-  options: { rounds: number | null; maxNesting: number };
+  options: { rounds: number | null; circuits: number | null; maxNesting: number };
   round: number;
   /** Number of turns started so far. */
   turn: number;
@@ -258,7 +272,20 @@ export interface GameState {
   stack: Task[];
   pending: Pending | null;
   bankruptcies: number;
+  /** Set when the first player finishes: who still gets their one last turn, in order. */
+  finale: { by: Seat; round: number; toPlay: Seat[] } | null;
   result: GameResult | null;
+}
+
+/** A player's walk, for display (see `progressOf`). */
+export interface Progress {
+  seat: Seat;
+  circuits: number;
+  circuitsRequired: number | null;
+  finalApproach: boolean;
+  stepsToFinish: number | null;
+  finished: number | null;
+  lastTurn: boolean;
 }
 
 export interface StepResult {

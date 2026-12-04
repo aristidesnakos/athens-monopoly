@@ -4,7 +4,8 @@
  * the rules again.
  */
 import { freezeRules } from './content';
-import type { GameState, Pending, Seat } from './types';
+import { progress } from './queries';
+import type { GameState, Pending, Progress, Seat } from './types';
 
 export function serialize(s: GameState): string {
   return JSON.stringify(s);
@@ -26,7 +27,10 @@ export function deserialize(input: string | object): GameState {
  * other players' secret ballots are hidden until revealed in the result event, and the
  * deck order and PRNG state are removed. Not for feeding back into `reduce`.
  */
-export function viewFor(s: GameState, seat: Seat | null): Omit<GameState, 'rng' | 'decks'> & { decks: Record<string, number> } {
+export function viewFor(
+  s: GameState,
+  seat: Seat | null,
+): Omit<GameState, 'rng' | 'decks'> & { decks: Record<string, number>; progress: Progress[] } {
   const { rules, ...rest } = s;
   const c = structuredClone(rest) as GameState;
   const pending = c.pending as Pending | null;
@@ -37,5 +41,5 @@ export function viewFor(s: GameState, seat: Seat | null): Omit<GameState, 'rng' 
   const decks: Record<string, number> = {};
   for (const [id, cards] of Object.entries(c.decks)) decks[id] = cards.length;
   const { rng: _rng, decks: _d, ...view } = c;
-  return { ...view, rules, decks };
+  return { ...view, rules, decks, progress: progress(s) };
 }

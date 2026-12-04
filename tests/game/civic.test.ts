@@ -275,11 +275,11 @@ describe('market (Ancient Agora)', () => {
 });
 
 describe('choices on specific spaces', () => {
-  it('Prison of Socrates: both options hold you', () => {
+  it('Prison of Socrates: accept holds 1 turn for 2 Kleos; Crito costs ₯60 and walks out', () => {
     const accept = act(fx(game(4, 1), E('socrates_prison')), { type: 'choose', seat: 0, option: 'accept' });
-    expect(accept.state.players[0]).toMatchObject({ hold: 2, kleos: 2 });
+    expect(accept.state.players[0]).toMatchObject({ hold: 1, kleos: 2 });
     const crito = act(fx(game(4, 1), E('socrates_prison')), { type: 'choose', seat: 0, option: 'crito' });
-    expect(crito.state.players[0]).toMatchObject({ hold: 1, cash: 1240 });
+    expect(crito.state.players[0]).toMatchObject({ hold: 0, cash: 1240 });
   });
 
   it('Theatre of Dionysus comedy: the leader pays only if ahead of you', () => {
