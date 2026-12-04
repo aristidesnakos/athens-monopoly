@@ -75,13 +75,14 @@ test('picks landmarks and converts between world and screen', async ({ page }) =
   expect(res.err).toBeLessThan(12);
 });
 
+// brightness is averaged over a patch: a single centre pixel can now fall on the board route
 test('switches palette and language, and shows the sample board overlay', async ({ page }) => {
   await ready(page, 'palette=day&still&board=1');
-  const day = await page.evaluate(() => { const c = document.getElementById('map') as HTMLCanvasElement; const d = c.getContext('2d')!.getImageData(c.width / 2, c.height / 2, 1, 1).data; return d[0] + d[1] + d[2]; });
+  const day = await page.evaluate(() => { const c = document.getElementById('map') as HTMLCanvasElement; const d = c.getContext('2d')!.getImageData(c.width / 2 - 30, c.height / 2 - 30, 60, 60).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += d[i] + d[i + 1] + d[i + 2]; return t / (d.length / 4); });
   await page.getByRole('button', { name: 'Night' }).click();
   await page.waitForFunction(() => window.athensMap.palette === 'night' && window.athensMap.settled, null, { timeout: 90_000 });
   await page.waitForTimeout(200);
-  const night = await page.evaluate(() => { const c = document.getElementById('map') as HTMLCanvasElement; const d = c.getContext('2d')!.getImageData(c.width / 2, c.height / 2, 1, 1).data; return d[0] + d[1] + d[2]; });
+  const night = await page.evaluate(() => { const c = document.getElementById('map') as HTMLCanvasElement; const d = c.getContext('2d')!.getImageData(c.width / 2 - 30, c.height / 2 - 30, 60, 60).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += d[i] + d[i + 1] + d[i + 2]; return t / (d.length / 4); });
   expect(night).toBeLessThan(day);
   await page.getByRole('button', { name: 'Ελληνικά' }).click();
   await expect(page.locator('.title')).toHaveText('ΠΕΡΙΠΑΤΟΣ');
