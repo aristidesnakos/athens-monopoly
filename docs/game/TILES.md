@@ -58,50 +58,50 @@ Columns: what happens when you land (and when you pass, where anything happens),
 
 | # | Place | Type | Price | When you land | Decision | Other players / bots |
 |---|---|---|---|---|---|---|
-| 0 | Syntagma Square | **Start** | – | **Payday**: +₯150. *Passing:* +₯150. | No | Nothing |
-| 1 | Voukourestiou Street | Property (Kolonaki) | ₯360 | Free: buy it for ₯360. Someone else's: pay rent (₯44, ₯88 with the whole district, ₯130–₯560 built). Then **The jewellers' windows**: Visitors: −₯30. Owner: +₯30. | Buy? (if free) | The owner collects rent |
-| 2 | Kolonaki Square | Property (Kolonaki) | ₯400 | Free: buy it for ₯400. Someone else's: pay rent (₯48, ₯96 with the whole district, ₯140–₯620 built). Then **Coffee, and be seen**: −₯20. | Buy? (if free) | The owner collects rent |
-| 3 | Dexameni Square | Property (Kolonaki) | ₯320 | Free: buy it for ₯320. Someone else's: pay rent (₯38, ₯76 with the whole district, ₯120–₯500 built). Then **Cine Dexameni**: Choose: Stay for the late show: skip your next turn, gain 1 Kleos; or Walk on. | Buy? (if free); Pick one | The owner collects rent |
-| 4 | Mount Lycabettus | Event | – | **The chapel or the rock**: Choose: Climb to the chapel of Saint George; or Carry Athena's rock to the Acropolis. | Pick one | Nothing |
-| 5 | Neapoli | Property (Exarcheia & Neapoli) | ₯100 | Free: buy it for ₯100. Someone else's: pay rent (₯12, ₯24 with the whole district, ₯40–₯160 built). Then **Housewarming**: +₯20. | Buy? (if free) | The owner collects rent |
-| 6 | Strefi Hill | Card | – | **Up Strefi Hill**: Draw a Polis card. | No (the card may ask) | Some cards involve the others |
-| 7 | Kallidromiou Street | Property (Exarcheia & Neapoli) | ₯100 | Free: buy it for ₯100. Someone else's: pay rent (₯12, ₯24 with the whole district, ₯40–₯160 built). Then **A balcony concert**: −₯10. | Buy? (if free) | The owner collects rent |
-| 8 | Exarcheia Square | Property (Exarcheia & Neapoli) | ₯120 | Free: buy it for ₯120. Someone else's: pay rent (₯14, ₯28 with the whole district, ₯40–₯190 built). Then **Second-hand books**: +₯20. | Buy? (if free) | The owner collects rent |
-| 9 | Athens Polytechnic | Event | – | **Bread, Education, Freedom**: Choose: Bread: collect ₯60; or Education: draw a Mythos card; or Freedom: gain 1 Kleos. | Pick one | Some cards involve the others |
-| 10 | National Archaeological Museum | Card | – | **In the museum**: Draw a Mythos card. | No (the card may ask) | Some cards involve the others |
-| 11 | Omonia (metro) | Metro | – | **Take the metro**: You may pay ₯20 and ride the metro to another station or to Syntagma Square. | Ride or stay | Nothing |
-| 12 | Athinas Street & Central Market | Property (Central Market & Psyrri) | ₯140 | Free: buy it for ₯140. Someone else's: pay rent (₯16, ₯32 with the whole district, ₯50–₯220 built). Then **A bargain at the Varvakeios**: +₯20. | Buy? (if free) | The owner collects rent |
-| 13 | Psyrri Square | Property (Central Market & Psyrri) | ₯160 | Free: buy it for ₯160. Someone else's: pay rent (₯20, ₯40 with the whole district, ₯60–₯250 built). Then **A night in Psyrri**: Visitors: −₯20. Owner: +₯40. | Buy? (if free) | The owner collects rent |
-| 14 | Kerameikos | Event | – | **Write a name on a potsherd**: Everyone writes a name; the one exiled skips 2 turns and loses 1 Kleos. | All write a name | Everyone writes a name in secret; bots name the richest rival ahead of them |
-| 15 | Gazi Square | Property (Gazi) | ₯160 | Free: buy it for ₯160. Someone else's: pay rent (₯20, ₯40 with the whole district, ₯60–₯250 built). Then **Gazi nights**: −₯20. | Buy? (if free) | The owner collects rent |
-| 16 | Persefonis Street & Technopolis | Property (Gazi) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯60–₯280 built). Then **A festival at Technopolis**: +1 Kleos. | Buy? (if free) | The owner collects rent |
-| 17 | Apostolou Pavlou Street | Property (Thiseio & Monastiraki) | ₯260 | Free: buy it for ₯260. Someone else's: pay rent (₯32, ₯64 with the whole district, ₯90–₯410 built). Then **Down to the Agora**: Move forward 1 space. | Buy? (if free) | The owner collects rent |
-| 18 | Ancient Agora | Event | – | **Market day**: Buy any free property, or force a rival to sell one at ×1.5. | Buy, force a sale or pass | A rival may be forced to sell |
-| 19 | Ifestou Street | Property (Thiseio & Monastiraki) | ₯220 | Free: buy it for ₯220. Someone else's: pay rent (₯26, ₯52 with the whole district, ₯80–₯340 built). Then **A flea-market find**: +₯30. | Buy? (if free) | The owner collects rent |
-| 20 | Monastiraki (metro) | Metro | – | **Take the metro**: You may pay ₯20 and ride the metro to another station or to Syntagma Square. | Ride or stay | Nothing |
-| 21 | Adrianou Street | Property (Thiseio & Monastiraki) | ₯240 | Free: buy it for ₯240. Someone else's: pay rent (₯28, ₯56 with the whole district, ₯90–₯370 built). Then **Citizen Hadrian**: +1 Kleos. | Buy? (if free) | The owner collects rent |
-| 22 | Tower of the Winds | Card | – | **Which way the wind blows**: Draw an Anemoi card. | No (the card may ask) | Some cards involve the others |
-| 23 | Anafiotika | Property (Plaka) | ₯260 | Free: buy it for ₯260. Someone else's: pay rent (₯32, ₯64 with the whole district, ₯90–₯410 built). Then **Lost in the lanes**: Move back 1 space (no salary). | Buy? (if free) | The owner collects rent |
-| 24 | Acropolis | Event · **Finish** | – | **Sunset from the Acropolis**: Skip your next turn. +2 Kleos. *Passing:* +1 Kleos. *Final approach:* your walk ends here (see the finish). | No | Nothing |
-| 25 | Areopagus | Event | – | **Bring a charge**: Accuse a rival: guilty pays you ₯100; acquitted, you pay them ₯50. | Accuse someone or not | The others are the jury; bots convict a defendant richer than themselves |
-| 26 | Pnyx | Event | – | **Who wishes to speak?**: Propose a decree; everyone votes; a strict majority passes it. | Pick a decree; all vote | Everyone votes; bots vote for what helps them most; affects everyone |
-| 27 | Prison of Socrates | Event | – | **The verdict**: Choose: Accept the verdict, as Socrates did: stay 1 turn, gain 2 Kleos; or Take Crito's offer: bribe the guards with ₯60 and walk out. | Pick one | Nothing |
-| 28 | Philopappos Hill | Card | – | **Hill of the Muses**: Draw a Mythos card. | No (the card may ask) | Some cards involve the others |
-| 29 | Veikou Street | Property (Koukaki) | ₯200 | Free: buy it for ₯200. Someone else's: pay rent (₯24, ₯48 with the whole district, ₯70–₯310 built). Then **The corner bakery**: −₯10. | Buy? (if free) | The owner collects rent |
-| 30 | Dimitrakopoulou Street | Property (Koukaki) | ₯220 | Free: buy it for ₯220. Someone else's: pay rent (₯26, ₯52 with the whole district, ₯80–₯340 built). Then **Friday street market**: +₯20. | Buy? (if free) | The owner collects rent |
-| 31 | Makrygianni Street | Property (Makrygianni) | ₯340 | Free: buy it for ₯340. Someone else's: pay rent (₯40, ₯80 with the whole district, ₯120–₯530 built). Then **The general's Memoirs**: Draw a Mythos card. | Buy? (if free) | The owner collects rent |
-| 32 | Akropoli (metro) | Metro | – | **Take the metro**: You may pay ₯20 and ride the metro to another station or to Syntagma Square. | Ride or stay | Nothing |
-| 33 | Dionysiou Areopagitou | Property (Makrygianni) | ₯400 | Free: buy it for ₯400. Someone else's: pay rent (₯48, ₯96 with the whole district, ₯140–₯620 built). Then **The Acropolis Museum**: −₯20. +1 Kleos. | Buy? (if free) | The owner collects rent |
-| 34 | Theatre of Dionysus | Event | – | **Tragedy or comedy**: Choose: Stage a tragedy: gain 1 Kleos; or Stage a comedy: the leader, if ahead of you, pays you ₯80. | Pick one | The leader may pay you |
-| 35 | Tripodon Street | Property (Plaka) | ₯300 | Free: buy it for ₯300. Someone else's: pay rent (₯36, ₯72 with the whole district, ₯110–₯470 built). Then **A monument to victory**: −₯30. +1 Kleos. | Buy? (if free) | The owner collects rent |
-| 36 | Kydathineon Street | Property (Plaka) | ₯280 | Free: buy it for ₯280. Someone else's: pay rent (₯34, ₯68 with the whole district, ₯100–₯440 built). Then **Aristophanes' street**: The leader, if ahead of you, pays you ₯20. | Buy? (if free) | The owner collects rent; the leader may pay you |
-| 37 | Temple of Olympian Zeus | Tax | – | **Public works**: Pay ₯20 plus ₯25 per upgrade you own. | No | Nothing |
-| 38 | Markou Mousourou, Mets | Property (Mets & Pangrati) | ₯200 | Free: buy it for ₯200. Someone else's: pay rent (₯24, ₯48 with the whole district, ₯70–₯310 built). Then **A round at Mets**: Pay ₯10 to each other player. | Buy? (if free) | The owner collects rent; each other player is paid |
-| 39 | Varnava Square | Property (Mets & Pangrati) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯60–₯280 built). Then **The strength of Herakles**: Go to Panathenaic Stadium. | Buy? (if free) | The owner collects rent |
-| 40 | Spyrou Merkouri Street | Property (Mets & Pangrati) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯60–₯280 built). Then **The mayor's grant**: +₯30. | Buy? (if free) | The owner collects rent |
-| 41 | Panathenaic Stadium | Event | – | **To the starting line**: Everyone free races; the winner takes ₯100 and 1 Kleos. | No | Everyone not held runs and rolls a die |
-| 42 | Zappeion | Card | – | **In the Zappeion**: Draw a Polis card. | No (the card may ask) | Some cards involve the others |
-| 43 | National Garden | Rest | – | **Rest in the shade**: Nothing happens. | No | Nothing |
+| 0 | Syntagma Square | **Start** | – | **Collect your pay**: +₯150. *Passing:* +₯150. | No | Nothing |
+| 1 | Voukourestiou Street | Property (Kolonaki) | ₯360 | Free: buy it for ₯360. Someone else's: pay rent (₯44, ₯88 with the whole district, ₯130–₯560 built). Then **Stop at the jewellers' windows**: Choose: pay ₯100 for +2 Kleos, or just look. Owner: +₯50 instead. | Buy? (if free); Pick one | The owner collects rent |
+| 2 | Kolonaki Square | Property (Kolonaki) | ₯400 | Free: buy it for ₯400. Someone else's: pay rent (₯48, ₯96 with the whole district, ₯140–₯620 built). Then **Have coffee and be seen**: Pay ₯10 to each other player. +1 Kleos. | Buy? (if free) | The owner collects rent; each other player is paid |
+| 3 | Dexameni Square | Property (Kolonaki) | ₯320 | Free: buy it for ₯320. Someone else's: pay rent (₯38, ₯76 with the whole district, ₯120–₯500 built). Then **Catch the late show**: Choose: skip your next turn for +2 Kleos, or walk on. | Buy? (if free); Pick one | The owner collects rent |
+| 4 | Mount Lycabettus | Event | – | **Climb Lycabettus**: Choose: +1 Kleos, or go straight to the Acropolis (no salary). | Pick one | Nothing |
+| 5 | Neapoli | Property (Exarcheia & Neapoli) | ₯100 | Free: buy it for ₯100. Someone else's: pay rent (₯12, ₯24 with the whole district, ₯40–₯160 built). Then **Take the steps up Lycabettus**: Move back 1 space, to Mount Lycabettus. | Buy? (if free) | The owner collects rent |
+| 6 | Strefi Hill | Card | – | **Climb Strefi Hill**: Draw a Polis card. | No (the card may ask) | Some cards involve the others |
+| 7 | Kallidromiou Street | Property (Exarcheia & Neapoli) | ₯100 | Free: buy it for ₯100. Someone else's: pay rent (₯12, ₯24 with the whole district, ₯40–₯160 built). Then **Set up a stall at the Saturday market**: Every other player pays you ₯10. | Buy? (if free) | The owner collects rent; each other player pays you |
+| 8 | Exarcheia Square | Property (Exarcheia & Neapoli) | ₯120 | Free: buy it for ₯120. Someone else's: pay rent (₯14, ₯28 with the whole district, ₯40–₯190 built). Then **Browse the bookshops**: Draw a Mythos card. | Buy? (if free) | The owner collects rent |
+| 9 | Athens Polytechnic | Event | – | **Choose bread, education or freedom**: Choose: +₯60, a Mythos card, or +1 Kleos. | Pick one | Some cards involve the others |
+| 10 | National Archaeological Museum | Card | – | **Visit the museum**: Draw a Mythos card. | No (the card may ask) | Some cards involve the others |
+| 11 | Omonia (metro) | Metro | – | **Ride the metro**: You may pay ₯20 to ride to another station or to Syntagma. | Ride or stay | Nothing |
+| 12 | Athinas Street & Central Market | Property (Central Market & Psyrri) | ₯140 | Free: buy it for ₯140. Someone else's: pay rent (₯16, ₯32 with the whole district, ₯50–₯220 built). Then **Walk down Athinas Street**: Go to Monastiraki station (you may ride the metro there). | Buy? (if free) | The owner collects rent |
+| 13 | Psyrri Square | Property (Central Market & Psyrri) | ₯160 | Free: buy it for ₯160. Someone else's: pay rent (₯20, ₯40 with the whole district, ₯60–₯250 built). Then **Go out in Psyrri**: Pay ₯30. Owner: +₯50 instead. | Buy? (if free) | The owner collects rent |
+| 14 | Kerameikos | Event | – | **Write a name on a potsherd**: Everyone writes a name; the most-named player may be exiled for 2 turns (−1 Kleos). | All write a name | Everyone writes a name in secret; bots name the richest rival ahead of them |
+| 15 | Gazi Square | Property (Gazi) | ₯160 | Free: buy it for ₯160. Someone else's: pay rent (₯20, ₯40 with the whole district, ₯60–₯250 built). Then **Take the metro from Gazi**: You may pay ₯20 to ride to another station or to Syntagma. | Buy? (if free); Ride or stay | The owner collects rent |
+| 16 | Persefonis Street & Technopolis | Property (Gazi) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯60–₯280 built). Then **Join the festival at Technopolis**: +1 Kleos. | Buy? (if free) | The owner collects rent |
+| 17 | Apostolou Pavlou Street | Property (Thiseio & Monastiraki) | ₯260 | Free: buy it for ₯260. Someone else's: pay rent (₯32, ₯64 with the whole district, ₯90–₯410 built). Then **Walk down to the Agora**: Move forward 1 space, into the Ancient Agora (market day). | Buy? (if free) | The owner collects rent |
+| 18 | Ancient Agora | Event | – | **Go to market**: You may buy any free property, or force a rival to sell you one for ×1.5. | Buy, force a sale or pass | A rival may be forced to sell |
+| 19 | Ifestou Street | Property (Thiseio & Monastiraki) | ₯220 | Free: buy it for ₯220. Someone else's: pay rent (₯26, ₯52 with the whole district, ₯80–₯340 built). Then **Rummage through the flea market**: Draw a Polis card. | Buy? (if free) | The owner collects rent |
+| 20 | Monastiraki (metro) | Metro | – | **Ride the metro**: You may pay ₯20 to ride to another station or to Syntagma. | Ride or stay | Nothing |
+| 21 | Adrianou Street | Property (Thiseio & Monastiraki) | ₯240 | Free: buy it for ₯240. Someone else's: pay rent (₯28, ₯56 with the whole district, ₯90–₯370 built). Then **Build like Hadrian**: Upgrade one property free; if you can't, +1 Kleos. | Buy? (if free); Which property | The owner collects rent |
+| 22 | Tower of the Winds | Card | – | **See which way the wind blows**: Draw an Anemoi card. | No (the card may ask) | Some cards involve the others |
+| 23 | Anafiotika | Property (Plaka) | ₯260 | Free: buy it for ₯260. Someone else's: pay rent (₯32, ₯64 with the whole district, ₯90–₯410 built). Then **Get lost in the lanes**: Move back 1 space, to the Tower of the Winds (draw a card there). | Buy? (if free) | The owner collects rent |
+| 24 | Acropolis | Event · **Finish** | – | **Watch the sunset**: Skip your next turn. +2 Kleos. *Passing:* +1 Kleos. *Final approach:* your walk ends here (see the finish). | No | Nothing |
+| 25 | Areopagus | Event | – | **Bring a charge**: You may accuse a rival: guilty pays you ₯100; acquitted, you pay them ₯50. | Accuse someone or not | The others are the jury; bots convict a defendant richer than themselves |
+| 26 | Pnyx | Event | – | **Propose a decree**: Propose a decree; everyone votes; more yes than no passes it. | Pick a decree; all vote | Everyone votes; bots vote for what helps them most; affects everyone; the leader pays |
+| 27 | Prison of Socrates | Event | – | **Face the verdict**: Choose: skip your next turn for +2 Kleos, or pay ₯60 and walk out. | Pick one | Nothing |
+| 28 | Philopappos Hill | Card | – | **Climb the Hill of the Muses**: Draw a Mythos card. | No (the card may ask) | Some cards involve the others |
+| 29 | Veikou Street | Property (Koukaki) | ₯200 | Free: buy it for ₯200. Someone else's: pay rent (₯24, ₯48 with the whole district, ₯70–₯310 built). Then **Let a room to visitors**: Collect ₯10 per property you own. | Buy? (if free) | The owner collects rent |
+| 30 | Dimitrakopoulou Street | Property (Koukaki) | ₯220 | Free: buy it for ₯220. Someone else's: pay rent (₯26, ₯52 with the whole district, ₯80–₯340 built). Then **Shop at the Friday market**: +₯40. | Buy? (if free) | The owner collects rent |
+| 31 | Makrygianni Street | Property (Makrygianni) | ₯340 | Free: buy it for ₯340. Someone else's: pay rent (₯40, ₯80 with the whole district, ₯120–₯530 built). Then **Read the general's Memoirs**: Draw a Mythos card. | Buy? (if free) | The owner collects rent |
+| 32 | Akropoli (metro) | Metro | – | **Ride the metro**: You may pay ₯20 to ride to another station or to Syntagma. | Ride or stay | Nothing |
+| 33 | Dionysiou Areopagitou | Property (Makrygianni) | ₯400 | Free: buy it for ₯400. Someone else's: pay rent (₯48, ₯96 with the whole district, ₯140–₯620 built). Then **Visit the Acropolis Museum**: Pay ₯20. +1 Kleos. | Buy? (if free) | The owner collects rent |
+| 34 | Theatre of Dionysus | Event | – | **Stage a play**: Choose: +1 Kleos, or the leader (if ahead of you) pays you ₯80. | Pick one | The leader may pay you |
+| 35 | Tripodon Street | Property (Plaka) | ₯300 | Free: buy it for ₯300. Someone else's: pay rent (₯36, ₯72 with the whole district, ₯110–₯470 built). Then **Make the leader pay for the chorus**: The leader pays ₯80 and gains 1 Kleos (if that is you, you pay). | Buy? (if free) | The owner collects rent; the leader pays |
+| 36 | Kydathineon Street | Property (Plaka) | ₯280 | Free: buy it for ₯280. Someone else's: pay rent (₯34, ₯68 with the whole district, ₯100–₯440 built). Then **Mock the leader**: The leader, if ahead of you, pays you ₯40. | Buy? (if free) | The owner collects rent; the leader may pay you |
+| 37 | Temple of Olympian Zeus | Tax | – | **Pay for public works**: Pay ₯20 plus ₯25 per upgrade you own. | No | Nothing |
+| 38 | Markou Mousourou, Mets | Property (Mets & Pangrati) | ₯200 | Free: buy it for ₯200. Someone else's: pay rent (₯24, ₯48 with the whole district, ₯70–₯310 built). Then **Visit the First Cemetery**: +1 Kleos. | Buy? (if free) | The owner collects rent |
+| 39 | Varnava Square | Property (Mets & Pangrati) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯60–₯280 built). Then **Run on to the stadium**: Go to the Panathenaic Stadium and race. | Buy? (if free) | The owner collects rent |
+| 40 | Spyrou Merkouri Street | Property (Mets & Pangrati) | ₯180 | Free: buy it for ₯180. Someone else's: pay rent (₯22, ₯44 with the whole district, ₯60–₯280 built). Then **Collect the mayor's grant**: +₯50. | Buy? (if free) | The owner collects rent |
+| 41 | Panathenaic Stadium | Event | – | **Run the race**: Everyone free races (+1 on your first roll); the winner takes ₯100 and 1 Kleos. | No | Everyone not held runs and rolls a die |
+| 42 | Zappeion | Card | – | **Step into the Zappeion**: Draw a Polis card. | No (the card may ask) | Some cards involve the others |
+| 43 | National Garden | Rest | – | **Rest in the shade**: Nothing happens: a quiet stop. | No | Nothing |
 
 **How the bots decide.** They buy a property if they keep at least ₯80 afterwards (always, if it completes a district); pick the option worth most to them, with a little randomness; ride the metro to Syntagma only when short of cash; accuse, convict and ostracise the richest player ahead of them; vote for decrees that help them more than their rivals; at the Agora complete a district if they can.
 
@@ -161,7 +161,7 @@ and keep walking.
 
 ## 4. The card decks
 
-### Mythos (16 cards; drawn at Athens Polytechnic, National Archaeological Museum, Philopappos Hill, Makrygianni Street)
+### Mythos (16 cards; drawn at Exarcheia Square, Athens Polytechnic, National Archaeological Museum, Philopappos Hill, Makrygianni Street)
 
 - **Athena's Olive**: The olive harvest is in. Collect ₯100.
 - **Pheidippides**: Run to Syntagma, collecting the salary on the way.
@@ -180,7 +180,7 @@ and keep walking.
 - **Capital of Greece**: The government moves in. Collect ₯150.
 - **The Thirty Tyrants**: Your goods are seized: pay ₯100.
 
-### Polis (16 cards; drawn at Strefi Hill, Zappeion)
+### Polis (16 cards; drawn at Strefi Hill, Ifestou Street, Zappeion)
 
 - **Laiki**: You sell your crop at the neighbourhood street market: collect ₯40.
 - **The Kiosk Ticket**: The lottery ticket you bought at the kiosk wins: collect ₯80.
@@ -209,3 +209,57 @@ and keep walking.
 - **Lips, the South-West Wind**: A fair wind for sailing: move forward to the next metro station.
 - **Zephyros, the West Wind**: Spring arrives: collect ₯40 and gain 1 Kleos.
 - **Skiron, the North-West Wind**: Winter is coming: pay ₯30 for fuel.
+
+## 5. Designer's notes: the events as a game
+
+*Written by hand (in `content/tools/tiles_notes.md`); the numbers above come from the data.*
+
+**What was wrong.** The first pass gave every street an event, which was right, but 14 of the 23
+were a toll or a gift of ₯10 to ₯30: about the price of one bad roll, landed on roughly once per
+player per game. Nobody remembers paying ₯10 for a bougatsa, nobody plans around it, and nothing
+on screen changes. Meanwhile the owner's own example, being stuck at the Acropolis for the
+sunset, is the opposite: you can see it coming, it costs you something real, and it is
+unmistakably *that* place. The only visible action in a turn was the money trade button, so
+the game read as "roll, pay, trade".
+
+**What an event should be.** Something a player can *anticipate* ("don't stop on Athinas, it
+throws you past the Agora"), with a consequence that changes the board or the plan, rooted in
+what the real place is, and said in one line. Not every tile can be dramatic, and they should
+not be: the table needs quiet stops between the big ones. But each should be one of a small,
+learnable set of kinds.
+
+**The street events now (23):**
+
+| Kind | Streets | Why |
+|---|---|---|
+| **It moves you** (5) | Neapoli → back up the steps to Lycabettus; Athinas → down the street to Monastiraki station; Apostolou Pavlou → into the Agora; Anafiotika → lost, back to the Tower of the Winds; Varnava → the Stadium | Every one lands you on an event tile, so a move is a chain: one landing becomes two things happening. Each follows real geography (Athinas does run from Omonia to Monastiraki; Neapoli does climb Lycabettus). |
+| **A metro station** (1) | Gazi (Kerameikos station, opened 2007) | A real decision with no extra rules to learn. |
+| **A card** (3) | Exarcheia (bookshops: Mythos), Ifestou (flea market: Polis), Makrygianni (the Memoirs: Mythos) | Surprise, from decks that are already curated. |
+| **It builds for you** (1) | Adrianou (Hadrian the builder: one free upgrade, else +1 Kleos) | The biggest gift on the board, and the most Hadrian thing to do. |
+| **A held turn, if you want it** (1) | Dexameni (stay for the late show: skip a turn, **+2** Kleos, raised from 1 so that staying is a real temptation) | Holds stay rare and chosen (see below). |
+| **A choice** (1) | Voukourestiou (buy a gold owl, ₯100 for 2 Kleos, or just look; the owner collects ₯50) | Cash now or glory later: the choice gets sharper as the finish nears. |
+| **The other players** (4) | Kolonaki Sq (treat the table: ₯10 each, +1 Kleos); Kallidromiou (Saturday market: everyone pays you ₯10); Tripodon (the choregia: the leader pays ₯80, +1 Kleos); Kydathineon (Aristophanes: the leader, if ahead, pays you ₯40) | Things that happen *between* players, not just to you. Two of them pull the leader back, as Athens did to its rich. |
+| **Glory** (3) | Persefonis (Technopolis, +1 Kleos); Mets (the First Cemetery, +1 Kleos); Dionysiou Areopagitou (the Acropolis Museum, ₯20 for +1 Kleos) | Small, but Kleos is permanent: it cannot be lost to rent or bankruptcy. |
+| **Money worth noticing** (4) | Psyrri (₯30, owner +₯50); Veikou (rooms for visitors: ₯10 per property you own); Dimitrakopoulou (Friday market, +₯40); Spyrou Merkouri (the mayor's grant, +₯50) | The money that is left is bigger (₯30 to ₯50) and fewer; two scale with what you own or favour the owner. |
+
+**Prompts.** A turn asks the human at most one or two questions. Street events with a prompt:
+Voukourestiou, Dexameni, Gazi (ride or not), Adrianou (which property, only when you can
+build). Everything else resolves on its own and is shown as a card with its one-line outcome.
+
+**Holds.** Only four things hold a player: the Acropolis sunset (forced, and the reason the
+game exists), the Prison of Socrates (chosen), the Dexameni late show (chosen) and the Plague
+card. Lycabettus's "Athena's rock" can send you to the sunset, but you choose it. The engine's
+returning rule keeps exile from stacking, and every hold is one turn.
+
+**What is deliberately quiet.** The National Garden, just before Syntagma, does nothing: one
+breather after the Stadium race. Owner's call if even this should have an event.
+
+**Facts and their limits.** The Prison of Socrates is a traditional attribution, not a proven
+one (its lore says so). Kydathenaion as Aristophanes' deme and the choregia as a duty of the
+rich are standard; the "gold owl" and the street performer are game fiction set on real
+ground. Every new fact carries a source in `board.json`.
+
+**Balance.** Money from the bank per street landing is about the same as before (−₯1.3 vs −₯0.9
+for a visitor); Kleos per street landing rose from about 0.22 to 0.38, so Kleos weighs a little
+more in the final score; the free upgrade at Adrianou and the moves (Athinas skips 8 tiles)
+change rent flow. The engine session should re-run the simulation (see `TILES_STATUS.md`).

@@ -206,6 +206,8 @@ def others(s):
             out.append("the leader may pay you")
         if x.get("who") == "all":
             out.append("affects everyone")
+        if x.get("who") == "leader":
+            out.append("the leader pays")
     if "draw" in ts and not out:
         out.append("some cards involve the others")
     seen, res = set(), []
