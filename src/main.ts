@@ -5,18 +5,15 @@ import './style.css';
 import { AthensMap } from './map';
 import type { City } from './map';
 import { makeFixture } from './dev/fixture';
-import { mountUI, type BoardData } from './ui';
+import './play/play.css';
+import { mountPlay } from './play/app';
+import type { RouteData } from './map/routing';
 
-// content/board.json belongs to the game-design workstream; bundle it when it is in the tree.
-const bundledBoard = import.meta.glob('../content/board.json', { eager: true, import: 'default' }) as Record<string, BoardData>;
-
-async function loadBoard(): Promise<BoardData | null> {
-  const b = Object.values(bundledBoard)[0];
-  if (b) return b;
+async function loadRoute(): Promise<RouteData | null> {
   try {
-    const res = await fetch(`${import.meta.env.BASE_URL}content/board.json`);
-    if (res.ok && (res.headers.get('content-type') ?? '').includes('json')) return (await res.json()) as BoardData;
-  } catch { /* no board yet */ }
+    const res = await fetch(`${import.meta.env.BASE_URL}data/route.json`);
+    if (res.ok && (res.headers.get('content-type') ?? '').includes('json')) return (await res.json()) as RouteData;
+  } catch { /* straight legs between the hand-placed pins */ }
   return null;
 }
 
@@ -35,9 +32,9 @@ async function loadCity(): Promise<{ city: City; source: string }> {
 async function main(): Promise<void> {
   const canvas = document.getElementById('map') as HTMLCanvasElement;
   const q = new URLSearchParams(location.search);
-  const [{ city, source }, board] = await Promise.all([
+  const [{ city, source }, route] = await Promise.all([
     loadCity(),
-    loadBoard(),
+    loadRoute(),
     Promise.all([document.fonts.load('16px "GFS Didot"', 'AΑθήνα'), document.fonts.load('600 12px "Commissioner Variable"', 'AΑθήνα')]).catch(() => undefined),
   ]);
   const pal = q.get('palette');
@@ -49,7 +46,11 @@ async function main(): Promise<void> {
     rot: q.has('rot') ? Number(q.get('rot')) : undefined,
   });
   if (q.get('ui') === '0') document.body.classList.add('noui');
-  mountUI(map, source, board);
+  // the precomputed street route belongs to the real city data, not to the procedural fixture
+  mountPlay(map, source === 'fixture' ? null : route, {
+    fast: q.has('fast'), explore: q.has('explore') || q.get('ui') === '0', seed: q.get('seed') ?? undefined, source,
+    board: q.get('board') !== '0',
+  });
   map.on('ready', () => document.getElementById('poster')?.classList.add('gone'));
   map.start();
   (window as unknown as { athensMap: AthensMap }).athensMap = map;

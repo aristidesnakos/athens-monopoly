@@ -5,7 +5,8 @@ declare global { interface Window { athensMap: any } }
 async function ready(page: Page, query = 'palette=day&still'): Promise<void> {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.goto('/?' + query);
+  // `explore` skips the welcome dialog: these tests are about the map itself
+  await page.goto('/?explore&' + query);
   await page.waitForFunction(() => window.athensMap?.settled, null, { timeout: 90_000 });
   expect(errors).toEqual([]);
 }

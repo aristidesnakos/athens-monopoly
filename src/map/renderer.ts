@@ -25,6 +25,8 @@ export interface MapOptions {
   interactive?: boolean;
   /** Initial rotation 0..3. Default 3: looking north-east, the Acropolis seen from Philopappos. */
   rot?: number;
+  /** Board loop polylines (world metres) to bake into the ground. */
+  route?: [number, number][][];
 }
 
 export interface MapEvents {
@@ -81,6 +83,7 @@ export class AthensMap {
     this.scene = new Scene(normalizeCity(opts.city));
     this.stats.sceneMs = performance.now() - t0;
     this.tr = new TileRenderer(this.scene);
+    if (opts.route) this.tr.ground.setRoute(opts.route);
     this.cache = new TileCache(this.tr);
     this.labels = new Labels(this.scene);
     this.ambient = new Ambient(this.scene);
@@ -149,6 +152,8 @@ export class AthensMap {
     const o = { fn, hit }; this.overlays.push(o);
     return () => { const i = this.overlays.indexOf(o); if (i >= 0) this.overlays.splice(i, 1); };
   }
+  /** Set or clear the board loop baked into the ground (repaints the tiles). */
+  setRoute(lines: [number, number][][] | null): void { this.tr.ground.setRoute(lines ?? []); this.cache.clear(); }
   setPalette(name: PaletteName | 'auto'): void {
     this.palMode = name;
     const resolved = name === 'auto' ? athensPalette() : name;
