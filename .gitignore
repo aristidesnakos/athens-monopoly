@@ -6,3 +6,4 @@ playwright-report
 .DS_Store
 .cache
 __pycache__/
+.vercel
