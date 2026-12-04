@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""Validate content/board.json and content/cards.json against docs/DATA_CONTRACT.md
+and docs/game/RULES.md.
+
+    content/tools/validate            # exit status 0 = valid, 1 = errors (listed)
+
+Checks: unique ids, contiguous orders, start at order 0, known kinds and districts,
+property economics, every effect type (recursively) defined in RULES.md §8, references
+(spaces, decks) resolve, both languages present (and the Greek actually Greek), lore and
+sources present, coordinates inside the map extent, consecutive spaces within 700 m,
+landmark ids from the contract list. Standard library only.
+"""
+import json, math, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+BOARD = os.path.join(ROOT, "content", "board.json")
+CARDS = os.path.join(ROOT, "content", "cards.json")
+RULES = os.path.join(ROOT, "docs", "game", "RULES.md")
+CONTRACT = os.path.join(ROOT, "docs", "DATA_CONTRACT.md")
+
+EXTENT = dict(lat=(37.9520, 37.9960), lon=(23.7020, 23.7640))  # PLAN.md §5
+MAX_STEP_M = 700
+KINDS = {"start", "property", "transit", "event", "card", "tax", "rest"}
+GREEK = re.compile(r"[Ͱ-Ͽἀ-῿]")
+
+errors, warnings = [], []
+
+
+def err(msg):
+    errors.append(msg)
+
+
+def warn(msg):
+    warnings.append(msg)
+
+
+def haversine(a, b):
+    R = 6371000.0
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(h))
+
+
+def rules_effect_types():
+    """Effect types are the first backticked word of table rows in RULES.md §8.1 and §8.2."""
+    txt = open(RULES, encoding="utf-8").read()
+    sec = re.search(r"### 8\.1.*?(?=### 8\.3)", txt, re.S)
+    if not sec:
+        err("RULES.md: cannot find sections 8.1-8.2")
+        return set()
+    return set(re.findall(r"^\| `([a-z_]+)` \|", sec.group(0), re.M))
+
+
+def contract_landmarks():
+    txt = open(CONTRACT, encoding="utf-8").read()
+    m = re.search(r"Landmark ids the pipeline must provide, at minimum:(.*?)\n\n", txt, re.S)
+    return set(re.findall(r"`([a-z_]+)`", m.group(1))) if m else set()
+
+
+def check_text(obj, key, where, greek=False):
+    v = obj.get(key) if isinstance(obj, dict) else None
+    if not isinstance(v, str) or not v.strip():
+        err(f"{where}: missing or empty '{key}'")
+        return
+    if "TODO" in v:
+        err(f"{where}: '{key}' still contains TODO")
+    if greek and not GREEK.search(v):
+        err(f"{where}: '{key}' has no Greek characters")
+    if not greek and key == "en" and GREEK.search(v) and len(GREEK.findall(v)) > len(v) / 3:
+        warn(f"{where}: English text looks mostly Greek")
+
+
+def check_bilingual(obj, where):
+    if not isinstance(obj, dict):
+        err(f"{where}: expected an object with 'en' and 'el'")
+        return
+    check_text(obj, "en", where)
+    check_text(obj, "el", where, greek=True)
+
+
+def check_sources(src, where):
+    if not isinstance(src, list) or not src:
+        err(f"{where}: needs at least one source")
+        return
+    for u in src:
+        if not isinstance(u, str) or not re.match(r"^https?://\S+$", u):
+            err(f"{where}: bad source URL {u!r}")
+
+
+def check_effect(e, where, types, space_ids, deck_ids, kinds_present):
+    if not isinstance(e, dict) or "type" not in e:
+        err(f"{where}: effect must be an object with a 'type'")
+        return
+    t = e["type"]
+    if t not in types:
+        err(f"{where}: effect type '{t}' is not defined in RULES.md §8")
+        return
+    sub = lambda x, w: check_effect(x, w, types, space_ids, deck_ids, kinds_present)
+    num = lambda k: isinstance(e.get(k, 0), (int, float))
+    if t in ("collect", "pay"):
+        for k in ("amount", "per_property", "per_level"):
+            if not num(k):
+                err(f"{where}: '{k}' must be a number")
+        if e.get("who", "self") not in ("self", "all", "others", "leader"):
+            err(f"{where}: bad 'who' {e.get('who')!r}")
+        if t == "collect" and e.get("from", "bank") not in ("bank", "each_other", "leader_ahead"):
+            err(f"{where}: bad 'from' {e.get('from')!r}")
+        if t == "pay" and e.get("to", "bank") not in ("bank", "each_other"):
+            err(f"{where}: bad 'to' {e.get('to')!r}")
+    elif t == "kleos":
+        if not isinstance(e.get("amount"), int):
+            err(f"{where}: kleos needs integer 'amount'")
+    elif t == "hold":
+        if not isinstance(e.get("turns"), int) or e["turns"] < 1:
+            err(f"{where}: hold needs integer 'turns' >= 1")
+    elif t == "move":
+        if not isinstance(e.get("steps"), int) or e["steps"] == 0:
+            err(f"{where}: move needs non-zero integer 'steps'")
+    elif t == "move_to":
+        tg = e.get("target", "")
+        if tg.startswith("next:"):
+            if tg[5:] not in kinds_present:
+                err(f"{where}: no space of kind '{tg[5:]}' for {tg}")
+        elif tg not in space_ids:
+            err(f"{where}: move_to target '{tg}' is not a space id")
+    elif t == "draw":
+        if e.get("deck") not in deck_ids:
+            err(f"{where}: unknown deck '{e.get('deck')}'")
+    elif t == "toll":
+        if e.get("space") not in space_ids:
+            err(f"{where}: toll space '{e.get('space')}' unknown")
+    elif t in ("choice", "vote"):
+        key = "options" if t == "choice" else "decrees"
+        opts = e.get(key)
+        if not isinstance(opts, list) or len(opts) < 2:
+            err(f"{where}: {t} needs at least two {key}")
+            return
+        ids = [o.get("id") for o in opts]
+        if len(set(ids)) != len(ids) or None in ids:
+            err(f"{where}: {key} need unique ids")
+        for o in opts:
+            w = f"{where}/{o.get('id')}"
+            check_text(o, "en", w)
+            check_text(o, "el", w, greek=True)
+            sub(o.get("effect"), w)
+    elif t == "seq":
+        for k, x in enumerate(e.get("effects") or []):
+            sub(x, f"{where}/seq[{k}]")
+        if not e.get("effects"):
+            err(f"{where}: seq needs effects")
+    elif t == "free_upgrade":
+        if "fallback" in e:
+            sub(e["fallback"], f"{where}/fallback")
+    elif t == "ride":
+        if not num("fare"):
+            err(f"{where}: ride needs numeric 'fare'")
+    elif t == "trial":
+        if not (num("fine") and num("penalty")):
+            err(f"{where}: trial needs 'fine' and 'penalty'")
+    elif t == "ostracism":
+        if not isinstance(e.get("turns"), int):
+            err(f"{where}: ostracism needs integer 'turns'")
+    elif t == "race":
+        if not num("prize"):
+            err(f"{where}: race needs 'prize'")
+    elif t == "market":
+        if not isinstance(e.get("premium"), (int, float)) or e["premium"] < 1:
+            err(f"{where}: market needs 'premium' >= 1")
+
+
+def main():
+    board = json.load(open(BOARD, encoding="utf-8"))
+    cards = json.load(open(CARDS, encoding="utf-8"))
+    types = rules_effect_types()
+    landmarks = contract_landmarks()
+    if not types:
+        err("no effect types found in RULES.md")
+
+    for k in ("version", "start", "currency", "groups", "spaces"):
+        if k not in board:
+            err(f"board.json: missing top-level '{k}'")
+    spaces = sorted(board.get("spaces", []), key=lambda s: s.get("order", -1))
+    groups = {g["id"]: g for g in board.get("groups", [])}
+    for g in board.get("groups", []):
+        check_text(g, "en", f"group {g['id']}")
+        check_text(g, "el", f"group {g['id']}", greek=True)
+        if not re.match(r"^#[0-9a-fA-F]{6}$", g.get("color", "")):
+            err(f"group {g['id']}: bad color")
+        if not isinstance(g.get("upgrade_cost"), int):
+            err(f"group {g['id']}: missing integer upgrade_cost")
+
+    ids = [s.get("id") for s in spaces]
+    dup = {i for i in ids if ids.count(i) > 1}
+    if dup:
+        err(f"duplicate space ids: {sorted(dup)}")
+    orders = [s.get("order") for s in spaces]
+    if orders != list(range(len(spaces))):
+        err(f"space orders are not contiguous 0..{len(spaces)-1}: {orders}")
+    if spaces and (spaces[0].get("id") != board.get("start") or spaces[0].get("kind") != "start"):
+        err("start space must be order 0, kind 'start', and match board.start")
+    if not 36 <= len(spaces) <= 44:
+        warn(f"{len(spaces)} spaces (brief asks for about 36-44)")
+
+    space_ids = set(ids)
+    kinds_present = {s.get("kind") for s in spaces}
+    deck_ids = {d["id"] for d in cards.get("decks", [])}
+    used_groups = set()
+    for s in spaces:
+        w = f"space {s.get('order')}:{s.get('id')}"
+        if s.get("kind") not in KINDS:
+            err(f"{w}: unknown kind {s.get('kind')!r}")
+        check_text(s, "en", w)
+        check_text(s, "el", w, greek=True)
+        lat, lon = s.get("lat"), s.get("lon")
+        if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
+            err(f"{w}: missing lat/lon")
+        elif not (EXTENT["lat"][0] <= lat <= EXTENT["lat"][1] and EXTENT["lon"][0] <= lon <= EXTENT["lon"][1]):
+            err(f"{w}: ({lat}, {lon}) outside the map extent")
+        lm = s.get("landmark")
+        if lm is not None and landmarks and lm not in landmarks:
+            err(f"{w}: landmark '{lm}' is not in the contract's landmark list")
+        check_bilingual(s.get("lore"), f"{w} lore")
+        check_sources(s.get("sources"), w)
+        if s.get("kind") == "property":
+            g = s.get("group")
+            if g not in groups:
+                err(f"{w}: unknown group {g!r}")
+            used_groups.add(g)
+            p, r = s.get("price"), s.get("rent")
+            if not isinstance(p, int) or p <= 0:
+                err(f"{w}: property needs a positive integer price")
+            if not (isinstance(r, list) and len(r) == 4 and all(isinstance(x, int) for x in r)
+                    and r == sorted(r) and r[0] > 0):
+                err(f"{w}: rent must be 4 increasing positive integers")
+            if s.get("effect"):
+                err(f"{w}: properties carry no effect")
+        else:
+            if s.get("group") is not None or s.get("price") is not None:
+                err(f"{w}: only properties have group/price")
+            if not s.get("effect"):
+                err(f"{w}: non-property spaces need an effect")
+            else:
+                check_effect(s["effect"], w, types, space_ids, deck_ids, kinds_present)
+        if s.get("pass_effect"):
+            check_effect(s["pass_effect"], w + " pass_effect", types, space_ids, deck_ids, kinds_present)
+    for g in groups:
+        if g not in used_groups:
+            err(f"group {g} has no properties")
+
+    for a, b in zip(spaces, spaces[1:] + spaces[:1]):
+        try:
+            d = haversine((a["lat"], a["lon"]), (b["lat"], b["lon"]))
+        except (KeyError, TypeError):
+            continue
+        if d > MAX_STEP_M:
+            err(f"{a['id']} -> {b['id']}: {d:.0f} m apart (max {MAX_STEP_M})")
+
+    cids = []
+    for d in cards.get("decks", []):
+        check_text(d, "en", f"deck {d.get('id')}")
+        check_text(d, "el", f"deck {d.get('id')}", greek=True)
+        if len(d.get("cards", [])) < 6:
+            warn(f"deck {d.get('id')}: only {len(d.get('cards', []))} cards")
+        for c in d.get("cards", []):
+            w = f"card {d.get('id')}/{c.get('id')}"
+            cids.append(c.get("id"))
+            check_bilingual(c.get("title"), w + " title")
+            check_bilingual(c.get("text"), w + " text")
+            check_bilingual(c.get("lore"), w + " lore")
+            check_sources(c.get("sources"), w)
+            check_effect(c.get("effect"), w, types, space_ids, deck_ids, kinds_present)
+    dup = {i for i in cids if cids.count(i) > 1}
+    if dup:
+        err(f"duplicate card ids: {sorted(dup)}")
+    if len(deck_ids) < 2:
+        err("need at least two decks")
+    overlap = space_ids & set(cids)
+    if overlap:
+        warn(f"ids used by both a space and a card: {sorted(overlap)}")
+
+    for w in warnings:
+        print("warning:", w)
+    for e in errors:
+        print("error:", e)
+    n_cards = len(cids)
+    print(f"{len(spaces)} spaces, {len(groups)} districts, {len(deck_ids)} decks, {n_cards} cards, "
+          f"{len(types)} effect types in RULES.md: {'OK' if not errors else str(len(errors)) + ' error(s)'}")
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()
