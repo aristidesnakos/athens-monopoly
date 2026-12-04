@@ -25,10 +25,10 @@ learnable set of kinds.
 | **A card** (3) | Exarcheia (bookshops: Mythos), Ifestou (flea market: Polis), Makrygianni (the Memoirs: Mythos) | Surprise, from decks that are already curated. |
 | **It builds for you** (1) | Adrianou (Hadrian the builder: one free upgrade, else +1 Kleos) | The biggest gift on the board, and the most Hadrian thing to do. |
 | **A held turn, if you want it** (1) | Dexameni (stay for the late show: skip a turn, **+2** Kleos, raised from 1 so that staying is a real temptation) | Holds stay rare and chosen (see below). |
-| **A choice** (1) | Voukourestiou (buy a gold owl, ₯100 for 2 Kleos, or just look; the owner collects ₯50) | Cash now or glory later: the choice gets sharper as the finish nears. |
-| **The other players** (4) | Kolonaki Sq (treat the table: ₯10 each, +1 Kleos); Kallidromiou (Saturday market: everyone pays you ₯10); Tripodon (the choregia: the leader pays ₯80, +1 Kleos); Kydathineon (Aristophanes: the leader, if ahead, pays you ₯40) | Things that happen *between* players, not just to you. Two of them pull the leader back, as Athens did to its rich. |
-| **Glory** (3) | Persefonis (Technopolis, +1 Kleos); Mets (the First Cemetery, +1 Kleos); Dionysiou Areopagitou (the Acropolis Museum, ₯20 for +1 Kleos) | Small, but Kleos is permanent: it cannot be lost to rent or bankruptcy. |
-| **Money worth noticing** (4) | Psyrri (₯30, owner +₯50); Veikou (rooms for visitors: ₯10 per property you own); Dimitrakopoulou (Friday market, +₯40); Spyrou Merkouri (the mayor's grant, +₯50) | The money that is left is bigger (₯30 to ₯50) and fewer; two scale with what you own or favour the owner. |
+| **A choice** (1) | Voukourestiou (buy a gold owl, ₯100 for 2 Kleos, or just look; the owner collects ₯100) | Cash now or glory later: the choice gets sharper as the finish nears. |
+| **The other players** (4) | Kolonaki Sq (treat the table: ₯30 each, +2 Kleos); Kallidromiou (Saturday market: everyone pays you ₯30); Tripodon (the choregia: the leader pays ₯150, +1 Kleos); Kydathineon (Aristophanes: the leader, if ahead, pays you ₯80) | Things that happen *between* players, not just to you. Two of them pull the leader back, as Athens did to its rich. |
+| **Glory** (3) | Persefonis (Technopolis, +2 Kleos); Mets (the First Cemetery, +2 Kleos); Dionysiou Areopagitou (the Acropolis Museum, ₯50 for +2 Kleos) | Worth ₯100 of score each, and Kleos is permanent: it cannot be lost to rent or bankruptcy. |
+| **Money worth noticing** (4) | Psyrri (₯60, owner +₯100); Veikou (rooms for visitors: ₯20 per property you own); Dimitrakopoulou (Friday market, +₯80); Spyrou Merkouri (the mayor's grant, +₯100) | Half a salary or more: enough to buy a street or to hurt. Two scale with what you own or favour the owner. |
 
 **Prompts.** A turn asks the human at most one or two questions. Street events with a prompt:
 Voukourestiou, Dexameni, Gazi (ride or not), Adrianou (which property, only when you can
@@ -47,7 +47,13 @@ one (its lore says so). Kydathenaion as Aristophanes' deme and the choregia as a
 rich are standard; the "gold owl" and the street performer are game fiction set on real
 ground. Every new fact carries a source in `board.json`.
 
-**Balance.** Money from the bank per street landing is about the same as before (−₯1.3 vs −₯0.9
-for a visitor); Kleos per street landing rose from about 0.22 to 0.38, so Kleos weighs a little
-more in the final score; the free upgrade at Adrianou and the moves (Athinas skips 8 tiles)
-change rent flow. The engine session should re-run the simulation (see `TILES_STATUS.md`).
+**Size.** The owner asked for bigger events, not ₯10 tolls. Every street event is now worth at
+least about ₯60 of score to someone (₯50 per Kleos): sums of ₯60 to ₯150, swings of 2 Kleos,
+a move onto another event, a card or a choice. Against a ₯1,300 start and a ₯150 salary they
+are felt, but none can bankrupt a player on its own.
+
+**Balance.** Averaged over the table, street events now add about ₯2 per player per circuit from
+the bank (before: about ₯0) and about 1.5 Kleos (before: 0.6), so Kleos weighs more in the final
+score (roughly +7 Kleos per player over an 8-circuit game). The swings are larger both ways; the
+free upgrade at Adrianou and the moves (Athinas skips 8 tiles) change rent flow. The engine
+session should re-run the simulation (see `TILES_STATUS.md`).

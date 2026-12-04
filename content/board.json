@@ -192,18 +192,18 @@
           "el": "Σταμάτα στις βιτρίνες των κοσμηματοπωλείων"
         },
         "text": {
-          "en": "Voukourestiou is the street of Athens' jewellers. Buy a gold owl, Athena's bird, for ₯100 and wear your glory (gain 2 Kleos), or just look. If the street is yours, the shops' rent brings you ₯50 instead.",
-          "el": "Η Βουκουρεστίου είναι ο δρόμος των κοσμηματοπωλών της Αθήνας. Αγόρασε μια χρυσή κουκουβάγια, το πουλί της Αθηνάς, για ₯100 και φόρεσε τη δόξα σου (κερδίζεις 2 Κλέος), ή απλώς κοίτα. Αν ο δρόμος είναι δικός σου, τα ενοίκια των καταστημάτων σού φέρνουν ₯50."
+          "en": "Voukourestiou is the street of Athens' jewellers. Buy a gold owl, Athena's bird, for ₯100 and wear your glory (gain 2 Kleos), or just look. If the street is yours, the shops' rent brings you ₯100 instead.",
+          "el": "Η Βουκουρεστίου είναι ο δρόμος των κοσμηματοπωλών της Αθήνας. Αγόρασε μια χρυσή κουκουβάγια, το πουλί της Αθηνάς, για ₯100 και φόρεσε τη δόξα σου (κερδίζεις 2 Κλέος), ή απλώς κοίτα. Αν ο δρόμος είναι δικός σου, τα ενοίκια των καταστημάτων σού φέρνουν ₯100."
         },
         "outcome": {
-          "en": "Choose: pay ₯100 for +2 Kleos, or just look. Owner: +₯50 instead.",
-          "el": "Διάλεξε: πλήρωσε ₯100 για +2 Κλέος ή απλώς κοίτα. Ιδιοκτήτης: +₯50."
+          "en": "Choose: pay ₯100 for +2 Kleos, or just look. Owner: +₯100 instead.",
+          "el": "Διάλεξε: πλήρωσε ₯100 για +2 Κλέος ή απλώς κοίτα. Ιδιοκτήτης: +₯100."
         },
         "effect": {
           "type": "if_owner",
           "then": {
             "type": "collect",
-            "amount": 50
+            "amount": 100
           },
           "else": {
             "type": "choice",
@@ -271,24 +271,24 @@
           "el": "Κέρασε καφέ και δείξου"
         },
         "text": {
-          "en": "Athens comes to Kolonaki Square to drink coffee and be seen. You treat the table: pay ₯10 to each other player, and nobody forgets it: gain 1 Kleos.",
-          "el": "Η Αθήνα έρχεται στην πλατεία Κολωνακίου για να πιει καφέ και να τη δουν. Κερνάς το τραπέζι: πλήρωσε ₯10 σε κάθε άλλον παίκτη, και κανείς δεν το ξεχνά: κερδίζεις 1 Κλέος."
+          "en": "Athens comes to Kolonaki Square to drink coffee and be seen. You treat the whole table: pay ₯30 to each other player, and the city talks about it for weeks: gain 2 Kleos.",
+          "el": "Η Αθήνα έρχεται στην πλατεία Κολωνακίου για να πιει καφέ και να τη δουν. Κερνάς όλο το τραπέζι: πλήρωσε ₯30 σε κάθε άλλον παίκτη, και η πόλη μιλά γι' αυτό για εβδομάδες: κερδίζεις 2 Κλέος."
         },
         "outcome": {
-          "en": "Pay ₯10 to each other player. +1 Kleos.",
-          "el": "Πλήρωσε ₯10 σε κάθε άλλον παίκτη. +1 Κλέος."
+          "en": "Pay ₯30 to each other player. +2 Kleos.",
+          "el": "Πλήρωσε ₯30 σε κάθε άλλον παίκτη. +2 Κλέος."
         },
         "effect": {
           "type": "seq",
           "effects": [
             {
               "type": "pay",
-              "amount": 10,
+              "amount": 30,
               "to": "each_other"
             },
             {
               "type": "kleos",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -546,16 +546,16 @@
           "el": "Στήσε πάγκο στη λαϊκή του Σαββάτου"
         },
         "text": {
-          "en": "Every Saturday morning the farmers' market fills Kallidromiou. You set up a stall and the whole table buys from you: every other player pays you ₯10.",
-          "el": "Κάθε Σάββατο πρωί η λαϊκή γεμίζει την Καλλιδρομίου. Στήνεις πάγκο και όλο το τραπέζι ψωνίζει από σένα: κάθε άλλος παίκτης σού πληρώνει ₯10."
+          "en": "Every Saturday morning the farmers' market fills Kallidromiou. You set up a stall and the whole table does its week's shopping with you: every other player pays you ₯30.",
+          "el": "Κάθε Σάββατο πρωί η λαϊκή γεμίζει την Καλλιδρομίου. Στήνεις πάγκο και όλο το τραπέζι κάνει τα ψώνια της εβδομάδας από σένα: κάθε άλλος παίκτης σού πληρώνει ₯30."
         },
         "outcome": {
-          "en": "Every other player pays you ₯10.",
-          "el": "Κάθε άλλος παίκτης σού πληρώνει ₯10."
+          "en": "Every other player pays you ₯30.",
+          "el": "Κάθε άλλος παίκτης σού πληρώνει ₯30."
         },
         "effect": {
           "type": "collect",
-          "amount": 10,
+          "amount": 30,
           "from": "each_other"
         },
         "sources": [
@@ -834,22 +834,22 @@
           "el": "Βγες έξω στου Ψυρρή"
         },
         "text": {
-          "en": "Dinner and live music in Psyrri cost you ₯30. If the square is yours, your tavernas are full tonight: collect ₯50 instead.",
-          "el": "Φαγητό και ζωντανή μουσική στου Ψυρρή σού κοστίζουν ₯30. Αν η πλατεία είναι δική σου, οι ταβέρνες σου είναι γεμάτες απόψε: εισπράττεις ₯50."
+          "en": "A long night of tavernas and live music in Psyrri, until the bouzouki stops at dawn: it costs you ₯60. If the square is yours, your tavernas are full tonight: collect ₯100 instead.",
+          "el": "Μια μεγάλη νύχτα με ταβέρνες και ζωντανή μουσική στου Ψυρρή, ώσπου να σωπάσει το μπουζούκι τα ξημερώματα: σού κοστίζει ₯60. Αν η πλατεία είναι δική σου, οι ταβέρνες σου είναι γεμάτες απόψε: εισπράττεις ₯100."
         },
         "outcome": {
-          "en": "Pay ₯30. Owner: +₯50 instead.",
-          "el": "Πλήρωσε ₯30. Ιδιοκτήτης: +₯50."
+          "en": "Pay ₯60. Owner: +₯100 instead.",
+          "el": "Πλήρωσε ₯60. Ιδιοκτήτης: +₯100."
         },
         "effect": {
           "type": "if_owner",
           "then": {
             "type": "collect",
-            "amount": 50
+            "amount": 100
           },
           "else": {
             "type": "pay",
-            "amount": 30
+            "amount": 60
           }
         }
       }
@@ -977,16 +977,16 @@
           "el": "Μπες στο φεστιβάλ της Τεχνόπολης"
         },
         "text": {
-          "en": "The gas holders of Technopolis glow over a cultural festival, and you are part of it: gain 1 Kleos.",
-          "el": "Τα γκαζόμετρα της Τεχνόπολης φωτίζουν ένα φεστιβάλ πολιτισμού, κι εσύ είσαι μέρος του: κέρδισε 1 Κλέος."
+          "en": "The gas holders of Technopolis glow over a cultural festival, and you are on stage: gain 2 Kleos.",
+          "el": "Τα γκαζόμετρα της Τεχνόπολης φωτίζουν ένα πολιτιστικό φεστιβάλ, κι εσύ είσαι στη σκηνή: κερδίζεις 2 Κλέος."
         },
         "outcome": {
-          "en": "+1 Kleos.",
-          "el": "+1 Κλέος."
+          "en": "+2 Kleos.",
+          "el": "+2 Κλέος."
         },
         "effect": {
           "type": "kleos",
-          "amount": 1
+          "amount": 2
         }
       }
     },
@@ -1625,17 +1625,17 @@
           "el": "Νοίκιασε ένα δωμάτιο σε επισκέπτες"
         },
         "text": {
-          "en": "Koukaki, a short walk from the Acropolis Museum, is full of visitors looking for a room. Collect ₯10 for every property you own.",
-          "el": "Το Κουκάκι, λίγα βήματα από το Μουσείο της Ακρόπολης, είναι γεμάτο επισκέπτες που ψάχνουν δωμάτιο. Εισέπραξε ₯10 για κάθε ακίνητο που έχεις."
+          "en": "Koukaki, a short walk from the Acropolis Museum, is full of visitors looking for a room. Collect ₯20 for every property you own.",
+          "el": "Το Κουκάκι, λίγα βήματα από το Μουσείο της Ακρόπολης, είναι γεμάτο επισκέπτες που ψάχνουν δωμάτιο. Εισέπραξε ₯20 για κάθε ακίνητο που έχεις."
         },
         "outcome": {
-          "en": "Collect ₯10 per property you own.",
-          "el": "Εισέπραξε ₯10 για κάθε ακίνητο που έχεις."
+          "en": "Collect ₯20 per property you own.",
+          "el": "Εισέπραξε ₯20 για κάθε ακίνητο που έχεις."
         },
         "effect": {
           "type": "collect",
           "amount": 0,
-          "per_property": 10
+          "per_property": 20
         }
       }
     },
@@ -1671,16 +1671,16 @@
           "el": "Ψώνισε στη λαϊκή της Παρασκευής"
         },
         "text": {
-          "en": "It is Friday and the street market fills Koukaki. At closing time the stallholders sell off what is left and you come home with a bargain: collect ₯40.",
-          "el": "Είναι Παρασκευή και η λαϊκή γεμίζει το Κουκάκι. Στο σχόλασμα οι πάγκοι ξεπουλάνε ό,τι έμεινε και γυρνάς σπίτι με ευκαιρίες: εισπράττεις ₯40."
+          "en": "It is Friday and the street market fills Koukaki. At closing time the stallholders sell off what is left, and you buy a whole crate and sell it on: collect ₯80.",
+          "el": "Είναι Παρασκευή και η λαϊκή γεμίζει το Κουκάκι. Στο σχόλασμα οι πάγκοι ξεπουλάνε ό,τι έμεινε, κι εσύ αγοράζεις ένα ολόκληρο τελάρο και το μεταπουλάς: εισπράττεις ₯80."
         },
         "outcome": {
-          "en": "+₯40.",
-          "el": "Εισπράττεις ₯40."
+          "en": "+₯80.",
+          "el": "Εισπράττεις ₯80."
         },
         "effect": {
           "type": "collect",
-          "amount": 40
+          "amount": 80
         }
       }
     },
@@ -1804,23 +1804,23 @@
           "el": "Επισκέψου το Μουσείο της Ακρόπολης"
         },
         "text": {
-          "en": "You buy a ticket to the Acropolis Museum and walk on its glass floors above the ancient houses: pay ₯20, gain 1 Kleos.",
-          "el": "Βγάζεις εισιτήριο για το Μουσείο της Ακρόπολης και περπατάς στα γυάλινα δάπεδά του πάνω από τα αρχαία σπίτια: πλήρωσε ₯20, κέρδισε 1 Κλέος."
+          "en": "You take the full tour of the Acropolis Museum, from the glass floors above the ancient houses to the Parthenon gallery: pay ₯50, gain 2 Kleos.",
+          "el": "Κάνεις την πλήρη ξενάγηση στο Μουσείο της Ακρόπολης, από τα γυάλινα δάπεδα πάνω από τα αρχαία σπίτια ως την αίθουσα του Παρθενώνα: πλήρωσε ₯50, κερδίζεις 2 Κλέος."
         },
         "outcome": {
-          "en": "Pay ₯20. +1 Kleos.",
-          "el": "Πλήρωσε ₯20. +1 Κλέος."
+          "en": "Pay ₯50. +2 Kleos.",
+          "el": "Πλήρωσε ₯50. +2 Κλέος."
         },
         "effect": {
           "type": "seq",
           "effects": [
             {
               "type": "pay",
-              "amount": 20
+              "amount": 50
             },
             {
               "type": "kleos",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -1920,12 +1920,12 @@
           "el": "Φόρτωσε τη χορηγία στον πρώτο"
         },
         "text": {
-          "en": "In Athens the richest citizens had to pay for the festival choruses, a duty called the choregia; the Monument of Lysicrates here celebrates one that won. The leader pays ₯80 for this year's chorus and gains 1 Kleos.",
-          "el": "Στην Αθήνα οι πλουσιότεροι πολίτες πλήρωναν υποχρεωτικά τους χορούς των γιορτών, μια λειτουργία που λεγόταν χορηγία· το Μνημείο του Λυσικράτη εδώ γιορτάζει μία που νίκησε. Ο πρώτος πληρώνει ₯80 για τον φετινό χορό και κερδίζει 1 Κλέος."
+          "en": "In Athens the richest citizens had to pay for the festival choruses, a duty called the choregia; the Monument of Lysicrates here celebrates one that won. The leader pays ₯150 for this year's chorus and gains 1 Kleos.",
+          "el": "Στην Αθήνα οι πλουσιότεροι πολίτες πλήρωναν υποχρεωτικά τους χορούς των γιορτών, μια λειτουργία που λεγόταν χορηγία· το Μνημείο του Λυσικράτη εδώ γιορτάζει μία που νίκησε. Ο πρώτος πληρώνει ₯150 για τον φετινό χορό και κερδίζει 1 Κλέος."
         },
         "outcome": {
-          "en": "The leader pays ₯80 and gains 1 Kleos (if that is you, you pay).",
-          "el": "Ο πρώτος πληρώνει ₯80 και κερδίζει 1 Κλέος (αν είσαι εσύ, πληρώνεις εσύ)."
+          "en": "The leader pays ₯150 and gains 1 Kleos (if that is you, you pay).",
+          "el": "Ο πρώτος πληρώνει ₯150 και κερδίζει 1 Κλέος (αν είσαι εσύ, πληρώνεις εσύ)."
         },
         "effect": {
           "type": "seq",
@@ -1933,7 +1933,7 @@
             {
               "type": "pay",
               "who": "leader",
-              "amount": 80
+              "amount": 150
             },
             {
               "type": "kleos",
@@ -1980,16 +1980,16 @@
           "el": "Σατίρισε τον πρώτο"
         },
         "text": {
-          "en": "In Aristophanes' home deme a street performer lampoons the most powerful citizen, as the poet lampooned Cleon: the leader, if ahead of you, pays you ₯40.",
-          "el": "Στον δήμο του Αριστοφάνη ένας πλανόδιος καλλιτέχνης σατιρίζει τον ισχυρότερο πολίτη, όπως ο ποιητής σατίριζε τον Κλέωνα: ο πρώτος, αν προηγείται, σού πληρώνει ₯40."
+          "en": "In Aristophanes' home deme a street performer lampoons the most powerful citizen, as the poet lampooned Cleon, and the crowd makes them pay up: the leader, if ahead of you, pays you ₯80.",
+          "el": "Στον δήμο του Αριστοφάνη ένας πλανόδιος καλλιτέχνης σατιρίζει τον ισχυρότερο πολίτη, όπως ο ποιητής σατίριζε τον Κλέωνα, και το πλήθος τον βάζει να πληρώσει: ο πρώτος, αν προηγείται, σού πληρώνει ₯80."
         },
         "outcome": {
-          "en": "The leader, if ahead of you, pays you ₯40.",
-          "el": "Ο πρώτος, αν προηγείται, σού πληρώνει ₯40."
+          "en": "The leader, if ahead of you, pays you ₯80.",
+          "el": "Ο πρώτος, αν προηγείται, σού πληρώνει ₯80."
         },
         "effect": {
           "type": "collect",
-          "amount": 40,
+          "amount": 80,
           "from": "leader_ahead"
         }
       }
@@ -2067,16 +2067,16 @@
           "el": "Επισκέψου το Πρώτο Νεκροταφείο"
         },
         "text": {
-          "en": "Mets lies beside the First Cemetery, the oldest of modern Athens, where Heinrich Schliemann rests in a temple-tomb carved with scenes of Troy. You pay your respects to the city's great: gain 1 Kleos.",
-          "el": "Το Μετς βρίσκεται δίπλα στο Πρώτο Νεκροταφείο, το παλαιότερο της σύγχρονης Αθήνας, όπου ο Ερρίκος Σλήμαν αναπαύεται σε ναόσχημο μαυσωλείο με σκηνές από την Τροία. Αποτίεις φόρο τιμής στους μεγάλους της πόλης: κερδίζεις 1 Κλέος."
+          "en": "Mets lies beside the First Cemetery, the oldest of modern Athens, where Heinrich Schliemann rests in a temple-tomb carved with scenes of Troy. You pay your respects to the city's great: gain 2 Kleos.",
+          "el": "Το Μετς βρίσκεται δίπλα στο Πρώτο Νεκροταφείο, το παλαιότερο της σύγχρονης Αθήνας, όπου ο Ερρίκος Σλήμαν αναπαύεται σε ναόσχημο μαυσωλείο με σκηνές από την Τροία. Αποτίεις φόρο τιμής στους μεγάλους της πόλης: κερδίζεις 2 Κλέος."
         },
         "outcome": {
-          "en": "+1 Kleos.",
-          "el": "+1 Κλέος."
+          "en": "+2 Kleos.",
+          "el": "+2 Κλέος."
         },
         "effect": {
           "type": "kleos",
-          "amount": 1
+          "amount": 2
         },
         "sources": [
           "https://en.wikipedia.org/wiki/First_Cemetery_of_Athens"
@@ -2161,16 +2161,16 @@
           "el": "Πάρε την επιχορήγηση του δημάρχου"
         },
         "text": {
-          "en": "The street remembers Spyridon Merkouris, for many years mayor of Athens. City Hall approves your grant: collect ₯50.",
-          "el": "Ο δρόμος θυμίζει τον Σπυρίδωνα Μερκούρη, επί χρόνια δήμαρχο της Αθήνας. Το δημαρχείο εγκρίνει την επιχορήγησή σου: εισπράττεις ₯50."
+          "en": "The street remembers Spyridon Merkouris, for many years mayor of Athens. City Hall approves your grant to restore a neighbourhood house: collect ₯100.",
+          "el": "Ο δρόμος θυμίζει τον Σπυρίδωνα Μερκούρη, επί χρόνια δήμαρχο της Αθήνας. Το δημαρχείο εγκρίνει την επιχορήγησή σου για να αναστηλώσεις ένα σπίτι της γειτονιάς: εισπράττεις ₯100."
         },
         "outcome": {
-          "en": "+₯50.",
-          "el": "Εισπράττεις ₯50."
+          "en": "+₯100.",
+          "el": "Εισπράττεις ₯100."
         },
         "effect": {
           "type": "collect",
-          "amount": 50
+          "amount": 100
         }
       }
     },
