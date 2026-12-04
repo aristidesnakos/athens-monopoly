@@ -167,7 +167,7 @@ export class BoardLayer {
       }
       // owner badge: the owner's token, top right
       if (owner >= 0) drawToken(ctx, this.seatTokens[owner], this.seatColors[owner], sx + r * 0.95, cy - r * 0.95, Math.max(5.5, r * 0.56));
-      if ((on || tgt || labelAll) && s.label) {
+      if ((on || tgt || labelAll || s.kind === 'start') && s.label) {
         ctx.font = `600 ${on ? 12 : 11}px ${FONT_TEXT}`;
         const w = ctx.measureText(s.label).width + 14, lx = sx - w / 2, ly = sy + 5;
         ctx.fillStyle = on ? '#2b2a33' : 'rgba(255,253,246,0.94)'; ctx.beginPath(); ctx.roundRect(lx, ly, w, 18, 9); ctx.fill();

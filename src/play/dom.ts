@@ -11,7 +11,9 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Attrs |
     else if (k === 'html') e.innerHTML = String(v);
     else if (k === 'text') e.textContent = String(v);
     else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v as EventListener);
-    else if (k === 'style') e.setAttribute('style', String(v));
+    else if (k === 'style') { // the site's CSP forbids style attributes: set declarations through the CSSOM
+      for (const decl of String(v).split(';')) { const i = decl.indexOf(':'); if (i > 0) e.style.setProperty(decl.slice(0, i).trim(), decl.slice(i + 1).trim()); }
+    }
     else if (k in e && k !== 'list' && typeof v !== 'string') (e as unknown as Record<string, unknown>)[k] = v;
     else e.setAttribute(k, v === true ? '' : String(v));
   }

@@ -27,6 +27,8 @@ export interface ChromeHooks {
   /** Called when the info card opens or closes. */
   onInfo?(pick: PickResult): void;
   boardOn?: boolean;
+  /** The game's name and subtitle in a language (from content). */
+  title?(lang: 'en' | 'el'): { name: string; sub: string };
 }
 export interface Chrome { render(): void; showInfo(p: PickResult): void; bar: HTMLElement; head: HTMLElement; setLanguage(lang: 'en' | 'el'): void }
 
@@ -130,8 +132,9 @@ export function mountUI(map: AthensMap, source: string, hooks: ChromeHooks = {})
   function render(): void {
     const t = T[map.lang];
     document.documentElement.lang = map.lang;
-    title.textContent = map.lang === 'el' ? 'ΠΕΡΙΠΑΤΟΣ' : 'PERIPATOS'; sub.textContent = t.sub;
-    document.title = `${t.title} — ${t.sub}`;
+    const gt = hooks.title?.(map.lang) ?? { name: t.title, sub: t.sub };
+    title.textContent = gt.name.toLocaleUpperCase(map.lang === 'el' ? 'el-GR' : 'en-US'); sub.textContent = gt.sub || t.sub;
+    document.title = `${gt.name} — ${gt.sub || t.sub}`;
     clock.textContent = `${t.now} · ${athensClock()} · ${t[map.palette]}`;
     segBtns.forEach((b, i) => { b.textContent = t[modes[i]]; b.classList.toggle('on', map.paletteMode === modes[i]); b.setAttribute('aria-pressed', String(map.paletteMode === modes[i])); });
     lang.textContent = map.lang === 'en' ? 'Ελληνικά' : 'English';

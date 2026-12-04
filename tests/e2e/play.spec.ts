@@ -33,7 +33,7 @@ async function start(page: Page, o: Opts): Promise<string[]> {
 }
 
 async function idle(page: Page): Promise<void> {
-  await page.waitForFunction(() => !window.peripatos.busy, null, { timeout: 30_000 });
+  await page.waitForFunction(() => window.peripatos.idle, null, { timeout: 30_000 });
 }
 const st = (page: Page) => page.evaluate(() => { const s = window.peripatos.state; return { players: s.players, pending: s.pending, props: s.props, round: s.round, turn: s.turn, current: s.current, result: s.result }; });
 /** The engine's own sandbox hook: apply a space's effect for the player at a MANAGE prompt. */

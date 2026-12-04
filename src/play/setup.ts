@@ -1,5 +1,5 @@
 // The welcome and setup dialog: player count, names, tokens, bots for empty seats, language.
-import { BOARD } from './content';
+import { BOARD, gameTitle } from './content';
 import { h } from './dom';
 import { t, type Lang } from './i18n';
 import { Session, type SetupConfig } from './session';
@@ -21,7 +21,7 @@ export function openSetup(root: HTMLElement, hooks: SetupHooks, step: 'welcome' 
   const dlg = h('div', { class: 'modal card setup', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'setup-title' });
   back.append(dlg); root.append(back);
   let count = 4;
-  const seats: SeatDraft[] = TOKENS.map((tk, i) => ({ name: '', touched: false, token: tk.id, bot: i >= 2 }));
+  const seats: SeatDraft[] = TOKENS.map((tk, i) => ({ name: '', touched: false, token: tk.id, bot: i >= 1 }));
   const close = () => back.remove();
 
   const render = () => {
@@ -31,7 +31,7 @@ export function openSetup(root: HTMLElement, hooks: SetupHooks, step: 'welcome' 
     dlg.replaceChildren();
     const langBtn = h('button', { class: 'pill', 'data-act': 'setup-lang', onclick: () => { hooks.setLang(lang === 'en' ? 'el' : 'en'); render(); }, 'aria-label': t(lang, 'language') }, lang === 'en' ? 'Ελληνικά' : 'English');
     dlg.append(h('div', { class: 'setup-top' },
-      h('div', null, h('h1', { id: 'setup-title', class: 'setup-title' }, lang === 'el' ? 'ΠΕΡΙΠΑΤΟΣ' : 'PERIPATOS'), h('div', { class: 'setup-sub' }, t(lang, 'welcome'))),
+      h('div', null, h('h1', { id: 'setup-title', class: 'setup-title' }, gameTitle(lang).name.toLocaleUpperCase(lang === 'el' ? 'el-GR' : 'en-US')), h('div', { class: 'setup-sub' }, gameTitle(lang).sub || t(lang, 'welcome'))),
       langBtn));
     if (step === 'welcome') {
       dlg.append(h('p', { class: 'setup-blurb' }, t(lang, 'blurb')));

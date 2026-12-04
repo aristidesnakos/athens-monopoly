@@ -21,3 +21,9 @@ export function card(id: string): { card: Card; deck: Deck } | undefined { retur
 export function deck(id: string): Deck | undefined { return deckMap.get(id); }
 export function spaceName(id: string, lang: Lang): string { const s = spaceMap.get(id); return s ? s[lang] : id; }
 export function pick(o: { en: string; el: string } | undefined | null, lang: Lang): string { return o ? o[lang] : ''; }
+
+/** The game's name and subtitle, from board.json `title` (the engine exposes the same as rules.title). */
+export function gameTitle(lang: Lang): { name: string; sub: string } {
+  const tt = BOARD.title;
+  return { name: tt?.[lang] ?? 'Peripatos', sub: tt?.subtitle?.[lang] ?? '' };
+}

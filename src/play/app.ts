@@ -9,7 +9,7 @@ import {
   type Action, type Effect, type GameEvent, type GameState, type Seat,
 } from '../game';
 import { BoardLayer, type PropMark, type SpaceMark } from './boardLayer';
-import { BOARD, SPACES, card as cardById, deck as deckById, group, pick, space, spaceName } from './content';
+import { BOARD, SPACES, gameTitle, card as cardById, deck as deckById, group, pick, space, spaceName } from './content';
 import { Dice } from './dice';
 import { clear, h } from './dom';
 import { money, t, type Key, type Lang } from './i18n';
@@ -65,6 +65,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   // ---- DOM ---------------------------------------------------------------------------------
   const chrome: Chrome = mountUI(map, opts.source, {
     boardOn: opts.board,
+    title: l => gameTitle(l),
     onBoard: on => { layer.visible = on; map.setRoute(on ? legs : null); },
     onRender: () => { if (mounted) renderAll(); },
     onInfo: p => { layer.setActive(p && p.type === 'space' ? p.id : null); },
@@ -284,7 +285,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
 
   function renderAll(): void {
     const L = lang();
-    layer.setLabels(Object.fromEntries(SPACES.map(s => [s.id, s[L]])));
+    layer.setLabels(Object.fromEntries(SPACES.map(s => [s.id, s.kind === 'start' ? `${t(L, 'kind_start')} · ${s[L]}` : s[L]])));
     layout(); renderPlayers(); renderDrawer(); renderPrompt();
     if (session?.state.result && modalRoot.querySelector('.scoring')) showScoring();
   }
@@ -607,7 +608,9 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
   (window as unknown as { peripatos: unknown }).peripatos = {
     get session() { return session; },
     get state() { return session?.state ?? null; },
-    get busy() { return busy || !!revealView; },
+    get busy() { return busy; },
+    /** True when the UI is waiting for a person (a prompt or a result card with Continue). */
+    get idle() { return !busy || !!revealView; },
     marks, legs, layer,
     sandbox(effect: Effect, seat?: Seat) { if (!session || busy) throw new Error('not at a prompt'); const res = debugApplyEffect(session.state, effect, seat); const evs = session.commit(res); return run(evs); },
   };
