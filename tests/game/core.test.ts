@@ -64,6 +64,21 @@ describe('content loading', () => {
     expect(() => loadContent(b, c)).toThrow(/who: must be one of[\s\S]*turns: required integer[\s\S]*fallback\.type: unknown effect type/);
   });
 
+  it('exposes the optional title and tolerates unknown top-level keys', () => {
+    expect(loadContent(board, cards).title).toEqual({
+      en: 'Peripatos',
+      el: 'Περίπατος',
+      subtitle: { en: 'A walk through Athens', el: 'Ένας περίπατος στην Αθήνα' },
+    });
+    const b = clone(board);
+    b.someFutureKey = { anything: true };
+    delete b.title;
+    expect(loadContent(b, { ...cards, extra: 1 }).title).toBeNull();
+    const bad = clone(board);
+    bad.title = { en: 'Peripatos' };
+    expect(() => loadContent(bad, cards)).toThrow(/board\.title/);
+  });
+
   it('rejects missing settings and bad rent ladders', () => {
     const b = clone(board);
     delete b.settings.salary;
