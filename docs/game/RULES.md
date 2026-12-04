@@ -1,4 +1,4 @@
-# Rules
+# Peripatos — rules
 
 This is the complete rule set, written so it can be implemented as a deterministic state
 machine. Numbers in **bold** are read from `content/board.json` (`settings`, `groups`,
