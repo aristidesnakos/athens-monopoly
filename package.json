@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "data:pull": "git fetch origin claude/athens-geodata claude/athens-board-design && mkdir -p .cache/geodata .cache/content && git show origin/claude/athens-geodata:public/data/city.json > .cache/geodata/city.json && git show origin/claude/athens-board-design:content/board.json > .cache/content/board.json"
+    "data:pull": "git fetch origin claude/athens-geodata claude/athens-board-design && mkdir -p .cache/geodata .cache/content && git show origin/claude/athens-geodata:public/data/city.json > .cache/geodata/city.json && git show origin/claude/athens-board-design:content/board.json > .cache/content/board.json",
+    "route": "rolldown scripts/build-route.ts --file .cache/build-route.mjs --platform node --log-level warn && node .cache/build-route.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

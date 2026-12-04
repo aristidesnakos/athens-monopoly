@@ -44,7 +44,7 @@ function linePath(p: Path2D, l: Pt[]): void {
 }
 
 interface TerraceDraw { t: Terrace; path: Path2D; sg: number[]; masonry: boolean; frac: number; flood: boolean[] }
-interface RegionDraw { bb: number[]; top: number; terraces: TerraceDraw[]; roads: (Path2D | null)[]; park: Path2D; arch: Path2D; hasPark: boolean; hasArch: boolean }
+interface RegionDraw { bb: number[]; top: number; terraces: TerraceDraw[]; roads: (Path2D | null)[]; park: Path2D; arch: Path2D; hasPark: boolean; hasArch: boolean; route: Path2D | null }
 
 export class Ground {
   private land: Path2D; private park: Culled[]; private cem: Culled[]; private arch: Culled[]; private water: Culled[];
@@ -133,8 +133,44 @@ export class Ground {
         const flood = t.rings.map(r => !!acro && Math.hypot(r[0][0] - acro[0], r[0][1] - acro[1]) < 330 && t.z > STEP * 2);
         return { t, path, sg: t.rings.map(r => (signedArea(r) >= 0 ? 1 : -1)), masonry: wallN > tot * 0.6, frac: t.z / Math.max(1, top), flood };
       });
-      this.regions.push({ bb: reg.bb, top, terraces, roads, park: polysPath(parkR), arch: polysPath(archR), hasPark: parkR.length > 0, hasArch: archR.length > 0 });
+      this.regions.push({ bb: reg.bb, top, terraces, roads, park: polysPath(parkR), arch: polysPath(archR), hasPark: parkR.length > 0, hasArch: archR.length > 0, route: null });
     }
+  }
+
+  private route: { path: Path2D; bb: number[] }[] = [];
+  /** The board loop as world polylines: baked into the ground so buildings and hills hide it correctly. */
+  setRoute(lines: Pt[][]): void {
+    const terr = this.scene.terrain;
+    this.route = [];
+    for (const reg of this.regions) reg.route = null;
+    for (const line of lines) {
+      if (line.length < 2) continue;
+      const p = new Path2D(); linePath(p, line);
+      const bb = bbox(line);
+      this.route.push({ path: p, bb });
+      if (!line.some(q => terr.height(q[0], q[1]) >= STEP * 0.5)) continue;
+      for (const reg of this.regions) {
+        if (bb[0] > reg.bb[2] + 30 || bb[2] < reg.bb[0] - 30 || bb[1] > reg.bb[3] + 30 || bb[3] < reg.bb[1] - 30) continue;
+        linePath(reg.route ??= new Path2D(), line);
+      }
+    }
+  }
+  private strokeRoute(ctx: CanvasRenderingContext2D, sh: Shader, pw: number, lod: number, paths: Path2D[]): void {
+    if (!paths.length) return;
+    const night = sh.pal.night;
+    const w = Math.max(lod >= 2 ? 4.4 : 5.2, pw * 4.4);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const pass = (style: string, width: number, dash?: number[]) => { ctx.strokeStyle = style; ctx.lineWidth = width; ctx.setLineDash(dash ?? []); for (const p of paths) ctx.stroke(p); };
+    pass(night ? 'rgba(8,10,24,0.7)' : 'rgba(96,38,20,0.78)', w + Math.max(2.2, pw * 2.2));
+    pass(night ? '#ffe7ad' : '#fffaf0', w);
+    ctx.lineCap = 'butt';
+    pass('#c8553a', w * 0.5, [w * 1.25, w * 1.05]);
+    ctx.setLineDash([]); ctx.lineCap = 'round';
+  }
+  private routeIn(wb: number[]): Path2D[] {
+    const out: Path2D[] = [];
+    for (const r of this.route) if (!(r.bb[0] > wb[2] + 20 || r.bb[2] < wb[0] - 20 || r.bb[1] > wb[3] + 20 || r.bb[3] < wb[1] - 20)) out.push(r.path);
+    return out;
   }
 
   /** Apply the world -> iso transform (optionally lifted to height z) on top of the current one. */
@@ -213,6 +249,8 @@ export class Ground {
       }
     }
 
+    if (lod >= 1) this.strokeRoute(ctx, sh, pw, lod, this.routeIn(wb));
+
     // city zoom: the urban fabric as a cheap swept extrusion of whole cells of footprints
     if (lod === 0) {
       const cells: [Path2D, Path2D][] = [];
@@ -230,6 +268,8 @@ export class Ground {
       this.scene.districts.forEach((d, i) => { if (!seen(i)) return; ctx.fillStyle = sh.flat(DISTRICT_HUES[d.hue % DISTRICT_HUES.length]); ctx.fill(this.districtPaths[i], 'evenodd'); });
       ctx.globalAlpha = 1;
     }
+
+    if (lod === 0) this.strokeRoute(ctx, sh, pw, lod, this.routeIn(wb));
 
     // district outlines
     if (lod <= 1) {
@@ -378,13 +418,14 @@ export class Ground {
         this.applyGround(ctx, base, r, z);
         const topCol = td.masonry ? M.plateau : mixc(mixc(M.earth, M.rock, 0.55), M.rockPale, Math.min(1, td.frac * 1.15));
         ctx.fillStyle = (night && td.masonry ? shFlood : sh).lit(topCol, night && td.masonry ? 0.34 : 1); ctx.fill(td.path, 'evenodd');
-        if (reg.hasPark || reg.hasArch || reg.roads.some(Boolean)) {
+        if (reg.hasPark || reg.hasArch || reg.route || reg.roads.some(Boolean)) {
           ctx.save(); ctx.clip(td.path, 'evenodd');
           if (reg.hasArch && !td.masonry) { ctx.globalAlpha = Math.max(0, 0.85 - td.frac * 0.9); ctx.fillStyle = sh.flat(M.scrub); ctx.fill(reg.arch, 'evenodd'); }
           if (reg.hasPark) { ctx.globalAlpha = Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)); ctx.fillStyle = sh.flat(mixc(M.park, M.pine, 0.25 * td.frac)); ctx.fill(reg.park, 'evenodd'); }
           ctx.globalAlpha = 1;
           ctx.lineJoin = 'round';
           this.strokeRoads(ctx, sh, lod, pw, () => undefined, null, reg.roads);
+          if (reg.route) this.strokeRoute(ctx, sh, pw, lod, [reg.route]);
           ctx.restore();
         }
         if (lod >= 2 && !td.masonry) this.rockFlecks(ctx, sh, t, wb, r);

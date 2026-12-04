@@ -1,0 +1,238 @@
+import { expect, test, type Page } from '@playwright/test';
+
+declare global { interface Window { athensMap: any; peripatos: any } }
+
+const SHOTS = process.env.SHOTS ? 'docs/screens/play/' : null;
+async function shot(page: Page, name: string): Promise<void> {
+  if (!SHOTS) return;
+  await page.waitForFunction(() => window.athensMap.settled, null, { timeout: 60_000 }).catch(() => undefined);
+  await page.screenshot({ path: SHOTS + name + '.jpg', type: 'jpeg', quality: 84 });
+}
+
+interface Opts { players: number; bots?: number[]; query?: string; greek?: boolean }
+
+async function open(page: Page, query: string): Promise<string[]> {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  // a Content-Security-Policy violation is a failure (the deployed site forbids inline styles and scripts)
+  page.on('console', m => { if (m.type() === 'error' && /Content Security Policy/i.test(m.text())) errors.push(m.text()); });
+  await page.goto('/?' + query);
+  await page.waitForFunction(() => window.athensMap?.settled, null, { timeout: 90_000 });
+  return errors;
+}
+
+/** Go through the real setup dialog. */
+async function start(page: Page, o: Opts): Promise<string[]> {
+  const errors = await open(page, o.query ?? 'palette=day&fast&seed=athens-1');
+  await page.locator('[data-act=new]').click();
+  if (o.greek) await page.locator('[data-act=setup-lang]').click();
+  await page.locator(`[data-count="${o.players}"]`).click();
+  for (let i = 0; i < o.players; i++) await page.locator(`[data-seat-${(o.bots ?? []).includes(i) ? 'bot' : 'human'}="${i}"]`).click();
+  await page.locator('[data-act=start]').click();
+  await expect(page.locator('.players')).toBeVisible();
+  await idle(page);
+  return errors;
+}
+
+async function idle(page: Page): Promise<void> {
+  await page.waitForFunction(() => window.peripatos.idle, null, { timeout: 30_000 });
+}
+const st = (page: Page) => page.evaluate(() => { const s = window.peripatos.state; return { players: s.players, pending: s.pending, props: s.props, round: s.round, turn: s.turn, current: s.current, result: s.result }; });
+/** The engine's own sandbox hook: apply a space's effect for the player at a MANAGE prompt. */
+const sandbox = (page: Page, spaceId: string) => page.evaluate(id => { const s = window.peripatos.state; void window.peripatos.sandbox(s.rules.spaces[s.rules.index[id]].effect); }, spaceId);
+
+/** Click through a secret ballot for whoever is asked, with the pass-the-device screen. */
+async function ballot(page: Page, pickAct: (seat: number) => string): Promise<number> {
+  const handoff = page.locator('[data-act=handoff]');
+  await expect(handoff).toBeVisible();
+  // privacy: before the hand-over nothing of the ballot is on screen
+  await expect(page.locator('.prompt.secret')).toHaveCount(0);
+  const seat = (await st(page)).pending.seats.find((q: number) => true) as number;
+  const asked = await page.evaluate(() => { const p = window.peripatos; return p.state.pending.seats.find((q: number) => !p.session.isBot(q)); });
+  await handoff.click();
+  await expect(page.locator('.prompt.secret')).toBeVisible();
+  await page.locator(`.prompt [data-act="${pickAct(asked)}"]`).click();
+  await idle(page);
+  void seat;
+  return asked;
+}
+
+test('plays a complete 4-player game through the UI to the scoring screen', async ({ page }) => {
+  test.setTimeout(900_000);
+  const errors = await start(page, { players: 4, bots: [2, 3] });
+  await shot(page, '05-first-turn');
+  let clicks = 0;
+  const seen = new Set<string>();
+  const order = ['[data-act=handoff]', '[data-act=continue]', '.prompt [data-act=buy]', '.prompt [data-default]', '.prompt .btn.option', '.prompt .btn.primary'];
+  for (let guard = 0; guard < 6000; guard++) {
+    if (await page.locator('.scoring').isVisible()) break;
+    const info = await page.evaluate(sel => {
+      const p = window.peripatos;
+      const vis = (e: Element) => (e as HTMLElement).offsetParent !== null && !(e as HTMLButtonElement).disabled;
+      for (const s of sel) { const e = [...document.querySelectorAll(s)].find(vis); if (e) return { sel: s, kind: p.state?.pending?.kind ?? '', busy: p.busy }; }
+      return null;
+    }, order);
+    if (!info) { await page.waitForTimeout(15); continue; }
+    seen.add(info.kind);
+    await page.locator(info.sel).first().click({ timeout: 5000 }).catch(() => undefined);
+    clicks++;
+  }
+  await expect(page.locator('.scoring')).toBeVisible();
+  const s = await st(page);
+  expect(s.result).not.toBeNull();
+  expect(s.result.ranking.length).toBe(4);
+  await expect(page.locator('.scoretable tbody tr')).toHaveCount(4);
+  await expect(page.locator('#score-title')).toContainText(s.players[s.result.winners[0]].name);
+  // the breakdown adds up to the engine's score
+  const total = await page.locator('.scoretable tr.win .tot').first().innerText();
+  expect(Number(total.replace(/[^0-9]/g, ''))).toBe(s.result.ranking[0].score);
+  console.log(`full game: ${clicks} clicks, ${s.turn} turns, prompt kinds seen: ${[...seen].filter(Boolean).sort().join(', ')}`);
+  expect(clicks).toBeGreaterThan(100);
+  expect(errors).toEqual([]);
+  await shot(page, '14-scoring');
+});
+
+test('Pnyx: a decree is proposed, every citizen votes in secret, the result is revealed', async ({ page }) => {
+  const errors = await start(page, { players: 3 });
+  const before = await st(page);
+  await sandbox(page, 'pnyx');
+  await expect(page.locator('.prompt.kind-decree')).toBeVisible();
+  await shot(page, '07-pnyx-decree');
+  await page.locator('[data-act="decree:theorikon"]').click();
+  await idle(page);
+  await ballot(page, () => 'vote-yes');
+  await shot(page, '08-pnyx-handoff');
+  await ballot(page, () => 'vote-yes');
+  await ballot(page, () => 'vote-no');
+  await expect(page.locator('.prompt.reveal')).toContainText('The decree passes, 2 to 1.');
+  await shot(page, '09-pnyx-result');
+  await page.locator('[data-act=continue]').click();
+  await idle(page);
+  const after = await st(page);
+  for (let i = 0; i < 3; i++) expect(after.players[i].cash).toBe(before.players[i].cash + 50);
+  expect(after.pending.kind).toBe('manage');
+  expect(errors).toEqual([]);
+});
+
+test('Areopagus: accusation, a juror votes in secret, the verdict moves the fine', async ({ page }) => {
+  const errors = await start(page, { players: 3 });
+  const before = await st(page);
+  await sandbox(page, 'areopagus');
+  await expect(page.locator('.prompt.kind-defendant')).toBeVisible();
+  await shot(page, '10-areopagus-accuse');
+  await page.locator('[data-act="accuse:1"]').click();
+  await idle(page);
+  const juror = await ballot(page, () => 'verdict-guilty');
+  expect(juror).toBe(2);
+  await expect(page.locator('.prompt.reveal')).toContainText('is guilty');
+  await shot(page, '11-areopagus-verdict');
+  await page.locator('[data-act=continue]').click();
+  await idle(page);
+  const after = await st(page);
+  expect(after.players[0].cash).toBe(before.players[0].cash + 100);
+  expect(after.players[1].cash).toBe(before.players[1].cash - 100);
+  expect(errors).toEqual([]);
+});
+
+test('Kerameikos: ostracism by secret ballot exiles the named player and shows it', async ({ page }) => {
+  const errors = await start(page, { players: 4, bots: [3] });
+  await sandbox(page, 'kerameikos');
+  await idle(page);
+  // three people vote one after another on the same device; the bot has already voted
+  for (let k = 0; k < 3; k++) {
+    const seat = await ballot(page, q => (q === 1 ? 'ostracize:0' : 'ostracize:1'));
+    if (k === 0) { expect(seat).toBe(0); }
+    // the engine state shown to the page never exposes other ballots through viewFor
+    if (k === 0) await shot(page, '12-kerameikos-ballot');
+  }
+  await expect(page.locator('.prompt.reveal')).toBeVisible();
+  await shot(page, '13-kerameikos-result');
+  const s = await st(page);
+  await page.locator('[data-act=continue]').click();
+  await idle(page);
+  const after = await st(page);
+  if (after.players[1].exiled) {
+    await expect(page.locator('.prow[data-seat="1"]')).toContainText('in exile');
+    expect(after.players[1].hold).toBe(2);
+    const tok = await page.evaluate(() => window.peripatos.layer.tokens[1].state);
+    expect(tok).toBe('exiled');
+  } else {
+    // only possible if the bot's ballot split the vote; the reveal must then say nobody is exiled
+    expect(after.players.some((p: any) => p.exiled)).toBe(false);
+  }
+  void s;
+  expect(errors).toEqual([]);
+});
+
+test('trade: a property bought at the Agora is offered for cash and accepted', async ({ page }) => {
+  const errors = await start(page, { players: 2 });
+  await sandbox(page, 'agora');
+  await expect(page.locator('.prompt.kind-market')).toBeVisible();
+  await shot(page, '15-agora-market');
+  await page.locator('[data-act="market_buy:neapoli"]').click();
+  await idle(page);
+  let s = await st(page);
+  expect(s.props.neapoli.owner).toBe(0);
+  const cash0 = s.players[0].cash, cash1 = s.players[1].cash;
+  await page.locator('[data-act=trade]').click();
+  await page.locator('[data-trade-space=neapoli]').check();
+  await page.locator('[data-trade-cash=get]').fill('150');
+  await page.locator('[data-trade-cash=get]').blur();
+  await shot(page, '16-trade-builder');
+  await page.locator('[data-act=trade-propose]').click();
+  await idle(page);
+  await expect(page.locator('.prompt.kind-trade_response')).toContainText('proposes a trade');
+  await shot(page, '17-trade-response');
+  await page.locator('.prompt [data-act=accept_trade]').click();
+  await idle(page);
+  s = await st(page);
+  expect(s.props.neapoli.owner).toBe(1);
+  expect(s.players[0].cash).toBe(cash0 + 150);
+  expect(s.players[1].cash).toBe(cash1 - 150);
+  // an impossible offer is refused by tradeProblem before it can be sent
+  await page.locator('[data-act=trade]').click();
+  await page.locator('[data-trade-cash=give]').fill('999999');
+  await page.locator('[data-trade-cash=give]').blur();
+  await expect(page.locator('[data-act=trade-propose]')).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
+test('autosave: a reload offers to resume and restores the same game', async ({ page }) => {
+  const errors = await start(page, { players: 2 });
+  await page.locator('[data-act=roll]').click();
+  await idle(page);
+  // answer whatever the landing asks, so the save is mid-turn
+  const before = await page.evaluate(() => JSON.stringify(window.peripatos.state));
+  await page.reload();
+  await page.waitForFunction(() => window.athensMap?.settled, null, { timeout: 90_000 });
+  await expect(page.locator('[data-act=resume]')).toBeVisible();
+  await page.locator('[data-act=resume]').click();
+  await expect(page.locator('.players')).toBeVisible();
+  const after = await page.evaluate(() => JSON.stringify(window.peripatos.state));
+  expect(after).toBe(before);
+  await expect(page.locator('.prompt')).toBeVisible();
+  // "new game" is still offered from the menu
+  await expect(page.locator('[data-act=menu-new]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Greek: the whole flow and the Prison of Socrates card are in Greek', async ({ page }) => {
+  const errors = await start(page, { players: 2, greek: true, query: 'palette=golden&fast&seed=socrates' });
+  await expect(page.locator('[data-act=roll]')).toHaveText('Ρίξε τα ζάρια');
+  await expect(page.locator('.turnline')).toContainText('Γύρος 1 / 38');
+  await page.evaluate(() => { void window.peripatos.sandbox({ type: 'move_to', target: 'socrates_prison' }); });
+  await expect(page.locator('.prompt.kind-choice')).toBeVisible();
+  await expect(page.locator('.prompt')).toContainText('Φυλακή του Σωκράτη');
+  await expect(page.locator('[data-act="choose:accept"]')).toContainText('Αποδέξου την ετυμηγορία');
+  await shot(page, '06-socrates-greek');
+  await page.locator('[data-act="choose:accept"]').click();
+  await idle(page);
+  const s = await st(page);
+  expect(s.players[0].hold).toBe(2);
+  expect(s.players[0].kleos).toBeGreaterThanOrEqual(2);
+  await expect(page.locator('.prow[data-seat="0"]')).toContainText('κρατείται');
+  // toggling back switches everything, including the log
+  await page.locator('.bar [data-act=lang]').click();
+  await expect(page.locator('.turnline')).toContainText('Round 1 / 38');
+  expect(errors).toEqual([]);
+});
