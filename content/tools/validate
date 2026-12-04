@@ -331,6 +331,8 @@ def main():
             err(f"{w}: needs a snake_case 'id'")
         check_bilingual(a.get("title"), w + " title")
         check_bilingual(a.get("text"), w + " text")
+        if "outcome" in a:
+            check_bilingual(a["outcome"], w + " outcome")
         if "sources" in a:
             check_sources(a["sources"], w)
         if s.get("kind") == "property":

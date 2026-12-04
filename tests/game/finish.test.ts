@@ -56,6 +56,20 @@ describe('content: finish and arrival cards', () => {
     expect(ids.size).toBe(N);
   });
 
+  it('passes an optional one-line outcome through to rules.spaces[i].arrival', () => {
+    expect(loadContent(board, cards).spaces[1].arrival.outcome ?? null).toEqual(
+      (board.spaces[1].arrival as { outcome?: unknown }).outcome ?? null,
+    );
+    const b = clone(board);
+    b.spaces[ACRO].arrival.outcome = { en: 'Skip a turn, +2 Kleos', el: 'Χάνεις μια σειρά, +2 Κλέος' };
+    b.spaces[1].arrival.outcome = { en: 'Pay ₯30' };
+    expect(() => loadContent(b, cards)).toThrow(/voukourestiou\)\.arrival\.outcome: needs non-empty en and el/);
+    delete b.spaces[1].arrival.outcome;
+    const r = loadContent(b, cards);
+    expect(r.spaces[ACRO].arrival.outcome).toEqual({ en: 'Skip a turn, +2 Kleos', el: 'Χάνεις μια σειρά, +2 Κλέος' });
+    expect(r.spaces[1].arrival.outcome).toBeNull();
+  });
+
   it('rejects a bad finish, an arrival effect on a non-property and duplicate arrival ids', () => {
     const b = clone(board);
     b.finish.space = 'atlantis';
