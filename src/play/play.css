@@ -234,3 +234,13 @@ body[data-palette='night'] .hint, body[data-palette='night'] .stop-n, body[data-
 @media (max-width: 720px) { .prow .pbar { order: 9; } }
 /* the tile card sits beside the player table, not under it */
 @media (min-width: 721px) { .info { left: 356px; top: 14px; max-width: min(340px, calc(100vw - 440px)); max-height: 46vh; overflow-y: auto; z-index: 5; } }
+
+/* ---- phone pass for the arrival card, guide and tile card ---- */
+@media (max-width: 720px) {
+  .prompt { max-height: 60vh; }
+  /* on a phone the arrival card leads with the event and what happened; the price ladder is one tap away on the tile card */
+  .prompt .spacecard.compact .ladder, .prompt .spacecard.compact .facts, .prompt .spacecard.compact .second { display: none; }
+  .drawer, .info { top: var(--below-players, 150px); background: var(--paper); z-index: 9; max-height: calc(100vh - var(--below-players, 150px) - 70px); }
+  body[data-palette='night'] .drawer, body[data-palette='night'] .info { background: #1b213f; }
+  .bar [data-act=guide] { order: -1; }
+}
