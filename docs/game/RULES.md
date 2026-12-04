@@ -48,7 +48,7 @@ the same player decisions are identical.
 4. **Where it starts and where it ends.** Everyone starts on **Syntagma Square** (order 0).
    The walk ends at the **finish**, the **Acropolis** (`finish.space`, order 24), at sunset.
    Before a player may finish they must complete **C** full circuits of the board (back to
-   Syntagma), by player count: 2→**9**, 3→**8**, 4→**8**, 5→**6**, 6→**6**
+   Syntagma), by player count: 2→**9**, 3→**7**, 4→**6**, 5→**5**, 6→**5**
    (`finish.circuits_by_players`). After the C-th circuit they are on the **final approach**:
    Syntagma → Acropolis, the last stretch of the Panathenaic procession (§11).
    A safety cap of **120** rounds (`finish.max_rounds`) ends the game by score if it is ever

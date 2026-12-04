@@ -21,7 +21,7 @@ tragedy, and it counts at the end. Something happens at every stop: each street 
 small arrival event (a coffee in Kolonaki, a bargain at the flea market, the open-air cinema
 at Dexameni). When the first walker reaches the Acropolis, everyone else has one last turn,
 and the richest-and-most-glorious citizen wins. One human against three bots plays in about
-25 to 30 minutes.
+about 30 minutes.
 
 ## 2. Player experience
 
@@ -62,9 +62,9 @@ The genre is familiar on purpose (buy, rent, build, trade, go broke). What is ne
    Exarcheia is cheap and comes next; Makrygianni and Plaka, under the Acropolis, are dear
    and come late. There is no "cheap side" and "expensive side".
 3. **A walk with a finish, and a score, not elimination.** You start at Syntagma and
-   your walk ends at the Acropolis after a set number of circuits (6 to 9 by player count).
+   your walk ends at the Acropolis after a set number of circuits (5 to 9 by player count).
    The first arrival ends the game for everyone one turn later, so it reliably fits a slot.
-   Bankruptcy still happens (about 0.1–1.2 per game), but the usual ending is the sunset.
+   Bankruptcy still happens (about 0.1–0.8 per game), but the usual ending is the sunset.
 4. **Two currencies.** Drachmas and Kleos (worth ₯50 each at the end). Kleos cannot be
    bought or traded, so the cultural spaces matter to the winner (7–15% of the winner's
    score in simulation).
@@ -194,50 +194,53 @@ forecast.
 
 **Game-length model.** Minutes are estimated from what happens in each simulated game, in
 two ways. *One human against bots* (the main mode, owner's brief): the human takes 25 s per
-turn (roll, watch the walk, read the arrival card, decide), each bot 4 s; a held turn 5 s /
-2 s; plus 5 s per purchase decision, 6 s per choice and 8 s per card read by the human, 3 s
-per card a bot draws, 10 s per table-wide vote and 5 s per race. *All at one table* (hot
-seat, the original model): 22 s per normal turn, 6 s per held turn, +10 s per purchase
-decision, +15 s per card read aloud, +8 s per choice, +45 s per table-wide vote, +20 s per
-race, +30 s per trade. Both are assumptions to be checked in a real playtest.
+turn (roll, watch the walk, read the arrival card, decide), each bot **9 s** (dice, walk
+animation and cards, measured in the real UI on 2026-12-04; an earlier estimate of 4 s made
+the first circuit counts too long); a held turn 5 s / 3 s; plus 5 s per purchase decision,
+6 s per choice and 8 s per card read by the human, 3 s per card a bot draws, 10 s per
+table-wide vote and 5 s per race. *All at one table* (hot seat, the original model): 22 s per
+normal turn, 6 s per held turn, +10 s per purchase decision, +15 s per card read aloud, +8 s
+per choice, +45 s per table-wide vote, +20 s per race, +30 s per trade. Both are assumptions
+to be checked in a real playtest.
 
 ### Results (seed 1, 2,000 games per player count, 2026-12-04, finish at the Acropolis)
 
-Circuits before the final approach: 2p **9**, 3p **8**, 4p **8**, 5p **6**, 6p **6**.
+Circuits before the final approach: 2p **9**, 3p **7**, 4p **6**, 5p **5**, 6p **5**.
 
 | Players | 1 human + bots, median min (p10–p90) | All at one table, median min | Turns per player | Ended by sunset / bankruptcy | Bankruptcies/game | Win rate by seat | First finisher wins | Kleos share of winner |
 |---|---|---|---|---|---|---|---|---|
-| 2 | 25 (21–29) | 53 | 46.8 | 94% / 6% | 0.06 | 46 / 54 | 50% | 25% |
-| 3 | 25 (21–29) | 69 | 40.8 | 99% / 1% | 0.25 | 32 / 33 / 35 | 34% | 22% |
-| 4 | 27 (22–31) | 89 | 39.5 | 99% / 1% | 0.76 | 23 / 24 / 27 / 27 | 25% | 18% |
-| 5 | 24 (19–27) | 86 | 30.3 | 100% / 0% | 0.74 | 19 / 19 / 21 / 20 / 20 | 20% | 16% |
-| 6 | 25 (21–29) | 101 | 29.8 | 100% / 0% | 1.24 | 15 / 17 / 18 / 17 / 18 / 16 | 18% | 13% |
+| 2 | 29 (24–33) | 53 | 46.8 | 94% / 6% | 0.06 | 46 / 54 | 50% | 25% |
+| 3 | 28 (23–32) | 62 | 36.3 | 99.5% / 0.5% | 0.18 | 32 / 33 / 35 | 36% | 21% |
+| 4 | 28 (24–33) | 71 | 30.9 | 99.9% / 0.1% | 0.38 | 22 / 24 / 27 / 27 | 25% | 17% |
+| 5 | 28 (23–32) | 75 | 25.9 | 100% / 0% | 0.48 | 18 / 19 / 22 / 21 / 20 | 20% | 15% |
+| 6 | 32 (27–36) | 87 | 25.5 | 100% / 0% | 0.81 | 15 / 17 / 17 / 17 / 17 / 16 | 17% | 13% |
 
 The safety cap (120 rounds) was never reached; every game terminated. The engine's own
 1,000-game bot run (`tests/game/sim.test.ts`, `ENGINE_NOTES.md` §2) agrees within sampling
-noise: 1 human + bots 26 / 25 / 28 / 24 / 25 minutes, bankruptcies 0.07 / 0.26 / 0.70 / 0.73
-/ 1.24 per game, at most 2 consecutive held turns.
+noise: 1 human + bots 29 / 28 / 29 / 29 / 31 minutes, bankruptcies 0.07 / 0.19 / 0.35 / 0.45
+/ 0.86 per game, at most 2 consecutive held turns.
 
 What the numbers say:
 
-- **Length.** One human with 1 to 5 bots plays in a median 24–27 minutes (p90 ≤ 31), the low
-  end of the 25–40 minute target; the game is long in turns (30–47 per player) because a
-  bot's turn is short. The economy, not the clock, set the ceiling: at 8 circuits with the
-  old rents, 4-player games had 1.9 bankruptcies and the human seat went bankrupt in half
-  of them; upgraded rents were lowered to bring that back to the old 0.7.
+- **Length.** One human with 1 to 5 bots plays in a median 28–32 minutes (p90 ≤ 36), the
+  middle of the 25–40 minute target, in 25–47 turns per player (4 players: 31 turns each,
+  32 rounds).
 - **The ending.** 94–100% of games end at the sunset. The first finisher wins about its fair
   share (25% at 4 players, 50% at 2): the +4 Kleos rewards the arrival but does not decide
   the game. On average 1.0–1.2 players finish (a second arrival on a last turn happens in
-  2% of 2-player games and up to 18% at 5–6 players).
-- **No runaway first player.** Seat win rates are within 2–4 points of fair at every count
+  2% of 2-player games and up to 21% at 5–6 players).
+- **No runaway first player.** Seat win rates are within 3 points of fair at every count
   (the ₯100-per-seat bonus is unchanged).
 - **No bankrupt-by-events spiral.** Bankruptcies to the bank (taxes, events, cards) are
-  0 to 0.06 per game in the engine run; almost all bankruptcies are rent.
-- **Holds.** 3.7–4.9 held turns per player per game (about 12% of turns, most of them the
-  fast sunset turns); 7–12% of players are ever held in 3 of 4 consecutive turns (§5).
-- **Hot seat** (everyone human at one device) is too long at these circuit counts (53–101
-  minutes). With 3 circuits (4 at 2 players, 2 at 6) it plays in 27–50 minutes with almost no
-  bankruptcies (measured, 1,000 games each); the UI can pass `options.circuits` for that mode.
+  0.01–0.03 per game in the engine run; almost all bankruptcies are rent. Bankruptcies
+  overall (0.06–0.81 per game) are a little below the fixed-round game's 0.2–0.7; the
+  upgraded-rent cut of tuning step 11 was kept because the tile-events work is about to make
+  the street events bigger, which will move money again (re-check then).
+- **Holds.** 3.1–4.9 held turns per player per game (about 12% of turns, most of them the
+  fast sunset turns); 8–10% of players are ever held in 3 of 4 consecutive turns (§5).
+- **Hot seat** (everyone human at one device) is long at these circuit counts (53–87
+  minutes). With 3 circuits (4 at 2 players, 2 at 6) it plays in 27–50 minutes; the UI can
+  pass `options.circuits` for that mode.
 
 **District dominance.** Probability that the end-of-game majority holder wins, with the
 fair share in brackets, the share of games where someone holds the majority at the end, and
@@ -245,25 +248,26 @@ rent collected per game at 4 players:
 
 | District | 2p (50%) | 3p (33%) | 4p (25%) | 5p (20%) | 6p (17%) | majority held by end, 4p | rent/game, 4p |
 |---|---|---|---|---|---|---|---|
-| Exarcheia & Neapoli | 52% | 39% | 37% | 28% | 28% | 98% | ₯841 |
-| Central Market & Psyrri | 56% | 44% | 37% | 30% | 26% | 90% | ₯502 |
-| Gazi | 58% | 43% | 38% | 28% | 26% | 87% | ₯519 |
-| Mets & Pangrati | 58% | 42% | 38% | 30% | 30% | 87% | ₯483 |
-| Koukaki | 59% | 42% | 36% | 30% | 28% | 73% | ₯405 |
-| Thiseio & Monastiraki | 65% | 49% | 47% | 41% | 43% | 95% | ₯1,192 |
-| Plaka | 62% | 48% | 44% | 33% | 36% | 81% | ₯629 |
-| Makrygianni | 63% | 48% | 40% | 31% | 33% | 57% | ₯441 |
-| Kolonaki | 56% | 44% | 42% | 34% | 34% | 70% | ₯517 |
+| Exarcheia & Neapoli | 52% | 37% | 33% | 27% | 25% | 98% | ₯635 |
+| Central Market & Psyrri | 56% | 42% | 31% | 27% | 22% | 84% | ₯362 |
+| Gazi | 58% | 40% | 32% | 26% | 23% | 81% | ₯372 |
+| Mets & Pangrati | 58% | 40% | 33% | 29% | 27% | 80% | ₯334 |
+| Koukaki | 59% | 42% | 29% | 26% | 22% | 64% | ₯275 |
+| Thiseio & Monastiraki | 65% | 49% | 46% | 41% | 41% | 91% | ₯876 |
+| Plaka | 62% | 48% | 38% | 30% | 33% | 74% | ₯416 |
+| Makrygianni | 63% | 44% | 33% | 28% | 28% | 49% | ₯288 |
+| Kolonaki | 56% | 40% | 36% | 30% | 31% | 58% | ₯339 |
 
 Thiseio & Monastiraki is the strongest district, as before (it sits just before the
 Acropolis–Areopagus–Pnyx cluster where tokens slow down, and the Agora between its streets is
-now the most-landed space, 4.2%, because Apostolou Pavlou's arrival carries you there). It is
-under twice the fair share at 2–5 players but 2.6× at 6; a watch item for playtests (a ₯20
+now the most-landed space, 4.3%, because Apostolou Pavlou's arrival carries you there). It is
+under twice the fair share at 2–5 players but 2.4× at 6; a watch item for playtests (a ₯20
 price cut on its three streets would be the first lever).
 
-**Landing frequency** (4 players): 1.6% (Zappeion, Voukourestiou) to 4.2% (Agora), with the
-Stadium (4.1%, Varnava's arrival runs you there), the Acropolis (3.9%, Athena's rock) and the
-Tower of the Winds (3.8%, Anafiotika's arrival) above the 2.3% uniform share.
+**Landing frequency** (4 players): 1.6% (Voukourestiou, Zappeion, National Garden) to 4.3%
+(Agora), with the Stadium (4.0%, Varnava's arrival runs you there), the Acropolis (4.0%,
+Athena's rock) and the Tower of the Winds (3.8%, Anafiotika's arrival) above the 2.3%
+uniform share.
 
 **Civic events (4p, per 2,000 games):** ostracism exiled the leader 4,862 times, another
 player 1,098, nobody 492; trials guilty 4,297, acquitted 30, declined 1,957; decrees passed:
@@ -286,11 +290,12 @@ Agora purchases 6,394, compulsory 428. Trades: 4.6 per game.
 | 7 | Returning players immune to ostracism | Longest consecutive hold from 4 (1.2% of players) to 2. |
 | 8 | Simulator aligned with the engine's rulings (`ENGINE_NOTES.md`): Trierarchy binds the leader once; landings nest 3 deep; trade partners decide; fares need cash | Bankruptcies down 10–15% (fewer completed districts once partners can refuse), ostracism of a non-leader up from 6% to 11% at 4 players. No content numbers changed. |
 
-| 9 | Finish at the Acropolis, arrival events on all 44 spaces, sunset hold (2026-12-04) | With 4 circuits: 15 minutes for 1 human + 3 bots, too short. |
-| 10 | Circuits raised to 9 / 8 / 8 / 6 / 6 | 25–28 minutes, but 1.9 bankruptcies per 4-player game (human seat bankrupt in ~50%). A higher salary did not help (bots build more). |
+| 9 | Finish at the Acropolis, arrival events on all 44 spaces, sunset hold (2026-12-04) | With 4 circuits: 15 minutes for 1 human + 3 bots (4 s bot turn), too short. |
+| 10 | Circuits raised to 9 / 8 / 8 / 6 / 6 | 25–28 minutes with a 4 s bot turn, but 1.9 bankruptcies per 4-player game (human seat bankrupt in ~50%). A higher salary did not help (bots build more). |
 | 11 | Upgraded rents lowered from 0.60/1.60/2.60 to 0.36/0.96/1.56 × price | Bankruptcies back to 0.76 per 4-player game, seat balance within noise. |
 | 12 | Prison of Socrates: accept 2 → 1 turn, Crito walks out | Players with 3 held turns in 4: 21% → 12% (§5). |
 | 13 | Safety cap 60 → 120 rounds | 2-player games with 9 circuits can pass 60 rounds. |
+| 14 | Bot turn measured in the UI at 8–10 s, not 4 s; circuits 9/8/8/6/6 → 9/7/6/5/5 | 1 human + 3 bots 28 minutes median (it would have been about 36 with the old counts). Bankruptcies 0.76 → 0.38 per 4-player game. Raising the upgraded rents back halfway (0.48/1.28/2.08) gave 0.9–1.7 per game at 4–6 players, so they stay. |
 
 Reproduce with `python3 content/tools/simulate.py` (about 35 seconds for all five player
 counts); `--players 4 --games 500` for a quick check; `--json` for raw numbers.
@@ -340,12 +345,12 @@ done and should be before anything is published.
    Historically exile was 10 years; if playtests show runaway leaders, make it 3 turns
    (the 2-turn cap on holds would then need an exception).
 4. **The finish (designer default, 2026-12-04).** Start at Syntagma, finish at the
-   Acropolis at sunset after 9 / 8 / 8 / 6 / 6 circuits; the first arrival (+4 Kleos) gives
+   Acropolis at sunset after 9 / 7 / 6 / 5 / 5 circuits; the first arrival (+4 Kleos) gives
    everyone else one last turn. Alternatives: a different finish space (any space id works
    in `board.json`), "play until everyone has finished" (longer tail, finished players
    idle), or fewer circuits for a shorter game (`finish.circuits_by_players`).
 7. **Hot-seat length.** The circuit counts are set for one human against bots (25–30
-   minutes). Everyone-human games at one device take 53–101 minutes at these counts; the UI
+   minutes). Everyone-human games at one device take 53–87 minutes at these counts; the UI
    should offer a shorter walk (3 circuits: 27–50 minutes). Which modes should the game offer?
 8. **Thiseio & Monastiraki** wins more than its share at 6 players (§6). Leave it for
    playtests, or cut its prices by ₯20 now?

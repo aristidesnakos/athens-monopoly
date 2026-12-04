@@ -15,10 +15,10 @@ const TIME = { turn: 22, held: 6, buy: 10, rent: 4, card: 15, choice: 8, vote: 4
 
 /**
  * One human (seat 0) against bots, ENGINE_NOTES §4 / DESIGN.md §6: the human takes about 25 s
- * per turn (roll, watch the walk, read the arrival card, decide), a bot about 4 s (animation);
- * a held turn 5 s / 2 s. Extra seconds when the human must decide or read something.
+ * per turn (roll, watch the walk, read the arrival card, decide), a bot about 9 s (measured in the UI);
+ * a held turn 5 s / 3 s. Extra seconds when the human must decide or read something.
  */
-const SOLO = { humanTurn: 25, botTurn: 4, humanHeld: 5, botHeld: 2, humanBuy: 5, humanChoice: 6, humanCard: 8, botCard: 3, vote: 10, race: 5, tradeToHuman: 10, liquidate: 5 };
+const SOLO = { humanTurn: 25, botTurn: 9, humanHeld: 5, botHeld: 3, humanBuy: 5, humanChoice: 6, humanCard: 8, botCard: 3, vote: 10, race: 5, tradeToHuman: 10, liquidate: 5 };
 const HUMAN = 0;
 
 function soloSeconds(e: GameEvent, decider: number | null): number {

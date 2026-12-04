@@ -21,8 +21,9 @@ CONTENT = os.path.dirname(HERE)
 # Seconds of table time attributed to each kind of moment, for the game-length model.
 TIME = dict(turn=22, held_turn=6, buy=10, rent=4, card=15, choice=8, vote=45, race=20,
             ride=8, upgrade=6, trade=30, pledge=5, market=15)
-# One human (seat 0) against bots (the main mode): see DESIGN.md §6. Bots take about 4 s a turn.
-SOLO = dict(human_turn=25, bot_turn=4, human_held=5, bot_held=2, human_buy=5, human_choice=6,
+# One human (seat 0) against bots (the main mode): see DESIGN.md §6. Bots take about 9 s a turn
+# (dice, walk animation, cards: measured in the real UI, 2026-12-04).
+SOLO = dict(human_turn=25, bot_turn=9, human_held=5, bot_held=3, human_buy=5, human_choice=6,
             human_card=8, bot_card=3, vote=10, race=5)
 
 

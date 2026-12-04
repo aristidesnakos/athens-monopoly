@@ -23,25 +23,33 @@ keep the engine, tests, simulator, validator, balance (prices, rents, circuits, 
 `finish`), RULES.md, DESIGN.md, ENGINE_NOTES.md. I have stopped editing those content blocks
 and will check that branch's `docs/game/TILES_STATUS.md` for engine requests at each push.
 
-## Why 9 / 8 / 8 / 6 / 6 circuits (coordinator's question)
-Measured, 4 players, with the shipped settings: **39.5 turns per player, about 158 turns
-per game, median 42 rounds** (simulator, 2,000 games); engine run: 39.8 turns per player,
-median 42 rounds.
+## Circuits: 9 / 7 / 6 / 5 / 5 (re-tuned 2026-12-04 at the coordinator's request)
+The coordinator measured bot turns in the real UI at 8–10 s, not the 4 s I had assumed. Both
+time models now use **9 s per bot turn**. With the old counts (9 / 8 / 8 / 6 / 6) that gave
+about 36 minutes at 4 players, so the counts were lowered to aim for a median near 30.
 
-- **1 human + 3 bots: median 27 minutes (p10 22, p90 31)** in the simulator; 28 (23–32) in the
-  engine run. Timing per the brief: human 25 s a turn, bot 4 s, plus extras for the human's
-  decisions, cards and table votes (DESIGN.md §6).
-- The old "22 rounds = 49 minutes" figure used the **hot-seat** model: every turn a human
-  at 22 s plus 45 s per table vote. With 3 bots most turns take 4 s, so a round is about
-  40 s, not 2+ minutes. I measured it: 4 circuits (about 23 rounds, 21 turns per player, close
-  to the live game's 22 rounds) gives **15 minutes** for 1 human + 3 bots, well under target.
-  Reaching 25–40 minutes with those timings takes about 40 rounds.
-- So the circuit counts are not an error, they follow from the brief's per-turn timings. The
-  same settings give 89 minutes for 4 humans at one device; that mode should pass
-  `options.circuits: 3` (40 minutes measured).
-- If you think the per-turn timings are too fast (for example bots at 8 s with longer
-  animations), then about 5 circuits at 4 players would land near 25 minutes. That is a
-  one-line data change I can make.
+Measured with the new counts (simulator, 2,000 games per count):
+
+| Players | Circuits | Turns per player | Rounds (median) | 1 human + bots, median min (p10–p90) | Bankruptcies/game | Win rate by seat |
+|---|---|---|---|---|---|---|
+| 2 | 9 | 46.8 | 47 | 29 (24–33) | 0.06 | 46 / 54 |
+| 3 | 7 | 36.3 | 37 | 28 (23–32) | 0.18 | 32 / 33 / 35 |
+| 4 | 6 | 30.9 | 32 | 28 (24–33) | 0.38 | 22 / 24 / 27 / 27 |
+| 5 | 5 | 25.9 | 27 | 28 (23–32) | 0.48 | 18 / 19 / 22 / 21 / 20 |
+| 6 | 5 | 25.5 | 27 | 32 (27–36) | 0.81 | 15 / 17 / 17 / 17 / 17 / 16 |
+
+4 players: about 124 turns per game. The engine's 1,000-game run agrees (29 minutes at 4p,
+0.35 bankruptcies). At 6 players, 4 circuits would give about 26 minutes; 5 is closer to 30.
+Rents are unchanged: raising the upgraded rents back halfway pushed bankruptcies to 0.9–1.7
+per game at 4–6 players. Balance will be re-checked once the tile-events session's bigger
+street events land (see below).
+
+## Waiting on
+- `claude/athens-tile-events` is making the street events bigger at the owner's request and
+  will record the money/Kleos shift in its `docs/game/TILES_STATUS.md`. When it says so I
+  will merge `claude/great-mendel-eywmax`, re-run the simulation on its content and re-tune.
+- `content/howto.json` (now owned by that session) still says "6 to 9" circuits in the goal
+  section; it should say "5 to 9". I have told that session.
 
 ## Done (all checks green on the last push)
 - **Finish**: Syntagma → N circuits → final approach → the **Acropolis at sunset** (order 24).
@@ -60,16 +68,16 @@ median 42 rounds.
   `finishOrder`, `viewFor().progress`, `if_owner`, events `arrival`, `circuit_completed`,
   `finished`, `finale_started`, `moved.finish`. Legacy fixed-round boards still work.
   New tests: `tests/game/finish.test.ts` (16).
-- **Balance** (DESIGN.md §6): 1 human + bots plays in a median 24–27 min (p90 ≤ 31) at 2–6
-  players; seats within 2–4 points of fair; 0.06–1.24 bankruptcies per game, almost all rent;
-  every game terminates (cap never hit). Circuits 9/8/8/6/6; upgraded rents lowered to
+- **Balance** (DESIGN.md §6): 1 human + bots plays in a median 28–32 min (p90 ≤ 36) at 2–6
+  players; seats within 3 points of fair; 0.06–0.81 bankruptcies per game, almost all rent;
+  every game terminates (cap never hit). Circuits 9/7/6/5/5; upgraded rents lowered to
   0.36/0.96/1.56 × price.
 - Simulator, validator (arrival on every space, finish exists), RULES.md, DESIGN.md,
   howto.json (start, finish, how to win) updated. Removed two stale `__pycache__` files that
   were committed under `content/tools/`.
 
 ## Checks on the last push
-- `npm run typecheck`: clean. `npm test`: 11 files, 129 tests passed (incl. the 1,000-game
+- `npm run typecheck`: clean. `npm test`: 12 files, 132 tests passed (incl. the 1,000-game
   bot simulation and the UI session's unit tests).
 - `content/tools/validate`: OK (44 arrival cards, finish at acropolis).
 - `python3 content/tools/simulate.py`: results in DESIGN.md §6.

@@ -43,16 +43,16 @@ rules quote matches the data, and the content passes the engine's validator.
 
 `tests/game/sim.test.ts`: 1,000 games of `heuristicBot` (200 per player count, a port of the
 simulator's policy), invariants checked after every action, plus 300 random-bot fuzz games.
-Minutes use DESIGN.md §6's two time models, counted from engine events. Run of 2026-12-04
-(finish at the Acropolis, circuits 9 / 8 / 8 / 6 / 6):
+Minutes use DESIGN.md §6's two time models (bot turn 9 s), counted from engine events. Run of
+2026-12-04 (finish at the Acropolis, circuits 9 / 7 / 6 / 5 / 5):
 
 | Players | 1 human + bots min (p10–p90) | hot-seat min | rounds (median) | turns/player | held share | ended sunset / bankruptcy / cap | bankruptcies/game (to the bank) | win rate by seat | first finisher wins | Kleos share of winner |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 26 (21–29) | 54 | 47.5 | 46.8 | 10.2% | 93% / 7% / 0% | 0.07 (0.01) | 52 / 49 | 49% | 24% |
-| 3 | 25 (21–29) | 70 | 42 | 40.8 | 11.2% | 99% / 2% / 0% | 0.26 (0.01) | 36 / 31 / 34 | 36% | 22% |
-| 4 | 28 (23–32) | 89 | 42 | 39.8 | 12.4% | 100% / 1% / 0% | 0.70 (0.06) | 21 / 30 / 26 / 24 | 26% | 17% |
-| 5 | 24 (19–28) | 86 | 32 | 30.4 | 12.7% | 100% / 1% / 0% | 0.73 (0.04) | 17 / 20 / 23 / 20 / 21 | 19% | 15% |
-| 6 | 25 (20–30) | 100 | 32 | 29.5 | 12.4% | 100% / 0% / 0% | 1.24 (0.06) | 12 / 14 / 14 / 25 / 19 / 17 | 18% | 13% |
+| 2 | 29 (24–33) | 54 | 47.5 | 46.8 | 10.2% | 93% / 7% / 0% | 0.07 (0.01) | 52 / 49 | 49% | 24% |
+| 3 | 28 (24–32) | 62 | 37 | 36.1 | 11.1% | 99% / 1% / 0% | 0.19 (0.01) | 35 / 32 / 34 | 35% | 21% |
+| 4 | 29 (24–33) | 71 | 32 | 31.0 | 12.3% | 100% / 1% / 0% | 0.35 (0.01) | 18 / 32 / 25 / 26 | 30% | 17% |
+| 5 | 29 (23–33) | 75 | 27 | 25.9 | 12.4% | 100% / 0% / 0% | 0.45 (0.02) | 18 / 20 / 23 / 23 / 18 | 23% | 15% |
+| 6 | 31 (26–37) | 85 | 26 | 25.1 | 12.3% | 100% / 0% / 0% | 0.86 (0.03) | 12 / 14 / 17 / 21 / 17 / 20 | 19% | 13% |
 
 These agree with the simulator's 2,000-game run (DESIGN.md §6) within sampling noise (seat
 win rates over 200 games have a standard error of about 3 points; the simulator's 2,000-game
@@ -130,7 +130,7 @@ and then requires `settings.rounds_by_players`, which the shipped board no longe
 ```jsonc
 "finish": {
   "space": "acropolis",                              // id of the finish space
-  "circuits_by_players": { "2": 9, "3": 8, "4": 8, "5": 6, "6": 6 },
+  "circuits_by_players": { "2": 9, "3": 7, "4": 6, "5": 5, "6": 5 },
                                                      // full laps (back to Syntagma) before the final approach
   "kleos": [4, 3, 2],                                // finishing bonus by place; places beyond the list get the last value
   "max_rounds": 120,                                 // safety cap; the game ends by score if reached
