@@ -39,11 +39,11 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
   player can learn to expect. All targets are a few tiles away along real streets.
 - Few new prompts: street events that ask anything are Voukourestiou, Dexameni, Gazi and
   Adrianou (only when you can build). Holds stay at four sources, all one turn.
-- The National Garden stays a quiet stop (a breather after the Stadium race).
+- **The National Garden stays quiet: the owner's decision (2026-12-04).** It is the one
+  breather, after the Stadium race and before Syntagma.
 
 ## Questions for the owner
-1. Should the National Garden have an event too, or stay the one quiet stop?
-2. Is the leader-pays pair (Tripodon choregia, Kydathineon satire) too much catch-up on top
+1. Is the leader-pays pair (Tripodon choregia, Kydathineon satire) too much catch-up on top
    of the Pnyx Trierarchy and the Kerameikos ostracism?
 
 ## Requests for the engine session (via the coordinator)

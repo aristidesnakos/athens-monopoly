@@ -40,7 +40,7 @@ card. Lycabettus's "Athena's rock" can send you to the sunset, but you choose it
 returning rule keeps exile from stacking, and every hold is one turn.
 
 **What is deliberately quiet.** The National Garden, just before Syntagma, does nothing: one
-breather after the Stadium race. Owner's call if even this should have an event.
+breather after the Stadium race. The owner confirmed it should stay quiet.
 
 **Facts and their limits.** The Prison of Socrates is a traditional attribution, not a proven
 one (its lore says so). Kydathenaion as Aristophanes' deme and the choregia as a duty of the
