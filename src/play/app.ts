@@ -151,7 +151,7 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
         'aria-label': `${name(i)}${session!.isBot(i) ? ' (' + t(L, 'botTag') + ')' : ''}: ${t(L, 'cash')} ${money(L, p.cash)}, ${t(L, 'kleos')} ${p.kleos}, ${t(L, 'props')} ${nprops}, ${t(L, 'score')} ${p.bankrupt ? '–' : scoreOf(s, i)}${status ? ', ' + status : ''}${lap ? ', ' + lap : ''}${cur ? ', ' + t(L, 'turnOf', { name: name(i) }) : ''}`,
         onclick: () => { const [x, y] = tokenAt(i); follow = false; focus(x, y, playZoom()); },
       },
-        h('span', { class: 'pname' }, h('span', { class: 'ptok', html: tokenSvg(session!.seats[i].token, seatColor(i), 24) }), h('span', { class: 'pn' }, h('span', { class: 'pn1' }, cur ? h('i', { class: 'turnmark', 'aria-hidden': 'true' }, '▶') : null, name(i)), status ? h('small', { class: 'status' }, status) : null, !status && (lap || session!.isBot(i)) ? h('small', { class: 'bot' }, [session!.isBot(i) ? t(L, 'botTag') : '', lap].filter(Boolean).join(' · ')) : null)),
+        h('span', { class: 'pname' }, h('span', { class: 'ptok', html: tokenSvg(session!.seats[i].token, seatColor(i), 24) }), h('span', { class: 'pn' }, h('span', { class: 'pn1' }, cur ? h('i', { class: 'turnmark', 'aria-hidden': 'true' }, '▶') : null, name(i)), status ? h('small', { class: 'status' }, status) : null, !status && (lap || session!.isBot(i)) ? h('small', { class: 'bot' }, [session!.isBot(i) ? t(L, lap ? 'botShort' : 'botTag') : '', lap].filter(Boolean).join(' · ')) : null)),
         h('span', { class: 'pcash', 'data-cash': i }, money(L, p.cash)), h('span', { class: 'pkleos' }, String(p.kleos)), h('span', { class: 'pprops' }, String(nprops)), h('span', { class: 'pscore' }, p.bankrupt ? '–' : money(L, scoreOf(s, i))));
       playersEl.append(row);
     });
@@ -328,7 +328,8 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
 
   function say(ev: GameEvent): void {
     const line = narrate(ev, st(), lang());
-    if (line) { recent.push(line); if (recent.length > 8) recent.shift(); }
+    // an arrival event is shown as a block on the space card, not repeated among the recent lines
+    if (line && (ev as { type: string }).type !== 'arrival') { recent.push(line); if (recent.length > 8) recent.shift(); }
   }
 
   async function walk(ev: Extract<GameEvent, { type: 'moved' }>, passFx: Map<number, GameEvent[]>): Promise<void> {

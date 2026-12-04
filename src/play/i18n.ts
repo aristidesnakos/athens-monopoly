@@ -24,6 +24,7 @@ const S = {
   bot: ['Computer', 'Υπολογιστής'],
   kindOf: ['Player {n} is played by', 'Τον παίκτη {n} παίζει'],
   botTag: ['computer', 'υπολογιστής'],
+  botShort: ['CPU', 'Η/Υ'],
   language: ['Language', 'Γλώσσα'],
   start: ['Start the walk', 'Ξεκίνα τον περίπατο'],
   back: ['Back', 'Πίσω'],
