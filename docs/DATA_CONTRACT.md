@@ -112,3 +112,19 @@ Effects are a closed set so the engine can implement them: `hold` (skip N turns)
 
 Other content files 1B owns: `content/cards.json` (decks), `docs/game/RULES.md`,
 `docs/game/DESIGN.md`.
+
+### Accepted extensions (stage 1B)
+
+`docs/game/RULES.md` is now the normative definition of the game data; where it and the
+sketch above differ, RULES.md wins. Accepted additions:
+
+- Spaces may carry `pass_effect` (same grammar as `effect`), applied when a player moves
+  through the space without stopping.
+- `board.json` has top-level `settings` (starting cash, salary, Kleos value, dice, seat
+  bonus, rounds by player count, pledge and refund rates, max level); groups carry
+  `upgrade_cost`; `rent` is a four-value ladder `[L0, L1, L2, L3]`.
+- The effect set is the one in RULES.md §8.2.
+- `content/cards.json`: `{ version, decks: [{ id, en, el, cards: [{ id, title{en,el},
+  text{en,el}, effect, lore{en,el}, sources[] }] }] }`.
+- Space `lat`/`lon` for street properties are hand-placed; stage 3 snaps them to the named
+  street in `city.json` and flags any more than 50 m off.
