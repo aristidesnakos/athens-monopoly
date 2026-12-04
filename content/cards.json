@@ -1,0 +1,972 @@
+{
+  "version": 1,
+  "decks": [
+    {
+      "id": "mythos",
+      "en": "Mythos",
+      "el": "Μύθος",
+      "cards": [
+        {
+          "id": "athena_olive",
+          "title": {
+            "en": "Athena's Olive",
+            "el": "Η ελιά της Αθηνάς"
+          },
+          "text": {
+            "en": "The olive harvest is in. Collect ₯100.",
+            "el": "Η σοδειά της ελιάς μαζεύτηκε. Εισπράττεις ₯100."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 100
+          },
+          "lore": {
+            "en": "In the founding myth of Athens, Athena won the city from Poseidon by giving it the first olive tree, and the city took her name.",
+            "el": "Κατά τον ιδρυτικό μύθο της Αθήνας, η Αθηνά κέρδισε την πόλη από τον Ποσειδώνα χαρίζοντάς της την πρώτη ελιά, και η πόλη πήρε το όνομά της."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Athena"
+          ]
+        },
+        {
+          "id": "pheidippides",
+          "title": {
+            "en": "Pheidippides",
+            "el": "Φειδιππίδης"
+          },
+          "text": {
+            "en": "Run to Syntagma, collecting the salary on the way.",
+            "el": "Τρέξε ως το Σύνταγμα και εισέπραξε τον μισθό στη διαδρομή."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "syntagma",
+            "pass": true
+          },
+          "lore": {
+            "en": "Herodotus tells of the courier Pheidippides running from Athens to Sparta to ask for help before Marathon in 490 BC. The famous run from Marathon to Athens with news of victory appears only in much later writers, yet it inspired the modern marathon.",
+            "el": "Ο Ηρόδοτος αφηγείται πώς ο ημεροδρόμος Φειδιππίδης έτρεξε από την Αθήνα στη Σπάρτη για να ζητήσει βοήθεια πριν από τον Μαραθώνα, το 490 π.Χ. Το διάσημο τρέξιμο από τον Μαραθώνα στην Αθήνα με το μήνυμα της νίκης εμφανίζεται μόνο σε πολύ μεταγενέστερους συγγραφείς, κι όμως ενέπνευσε τον σύγχρονο μαραθώνιο."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pheidippides",
+            "https://en.wikipedia.org/wiki/Battle_of_Marathon"
+          ]
+        },
+        {
+          "id": "themistocles_silver",
+          "title": {
+            "en": "The Silver of Laurion",
+            "el": "Το ασήμι του Λαυρίου"
+          },
+          "text": {
+            "en": "Choose: share out the silver and collect ₯100, or build the fleet and gain 2 Kleos.",
+            "el": "Διάλεξε: μοίρασε το ασήμι και εισέπραξε ₯100, ή χτίσε τον στόλο και κέρδισε 2 Κλέος."
+          },
+          "effect": {
+            "type": "choice",
+            "options": [
+              {
+                "id": "share",
+                "en": "Share out the silver: collect ₯100",
+                "el": "Μοίρασε το ασήμι: εισπράττεις ₯100",
+                "effect": {
+                  "type": "collect",
+                  "amount": 100
+                }
+              },
+              {
+                "id": "fleet",
+                "en": "Build the fleet: gain 2 Kleos",
+                "el": "Χτίσε τον στόλο: κερδίζεις 2 Κλέος",
+                "effect": {
+                  "type": "kleos",
+                  "amount": 2
+                }
+              }
+            ]
+          },
+          "lore": {
+            "en": "In 483 BC a rich new seam of silver was struck at the mines of Laurion. Aristides wanted it shared among the citizens; Themistocles persuaded them to build 200 triremes instead, the fleet that won at Salamis three years later.",
+            "el": "Το 483 π.Χ. βρέθηκε μια πλούσια νέα φλέβα ασημιού στα μεταλλεία του Λαυρίου. Ο Αριστείδης ήθελε να μοιραστεί στους πολίτες· ο Θεμιστοκλής τους έπεισε να χτίσουν αντί γι' αυτό 200 τριήρεις, τον στόλο που νίκησε στη Σαλαμίνα τρία χρόνια αργότερα."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Themistocles",
+            "https://en.wikipedia.org/wiki/Laurium"
+          ]
+        },
+        {
+          "id": "solon_horoi",
+          "title": {
+            "en": "Solon Lifts the Burden",
+            "el": "Η Σεισάχθεια του Σόλωνα"
+          },
+          "text": {
+            "en": "All your pledged properties are released, free.",
+            "el": "Όλα τα υποθηκευμένα ακίνητά σου απελευθερώνονται δωρεάν."
+          },
+          "effect": {
+            "type": "release_pledges",
+            "who": "self"
+          },
+          "lore": {
+            "en": "Debt had turned poor Athenian farmers into serfs, and a stone or wooden horos in their field marked the land as owing. Solon's 'shaking-off of burdens', the seisachtheia, cancelled those debts and annulled the contracts the horoi stood for.",
+            "el": "Τα χρέη είχαν κάνει τους φτωχούς αγρότες της Αθήνας δουλοπάροικους, και ένας πέτρινος ή ξύλινος όρος στο χωράφι σημάδευε ότι η γη ήταν υποθηκευμένη. Η σεισάχθεια του Σόλωνα έσβησε αυτά τα χρέη και ακύρωσε τα συμβόλαια που σήμαιναν οι όροι."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Seisachtheia",
+            "https://en.wikipedia.org/wiki/Solon"
+          ]
+        },
+        {
+          "id": "pericles_oration",
+          "title": {
+            "en": "The Funeral Oration",
+            "el": "Ο Επιτάφιος"
+          },
+          "text": {
+            "en": "Gain 1 Kleos.",
+            "el": "Κερδίζεις 1 Κλέος."
+          },
+          "effect": {
+            "type": "kleos",
+            "amount": 1
+          },
+          "lore": {
+            "en": "At the end of the first year of the Peloponnesian War the dead were buried in the public grave in the Kerameikos, and Pericles spoke for them. 'As a city,' he said, 'we are the school of Hellas.'",
+            "el": "Στο τέλος του πρώτου χρόνου του Πελοποννησιακού Πολέμου οι νεκροί τάφηκαν στο δημόσιο σήμα του Κεραμεικού και ο Περικλής μίλησε γι' αυτούς. «Η πόλη μας», είπε, «είναι το σχολείο της Ελλάδας»."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pericles'_Funeral_Oration",
+            "https://en.wikipedia.org/wiki/Kerameikos"
+          ]
+        },
+        {
+          "id": "plague",
+          "title": {
+            "en": "The Plague",
+            "el": "Ο λοιμός"
+          },
+          "text": {
+            "en": "Stay indoors: sit out your next turn.",
+            "el": "Μείνε μέσα: χάνεις την επόμενη σειρά σου."
+          },
+          "effect": {
+            "type": "hold",
+            "turns": 1
+          },
+          "lore": {
+            "en": "In 430 BC, the second year of the war, an epidemic broke out in the crowded city. It killed perhaps a quarter of the population, and returned twice more.",
+            "el": "Το 430 π.Χ., τον δεύτερο χρόνο του πολέμου, ξέσπασε επιδημία στη συνωστισμένη πόλη. Σκότωσε ίσως το ένα τέταρτο του πληθυσμού και επέστρεψε άλλες δύο φορές."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Plague_of_Athens"
+          ]
+        },
+        {
+          "id": "asebeia",
+          "title": {
+            "en": "Charged with Impiety",
+            "el": "Κατηγορία για ασέβεια"
+          },
+          "text": {
+            "en": "Go to the Prison of Socrates. You pass nothing on the way and collect no salary.",
+            "el": "Πήγαινε στη Φυλακή του Σωκράτη. Δεν περνάς από πουθενά και δεν εισπράττεις μισθό."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "socrates_prison",
+            "pass": false
+          },
+          "lore": {
+            "en": "In 399 BC Socrates was accused of impiety and of corrupting the young. A jury of citizens chosen by lot found him guilty and sentenced him to death.",
+            "el": "Το 399 π.Χ. ο Σωκράτης κατηγορήθηκε για ασέβεια και για διαφθορά των νέων. Ένα δικαστήριο πολιτών που επιλέχθηκαν με κλήρο τον καταδίκασε σε θάνατο."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Trial_of_Socrates"
+          ]
+        },
+        {
+          "id": "aristides_ostrakon",
+          "title": {
+            "en": "Aristides the Just",
+            "el": "Αριστείδης ο Δίκαιος"
+          },
+          "text": {
+            "en": "Gain 1 Kleos.",
+            "el": "Κερδίζεις 1 Κλέος."
+          },
+          "effect": {
+            "type": "kleos",
+            "amount": 1
+          },
+          "lore": {
+            "en": "Before the ostracism of 482 BC, an illiterate citizen who did not recognise Aristides asked him to write 'Aristides' on his ostrakon, because he was tired of hearing him called 'the Just'. Aristides wrote his own name.",
+            "el": "Πριν από τον εξοστρακισμό του 482 π.Χ., ένας αγράμματος πολίτης που δεν τον γνώριζε ζήτησε από τον Αριστείδη να γράψει «Αριστείδης» στο όστρακό του, γιατί είχε βαρεθεί να τον ακούει να λέγεται «Δίκαιος». Ο Αριστείδης έγραψε το όνομά του."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ostracism",
+            "https://en.wikipedia.org/wiki/Aristides"
+          ]
+        },
+        {
+          "id": "salamis",
+          "title": {
+            "en": "Salamis",
+            "el": "Σαλαμίνα"
+          },
+          "text": {
+            "en": "Your share of the spoils: collect ₯120.",
+            "el": "Το μερίδιό σου από τα λάφυρα: εισπράττεις ₯120."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 120
+          },
+          "lore": {
+            "en": "In 480 BC the allied Greek fleet under Themistocles crushed the navy of King Xerxes in the straits between Salamis and the mainland, the high point of the Persian invasion turning into its defeat.",
+            "el": "Το 480 π.Χ. ο συμμαχικός ελληνικός στόλος υπό τον Θεμιστοκλή συνέτριψε το ναυτικό του βασιλιά Ξέρξη στα στενά ανάμεσα στη Σαλαμίνα και την ακτή, και η κορύφωση της περσικής εισβολής έγινε η ήττα της."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Salamis"
+          ]
+        },
+        {
+          "id": "delian_treasury",
+          "title": {
+            "en": "The Treasury of Delos",
+            "el": "Το ταμείο της Δήλου"
+          },
+          "text": {
+            "en": "Tribute arrives: every other player pays you ₯25.",
+            "el": "Φτάνουν οι φόροι: κάθε άλλος παίκτης σού πληρώνει ₯25."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 25,
+            "from": "each_other"
+          },
+          "lore": {
+            "en": "The allies of the Delian League paid into a common treasury on the island of Delos, until in 454 BC Pericles moved it to Athens.",
+            "el": "Οι σύμμαχοι της Δηλιακής Συμμαχίας πλήρωναν σε κοινό ταμείο στο νησί της Δήλου, ώσπου το 454 π.Χ. ο Περικλής το μετέφερε στην Αθήνα."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Delian_League"
+          ]
+        },
+        {
+          "id": "pheidias_audit",
+          "title": {
+            "en": "The Audit of Pheidias",
+            "el": "Ο έλεγχος του Φειδία"
+          },
+          "text": {
+            "en": "Your accounts are checked: pay ₯10 for each property you own.",
+            "el": "Ελέγχονται οι λογαριασμοί σου: πλήρωσε ₯10 για κάθε ακίνητο που έχεις."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 0,
+            "per_property": 10
+          },
+          "lore": {
+            "en": "Pheidias made the gold-and-ivory Athena Parthenos. Plutarch records that enemies of his friend Pericles accused him of stealing gold meant for the statue.",
+            "el": "Ο Φειδίας έφτιαξε τη χρυσελεφάντινη Αθηνά Παρθένο. Ο Πλούταρχος αναφέρει ότι οι εχθροί του φίλου του Περικλή τον κατηγόρησαν ότι έκλεψε χρυσάφι που προοριζόταν για το άγαλμα."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Phidias"
+          ]
+        },
+        {
+          "id": "hadrian_benefactor",
+          "title": {
+            "en": "Hadrian the Benefactor",
+            "el": "Ο ευεργέτης Αδριανός"
+          },
+          "text": {
+            "en": "Upgrade one property you may upgrade, free. If you have none, collect ₯100.",
+            "el": "Αναβάθμισε δωρεάν ένα ακίνητο που μπορείς να αναβαθμίσεις. Αν δεν έχεις κανένα, εισπράττεις ₯100."
+          },
+          "effect": {
+            "type": "free_upgrade",
+            "fallback": {
+              "type": "collect",
+              "amount": 100
+            }
+          },
+          "lore": {
+            "en": "The emperor Hadrian, an Athenian citizen by choice, finished the Olympieion, built a library and began an aqueduct for the city. Athens thanked him with an arch.",
+            "el": "Ο αυτοκράτορας Αδριανός, Αθηναίος πολίτης με δική του επιλογή, ολοκλήρωσε το Ολυμπιείο, έχτισε βιβλιοθήκη και ξεκίνησε υδραγωγείο για την πόλη. Η Αθήνα τον ευχαρίστησε με μια πύλη."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Arch_of_Hadrian_(Athens)",
+            "https://en.wikipedia.org/wiki/Hadrian's_Library",
+            "https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens"
+          ]
+        },
+        {
+          "id": "herms",
+          "title": {
+            "en": "The Mutilation of the Herms",
+            "el": "Η κοπή των Ερμών"
+          },
+          "text": {
+            "en": "Scandal! Go back 3 spaces.",
+            "el": "Σκάνδαλο! Πήγαινε 3 θέσεις πίσω."
+          },
+          "effect": {
+            "type": "move",
+            "steps": -3
+          },
+          "lore": {
+            "en": "In 415 BC, just before the great fleet sailed for Sicily, the herms, sacred pillars that stood outside houses all over Athens, were smashed in a single night. Alcibiades, one of the expedition's generals, was accused of sacrilege and fled.",
+            "el": "Το 415 π.Χ., λίγο πριν σαλπάρει ο μεγάλος στόλος για τη Σικελία, οι Ερμές, οι ιεροί στύλοι μπροστά στα σπίτια σε όλη την Αθήνα, ακρωτηριάστηκαν μέσα σε μία νύχτα. Ο Αλκιβιάδης, ένας από τους στρατηγούς της εκστρατείας, κατηγορήθηκε για ιεροσυλία και κατέφυγε στη φυγή."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mutilation_of_the_Herms",
+            "https://en.wikipedia.org/wiki/Alcibiades"
+          ]
+        },
+        {
+          "id": "panathenaic_amphora",
+          "title": {
+            "en": "A Panathenaic Amphora",
+            "el": "Παναθηναϊκός αμφορέας"
+          },
+          "text": {
+            "en": "Go to the Panathenaic Stadium and race.",
+            "el": "Πήγαινε στο Παναθηναϊκό Στάδιο και τρέξε."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "stadium",
+            "pass": true
+          },
+          "lore": {
+            "en": "Winners at the Panathenaic Games took home amphorae full of olive oil from Athena's sacred trees, painted with the goddess on one side and the contest on the other.",
+            "el": "Οι νικητές των Παναθηναίων έπαιρναν αμφορείς γεμάτους λάδι από τις ιερές ελιές της Αθηνάς, ζωγραφισμένους με τη θεά στη μία πλευρά και το αγώνισμα στην άλλη."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Panathenaic_amphora",
+            "https://en.wikipedia.org/wiki/Panathenaia"
+          ]
+        },
+        {
+          "id": "capital_1834",
+          "title": {
+            "en": "Capital of Greece",
+            "el": "Πρωτεύουσα της Ελλάδας"
+          },
+          "text": {
+            "en": "The government moves in. Collect ₯150.",
+            "el": "Έρχεται η κυβέρνηση. Εισπράττεις ₯150."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 150
+          },
+          "lore": {
+            "en": "In 1834 Athens replaced Nafplio as capital of the new Greek state, chosen largely for its history. King Otto commissioned Kleanthis and Schaubert to plan a modern city around the ancient one.",
+            "el": "Το 1834 η Αθήνα αντικατέστησε το Ναύπλιο ως πρωτεύουσα του νέου ελληνικού κράτους, κυρίως για την ιστορία της. Ο βασιλιάς Όθων ανέθεσε στους Κλεάνθη και Σάουμπερτ να σχεδιάσουν μια σύγχρονη πόλη γύρω από την αρχαία."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Athens"
+          ]
+        },
+        {
+          "id": "thirty_tyrants",
+          "title": {
+            "en": "The Thirty Tyrants",
+            "el": "Οι Τριάκοντα Τύραννοι"
+          },
+          "text": {
+            "en": "Your goods are seized: pay ₯100.",
+            "el": "Η περιουσία σου κατάσχεται: πλήρωσε ₯100."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 100
+          },
+          "lore": {
+            "en": "After Athens surrendered to Sparta in 404 BC, an oligarchy of thirty men led by Critias ruled for a year of terror, killing and exiling hundreds of citizens and seizing their property. Democracy returned in 403 BC.",
+            "el": "Αφού η Αθήνα παραδόθηκε στη Σπάρτη το 404 π.Χ., μια ολιγαρχία τριάντα ανδρών με επικεφαλής τον Κριτία κυβέρνησε για έναν χρόνο τρόμου, σκοτώνοντας και εξορίζοντας εκατοντάδες πολίτες και αρπάζοντας τις περιουσίες τους. Η δημοκρατία επανήλθε το 403 π.Χ."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Thirty_Tyrants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polis",
+      "en": "Polis",
+      "el": "Πόλις",
+      "cards": [
+        {
+          "id": "laiki",
+          "title": {
+            "en": "Laiki",
+            "el": "Λαϊκή"
+          },
+          "text": {
+            "en": "You sell your crop at the neighbourhood street market: collect ₯40.",
+            "el": "Πουλάς τη σοδειά σου στη λαϊκή της γειτονιάς: εισπράττεις ₯40."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 40
+          },
+          "lore": {
+            "en": "Every neighbourhood has its weekly laiki, the open-air street market of fruit, vegetables and loudly sung prices. Koukaki's is on Fridays.",
+            "el": "Κάθε γειτονιά έχει τη λαϊκή της, την υπαίθρια αγορά με φρούτα, λαχανικά και τιμές που φωνάζονται τραγουδιστά. Του Κουκακίου είναι κάθε Παρασκευή."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Laiki_agora",
+            "https://en.wikipedia.org/wiki/Koukaki"
+          ]
+        },
+        {
+          "id": "periptero_lottery",
+          "title": {
+            "en": "The Kiosk Ticket",
+            "el": "Το λαχείο του περιπτέρου"
+          },
+          "text": {
+            "en": "The lottery ticket you bought at the kiosk wins: collect ₯80.",
+            "el": "Το λαχείο που αγόρασες από το περίπτερο κερδίζει: εισπράττεις ₯80."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 80
+          },
+          "lore": {
+            "en": "The periptero, the corner kiosk selling newspapers, water, sweets and lottery tickets from early morning to late at night, is one of the fixtures of every Athenian street.",
+            "el": "Το περίπτερο, με εφημερίδες, νερό, γλυκά και λαχεία από νωρίς το πρωί ως αργά τη νύχτα, είναι από τα σταθερά σημεία κάθε αθηναϊκού δρόμου."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Kiosk"
+          ]
+        },
+        {
+          "id": "metro_finds",
+          "title": {
+            "en": "Antiquities on the Line",
+            "el": "Αρχαία στη γραμμή"
+          },
+          "text": {
+            "en": "Move forward to the next metro station.",
+            "el": "Προχώρησε ως τον επόμενο σταθμό του μετρό."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "next:transit",
+            "pass": true
+          },
+          "lore": {
+            "en": "While the Athens Metro was dug, archaeologists worked ahead of the engineers for six years, recording streets, houses, cemeteries and workshops; many stations now display what they found.",
+            "el": "Όσο σκαβόταν το μετρό της Αθήνας, οι αρχαιολόγοι δούλευαν μπροστά από τους μηχανικούς επί έξι χρόνια, καταγράφοντας δρόμους, σπίτια, νεκροταφεία και εργαστήρια· πολλοί σταθμοί εκθέτουν σήμερα τα ευρήματα."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Athens_Metro",
+            "https://en.wikipedia.org/wiki/Monastiraki_metro_station",
+            "https://en.wikipedia.org/wiki/Acropolis_metro_station"
+          ]
+        },
+        {
+          "id": "heatwave",
+          "title": {
+            "en": "Heatwave",
+            "el": "Καύσωνας"
+          },
+          "text": {
+            "en": "The air conditioning runs all day: pay ₯40.",
+            "el": "Το κλιματιστικό δουλεύει όλη μέρα: πλήρωσε ₯40."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 40
+          },
+          "lore": {
+            "en": "Athens has a hot-summer Mediterranean climate; in summer it can be warmer than cities much closer to the Equator.",
+            "el": "Η Αθήνα έχει μεσογειακό κλίμα με θερμά καλοκαίρια· το καλοκαίρι μπορεί να είναι πιο ζεστή από πόλεις πολύ πιο κοντά στον Ισημερινό."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Athens"
+          ]
+        },
+        {
+          "id": "strike",
+          "title": {
+            "en": "Demonstration Day",
+            "el": "Μέρα συλλαλητηρίου"
+          },
+          "text": {
+            "en": "Syntagma is closed to traffic: go back 2 spaces.",
+            "el": "Το Σύνταγμα είναι κλειστό: πήγαινε 2 θέσεις πίσω."
+          },
+          "effect": {
+            "type": "move",
+            "steps": -2
+          },
+          "lore": {
+            "en": "Syntagma owes its name to an uprising, and as the square in front of Parliament it is still where the country comes to protest, as the crowds of many thousands did during the debt crisis of 2010 to 2012.",
+            "el": "Το Σύνταγμα χρωστά το όνομά του σε μια εξέγερση, και ως η πλατεία μπροστά στη Βουλή είναι ακόμη ο τόπος όπου η χώρα διαδηλώνει, όπως τα πλήθη χιλιάδων ανθρώπων στην κρίση χρέους του 2010 ως το 2012."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Syntagma_Square"
+          ]
+        },
+        {
+          "id": "name_day",
+          "title": {
+            "en": "Name Day",
+            "el": "Γιορτή"
+          },
+          "text": {
+            "en": "It is the feast of your saint: every other player pays you ₯20 for the cake.",
+            "el": "Γιορτάζεις: κάθε άλλος παίκτης σού δίνει ₯20 για το γλυκό."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 20,
+            "from": "each_other"
+          },
+          "lore": {
+            "en": "In Greece your name day, the feast of the saint whose name you were baptised with, is celebrated as much as a birthday, and friends drop by without being asked.",
+            "el": "Στην Ελλάδα η ονομαστική γιορτή, η μέρα του αγίου του οποίου το όνομα πήρες στη βάφτιση, γιορτάζεται όσο και τα γενέθλια, και οι φίλοι περνούν χωρίς πρόσκληση."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Name_day"
+          ]
+        },
+        {
+          "id": "tsiknopempti",
+          "title": {
+            "en": "Tsiknopempti",
+            "el": "Τσικνοπέμπτη"
+          },
+          "text": {
+            "en": "The grill is at your place: pay every other player ₯20.",
+            "el": "Η ψησταριά είναι στο σπίτι σου: πλήρωσε ₯20 σε κάθε άλλον παίκτη."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 20,
+            "to": "each_other"
+          },
+          "lore": {
+            "en": "On 'Smoky Thursday', in the carnival weeks before Lent, the whole city grills meat; the smell of charred souvlaki hangs over every neighbourhood.",
+            "el": "Την Τσικνοπέμπτη, στις αποκριές πριν από τη Σαρακοστή, όλη η πόλη ψήνει κρέας· η τσίκνα απλώνεται σε κάθε γειτονιά."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Tsiknopempti"
+          ]
+        },
+        {
+          "id": "clean_monday",
+          "title": {
+            "en": "Clean Monday",
+            "el": "Καθαρά Δευτέρα"
+          },
+          "text": {
+            "en": "Fly a kite: go to Philopappos Hill.",
+            "el": "Πέτα χαρταετό: πήγαινε στον Λόφο του Φιλοπάππου."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "philopappos",
+            "pass": true
+          },
+          "lore": {
+            "en": "On Clean Monday, the first day of Lent, Greeks eat lagana bread and fly kites, and Athens's hills fill with them.",
+            "el": "Την Καθαρά Δευτέρα, την πρώτη μέρα της Σαρακοστής, οι Έλληνες τρώνε λαγάνα και πετούν χαρταετούς, και οι λόφοι της Αθήνας γεμίζουν."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Clean_Monday"
+          ]
+        },
+        {
+          "id": "authentic_marathon",
+          "title": {
+            "en": "The Authentic Marathon",
+            "el": "Ο Αυθεντικός Μαραθώνιος"
+          },
+          "text": {
+            "en": "Run to the Panathenaic Stadium and race.",
+            "el": "Τρέξε ως το Παναθηναϊκό Στάδιο και αγωνίσου."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "stadium",
+            "pass": true
+          },
+          "lore": {
+            "en": "Every November since 1972 the Athens Marathon follows the route from Marathon to the city and finishes in the Panathenaic Stadium, the finish line of the 1896 and 2004 Olympic marathons.",
+            "el": "Κάθε Νοέμβριο από το 1972 ο Μαραθώνιος της Αθήνας ακολουθεί τη διαδρομή από τον Μαραθώνα ως την πόλη και τερματίζει στο Καλλιμάρμαρο, τον τερματισμό των ολυμπιακών μαραθωνίων του 1896 και του 2004."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Athens_Classic_Marathon"
+          ]
+        },
+        {
+          "id": "ochi_day",
+          "title": {
+            "en": "Ochi Day",
+            "el": "Επέτειος του «Όχι»"
+          },
+          "text": {
+            "en": "You march in the parade: gain 1 Kleos.",
+            "el": "Παρελαύνεις: κερδίζεις 1 Κλέος."
+          },
+          "effect": {
+            "type": "kleos",
+            "amount": 1
+          },
+          "lore": {
+            "en": "Before dawn on 28 October 1940 Mussolini's ultimatum was handed to Ioannis Metaxas, who refused it. He answered in French, but 'Όχι', 'No', became the word the whole country remembers; schoolchildren parade in Athens every year.",
+            "el": "Πριν ξημερώσει η 28η Οκτωβρίου 1940, το τελεσίγραφο του Μουσολίνι επιδόθηκε στον Ιωάννη Μεταξά, που το απέρριψε. Απάντησε στα γαλλικά, όμως το «Όχι» έμεινε η λέξη που θυμάται όλη η χώρα· κάθε χρόνο οι μαθητές παρελαύνουν στην Αθήνα."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ohi_Day"
+          ]
+        },
+        {
+          "id": "enfia",
+          "title": {
+            "en": "Property Tax",
+            "el": "ΕΝΦΙΑ"
+          },
+          "text": {
+            "en": "The annual property tax: pay ₯10 per property and ₯25 per upgrade.",
+            "el": "Ο ετήσιος φόρος ακινήτων: πλήρωσε ₯10 ανά ακίνητο και ₯25 ανά αναβάθμιση."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 0,
+            "per_property": 10,
+            "per_level": 25
+          },
+          "lore": {
+            "en": "Since 2014 every Greek property owner pays ENFIA, the unified tax on real estate, in yearly instalments.",
+            "el": "Από το 2014 κάθε ιδιοκτήτης ακινήτων στην Ελλάδα πληρώνει τον ΕΝΦΙΑ, τον ενιαίο φόρο ακινήτων, σε ετήσιες δόσεις."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Taxation_in_Greece"
+          ]
+        },
+        {
+          "id": "olympic_visitors",
+          "title": {
+            "en": "The Games Come Home",
+            "el": "Οι Αγώνες γυρίζουν σπίτι"
+          },
+          "text": {
+            "en": "Visitors need rooms: collect ₯15 for each property you own.",
+            "el": "Οι επισκέπτες χρειάζονται δωμάτια: εισπράττεις ₯15 για κάθε ακίνητο που έχεις."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 0,
+            "per_property": 15
+          },
+          "lore": {
+            "en": "Athens hosted the first modern Olympic Games in 1896 and, 108 years later, the Games of 2004, one of only five cities to have hosted the Summer Olympics more than once.",
+            "el": "Η Αθήνα φιλοξένησε τους πρώτους σύγχρονους Ολυμπιακούς Αγώνες το 1896 και, 108 χρόνια αργότερα, τους Αγώνες του 2004, μία από τις μόλις πέντε πόλεις που έχουν φιλοξενήσει τους Θερινούς Ολυμπιακούς Αγώνες περισσότερες από μία φορές."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Athens",
+            "https://en.wikipedia.org/wiki/2004_Summer_Olympics"
+          ]
+        },
+        {
+          "id": "changing_guard",
+          "title": {
+            "en": "The Changing of the Guard",
+            "el": "Η αλλαγή της φρουράς"
+          },
+          "text": {
+            "en": "Go to Syntagma, collecting the salary on the way.",
+            "el": "Πήγαινε στο Σύνταγμα και εισέπραξε τον μισθό στη διαδρομή."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "syntagma",
+            "pass": true
+          },
+          "lore": {
+            "en": "In front of Parliament the Evzones of the Presidential Guard, in their kilt-like fustanella, guard the Tomb of the Unknown Soldier, and every changing of the guard draws a crowd.",
+            "el": "Μπροστά στη Βουλή οι Εύζωνες της Προεδρικής Φρουράς, με τη φουστανέλα τους, φρουρούν το Μνημείο του Άγνωστου Στρατιώτη, και κάθε αλλαγή της φρουράς μαζεύει πλήθος."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Evzones"
+          ]
+        },
+        {
+          "id": "rebetiko",
+          "title": {
+            "en": "A Night of Rebetiko",
+            "el": "Βραδιά ρεμπέτικου"
+          },
+          "text": {
+            "en": "The band plays till dawn: pay ₯30.",
+            "el": "Η κομπανία παίζει ως το πρωί: πλήρωσε ₯30."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 30
+          },
+          "lore": {
+            "en": "Rebetiko, the urban song of the poorest Greeks from the late 19th century to the 1950s, is often compared to the blues; you can still hear it live in the tavernas of Psyrri.",
+            "el": "Το ρεμπέτικο, το αστικό τραγούδι των φτωχότερων Ελλήνων από τα τέλη του 19ου αιώνα ως τη δεκαετία του 1950, συχνά συγκρίνεται με τα μπλουζ· ακούγεται ακόμη ζωντανά στις ταβέρνες του Ψυρρή."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Rebetiko",
+            "https://en.wikipedia.org/wiki/Psyri"
+          ]
+        },
+        {
+          "id": "cine_thisio",
+          "title": {
+            "en": "Open-Air Cinema",
+            "el": "Θερινό σινεμά"
+          },
+          "text": {
+            "en": "A summer film under the Acropolis: go to Apostolou Pavlou Street.",
+            "el": "Ταινία κάτω από την Ακρόπολη: πήγαινε στην οδό Αποστόλου Παύλου."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "apostolou_pavlou",
+            "pass": true
+          },
+          "lore": {
+            "en": "Summer in Athens means the open-air cinema. Thiseio's pedestrian streets have open-air theatres and cinemas looking up at the floodlit rock.",
+            "el": "Καλοκαίρι στην Αθήνα σημαίνει θερινό σινεμά. Οι πεζόδρομοι του Θησείου έχουν υπαίθρια θέατρα και σινεμά με θέα στον φωτισμένο βράχο."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Thiseio"
+          ]
+        },
+        {
+          "id": "lycabettus_concert",
+          "title": {
+            "en": "Concert on the Hill",
+            "el": "Συναυλία στον λόφο"
+          },
+          "text": {
+            "en": "Go to Mount Lycabettus.",
+            "el": "Πήγαινε στον Λυκαβηττό."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "lycabettus",
+            "pass": true
+          },
+          "lore": {
+            "en": "Near the top of Lycabettus, beside the chapel of Saint George, there is an open-air theatre where summer concerts play above the lights of the whole city.",
+            "el": "Κοντά στην κορυφή του Λυκαβηττού, δίπλα στο εκκλησάκι του Αγίου Γεωργίου, υπάρχει υπαίθριο θέατρο όπου οι καλοκαιρινές συναυλίες παίζουν πάνω από τα φώτα όλης της πόλης."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Lycabettus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winds",
+      "en": "Anemoi",
+      "el": "Άνεμοι",
+      "cards": [
+        {
+          "id": "boreas",
+          "title": {
+            "en": "Boreas, the North Wind",
+            "el": "Βορέας"
+          },
+          "text": {
+            "en": "The harshest wind blows you back 3 spaces.",
+            "el": "Ο σκληρότερος άνεμος σε σπρώχνει 3 θέσεις πίσω."
+          },
+          "effect": {
+            "type": "move",
+            "steps": -3
+          },
+          "lore": {
+            "en": "Boreas, the north wind, bringer of winter cold, is the harshest of the winds. Athenians claimed him as kin: myth says he carried off the Athenian princess Orithyia.",
+            "el": "Ο Βορέας, ο βόρειος άνεμος που φέρνει το κρύο του χειμώνα, είναι ο σκληρότερος από τους ανέμους. Οι Αθηναίοι τον θεωρούσαν συγγενή: κατά τον μύθο άρπαξε την Αθηναία πριγκίπισσα Ωρείθυια."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anemoi",
+            "https://en.wikipedia.org/wiki/Tower_of_the_Winds"
+          ]
+        },
+        {
+          "id": "kaikias",
+          "title": {
+            "en": "Kaikias, the North-East Wind",
+            "el": "Καικίας"
+          },
+          "text": {
+            "en": "Hail! Pay ₯20, plus ₯20 for each upgrade you own.",
+            "el": "Χαλάζι! Πλήρωσε ₯20, και ₯20 για κάθε αναβάθμιση που έχεις."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 20,
+            "per_level": 20
+          },
+          "lore": {
+            "en": "On the Tower of the Winds, Kaikias, the north-east wind, is a bearded man with a shield full of hailstones.",
+            "el": "Στους Αέρηδες ο Καικίας, ο βορειοανατολικός άνεμος, είναι ένας γενειοφόρος άνδρας με μια ασπίδα γεμάτη χαλάζι."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anemoi",
+            "https://en.wikipedia.org/wiki/Tower_of_the_Winds"
+          ]
+        },
+        {
+          "id": "apeliotes",
+          "title": {
+            "en": "Apeliotes, the East Wind",
+            "el": "Απηλιώτης"
+          },
+          "text": {
+            "en": "A kind rain for the farmers: collect ₯60.",
+            "el": "Μια ευεργετική βροχή για τους αγρότες: εισπράττεις ₯60."
+          },
+          "effect": {
+            "type": "collect",
+            "amount": 60
+          },
+          "lore": {
+            "en": "Apeliotes, 'from the rising sun', brought a refreshing rain good for farmers; he is shown young and smiling, carrying fruit and grain in his cloak.",
+            "el": "Ο Απηλιώτης, «από τον ήλιο που ανατέλλει», έφερνε μια δροσερή βροχή καλή για τους αγρότες· εικονίζεται νέος και χαμογελαστός, με φρούτα και σιτάρι στον μανδύα του."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anemoi"
+          ]
+        },
+        {
+          "id": "euros",
+          "title": {
+            "en": "Euros, the South-East Wind",
+            "el": "Εύρος"
+          },
+          "text": {
+            "en": "A storm wind: pay ₯40 for repairs.",
+            "el": "Άνεμος της θύελλας: πλήρωσε ₯40 για επισκευές."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 40
+          },
+          "lore": {
+            "en": "On the Tower of the Winds, Euros holds the south-east face. He was a wind of storms that tossed ships about at sea.",
+            "el": "Στους Αέρηδες ο Εύρος κατέχει τη νοτιοανατολική πλευρά. Ήταν άνεμος της θύελλας, που πετούσε τα πλοία στη θάλασσα."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anemoi",
+            "https://en.wikipedia.org/wiki/Tower_of_the_Winds"
+          ]
+        },
+        {
+          "id": "notos",
+          "title": {
+            "en": "Notos, the South Wind",
+            "el": "Νότος"
+          },
+          "text": {
+            "en": "The hot wind pushes you on: move forward 2 spaces.",
+            "el": "Ο ζεστός άνεμος σε σπρώχνει: προχώρησε 2 θέσεις."
+          },
+          "effect": {
+            "type": "move",
+            "steps": 2
+          },
+          "lore": {
+            "en": "Notos, the south wind, came with the hot days after midsummer and brought the storms of late summer and autumn.",
+            "el": "Ο Νότος, ο νότιος άνεμος, ερχόταν με τις ζεστές μέρες μετά το θερινό ηλιοστάσιο και έφερνε τις καταιγίδες του τέλους του καλοκαιριού και του φθινοπώρου."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anemoi"
+          ]
+        },
+        {
+          "id": "lips",
+          "title": {
+            "en": "Lips, the South-West Wind",
+            "el": "Λίψ"
+          },
+          "text": {
+            "en": "A fair wind for sailing: move forward to the next metro station.",
+            "el": "Ούριος άνεμος: προχώρησε ως τον επόμενο σταθμό του μετρό."
+          },
+          "effect": {
+            "type": "move_to",
+            "target": "next:transit",
+            "pass": true
+          },
+          "lore": {
+            "en": "Lips, the south-west wind, is shown holding the stern ornament of a ship: the wind that carried ships into harbour.",
+            "el": "Ο Λίψ, ο νοτιοδυτικός άνεμος, εικονίζεται να κρατά την πρύμνη ενός πλοίου: ο άνεμος που έφερνε τα καράβια στο λιμάνι."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anemoi"
+          ]
+        },
+        {
+          "id": "zephyros",
+          "title": {
+            "en": "Zephyros, the West Wind",
+            "el": "Ζέφυρος"
+          },
+          "text": {
+            "en": "Spring arrives: collect ₯40 and gain 1 Kleos.",
+            "el": "Έρχεται η άνοιξη: εισπράττεις ₯40 και κερδίζεις 1 Κλέος."
+          },
+          "effect": {
+            "type": "seq",
+            "effects": [
+              {
+                "type": "collect",
+                "amount": 40
+              },
+              {
+                "type": "kleos",
+                "amount": 1
+              }
+            ]
+          },
+          "lore": {
+            "en": "Zephyros, the gentlest of the winds, was the messenger of spring and its light breezes.",
+            "el": "Ο Ζέφυρος, ο πιο ήπιος από τους ανέμους, ήταν ο αγγελιοφόρος της άνοιξης και των απαλών της αυρών."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anemoi"
+          ]
+        },
+        {
+          "id": "skiron",
+          "title": {
+            "en": "Skiron, the North-West Wind",
+            "el": "Σκίρων"
+          },
+          "text": {
+            "en": "Winter is coming: pay ₯30 for fuel.",
+            "el": "Έρχεται ο χειμώνας: πλήρωσε ₯30 για καύσιμα."
+          },
+          "effect": {
+            "type": "pay",
+            "amount": 30
+          },
+          "lore": {
+            "en": "Skiron, named after the Scironian rocks west of Athens, is shown as a bearded man tipping out a cauldron, a sign of the coming of winter.",
+            "el": "Ο Σκίρων, που πήρε το όνομά του από τις Σκιρωνίδες πέτρες δυτικά της Αθήνας, εικονίζεται ως γενειοφόρος που αδειάζει ένα καζάνι, σημάδι του ερχομού του χειμώνα."
+          },
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anemoi"
+          ]
+        }
+      ]
+    }
+  ]
+}

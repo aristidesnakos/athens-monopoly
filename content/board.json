@@ -1,0 +1,1399 @@
+{
+  "version": 1,
+  "start": "syntagma",
+  "currency": {
+    "en": "drachma",
+    "el": "δραχμή",
+    "symbol": "₯"
+  },
+  "settings": {
+    "starting_cash": 1300,
+    "salary": 150,
+    "kleos_value": 50,
+    "dice": 2,
+    "seat_bonus": 100,
+    "rounds_by_players": {
+      "2": 38,
+      "3": 27,
+      "4": 22,
+      "5": 19,
+      "6": 16
+    },
+    "pledge_rate": 0.5,
+    "unpledge_rate": 0.55,
+    "upgrade_refund_rate": 0.5,
+    "max_level": 3
+  },
+  "groups": [
+    {
+      "id": "exarcheia",
+      "en": "Exarcheia & Neapoli",
+      "el": "Εξάρχεια & Νεάπολη",
+      "color": "#8e5a9b",
+      "upgrade_cost": 50
+    },
+    {
+      "id": "market",
+      "en": "Central Market & Psyrri",
+      "el": "Κεντρική Αγορά & Ψυρρή",
+      "color": "#c0392b",
+      "upgrade_cost": 60
+    },
+    {
+      "id": "gazi",
+      "en": "Gazi",
+      "el": "Γκάζι",
+      "color": "#e67e22",
+      "upgrade_cost": 70
+    },
+    {
+      "id": "pangrati",
+      "en": "Mets & Pangrati",
+      "el": "Μετς & Παγκράτι",
+      "color": "#16a085",
+      "upgrade_cost": 90
+    },
+    {
+      "id": "koukaki",
+      "en": "Koukaki",
+      "el": "Κουκάκι",
+      "color": "#f1c40f",
+      "upgrade_cost": 100
+    },
+    {
+      "id": "thiseio",
+      "en": "Thiseio & Monastiraki",
+      "el": "Θησείο & Μοναστηράκι",
+      "color": "#2e86c1",
+      "upgrade_cost": 110
+    },
+    {
+      "id": "plaka",
+      "en": "Plaka",
+      "el": "Πλάκα",
+      "color": "#27ae60",
+      "upgrade_cost": 130
+    },
+    {
+      "id": "makrygianni",
+      "en": "Makrygianni",
+      "el": "Μακρυγιάννη",
+      "color": "#b9770e",
+      "upgrade_cost": 150
+    },
+    {
+      "id": "kolonaki",
+      "en": "Kolonaki",
+      "el": "Κολωνάκι",
+      "color": "#1b2631",
+      "upgrade_cost": 170
+    }
+  ],
+  "spaces": [
+    {
+      "id": "syntagma",
+      "order": 0,
+      "kind": "start",
+      "en": "Syntagma Square",
+      "el": "Πλατεία Συντάγματος",
+      "lat": 37.9755,
+      "lon": 23.7348,
+      "landmark": "syntagma_sq",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "collect",
+        "amount": 150
+      },
+      "pass_effect": {
+        "type": "collect",
+        "amount": 150
+      },
+      "lore": {
+        "en": "Constitution Square is named after the constitution that King Otto was obliged to grant after the uprising of 3 September 1843. Above it stands his old palace, home of the Greek Parliament since 1934. Every lap of the city begins and ends here.",
+        "el": "Η πλατεία πήρε το όνομά της από το Σύνταγμα που ο βασιλιάς Όθων αναγκάστηκε να παραχωρήσει μετά την εξέγερση της 3ης Σεπτεμβρίου 1843. Από πάνω της δεσπόζει το παλιό του ανάκτορο, όπου στεγάζεται η Βουλή από το 1934. Κάθε γύρος της πόλης αρχίζει και τελειώνει εδώ."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Syntagma_Square",
+        "https://en.wikipedia.org/wiki/3_September_1843_Revolution",
+        "https://en.wikipedia.org/wiki/Old_Royal_Palace"
+      ]
+    },
+    {
+      "id": "voukourestiou",
+      "order": 1,
+      "kind": "property",
+      "en": "Voukourestiou Street",
+      "el": "Οδός Βουκουρεστίου",
+      "lat": 37.97735,
+      "lon": 23.7369,
+      "landmark": null,
+      "group": "kolonaki",
+      "price": 360,
+      "rent": [
+        44,
+        220,
+        580,
+        940
+      ],
+      "effect": null,
+      "lore": {
+        "en": "A short, steep street of jewellers and fashion houses climbing from Syntagma towards Kolonaki. Its name is simply the Greek for Bucharest.",
+        "el": "Ένας σύντομος, ανηφορικός δρόμος με κοσμηματοπωλεία και οίκους μόδας, που ανεβαίνει από το Σύνταγμα προς το Κολωνάκι. Το όνομά του είναι απλώς το Βουκουρέστι στα ελληνικά."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kolonaki"
+      ]
+    },
+    {
+      "id": "kolonaki_sq",
+      "order": 2,
+      "kind": "property",
+      "en": "Kolonaki Square",
+      "el": "Πλατεία Κολωνακίου",
+      "lat": 37.9774,
+      "lon": 23.741,
+      "landmark": null,
+      "group": "kolonaki",
+      "price": 400,
+      "rent": [
+        48,
+        240,
+        640,
+        1040
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Kolonaki means 'little column', after the two-metre ancient column that marked this spot before there was any neighbourhood around it; it still stands in the square. Today this is the address where Athens comes to drink coffee and be seen.",
+        "el": "Κολωνάκι σημαίνει «μικρή κολόνα»: πήρε το όνομά του από τον αρχαίο κίονα δύο μέτρων που σημάδευε το σημείο πριν χτιστεί η γειτονιά, και που στέκει ακόμη στην πλατεία. Σήμερα εδώ έρχεται η Αθήνα για καφέ και για να τη δουν."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kolonaki"
+      ]
+    },
+    {
+      "id": "dexameni",
+      "order": 3,
+      "kind": "property",
+      "en": "Dexameni Square",
+      "el": "Πλατεία Δεξαμενής",
+      "lat": 37.9796,
+      "lon": 23.742,
+      "landmark": null,
+      "group": "kolonaki",
+      "price": 320,
+      "rent": [
+        38,
+        190,
+        510,
+        830
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Dexameni means 'reservoir'. Under this square lies the cistern of the aqueduct begun by the emperor Hadrian and completed in AD 140, which brought water from the slopes of Mount Parnitha to Roman Athens and was put back into use in the 19th century.",
+        "el": "Δεξαμενή, γιατί κάτω από την πλατεία βρίσκεται η δεξαμενή του υδραγωγείου που ξεκίνησε ο αυτοκράτορας Αδριανός και ολοκληρώθηκε το 140 μ.Χ. Έφερνε νερό από τις πλαγιές της Πάρνηθας στη ρωμαϊκή Αθήνα και ξαναλειτούργησε τον 19ο αιώνα."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hadrianic_Aqueduct",
+        "https://en.wikipedia.org/wiki/Kolonaki"
+      ]
+    },
+    {
+      "id": "lycabettus",
+      "order": 4,
+      "kind": "event",
+      "en": "Mount Lycabettus",
+      "el": "Λόφος Λυκαβηττού",
+      "lat": 37.9819,
+      "lon": 23.7433,
+      "landmark": "lycabettus_chapel",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "chapel",
+            "en": "Climb to the chapel of Saint George",
+            "el": "Ανέβα στο εκκλησάκι του Αϊ-Γιώργη",
+            "effect": {
+              "type": "kleos",
+              "amount": 1
+            }
+          },
+          {
+            "id": "rock",
+            "en": "Carry Athena's rock to the Acropolis",
+            "el": "Κουβάλησε τον βράχο της Αθηνάς στην Ακρόπολη",
+            "effect": {
+              "type": "move_to",
+              "target": "acropolis",
+              "pass": false
+            }
+          }
+        ]
+      },
+      "lore": {
+        "en": "At 277 metres, the highest point of central Athens, crowned by the chapel of Saint George. Myth says Athena was carrying a mountain to build up the Acropolis when she heard that the box hiding the infant Erichthonius had been opened, and dropped it here. Pick it up and finish her journey, or climb to the chapel and take in the view.",
+        "el": "Με 277 μέτρα, το ψηλότερο σημείο του κέντρου της Αθήνας, με το εκκλησάκι του Αγίου Γεωργίου στην κορυφή. Κατά τον μύθο, η Αθηνά κουβαλούσε ένα βουνό για να ενισχύσει την Ακρόπολη, όταν έμαθε ότι είχε ανοιχτεί το κιβώτιο όπου έκρυβε τον μικρό Εριχθόνιο, και το άφησε να πέσει εδώ. Σήκωσέ το και ολοκλήρωσε το ταξίδι της, ή ανέβα στο εκκλησάκι για τη θέα."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Lycabettus",
+        "https://en.wikipedia.org/wiki/Erichthonius_of_Athens"
+      ]
+    },
+    {
+      "id": "neapoli",
+      "order": 5,
+      "kind": "property",
+      "en": "Neapoli",
+      "el": "Νεάπολη",
+      "lat": 37.9866,
+      "lon": 23.7442,
+      "landmark": null,
+      "group": "exarcheia",
+      "price": 100,
+      "rent": [
+        12,
+        60,
+        160,
+        260
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Neapoli, 'New Town', spreads over the northern slope of Lycabettus. It got its name as a new quarter built beyond the edge of the old town when Athens first began to grow into a city.",
+        "el": "Η Νεάπολη, η «νέα πόλη», απλώνεται στη βόρεια πλαγιά του Λυκαβηττού. Πήρε το όνομά της ως νέα συνοικία, χτισμένη πέρα από τα όρια της παλιάς πόλης, όταν η Αθήνα άρχισε να μεγαλώνει."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Neapoli,_Athens"
+      ]
+    },
+    {
+      "id": "strefi",
+      "order": 6,
+      "kind": "card",
+      "en": "Strefi Hill",
+      "el": "Λόφος του Στρέφη",
+      "lat": 37.98806,
+      "lon": 23.73889,
+      "landmark": null,
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "draw",
+        "deck": "polis"
+      },
+      "lore": {
+        "en": "This rocky, pine-covered hill was known in antiquity as Anchesmos. It takes its modern name from the Strefis family, who quarried stone here until the 1920s and gave the hill to the city in 1963.",
+        "el": "Ο βραχώδης, πευκόφυτος λόφος λεγόταν στην αρχαιότητα Αγχεσμός. Το σημερινό του όνομα το οφείλει στην οικογένεια Στρέφη, που έβγαζε πέτρα από εδώ ως τη δεκαετία του 1920 και τον δώρισε στην πόλη το 1963."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Strefi_Hill"
+      ]
+    },
+    {
+      "id": "kallidromiou",
+      "order": 7,
+      "kind": "property",
+      "en": "Kallidromiou Street",
+      "el": "Οδός Καλλιδρομίου",
+      "lat": 37.9876,
+      "lon": 23.736,
+      "landmark": null,
+      "group": "exarcheia",
+      "price": 100,
+      "rent": [
+        12,
+        60,
+        160,
+        260
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Exarcheia's long street of balconies and cafés runs along the foot of Strefi Hill. Like the district itself, it belongs to students, musicians and neighbours who have lived here for generations.",
+        "el": "Ο μακρύς δρόμος των Εξαρχείων με τα μπαλκόνια και τα καφέ απλώνεται στους πρόποδες του λόφου του Στρέφη. Όπως και η ίδια η γειτονιά, ανήκει σε φοιτητές, μουσικούς και σε όσους ζουν εδώ εδώ και γενιές."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Exarcheia"
+      ]
+    },
+    {
+      "id": "exarcheia_sq",
+      "order": 8,
+      "kind": "property",
+      "en": "Exarcheia Square",
+      "el": "Πλατεία Εξαρχείων",
+      "lat": 37.9866,
+      "lon": 23.7353,
+      "landmark": null,
+      "group": "exarcheia",
+      "price": 120,
+      "rent": [
+        14,
+        70,
+        190,
+        310
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Exarcheia takes its name from Exarchos, a 19th-century merchant who opened a large general store here. Wedged between the university and the Polytechnic, it has long been the city's quarter of bookshops, poets and protest.",
+        "el": "Τα Εξάρχεια πήραν το όνομά τους από τον Έξαρχο, έμπορο του 19ου αιώνα που άνοιξε εδώ ένα μεγάλο κατάστημα. Ανάμεσα στο Πανεπιστήμιο και το Πολυτεχνείο, είναι από παλιά η γειτονιά των βιβλιοπωλείων, των ποιητών και της διαμαρτυρίας."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Exarcheia"
+      ]
+    },
+    {
+      "id": "polytechnic",
+      "order": 9,
+      "kind": "event",
+      "en": "Athens Polytechnic",
+      "el": "Πολυτεχνείο",
+      "lat": 37.98786,
+      "lon": 23.73161,
+      "landmark": "polytechnic",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "bread",
+            "en": "Bread: collect ₯60",
+            "el": "Ψωμί: εισπράττεις ₯60",
+            "effect": {
+              "type": "collect",
+              "amount": 60
+            }
+          },
+          {
+            "id": "education",
+            "en": "Education: draw a Mythos card",
+            "el": "Παιδεία: τράβηξε κάρτα Μύθου",
+            "effect": {
+              "type": "draw",
+              "deck": "mythos"
+            }
+          },
+          {
+            "id": "freedom",
+            "en": "Freedom: gain 1 Kleos",
+            "el": "Ελευθερία: κερδίζεις 1 Κλέος",
+            "effect": {
+              "type": "kleos",
+              "amount": 1
+            }
+          }
+        ]
+      },
+      "lore": {
+        "en": "In November 1973 students occupied the Polytechnic in defiance of the military junta, and their radio broadcast one slogan: 'Bread, Education, Freedom'. Before dawn on 17 November a tank crashed through the gate. Choose which of the three you take with you.",
+        "el": "Τον Νοέμβριο του 1973 οι φοιτητές κατέλαβαν το Πολυτεχνείο αψηφώντας τη χούντα, και ο σταθμός τους μετέδιδε ένα σύνθημα: «Ψωμί, Παιδεία, Ελευθερία». Πριν ξημερώσει η 17η Νοεμβρίου, ένα τανκ γκρέμισε την πύλη. Διάλεξε ποιο από τα τρία παίρνεις μαζί σου."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Athens_Polytechnic_uprising",
+        "https://en.wikipedia.org/wiki/National_Technical_University_of_Athens"
+      ]
+    },
+    {
+      "id": "archaeological_museum",
+      "order": 10,
+      "kind": "card",
+      "en": "National Archaeological Museum",
+      "el": "Εθνικό Αρχαιολογικό Μουσείο",
+      "lat": 37.98917,
+      "lon": 23.73222,
+      "landmark": "national_arch_museum",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "draw",
+        "deck": "mythos"
+      },
+      "lore": {
+        "en": "Greece's greatest collection of antiquity, in a building completed in 1889. Here are the gold mask once said to be Agamemnon's and the Antikythera mechanism, a bronze gearwork model of the heavens raised from a shipwreck in 1901 and called the oldest known analogue computer.",
+        "el": "Η μεγαλύτερη συλλογή αρχαιοτήτων της Ελλάδας, σε κτίριο που ολοκληρώθηκε το 1889. Εδώ βρίσκονται η χρυσή μάσκα που κάποτε αποδόθηκε στον Αγαμέμνονα και ο Μηχανισμός των Αντικυθήρων, ένα χάλκινο γραναζωτό μοντέλο του ουρανού που ανασύρθηκε από ναυάγιο το 1901 και θεωρείται ο αρχαιότερος γνωστός αναλογικός υπολογιστής."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/National_Archaeological_Museum,_Athens",
+        "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+      ]
+    },
+    {
+      "id": "omonia",
+      "order": 11,
+      "kind": "transit",
+      "en": "Omonia (metro)",
+      "el": "Ομόνοια (μετρό)",
+      "lat": 37.98417,
+      "lon": 23.72778,
+      "landmark": "omonia_sq",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "ride",
+        "fare": 20
+      },
+      "lore": {
+        "en": "Omonia means 'concord'. The square got the name in 1862, when the leaders of rival political factions swore an oath of peace here after King Otto was deposed. Below it, two metro lines cross.",
+        "el": "Ομόνοια, γιατί εδώ, το 1862, μετά την έξωση του Όθωνα, οι αρχηγοί των αντίπαλων πολιτικών παρατάξεων ορκίστηκαν να σταματήσουν τις εχθροπραξίες. Από κάτω της διασταυρώνονται δύο γραμμές του μετρό."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Omonoia_Square",
+        "https://en.wikipedia.org/wiki/Omonia_metro_station"
+      ]
+    },
+    {
+      "id": "athinas",
+      "order": 12,
+      "kind": "property",
+      "en": "Athinas Street & Central Market",
+      "el": "Οδός Αθηνάς & Κεντρική Αγορά",
+      "lat": 37.9806,
+      "lon": 23.7275,
+      "landmark": null,
+      "group": "market",
+      "price": 140,
+      "rent": [
+        16,
+        80,
+        220,
+        360
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Halfway along Athinas Street stands the Varvakeios, the covered municipal market, where butchers and fishmongers have shouted their prices under the iron roof for well over a century.",
+        "el": "Στη μέση της οδού Αθηνάς βρίσκεται η Βαρβάκειος, η στεγασμένη δημοτική αγορά, όπου κρεοπώλες και ψαράδες φωνάζουν τις τιμές τους κάτω από τη σιδερένια στέγη εδώ και πάνω από έναν αιώνα."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Athinas_Street"
+      ]
+    },
+    {
+      "id": "psyrri_sq",
+      "order": 13,
+      "kind": "property",
+      "en": "Psyrri Square",
+      "el": "Πλατεία Ψυρρή",
+      "lat": 37.9781,
+      "lon": 23.7248,
+      "landmark": null,
+      "group": "market",
+      "price": 160,
+      "rent": [
+        20,
+        100,
+        260,
+        420
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Lord Byron lodged in this neighbourhood and wrote 'Maid of Athens' here, and the writer Alexandros Papadiamantis lived here for more than twenty years. Today Psyrri is where the city goes out for tavernas and live music.",
+        "el": "Σε αυτή τη γειτονιά έμεινε ο Λόρδος Βύρων και έγραψε εδώ την «Κόρη των Αθηνών», ενώ ο Αλέξανδρος Παπαδιαμάντης έζησε εδώ πάνω από είκοσι χρόνια. Σήμερα στο Ψυρρή η πόλη βγαίνει για ταβέρνες και ζωντανή μουσική."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Psyri"
+      ]
+    },
+    {
+      "id": "kerameikos",
+      "order": 14,
+      "kind": "event",
+      "en": "Kerameikos",
+      "el": "Κεραμεικός",
+      "lat": 37.97833,
+      "lon": 23.71889,
+      "landmark": "kerameikos",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "ostracism",
+        "turns": 2,
+        "kleos": -1
+      },
+      "lore": {
+        "en": "The potters' quarter gave the world the word 'ceramic'. Here stood the Dipylon Gate, where the Panathenaic procession set out, and from this ground and the Agora archaeologists have recovered thousands of ostraka: potsherds on which Athenians scratched the name of the man they wanted sent away for ten years.",
+        "el": "Η συνοικία των κεραμέων έδωσε στον κόσμο τη λέξη «κεραμικός». Εδώ υψωνόταν το Δίπυλο, από όπου ξεκινούσε η πομπή των Παναθηναίων, και από αυτό το χώμα και από την Αγορά οι αρχαιολόγοι έχουν βγάλει χιλιάδες όστρακα: θραύσματα αγγείων όπου οι Αθηναίοι χάραζαν το όνομα εκείνου που ήθελαν να εξοριστεί για δέκα χρόνια."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kerameikos",
+        "https://en.wikipedia.org/wiki/Ostracism",
+        "https://en.wikipedia.org/wiki/Panathenaic_Way"
+      ]
+    },
+    {
+      "id": "gazi_sq",
+      "order": 15,
+      "kind": "property",
+      "en": "Gazi Square",
+      "el": "Πλατεία Γκαζιού",
+      "lat": 37.97853,
+      "lon": 23.71144,
+      "landmark": null,
+      "group": "gazi",
+      "price": 160,
+      "rent": [
+        20,
+        100,
+        260,
+        420
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Gazi is named after the gasworks founded here in 1857, which lit the streets of Athens for over a century. In this century the old workers' district has become one of the liveliest nightlife quarters of the city.",
+        "el": "Το Γκάζι πήρε το όνομά του από το εργοστάσιο φωταερίου που ιδρύθηκε εδώ το 1857 και φώτιζε τους δρόμους της Αθήνας για πάνω από έναν αιώνα. Στον αιώνα μας η παλιά εργατική συνοικία έγινε μία από τις πιο ζωντανές γειτονιές της νυχτερινής ζωής."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gazi,_Athens"
+      ]
+    },
+    {
+      "id": "persefonis",
+      "order": 16,
+      "kind": "property",
+      "en": "Persefonis Street & Technopolis",
+      "el": "Οδός Περσεφόνης & Τεχνόπολη",
+      "lat": 37.9772,
+      "lon": 23.714,
+      "landmark": "technopolis",
+      "group": "gazi",
+      "price": 180,
+      "rent": [
+        22,
+        110,
+        290,
+        470
+      ],
+      "effect": null,
+      "lore": {
+        "en": "The street of Persephone runs beside the old gasworks, reopened in 1999 as Technopolis, an industrial museum and cultural venue whose chimneys and gas holders glow at night.",
+        "el": "Ο δρόμος της Περσεφόνης περνά δίπλα από το παλιό εργοστάσιο φωταερίου, που ξανάνοιξε το 1999 ως Τεχνόπολη, βιομηχανικό μουσείο και χώρος πολιτισμού, με καμινάδες και γκαζόμετρα που φωτίζονται τη νύχτα."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Technopolis_(Gazi)",
+        "https://en.wikipedia.org/wiki/Gazi,_Athens"
+      ]
+    },
+    {
+      "id": "apostolou_pavlou",
+      "order": 17,
+      "kind": "property",
+      "en": "Apostolou Pavlou Street",
+      "el": "Οδός Αποστόλου Παύλου",
+      "lat": 37.9748,
+      "lon": 23.7196,
+      "landmark": "hephaestus",
+      "group": "thiseio",
+      "price": 260,
+      "rent": [
+        32,
+        160,
+        420,
+        680
+      ],
+      "effect": null,
+      "lore": {
+        "en": "This pedestrian promenade, named after the Apostle Paul, curves along the Ancient Agora below the Temple of Hephaestus, long mistaken for a tomb of Theseus and so giving the district of Thiseio its name.",
+        "el": "Ο πεζόδρομος, που φέρει το όνομα του Αποστόλου Παύλου, ακολουθεί την Αρχαία Αγορά κάτω από τον Ναό του Ηφαίστου, που για καιρό θεωρήθηκε λανθασμένα ναός του Θησέα και έτσι έδωσε στο Θησείο το όνομά του."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thiseio",
+        "https://en.wikipedia.org/wiki/Temple_of_Hephaestus",
+        "https://en.wikipedia.org/wiki/Dionysiou_Areopagitou_Street"
+      ]
+    },
+    {
+      "id": "agora",
+      "order": 18,
+      "kind": "event",
+      "en": "Ancient Agora",
+      "el": "Αρχαία Αγορά",
+      "lat": 37.975,
+      "lon": 23.72417,
+      "landmark": "stoa_attalos",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "market",
+        "premium": 1.5
+      },
+      "lore": {
+        "en": "The heart of ancient Athens: market, law courts and council house, where Socrates questioned anyone who would stop. The Stoa of Attalos, a gift of a king of Pergamon, was a colonnade lined with shops; rebuilt from 1952 to 1956, it now houses the Agora museum. On market day, everything has its price.",
+        "el": "Η καρδιά της αρχαίας Αθήνας: αγορά, δικαστήρια και βουλευτήριο, όπου ο Σωκράτης ρωτούσε όποιον στεκόταν να τον ακούσει. Η Στοά του Αττάλου, δώρο ενός βασιλιά της Περγάμου, ήταν στοά με καταστήματα· ξαναχτίστηκε από το 1952 ως το 1956 και σήμερα στεγάζει το μουσείο της Αγοράς. Τη μέρα της αγοράς, όλα έχουν την τιμή τους."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ancient_Agora_of_Athens",
+        "https://en.wikipedia.org/wiki/Stoa_of_Attalos"
+      ]
+    },
+    {
+      "id": "ifestou",
+      "order": 19,
+      "kind": "property",
+      "en": "Ifestou Street",
+      "el": "Οδός Ηφαίστου",
+      "lat": 37.9763,
+      "lon": 23.7244,
+      "landmark": null,
+      "group": "thiseio",
+      "price": 220,
+      "rent": [
+        26,
+        130,
+        350,
+        570
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Named after Hephaestus, god of the forge, Ifestou Street is the spine of the Monastiraki flea market, where antiques, copper pots and records spill out onto the pavement. There were metal workshops around his temple in antiquity too.",
+        "el": "Η οδός Ηφαίστου, με το όνομα του θεού της φωτιάς και της μεταλλουργίας, είναι η ραχοκοκαλιά του παζαριού στο Μοναστηράκι, όπου αντίκες, χάλκινα σκεύη και δίσκοι ξεχειλίζουν στο πεζοδρόμιο. Μεταλλουργεία υπήρχαν γύρω από τον ναό του και στην αρχαιότητα."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Monastiraki",
+        "https://en.wikipedia.org/wiki/Temple_of_Hephaestus"
+      ]
+    },
+    {
+      "id": "monastiraki",
+      "order": 20,
+      "kind": "transit",
+      "en": "Monastiraki (metro)",
+      "el": "Μοναστηράκι (μετρό)",
+      "lat": 37.9761,
+      "lon": 23.7256,
+      "landmark": "monastiraki_sq",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "ride",
+        "fare": 20
+      },
+      "lore": {
+        "en": "'Little monastery' is named after the Pantanassa church in the square. The station first opened in 1895; behind the northbound platform you can still see the covered bed of the river Eridanos, uncovered when the new metro was dug.",
+        "el": "Το «Μοναστηράκι» πήρε το όνομά του από τον ναό της Παντάνασσας στην πλατεία. Ο σταθμός πρωτολειτούργησε το 1895· πίσω από την αποβάθρα προς Κηφισιά φαίνεται ακόμη η σκεπαστή κοίτη του Ηριδανού, που αποκαλύφθηκε όταν σκάφτηκε το νέο μετρό."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Monastiraki",
+        "https://en.wikipedia.org/wiki/Monastiraki_metro_station"
+      ]
+    },
+    {
+      "id": "adrianou",
+      "order": 21,
+      "kind": "property",
+      "en": "Adrianou Street",
+      "el": "Οδός Αδριανού",
+      "lat": 37.9752,
+      "lon": 23.7265,
+      "landmark": "hadrians_library",
+      "group": "thiseio",
+      "price": 240,
+      "rent": [
+        28,
+        140,
+        380,
+        620
+      ],
+      "effect": null,
+      "lore": {
+        "en": "The main street of Plaka follows a line that goes back to antiquity and runs past Hadrian's Library, built by the emperor in AD 132. Hadrian loved Athens so much that he became one of its citizens.",
+        "el": "Ο κεντρικός δρόμος της Πλάκας ακολουθεί μια χάραξη που φτάνει ως την αρχαιότητα και περνά δίπλα από τη Βιβλιοθήκη του Αδριανού, που έχτισε ο αυτοκράτορας το 132 μ.Χ. Ο Αδριανός αγάπησε τόσο την Αθήνα, που έγινε πολίτης της."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Plaka",
+        "https://en.wikipedia.org/wiki/Hadrian's_Library",
+        "https://en.wikipedia.org/wiki/Arch_of_Hadrian_(Athens)"
+      ]
+    },
+    {
+      "id": "tower_of_winds",
+      "order": 22,
+      "kind": "card",
+      "en": "Tower of the Winds",
+      "el": "Αέρηδες",
+      "lat": 37.97426,
+      "lon": 23.72707,
+      "landmark": "tower_of_winds",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "draw",
+        "deck": "winds"
+      },
+      "lore": {
+        "en": "This marble octagon, designed by the astronomer Andronikos of Kyrrhos, was the city's clock: a sundial on every face, a water clock inside fed from the Acropolis, and on each side a relief of one of the eight winds. Draw a wind and see where it blows you.",
+        "el": "Το μαρμάρινο οκτάγωνο, έργο του αστρονόμου Ανδρόνικου του Κυρρήστη, ήταν το ρολόι της πόλης: ηλιακό ρολόι σε κάθε πλευρά, υδραυλικό ρολόι στο εσωτερικό με νερό από την Ακρόπολη, και σε κάθε όψη το ανάγλυφο ενός από τους οκτώ ανέμους. Τράβηξε έναν άνεμο και δες πού θα σε πάει."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tower_of_the_Winds",
+        "https://en.wikipedia.org/wiki/Andronicus_of_Cyrrhus"
+      ]
+    },
+    {
+      "id": "anafiotika",
+      "order": 23,
+      "kind": "property",
+      "en": "Anafiotika",
+      "el": "Αναφιώτικα",
+      "lat": 37.97222,
+      "lon": 23.7284,
+      "landmark": null,
+      "group": "plaka",
+      "price": 260,
+      "rent": [
+        32,
+        160,
+        420,
+        680
+      ],
+      "effect": null,
+      "lore": {
+        "en": "In King Otto's day, builders from the Cycladic island of Anafi came to work on the royal palace and put up their own island houses on the rock of the Acropolis. About 45 of them remain, on lanes so small they have no names.",
+        "el": "Την εποχή του Όθωνα, οικοδόμοι από την Ανάφη ήρθαν να δουλέψουν στο ανάκτορο και έχτισαν τα δικά τους νησιώτικα σπίτια πάνω στον βράχο της Ακρόπολης. Σώζονται περίπου 45, σε σοκάκια τόσο μικρά που δεν έχουν όνομα."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Anafiotika"
+      ]
+    },
+    {
+      "id": "acropolis",
+      "order": 24,
+      "kind": "event",
+      "en": "Acropolis",
+      "el": "Ακρόπολη",
+      "lat": 37.9716,
+      "lon": 23.7253,
+      "landmark": "propylaea",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "kleos",
+        "amount": 2
+      },
+      "pass_effect": {
+        "type": "kleos",
+        "amount": 1
+      },
+      "lore": {
+        "en": "Every four years the Great Panathenaia carried a new robe for Athena along the Panathenaic Way and up through the Propylaea, the gateway Mnesicles began in 437 BC. Pass beneath the sacred rock and you share a little of the city's glory; stop at its gate and you share more.",
+        "el": "Κάθε τέσσερα χρόνια τα Μεγάλα Παναθήναια μετέφεραν έναν νέο πέπλο για την Αθηνά μέσα από την Παναθηναϊκή Οδό και ως τα Προπύλαια, την πύλη που άρχισε να χτίζει ο Μνησικλής το 437 π.Χ. Όποιος περνά κάτω από τον ιερό βράχο παίρνει λίγη από τη δόξα της πόλης· όποιος σταθεί στην πύλη του, παίρνει περισσότερη."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
+        "https://en.wikipedia.org/wiki/Panathenaia",
+        "https://en.wikipedia.org/wiki/Propylaea_(Acropolis_of_Athens)",
+        "https://en.wikipedia.org/wiki/Panathenaic_Way"
+      ]
+    },
+    {
+      "id": "areopagus",
+      "order": 25,
+      "kind": "event",
+      "en": "Areopagus",
+      "el": "Άρειος Πάγος",
+      "lat": 37.97222,
+      "lon": 23.72361,
+      "landmark": "areopagus",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "trial",
+        "fine": 100,
+        "penalty": 50
+      },
+      "lore": {
+        "en": "On the Hill of Ares sat the oldest court of Athens, judging homicide. In Aeschylus' Eumenides (458 BC) the goddess Athena presides here over the trial of Orestes. Bring a charge against a rival; if the jurors are evenly split, the accused goes free.",
+        "el": "Στον Λόφο του Άρη συνεδρίαζε το αρχαιότερο δικαστήριο της Αθήνας, που δίκαζε τους φόνους. Στις «Ευμενίδες» του Αισχύλου (458 π.Χ.) η ίδια η Αθηνά προεδρεύει εδώ στη δίκη του Ορέστη. Κατηγόρησε έναν αντίπαλο· αν οι ψήφοι μοιραστούν, ο κατηγορούμενος αθωώνεται."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Areopagus",
+        "https://en.wikipedia.org/wiki/The_Eumenides"
+      ]
+    },
+    {
+      "id": "pnyx",
+      "order": 26,
+      "kind": "event",
+      "en": "Pnyx",
+      "el": "Πνύκα",
+      "lat": 37.97167,
+      "lon": 23.71944,
+      "landmark": "pnyx",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "vote",
+        "decrees": [
+          {
+            "id": "theorikon",
+            "en": "Theorikon: every player collects ₯50",
+            "el": "Θεωρικά: κάθε παίκτης εισπράττει ₯50",
+            "effect": {
+              "type": "collect",
+              "who": "all",
+              "amount": 50
+            }
+          },
+          {
+            "id": "eisphora",
+            "en": "Eisphora: every player pays ₯25 per upgrade they own",
+            "el": "Εισφορά: κάθε παίκτης πληρώνει ₯25 για κάθε αναβάθμιση που έχει",
+            "effect": {
+              "type": "pay",
+              "who": "all",
+              "per_level": 25
+            }
+          },
+          {
+            "id": "liturgy",
+            "en": "Trierarchy: the leader pays ₯150 to fit out a trireme and gains 2 Kleos",
+            "el": "Τριηραρχία: ο πρώτος πληρώνει ₯150 για να εξοπλίσει μια τριήρη και κερδίζει 2 Κλέος",
+            "effect": {
+              "type": "seq",
+              "effects": [
+                {
+                  "type": "pay",
+                  "who": "leader",
+                  "amount": 150
+                },
+                {
+                  "type": "kleos",
+                  "who": "leader",
+                  "amount": 2
+                }
+              ]
+            }
+          },
+          {
+            "id": "seisachtheia",
+            "en": "Seisachtheia: every pledged property is released free",
+            "el": "Σεισάχθεια: κάθε υποθηκευμένο ακίνητο απελευθερώνεται δωρεάν",
+            "effect": {
+              "type": "release_pledges",
+              "who": "all"
+            }
+          }
+        ]
+      },
+      "lore": {
+        "en": "On this hillside the citizens met as the Assembly, up to some 6,000 standing before the stone speakers' platform, the bema. Each debate opened with the herald's question, in ancient Greek 'Τίς ἀγορεύειν βούλεται;', 'Who wishes to speak?'. Propose a decree and put it to the vote.",
+        "el": "Σε αυτή την πλαγιά συνεδρίαζε η Εκκλησία του Δήμου, με ως και 6.000 πολίτες όρθιους μπροστά στο πέτρινο βήμα. Κάθε συζήτηση άνοιγε με το ερώτημα του κήρυκα (στα αρχαία): «Τίς ἀγορεύειν βούλεται;», «Ποιος θέλει να μιλήσει;». Πρότεινε ένα ψήφισμα και βάλ' το σε ψηφοφορία."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pnyx",
+        "https://en.wikipedia.org/wiki/Ecclesia_(ancient_Athens)"
+      ]
+    },
+    {
+      "id": "socrates_prison",
+      "order": 27,
+      "kind": "event",
+      "en": "Prison of Socrates",
+      "el": "Φυλακή του Σωκράτη",
+      "lat": 37.9689,
+      "lon": 23.721,
+      "landmark": "socrates_prison",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "accept",
+            "en": "Accept the verdict, as Socrates did: stay 2 turns, gain 2 Kleos",
+            "el": "Αποδέξου την ετυμηγορία, όπως ο Σωκράτης: μένεις 2 γύρους, κερδίζεις 2 Κλέος",
+            "effect": {
+              "type": "seq",
+              "effects": [
+                {
+                  "type": "hold",
+                  "turns": 2
+                },
+                {
+                  "type": "kleos",
+                  "amount": 2
+                }
+              ]
+            }
+          },
+          {
+            "id": "crito",
+            "en": "Take Crito's offer: bribe the guards with ₯60 and stay only 1 turn",
+            "el": "Δέξου την πρόταση του Κρίτωνα: δωροδόκησε τους φύλακες με ₯60 και μείνε μόνο 1 γύρο",
+            "effect": {
+              "type": "seq",
+              "effects": [
+                {
+                  "type": "pay",
+                  "amount": 60
+                },
+                {
+                  "type": "hold",
+                  "turns": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "lore": {
+        "en": "Tradition, not evidence, calls these rock-cut rooms on Philopappos Hill the Prison of Socrates; the real prison stood elsewhere, most likely near the Agora. Wherever he was held, in 399 BC Socrates refused his friend Crito's plan to bribe the guards and escape, and drank the hemlock. Will you?",
+        "el": "Η παράδοση, όχι οι ενδείξεις, ονομάζει αυτούς τους λαξευτούς θαλάμους στον Λόφο του Φιλοπάππου «Φυλακή του Σωκράτη»· η πραγματική φυλακή βρισκόταν αλλού, πιθανότατα κοντά στην Αγορά. Όπου κι αν κρατήθηκε, το 399 π.Χ. ο Σωκράτης αρνήθηκε το σχέδιο του φίλου του Κρίτωνα να δωροδοκήσουν τους φύλακες και να δραπετεύσει, και ήπιε το κώνειο. Εσύ;"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trial_of_Socrates",
+        "https://en.wikipedia.org/wiki/Crito",
+        "https://en.wikipedia.org/wiki/Philopappos_Monument"
+      ]
+    },
+    {
+      "id": "philopappos",
+      "order": 28,
+      "kind": "card",
+      "en": "Philopappos Hill",
+      "el": "Λόφος Φιλοπάππου",
+      "lat": 37.96743,
+      "lon": 23.72118,
+      "landmark": "philopappos_monument",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "draw",
+        "deck": "mythos"
+      },
+      "lore": {
+        "en": "The ancient Hill of the Muses is crowned by the tomb of Philopappos, a prince of the lost kingdom of Commagene who became a Roman consul and an Athenian benefactor. He died in AD 116, and his sister and the citizens of Athens raised the monument.",
+        "el": "Τον αρχαίο Λόφο των Μουσών στεφανώνει ο τάφος του Φιλοπάππου, πρίγκιπα του χαμένου βασιλείου της Κομμαγηνής, που έγινε Ρωμαίος ύπατος και ευεργέτης της Αθήνας. Πέθανε το 116 μ.Χ., και η αδελφή του με τους πολίτες της Αθήνας ύψωσαν το μνημείο."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Philopappos_Monument",
+        "https://en.wikipedia.org/wiki/Philopappou"
+      ]
+    },
+    {
+      "id": "veikou",
+      "order": 29,
+      "kind": "property",
+      "en": "Veikou Street",
+      "el": "Οδός Βείκου",
+      "lat": 37.963,
+      "lon": 23.7248,
+      "landmark": null,
+      "group": "koukaki",
+      "price": 200,
+      "rent": [
+        24,
+        120,
+        320,
+        520
+      ],
+      "effect": null,
+      "lore": {
+        "en": "One of the two long streets that cross Koukaki from north to south, Veikou is the spine of a quiet residential neighbourhood that looks up at the Acropolis and Philopappos Hill.",
+        "el": "Ένας από τους δύο μεγάλους δρόμους που διασχίζουν το Κουκάκι από βορρά προς νότο, η Βείκου είναι η ραχοκοκαλιά μιας ήσυχης γειτονιάς που κοιτάζει την Ακρόπολη και τον Φιλοπάππου."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Koukaki"
+      ]
+    },
+    {
+      "id": "dimitrakopoulou",
+      "order": 30,
+      "kind": "property",
+      "en": "Dimitrakopoulou Street",
+      "el": "Οδός Δημητρακοπούλου",
+      "lat": 37.9642,
+      "lon": 23.7266,
+      "landmark": null,
+      "group": "koukaki",
+      "price": 220,
+      "rent": [
+        26,
+        130,
+        350,
+        570
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Dimitrakopoulou is the other of the two great streets of Koukaki, the neighbourhood between Philopappos Hill and Syngrou Avenue. Every Friday the neighbourhood holds a large street market of fruit and vegetables.",
+        "el": "Η Δημητρακοπούλου είναι ο άλλος από τους δύο μεγάλους δρόμους του Κουκακίου, της γειτονιάς ανάμεσα στον Φιλοπάππου και τη λεωφόρο Συγγρού. Κάθε Παρασκευή η γειτονιά στήνει μεγάλη λαϊκή αγορά με φρούτα και λαχανικά."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Koukaki"
+      ]
+    },
+    {
+      "id": "makrygianni_st",
+      "order": 31,
+      "kind": "property",
+      "en": "Makrygianni Street",
+      "el": "Οδός Μακρυγιάννη",
+      "lat": 37.9676,
+      "lon": 23.7288,
+      "landmark": null,
+      "group": "makrygianni",
+      "price": 340,
+      "rent": [
+        40,
+        200,
+        540,
+        880
+      ],
+      "effect": null,
+      "lore": {
+        "en": "The district is named after General Ioannis Makrygiannis, hero of the War of Independence, who owned a house and fields here and helped force the constitution of 1843. He is remembered above all for his Memoirs, written in the plain Greek of a self-taught man.",
+        "el": "Η συνοικία πήρε το όνομά της από τον στρατηγό Ιωάννη Μακρυγιάννη, ήρωα της Επανάστασης, που είχε εδώ σπίτι και χωράφια και πρωτοστάτησε στην επιβολή του Συντάγματος του 1843. Τον θυμόμαστε πάνω απ' όλα για τα «Απομνημονεύματά» του, γραμμένα στην απλή γλώσσα ενός αυτοδίδακτου."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Makrygianni,_Athens",
+        "https://en.wikipedia.org/wiki/Ioannis_Makriyannis"
+      ]
+    },
+    {
+      "id": "akropoli",
+      "order": 32,
+      "kind": "transit",
+      "en": "Akropoli (metro)",
+      "el": "Ακρόπολη (μετρό)",
+      "lat": 37.96868,
+      "lon": 23.7296,
+      "landmark": null,
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "ride",
+        "fare": 20
+      },
+      "lore": {
+        "en": "Akropoli station opened in November 2000. Its platforms display reproductions of the Parthenon frieze whose originals are in the British Museum, alongside portraits of Melina Mercouri, who campaigned for their return.",
+        "el": "Ο σταθμός Ακρόπολη άνοιξε τον Νοέμβριο του 2000. Στις αποβάθρες του εκτίθενται αντίγραφα της ζωφόρου του Παρθενώνα, της οποίας τα πρωτότυπα βρίσκονται στο Βρετανικό Μουσείο, δίπλα σε πορτρέτα της Μελίνας Μερκούρη, που αγωνίστηκε για την επιστροφή τους."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Acropolis_metro_station",
+        "https://en.wikipedia.org/wiki/Melina_Mercouri"
+      ]
+    },
+    {
+      "id": "dionysiou_areopagitou",
+      "order": 33,
+      "kind": "property",
+      "en": "Dionysiou Areopagitou",
+      "el": "Διονυσίου Αρεοπαγίτου",
+      "lat": 37.9699,
+      "lon": 23.7272,
+      "landmark": "acropolis_museum",
+      "group": "makrygianni",
+      "price": 400,
+      "rent": [
+        48,
+        240,
+        640,
+        1040
+      ],
+      "effect": null,
+      "lore": {
+        "en": "The grand pedestrian avenue under the south slope of the Acropolis is named after Dionysius the Areopagite, converted by Paul and the patron saint of Athens. On it stands the Acropolis Museum, opened in 2009, whose glass floors look down on the ancient houses and workshops found beneath it.",
+        "el": "Ο μεγάλος πεζόδρομος κάτω από τη νότια πλαγιά της Ακρόπολης φέρει το όνομα του Διονυσίου του Αρεοπαγίτη, που τον προσηλύτισε ο Παύλος και είναι πολιούχος της Αθήνας. Εδώ βρίσκεται το Μουσείο της Ακρόπολης, που άνοιξε το 2009, με γυάλινα δάπεδα πάνω από τα αρχαία σπίτια και εργαστήρια που βρέθηκαν από κάτω του."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dionysiou_Areopagitou_Street",
+        "https://en.wikipedia.org/wiki/Acropolis_Museum"
+      ]
+    },
+    {
+      "id": "theatre_dionysus",
+      "order": 34,
+      "kind": "event",
+      "en": "Theatre of Dionysus",
+      "el": "Θέατρο του Διονύσου",
+      "lat": 37.97034,
+      "lon": 23.72778,
+      "landmark": "theatre_dionysus",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "tragedy",
+            "en": "Stage a tragedy: gain 1 Kleos",
+            "el": "Ανέβασε τραγωδία: κερδίζεις 1 Κλέος",
+            "effect": {
+              "type": "kleos",
+              "amount": 1
+            }
+          },
+          {
+            "id": "comedy",
+            "en": "Stage a comedy: the leader, if ahead of you, pays you ₯80",
+            "el": "Ανέβασε κωμωδία: ο πρώτος, αν προηγείται, σου πληρώνει ₯80",
+            "effect": {
+              "type": "collect",
+              "amount": 80,
+              "from": "leader_ahead"
+            }
+          }
+        ]
+      },
+      "lore": {
+        "en": "Here, at the City Dionysia, Athens watched tragedies by Aeschylus, Sophocles and Euripides, and the comedies of Aristophanes, who caricatured the most powerful politician of the day, Cleon, without mercy. Choose: tragedy for glory, or comedy at the expense of whoever is ahead.",
+        "el": "Εδώ, στα Μεγάλα Διονύσια, η Αθήνα έβλεπε τραγωδίες του Αισχύλου, του Σοφοκλή και του Ευριπίδη, και τις κωμωδίες του Αριστοφάνη, που σατίριζε χωρίς έλεος τον ισχυρότερο πολιτικό της εποχής, τον Κλέωνα. Διάλεξε: τραγωδία για τη δόξα ή κωμωδία σε βάρος όποιου προηγείται."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Theatre_of_Dionysus",
+        "https://en.wikipedia.org/wiki/Aristophanes",
+        "https://en.wikipedia.org/wiki/Dionysia"
+      ]
+    },
+    {
+      "id": "tripodon",
+      "order": 35,
+      "kind": "property",
+      "en": "Tripodon Street",
+      "el": "Οδός Τριπόδων",
+      "lat": 37.97083,
+      "lon": 23.73,
+      "landmark": "lysicrates",
+      "group": "plaka",
+      "price": 300,
+      "rent": [
+        36,
+        180,
+        480,
+        780
+      ],
+      "effect": null,
+      "lore": {
+        "en": "The Street of the Tripods follows an ancient road once lined with monuments to winning choruses. One survives: the Monument of Lysicrates (335/334 BC), which carried the bronze tripod his chorus won. Lord Byron stayed at the monastery that later grew up around it.",
+        "el": "Η οδός Τριπόδων ακολουθεί έναν αρχαίο δρόμο γεμάτο κάποτε μνημεία για τους νικητές χορούς. Ένα σώζεται: το Μνημείο του Λυσικράτη (335/334 π.Χ.), που κρατούσε τον χάλκινο τρίποδα του νικητή χορού του. Ο Λόρδος Βύρων έμεινε στο μοναστήρι που χτίστηκε αργότερα γύρω του."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Choragic_Monument_of_Lysicrates",
+        "https://en.wikipedia.org/wiki/Plaka"
+      ]
+    },
+    {
+      "id": "kydathineon",
+      "order": 36,
+      "kind": "property",
+      "en": "Kydathineon Street",
+      "el": "Οδός Κυδαθηναίων",
+      "lat": 37.9721,
+      "lon": 23.7313,
+      "landmark": null,
+      "group": "plaka",
+      "price": 280,
+      "rent": [
+        34,
+        170,
+        450,
+        730
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Plaka's street of cafés and tavernas keeps the name of Kydathenaion, one of the five ancient demes inside the city walls and the home deme of the comic poet Aristophanes.",
+        "el": "Ο δρόμος της Πλάκας με τα καφέ και τις ταβέρνες κρατά το όνομα του Κυδαθηναίου, ενός από τους πέντε αρχαίους δήμους μέσα στα τείχη της πόλης και δήμου του κωμωδιογράφου Αριστοφάνη."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cydathenaeum",
+        "https://en.wikipedia.org/wiki/Aristophanes"
+      ]
+    },
+    {
+      "id": "olympieion",
+      "order": 37,
+      "kind": "tax",
+      "en": "Temple of Olympian Zeus",
+      "el": "Ναός του Ολυμπίου Διός",
+      "lat": 37.96937,
+      "lon": 23.73308,
+      "landmark": "olympieion",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "pay",
+        "amount": 20,
+        "per_level": 25
+      },
+      "lore": {
+        "en": "Begun around 520 BC by the sons of the tyrant Peisistratos to be the greatest temple in the world, the Olympieion was finished by Hadrian 638 years later; Hadrian's Arch stands beside it. Great works are paid for by those who build: pay for every upgrade you own.",
+        "el": "Ο Ναός του Ολυμπίου Διός άρχισε γύρω στο 520 π.Χ. από τους γιους του τυράννου Πεισίστρατου για να γίνει ο μεγαλύτερος ναός του κόσμου, και τον τελείωσε ο Αδριανός 638 χρόνια αργότερα· δίπλα του στέκει η Πύλη του Αδριανού. Τα μεγάλα έργα τα πληρώνουν όσοι χτίζουν: πλήρωσε για κάθε αναβάθμιση που έχεις."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens",
+        "https://en.wikipedia.org/wiki/Arch_of_Hadrian_(Athens)"
+      ]
+    },
+    {
+      "id": "mets",
+      "order": 38,
+      "kind": "property",
+      "en": "Markou Mousourou, Mets",
+      "el": "Μάρκου Μουσούρου, Μετς",
+      "lat": 37.9662,
+      "lon": 23.7378,
+      "landmark": null,
+      "group": "pangrati",
+      "price": 200,
+      "rent": [
+        24,
+        120,
+        320,
+        520
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Mets owes its name to a brewery opened by a Bavarian brewer in the days of King Otto, when beer was almost unknown in Greece. The quiet neighbourhood lies between Ardettos Hill, the First Cemetery and the Olympieion.",
+        "el": "Το Μετς οφείλει το όνομά του σε ένα ζυθοποιείο που άνοιξε ένας Βαυαρός ζυθοποιός την εποχή του Όθωνα, όταν η μπίρα ήταν σχεδόν άγνωστη στην Ελλάδα. Η ήσυχη γειτονιά απλώνεται ανάμεσα στον Αρδηττό, το Πρώτο Νεκροταφείο και το Ολυμπιείο."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mets,_Athens"
+      ]
+    },
+    {
+      "id": "varnava",
+      "order": 39,
+      "kind": "property",
+      "en": "Varnava Square",
+      "el": "Πλατεία Βαρνάβα",
+      "lat": 37.9669,
+      "lon": 23.7449,
+      "landmark": null,
+      "group": "pangrati",
+      "price": 180,
+      "rent": [
+        22,
+        110,
+        290,
+        470
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Varnava Square lies in the part of Pangrati just behind the Panathenaic Stadium, a quarter of good restaurants and neighbourhood life. Pangrati itself is named after an ancient sanctuary of Herakles Pankrates, 'the all-powerful'.",
+        "el": "Η πλατεία Βαρνάβα βρίσκεται στο κομμάτι του Παγκρατίου ακριβώς πίσω από το Καλλιμάρμαρο, μια γειτονιά με καλά εστιατόρια και ζωή. Το ίδιο το Παγκράτι πήρε το όνομά του από ένα αρχαίο ιερό του Ηρακλή Παγκράτη, του «παντοδύναμου»."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pangrati"
+      ]
+    },
+    {
+      "id": "spyrou_merkouri",
+      "order": 40,
+      "kind": "property",
+      "en": "Spyrou Merkouri Street",
+      "el": "Οδός Σπύρου Μερκούρη",
+      "lat": 37.9688,
+      "lon": 23.7453,
+      "landmark": null,
+      "group": "pangrati",
+      "price": 180,
+      "rent": [
+        22,
+        110,
+        290,
+        470
+      ],
+      "effect": null,
+      "lore": {
+        "en": "Pangrati's main street is named after Spyros Merkouris, long-serving mayor of Athens and grandfather of the actress and culture minister Melina Mercouri.",
+        "el": "Ο κεντρικός δρόμος του Παγκρατίου φέρει το όνομα του Σπύρου Μερκούρη, πολυετούς δημάρχου της Αθήνας και παππού της ηθοποιού και υπουργού Πολιτισμού Μελίνας Μερκούρη."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pangrati",
+        "https://en.wikipedia.org/wiki/Spyros_Merkouris",
+        "https://en.wikipedia.org/wiki/Melina_Mercouri"
+      ]
+    },
+    {
+      "id": "stadium",
+      "order": 41,
+      "kind": "event",
+      "en": "Panathenaic Stadium",
+      "el": "Παναθηναϊκό Στάδιο",
+      "lat": 37.96833,
+      "lon": 23.74111,
+      "landmark": "panathenaic_stadium",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "race",
+        "prize": 100,
+        "kleos": 1
+      },
+      "lore": {
+        "en": "The only stadium in the world built entirely of marble. Lykourgos built it around 330 BC for the Panathenaic Games, Herodes Atticus rebuilt it in Pentelic marble by AD 144, and in 1896 it opened the first modern Olympics. Everyone lines up: the fastest takes the prize.",
+        "el": "Το μόνο στάδιο στον κόσμο χτισμένο εξ ολοκλήρου από μάρμαρο. Ο Λυκούργος το έχτισε γύρω στο 330 π.Χ. για τους Παναθηναϊκούς Αγώνες, ο Ηρώδης ο Αττικός το ξανάχτισε με πεντελικό μάρμαρο ως το 144 μ.Χ., και το 1896 φιλοξένησε την έναρξη των πρώτων σύγχρονων Ολυμπιακών Αγώνων. Όλοι στη γραμμή: ο ταχύτερος παίρνει το έπαθλο."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Panathenaic_Stadium",
+        "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
+      ]
+    },
+    {
+      "id": "zappeion",
+      "order": 42,
+      "kind": "card",
+      "en": "Zappeion",
+      "el": "Ζάππειο",
+      "lat": 37.97139,
+      "lon": 23.73639,
+      "landmark": "zappeion",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "draw",
+        "deck": "polis"
+      },
+      "lore": {
+        "en": "Built with the bequest of Evangelos Zappas as the first building made for the revival of the Olympic Games, the Zappeion opened in 1888 and was the fencing hall of the 1896 Olympics. In May 1979 Greece signed its accession to the European Community in its marble atrium.",
+        "el": "Χτισμένο με το κληροδότημα του Ευάγγελου Ζάππα, ως το πρώτο κτίριο για την αναβίωση των Ολυμπιακών Αγώνων, το Ζάππειο άνοιξε το 1888 και ήταν η αίθουσα ξιφασκίας των Αγώνων του 1896. Τον Μάιο του 1979 υπογράφηκε στο μαρμάρινο αίθριό του η ένταξη της Ελλάδας στην Ευρωπαϊκή Κοινότητα."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Zappeion"
+      ]
+    },
+    {
+      "id": "national_garden",
+      "order": 43,
+      "kind": "rest",
+      "en": "National Garden",
+      "el": "Εθνικός Κήπος",
+      "lat": 37.97417,
+      "lon": 23.73833,
+      "landmark": "national_garden",
+      "group": null,
+      "price": null,
+      "rent": null,
+      "effect": {
+        "type": "none"
+      },
+      "lore": {
+        "en": "Queen Amalia commissioned the royal garden beside the palace in 1838; its designer imported more than 500 species of plants, and peacocks, ducks and turtles too. Called the Royal Garden until 1974, it is now the city's shady refuge: rest here, nothing can touch you.",
+        "el": "Η βασίλισσα Αμαλία παρήγγειλε τον βασιλικό κήπο δίπλα στο ανάκτορο το 1838· ο σχεδιαστής του έφερε πάνω από 500 είδη φυτών, αλλά και παγώνια, πάπιες και χελώνες. Βασιλικός Κήπος ως το 1974, είναι σήμερα το σκιερό καταφύγιο της πόλης: ξεκουράσου εδώ, τίποτα δεν σε αγγίζει."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/National_Garden,_Athens"
+      ]
+    }
+  ]
+}
