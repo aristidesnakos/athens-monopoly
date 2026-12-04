@@ -13,7 +13,7 @@ rooted in the real place, and the walk has a start (**Syntagma Square**) and a f
 ₯1,300 (each later seat gets ₯100 more, to make up for moving later).
 
 **Where you end.** The walk ends at the gate of **Acropolis** (tile 24) at sunset.
-You must first walk the whole loop a set number of times (circuits: 2 players 9, 3 players 8, 4 players 8, 5 players 6, 6 players 6). After your last
+You must first walk the whole loop a set number of times (circuits: 2 players 9, 3 players 7, 4 players 6, 5 players 5, 6 players 5). After your last
 circuit you are on the **final approach**: the next time you reach Acropolis your token stops
 at the gate, whatever you rolled, and you have finished. The first to arrive gains 4 Kleos,
 the second 3, everyone after 2. When the first player arrives, everyone else gets
@@ -266,6 +266,6 @@ are felt, but none can bankrupt a player on its own.
 
 **Balance.** Averaged over the table, street events now add about ₯2 per player per circuit from
 the bank (before: about ₯0) and about 1.5 Kleos (before: 0.6), so Kleos weighs more in the final
-score (roughly +7 Kleos per player over an 8-circuit game). The swings are larger both ways; the
+score (roughly +5 Kleos per player over a 6-circuit, 4-player game). The swings are larger both ways; the
 free upgrade at Adrianou and the moves (Athinas skips 8 tiles) change rent flow. The engine
 session should re-run the simulation (see `TILES_STATUS.md`).

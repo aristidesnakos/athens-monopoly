@@ -54,6 +54,6 @@ are felt, but none can bankrupt a player on its own.
 
 **Balance.** Averaged over the table, street events now add about ₯2 per player per circuit from
 the bank (before: about ₯0) and about 1.5 Kleos (before: 0.6), so Kleos weighs more in the final
-score (roughly +7 Kleos per player over an 8-circuit game). The swings are larger both ways; the
+score (roughly +5 Kleos per player over a 6-circuit, 4-player game). The swings are larger both ways; the
 free upgrade at Adrianou and the moves (Athinas skips 8 tiles) change rent flow. The engine
 session should re-run the simulation (see `TILES_STATUS.md`).

@@ -5,6 +5,7 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
 `content/tools/tiles.py` (with `content/tools/tiles_notes.md`). Updated at each push.
 
 ## Done
+- `content/howto.json` "How to win": circuits now "5 to 9" (EN/EL), after the engine's c7b77ab.
 - **`docs/game/TILES.md`**, generated from the data by `content/tools/tiles.py`
   (`--check` exits 1 if TILES.md is stale or an arrival card has no outcome line). Contents:
   the turn flow step by step (start, passing, landing, the event, after landing, the finish),
@@ -74,8 +75,8 @@ This session owns the `arrival` and `effect` blocks of spaces in `content/board.
 
    Money in from the bank is nearly flat, but the swings are bigger: Psyrri −₯60 (owner +₯100),
    Kolonaki Sq −₯30 to each player, Kallidromiou +₯30 from each, Spyrou Merkouri +₯100,
-   Dimitrakopoulou +₯80, Tripodon the leader −₯150. Kleos roughly +7 per player per
-   8-circuit game, so the Kleos share of the winner will rise. Also: Adrianou's free upgrade,
+   Dimitrakopoulou +₯80, Tripodon the leader −₯150. Kleos roughly +5 per player per
+   6-circuit game (4 players, circuits now 9/7/6/5/5), so the Kleos share of the winner will rise. Also: Adrianou's free upgrade,
    Athinas skipping 8 tiles, the Gazi metro ride. Please report median length, bankruptcies (to
    the bank in particular) and the Kleos share. If Kleos inflates too much I will trim the +2s.
 4. Update DESIGN.md §4 "Arrival events" table to match (or point it at TILES.md).
