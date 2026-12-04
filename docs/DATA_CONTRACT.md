@@ -30,6 +30,7 @@ consumers may rely on it.
   "green": { "park": [polygon, ...], "cem": [polygon, ...], "arch": [polygon, ...] },
                                         // arch = archaeological sites
   "roads": [[cls, polyline, name?], ...],
+                                        // name is "English|Ελληνικά" (either side may be empty)
                                         // cls 0 motorway/trunk, 1 primary, 2 secondary/tertiary,
                                         //     3 residential/local, 4 pedestrian/footway/steps
   "rail": [[kind, polyline], ...],     // kind "metro" (surface sections) | "tram" | "train"
