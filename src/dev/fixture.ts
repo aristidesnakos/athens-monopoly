@@ -104,7 +104,7 @@ const DISTRICTS: [string, string, string, number, number, number][] = [
 ];
 
 // name en|el, class, [lat, lon]...
-const AVENUES: [string, 0 | 1 | 2 | 4, number[][]][] = [
+const AVENUES: [string, 0 | 1 | 2 | 3 | 4, number[][]][] = [
   ['Panepistimiou|Πανεπιστημίου', 1, [[37.9758, 23.7352], [37.9805, 23.7322], [37.9842, 23.7283]]],
   ['Stadiou|Σταδίου', 1, [[37.9756, 23.7340], [37.9798, 23.7310], [37.9838, 23.7279]]],
   ['Akadimias|Ακαδημίας', 2, [[37.9772, 23.7372], [37.9815, 23.7338], [37.9855, 23.7300]]],
