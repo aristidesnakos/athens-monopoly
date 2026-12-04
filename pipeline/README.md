@@ -26,30 +26,23 @@ Modules: `fetch.py` (tiles) / `osm.py` (merge) / `geo.py` (projection, geometry)
 Provenance for every landmark, district and hill is written to `public/data/city.meta.json`
 (not part of the contract, safe to ignore).
 
-## Output and size
+## Output and size (contract v2)
 
-`city.json` stays under the 2.5 MB budget. Knobs, in order of impact: `features.GRID`,
-`features.MERGED_TOL`, `features.buildings(min_area)`, road minimum lengths in `features.roads`.
+`city.json` is about 2.5 MB against the 4.5 MB budget. Buildings use the compact form `[kIdx, h, x0, y0, dx1, dy1, ...]` with the
+`bk` table; one entry per real OSM footprint (about 53,600), no merging, 1.5 m simplification, footprints under 12 m² dropped.
 
 ## Decisions a consumer should know about
 
-- **Buildings.** Raw OSM has about 53,000 footprints in the extent (5.3 MB as JSON). To fit the budget,
-  anonymous lots (kind `res`/`com`/`other`, no height tag, no wikidata/historic tag) are
-  **merged**: footprints that touch are dissolved into one polygon, per kind, inside 140 m grid cells,
-  with 2.4 m simplification. Every church, museum, civic, ancient building, every building with a `height`
-  or `building:levels` tag, and every wikidata/historic-tagged building stays a separate entry at
-  1.5 m simplification. Merged blocks get the default height of their kind, so heights there are placeholders.
-  Footprints under 20 m² are dropped.
-- **Kinds.** Untagged `building=yes` is classified `res` (central Athens is mostly apartment blocks).
-  This is an assumption; `other` is only used for sheds, roofs, huts, containers and similar.
-  Default heights: res 16, com 14, civic 14, museum 14, church 12, other 9, ancient 5 m.
-- **Roads.** Tunnels, parking aisles, driveways and sidewalk/crossing footways are dropped. Segments are
-  merged per (class, name) and simplified at 3 m. Unnamed local streets shorter than 12 m and unnamed
-  footways shorter than 35 m are dropped for size. Names are `name:en`, else transliterated `name` (ELOT-like,
-  `translit.py`). Names are kept for classes 0 to 2 and for Ermou, Dionysiou Areopagitou, Apostolou Pavlou and Adrianou.
-- **Rail.** Only surface metro, tram and heavy-rail ways. Station `lines` come from OSM route relations
-  (M1/M2/M3/T6); funicular stations get `F`.
-- **Trees.** Only OSM `natural=tree` nodes (1,396); none are generated.
+- **Building heights.** OSM `height` (1,449) or `building:levels` x 3.2 (1,678) where present; the other ~50,500 are estimates
+  seeded from the OSM id (`features.estimate_height`, relation ids offset by 2^40): Plaka/Anafiotika/Thiseio/Psyrri 2 to 4 floors;
+  Kolonaki/Omonia/Syntagma/Exarcheia/Pangrati/Koukaki 5 to 8 (bigger footprints taller); elsewhere 3 to 7; churches 8 to 16 m,
+  ancient 3 to 7 m, museums 10 to 16 m, civic about 10 to 20 m, sheds 3 to 5 m. Heights are deterministic on rerun. Estimated heights are not real.
+- **Kinds.** Untagged `building=yes` is classified `res` (assumption); `other` is only sheds, roofs, huts and similar.
+- **Roads.** Tunnels, parking aisles, driveways and sidewalk/crossing footways are dropped. Segments are merged per (class, name)
+  and simplified at 3 m. Unnamed local streets under 12 m and unnamed footways under 35 m are dropped. Names are `name:en`, else
+  transliterated `name` (`translit.py`), kept for classes 0 to 2 and Ermou, Dionysiou Areopagitou, Apostolou Pavlou, Adrianou.
+- **Rail.** Surface metro, tram, heavy rail only. Station `lines` come from OSM route relations (M1/M2/M3/T6); funicular is `F`.
+- **Trees.** Only OSM `natural=tree` nodes (1,396).
 
 ## Districts (property groups)
 
@@ -62,7 +55,12 @@ Provenance for every landmark, district and hill is written to `public/data/city
 | **Derived, fallback coordinate** (no usable place node) | syntagma (Syntagma Square, 37.9755 N 23.7348 E) |
 | **Derived from hill contours** | acropolis (outermost contour ring) |
 
-Voronoi cells are not snapped to streets, so boundaries are approximate. Neighbouring areas that are not
+The 19 districts are a strict partition (no overlaps beyond a few hundred m² of rounding; `validate.py` checks pairs). Real OSM polygons
+and hill polygons have priority (acropolis, philopappos, lycabettus, strefi, exarcheia, mets, makrygianni). The Voronoi districts are then
+snapped: the Voronoi cells are cut into faces by the class 0 to 2 roads and named pedestrian streets, and a face goes wholly to the district that holds
+most of it unless another district holds a part more than 1,500 m² away from the face edge (that part keeps the Voronoi cut). About 60% of the
+shared district boundaries end up on those roads (`district_snap` in `city.meta.json`); the rest cut through blocks with no major road nearby.
+Each district has `src` (`osm` or `derived`), and hills have `src: derived` (contours are derived). Neighbouring areas that are not
 game districts (Petralona, Neos Kosmos, Kypseli and others) are used as invisible seeds so the named cells do not spread.
 
 ## Hills and contours: approximations
@@ -77,9 +75,9 @@ made from a real OSM outline, and their `z` is a linear interpolation between `b
   polygon scaled toward the peak. Lycabettus' polygon extends far east of the peak, so its rings are lopsided
   (steeper west face), which matches the real hill only roughly.
 
-Elevations. **Sourced (OSM `ele` tag):** Acropolis 156 (relation), Lycabettus 277, Philopappos 147, Areopagus 102,
-Pnyx 94, Hill of the Nymphs 85, Strefi 159, Ardittos 133. These are the OSM values; they were **not** cross-checked
-against another source (Wikipedia was rate-limited). Strefi and Ardittos look high compared with commonly quoted figures.
+Elevations. Peaks come from OSM `ele` tags, cross-checked against en.wikipedia.org (details and URLs in `city.meta.json` under `hills.*.elevation_check`):
+verified: Lycabettus 277, Ardittos 133. **Corrected:** Strefi OSM 159 -> 150 (Wikipedia, "approximately 150 m"). Conflict, kept OSM: Acropolis 156
+(Wikipedia says the rock rises 150 m). Could not verify, kept OSM: Philopappos 147, Areopagus 102, Pnyx 94, Hill of the Nymphs 85 (the Wikipedia articles give no elevation).
 **Estimated:** every hill's `base` (street level at the foot: 64 to 125 m), and every landmark `z` that is not a peak.
 Landmark `z` comes from `terrain.py`: inside a hill it is interpolated between contours, elsewhere it is an inverse-distance blend
 of about 20 hand-estimated street spot heights (95 m at Syntagma, 60 m at Kerameikos, ...). Treat landmark `z` as +/- 10 m.

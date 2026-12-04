@@ -3,8 +3,8 @@
 Every district is flagged 'osm' (polygon straight from OSM, clipped), or 'voronoi' (derived).
 """
 import shapely
-from shapely.geometry import Point, MultiPoint, Polygon
-from shapely.ops import unary_union, voronoi_diagram, polylabel
+from shapely.geometry import Point, MultiPoint, Polygon, LineString
+from shapely.ops import unary_union, voronoi_diagram, polylabel, polygonize
 
 import geo
 from geo import proj, polys_of, clip_polys, q
@@ -73,9 +73,22 @@ def label_of(geom):
     return [q(pt.x), q(pt.y)]
 
 
-def build(o, extra_polys=None, tol=3.0):
-    """extra_polys: {id: shapely polygon} real polygons from elsewhere (hills/sites)."""
+SNAP_D = 120.0          # a boundary is moved onto a road when the road is within this distance
+FAR_AREA = 1500.0
+FIXED_ORDER = ["acropolis", "philopappos", "lycabettus", "strefi", "exarcheia", "mets", "makrygianni"]
+SRC_OSM = {"exarcheia", "mets", "makrygianni", "philopappos", "lycabettus", "strefi"}
+
+
+def _largest_poly_union(g, min_area):
+    ps = [p for p in polys_of(g) if p.area >= min_area]
+    return unary_union(ps) if ps else None
+
+
+def build(o, extra_polys=None, roads=None, tol=2.0):
+    """Non-overlapping partition. extra_polys: {id: (en, el, polygon)} real hill polygons.
+    roads: city roads list ([cls, polyline, name?]); class 0-2 and named pedestrian streets are snap lines."""
     real, seeds, src = {}, {}, {}
+    names = {did: (v[0], v[1]) for did, v in TARGETS.items()}
     for did, (en, el, rxs, fb) in TARGETS.items():
         g, ref = _find_osm_polygon(o, rxs) if rxs else (None, None)
         if g is not None:
@@ -86,47 +99,105 @@ def build(o, extra_polys=None, tol=3.0):
         if p is None:
             p, ref = proj(*fb), "fallback coordinate"
         seeds[did] = p
-        src[did] = "voronoi of place node " + ref if ref.startswith("n") else "voronoi of " + ref
-    extra_names = {}
+        src[did] = ("voronoi of place node " + ref if ref.startswith("n") else "voronoi of " + ref) + ", snapped to roads"
     for did, (en, el, g) in (extra_polys or {}).items():
-        real[did] = g
-        extra_names[did] = (en, el)
-        src[did] = "osm-derived polygon (hill/site outline)"
-    # real polygon centroids also act as seeds so neighbouring cells meet them sensibly
+        real[did] = g.buffer(0)
+        names[did] = (en, el)
+        src[did] = "osm polygon" if did in SRC_OSM else "derived from hill contours"
+    # fixed polygons: priority order, each minus the union of those before it
+    fixed, acc = {}, None
+    for did in FIXED_ORDER + [k for k in real if k not in FIXED_ORDER]:
+        if did not in real:
+            continue
+        g = real[did] if acc is None else real[did].difference(acc)
+        g = _largest_poly_union(g, 500)
+        if g is None:
+            continue
+        fixed[did] = g
+        acc = g if acc is None else unary_union([acc, g])
+    fixed_union = acc if acc is not None else Point(0, 0).buffer(0)
     allpts = dict(seeds)
     for k, v in FILLERS.items():
         allpts[k] = proj(*v)
     for did, g in real.items():
         c = g.representative_point()
         allpts["_real_" + did] = (c.x, c.y)
-    names = list(allpts)
-    mp = MultiPoint([allpts[n] for n in names])
-    vd = voronoi_diagram(mp, envelope=geo.BBOX.buffer(5000))
+    keys = list(allpts)
+    vd = voronoi_diagram(MultiPoint([allpts[n] for n in keys]), envelope=geo.BBOX.buffer(5000))
     cells = {}
     for cell in vd.geoms:
-        for n in names:
+        for n in keys:
             if cell.contains(Point(allpts[n])):
                 cells[n] = cell.intersection(geo.BBOX)
                 break
-    real_union = unary_union(list(real.values()))
-    out = {}
-    for did, (en, el, rxs, fb) in TARGETS.items():
-        if did in real:
-            geom = real[did]
-        else:
-            geom = cells[did].intersection(Point(allpts[did]).buffer(RADIUS.get(did, 650))).difference(real_union)
-            polys = [p for p in polys_of(geom) if p.area > 2000]
-            if polys:
-                geom = unary_union(polys)
-        out[did] = (en, el, geom)
+    vor = {}
+    for did in seeds:
+        g = cells[did].intersection(Point(allpts[did]).buffer(RADIUS.get(did, 650))).difference(fixed_union)
+        g = _largest_poly_union(g, 2000)
+        if g is not None:
+            vor[did] = g
+    # ---- snap Voronoi edges to the road network
+    lines = []
+    for r in roads or []:
+        if r[0] <= 2 or (r[0] == 4 and len(r) == 3):
+            lines.append(LineString(r[1]))
+    stats = {"snap_distance_m": SNAP_D}
+    snapped = dict(vor)
+    if lines and vor:
+        region = unary_union(list(vor.values()))
+        net = unary_union(lines + [region.boundary, fixed_union.boundary])
+        faces = [f for f in polygonize(net) if region.contains(f.representative_point())]
+        pieces = {d: [] for d in vor}
+        for f in faces:
+            shares = {d: f.intersection(g).area for d, g in vor.items()}
+            dom = max(shares, key=shares.get)
+            if shares[dom] <= 0:
+                continue
+            ring = f.exterior.buffer(SNAP_D)
+            keep = f.intersection(vor[dom])
+            for d, g in vor.items():
+                if d == dom or shares[d] <= 0:
+                    continue
+                piece = f.intersection(g)
+                far = piece.difference(ring)
+                if far.area > FAR_AREA:
+                    pieces[d].append(piece)          # large interior share: keep the Voronoi cut
+                else:
+                    keep = unary_union([keep, piece])  # thin strip along the face edge: snap to the road
+            pieces[dom].append(keep)
+        for d in vor:
+            u = unary_union(pieces[d]) if pieces[d] else None
+            if u is not None:
+                u = _largest_poly_union(u, 2000)
+            if u is not None:
+                snapped[d] = u
+        # share of district-district boundary lying on a road
+        rl = unary_union(lines).buffer(8)
+        tot = on = 0.0
+        ds = list(snapped)
+        for i in range(len(ds)):
+            for j in range(i + 1, len(ds)):
+                b = snapped[ds[i]].boundary.intersection(snapped[ds[j]].boundary.buffer(1.5))
+                tot += b.length
+                on += b.intersection(rl).length
+        stats["shared_boundary_m"] = round(tot)
+        stats["shared_boundary_on_road_pct"] = round(100 * on / tot) if tot else None
+    # ---- enforce a strict partition (priority: fixed, then snapped in a stable order)
+    geoms = dict(fixed)
+    acc = fixed_union
+    for did in snapped:
+        g = snapped[did].difference(acc)
+        g = _largest_poly_union(g, 1500)
+        if g is None:
+            continue
+        geoms[did] = g
+        acc = unary_union([acc, g])
     res = {}
-    for did, (en, el, geom) in out.items():
-        polys = clip_polys(geom.buffer(0), tol, min_area=500, hole_min=500)
+    for did, g in geoms.items():
+        polys = clip_polys(g.buffer(0), tol, min_area=500, hole_min=500)
         if not polys:
             continue
-        res[did] = {"en": en, "el": el, "poly": polys, "label": label_of(geom)}
-    for did, (en, el, g) in (extra_polys or {}).items():
-        polys = clip_polys(g.buffer(0), tol, min_area=500, hole_min=500)
-        if polys:
-            res[did] = {"en": en, "el": el, "poly": polys, "label": label_of(g)}
-    return res, src
+        en, el = names[did]
+        res[did] = {"en": en, "el": el, "poly": polys, "label": label_of(g),
+                    "src": "osm" if did in SRC_OSM else "derived"}
+    return res, src, stats

@@ -29,7 +29,7 @@ def main():
     polys(ax, d["green"]["arch"], "#e8c9a0", alpha=0.55, z=1.1)
     polys(ax, d["water"], "#a9cde6", z=1)
     for did, dd in d["districts"].items():
-        polys(ax, dd["poly"], PAL[hash(did) % len(PAL)], ec="#7a5aa6", lw=1.0, alpha=0.28, z=4.5)
+        polys(ax, dd["poly"], PAL[sorted(d["districts"]).index(did) % len(PAL)], ec="#4a2f7a", lw=1.2, alpha=0.22, z=4.5)
         ax.text(dd["label"][0], dd["label"][1], dd["en"], fontsize=8, color="#5a3f86", ha="center", va="center", zorder=9, style="italic", weight="bold")
     for h in d["hills"]:
         for c in h["contours"]:
@@ -40,9 +40,23 @@ def main():
         segs = [r[1] for r in d["roads"] if r[0] == cls]
         ax.add_collection(LineCollection(segs, colors=col, linewidths=lw, zorder=2 + (5 - cls) * 0.1))
     ax.add_collection(LineCollection([r[1] for r in d["rail"]], colors="#444", linewidths=1.0, linestyles="--", zorder=3))
-    for k, col in KCOL.items():
-        bs = [MPoly(b["p"], closed=True) for b in d["buildings"] if b["k"] == k]
-        ax.add_collection(PatchCollection(bs, fc=col, ec="#8d8472", lw=0.15, zorder=4))
+    bks = d["bk"]
+    byk = {k: [] for k in bks}
+    hmax = max(r[1] for r in d["buildings"])
+    for r in d["buildings"]:
+        x, y = r[2], r[3]
+        pts = [(x, y)]
+        for j in range(4, len(r), 2):
+            x += r[j]; y += r[j + 1]; pts.append((x, y))
+        byk[bks[r[0]]].append((pts, r[1]))
+    import matplotlib.colors as mc
+    for k, items in byk.items():
+        base = mc.to_rgb(KCOL[k])
+        cols = []
+        for pts, h in items:   # darker = taller, so height variation is visible
+            f = 1.08 - 0.5 * min(1.0, h / 30.0)
+            cols.append(tuple(min(1, c * f) for c in base))
+        ax.add_collection(PatchCollection([MPoly(p, closed=True) for p, _ in items], fc=cols, ec="#8d8472", lw=0.1, zorder=4))
     ax.scatter([t[0] for t in d["trees"]], [t[1] for t in d["trees"]], s=2, c="#3f8a3f", zorder=5)
     for s in d["stations"]:
         ax.plot(*s["p"], marker="s", ms=4, color="#1a5fb4", zorder=6)

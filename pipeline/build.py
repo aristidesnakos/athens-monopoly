@@ -42,6 +42,20 @@ HILL_DISTRICTS = {  # hills that are also property districts, using their derive
 }
 
 
+WIKI = "https://en.wikipedia.org/wiki/"
+# Elevation cross-check against en.wikipedia.org (fetched 2026-12-04, rate-limited, so some pages could not give a figure)
+ELEV_CHECK = {
+    "acropolis": dict(status="conflict, kept OSM", value=None, note="Wikipedia (Acropolis of Athens) says the rock 'rises 150 m above sea level'; OSM relation says 156. Kept OSM 156 (highest point vs rock top)", url=WIKI + "Acropolis_of_Athens"),
+    "lycabettus": dict(status="verified", value=277, note="Wikipedia (Lycabettus): 277 m (908 ft) above sea level; matches OSM", url=WIKI + "Lycabettus"),
+    "philopappos": dict(status="unverified, kept OSM", value=None, note="Wikipedia (Philopappos Hill / Monument) article gives no elevation; OSM 147 kept", url=WIKI + "Philopappos_Hill"),
+    "areopagus": dict(status="unverified, kept OSM", value=None, note="Wikipedia (Areopagus) gives no elevation; OSM 102 kept", url=WIKI + "Areopagus"),
+    "pnyx": dict(status="unverified, kept OSM", value=None, note="Wikipedia (Pnyx) article text has no elevation; OSM 94 kept", url=WIKI + "Pnyx"),
+    "nymphs": dict(status="unverified, kept OSM", value=None, note="Wikipedia 'Hill of the Nymphs' redirects to the Philopappos Hill article, which gives no elevation; OSM 85 kept", url=WIKI + "Philopappos_Hill"),
+    "strefi": dict(status="corrected from Wikipedia", value=150, note="Wikipedia (Strefi Hill): 'approximately 150 meters above sea level'; OSM said 159, replaced by 150", url=WIKI + "Strefi_Hill"),
+    "ardittos": dict(status="verified", value=133, note="Wikipedia (Ardittos Hill): 'height of 133 meters'; matches OSM", url=WIKI + "Ardittos_Hill"),
+}
+
+
 def log(*a):
     print(*a, flush=True)
 
@@ -67,6 +81,11 @@ def build_hills(o):
             peak = (c.x, c.y)
             ele = float(t["ele"])
             esrc = "OSM relation %d ele=%s (peak placed at polygon centroid)" % (ref, t["ele"])
+        chk = ELEV_CHECK[h["id"]]
+        osm_ele = ele
+        if chk["status"].startswith("corrected"):
+            ele = float(chk["value"])
+            esrc += "; replaced by Wikipedia value %d" % chk["value"]
         pk = Point(peak)
         if h["mode"] == "outward":
             parts = []
@@ -92,9 +111,9 @@ def build_hills(o):
             rings.append((c["z"], Polygon(c["ring"]).buffer(0)))
         hd.append({"peak": peak, "h": ele, "rings": rings})
         entry = {"id": h["id"], "en": h["en"], "el": h["el"], "peak": [q(peak[0]), q(peak[1])], "h": int(ele),
-                 "base": h["base"], "contours": contours}
+                 "base": h["base"], "contours": contours, "src": "derived"}
         res.append(entry)
-        meta[h["id"]] = {"peak_elevation": "sourced: " + esrc, "base": "estimated (street level at foot)",
+        meta[h["id"]] = {"peak_elevation": "sourced: " + esrc, "osm_ele": osm_ele, "elevation_check": chk, "final_h": int(ele), "base": "estimated (street level at foot)",
                          "contours": "derived/approximate: " + outline_src, "n_rings": len(contours)}
     return res, meta, hd
 
@@ -136,8 +155,6 @@ def main():
     log("hills ...")
     hills_out, hmeta, hd = build_hills(o)
     ground_z = terrain.make(hd, proj)
-    log("buildings ...")
-    bl, bstats = features.buildings(o)
     log("roads ...")
     rd = features.roads(o)
     log("areas ...")
@@ -153,7 +170,22 @@ def main():
             else:
                 g = Polygon(h["contours"][0]["ring"]).buffer(0)
             extra[h["id"]] = (en, el, g)
-    dist, dsrc = districts.build(o, extra)
+    dist, dsrc, dstats = districts.build(o, extra, rd)
+    from shapely.strtree import STRtree
+    dgeoms, dids = [], []
+    for did, dd in dist.items():
+        for poly in dd["poly"]:
+            dgeoms.append(Polygon(poly[0], poly[1:])); dids.append(did)
+    tree = STRtree(dgeoms)
+
+    def district_of(x, y):
+        pt = Point(x, y)
+        for i in tree.query(pt):
+            if dgeoms[i].contains(pt):
+                return dids[i]
+        return None
+    log("buildings ...")
+    bl, bstats = features.buildings(o, district_of)
     log("landmarks ...")
     lms, lprov = landmarks.resolve(o, ground_z)
     st = build_stations(o, features.stations(o))
@@ -164,6 +196,7 @@ def main():
         "roads": rd,
         "rail": features.rail(o),
         "stations": st,
+        "bk": features.BK,
         "buildings": bl,
         "trees": features.trees(o),
         "hills": hills_out,
@@ -181,6 +214,7 @@ def main():
         "counts": {k: (len(v) if hasattr(v, "__len__") else None) for k, v in city.items()},
         "building_stats": bstats,
         "districts": dsrc,
+        "district_snap": dstats,
         "hills": hmeta,
         "landmarks": lprov,
         "road_class_counts": dict(Counter(r[0] for r in rd)),

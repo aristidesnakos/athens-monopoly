@@ -1,21 +1,22 @@
 {
- "generated_at": "2026-12-04T18:15:48Z",
- "bytes": 2581564,
+ "generated_at": "2026-12-04T18:43:37Z",
+ "bytes": 2633131,
  "bytes_per_key": {
   "proj": 38,
   "bb": 23,
   "generated_at": 22,
   "attribution": 30,
   "land": 57,
-  "districts": 7052,
+  "districts": 9855,
   "water": 393,
   "green": 66462,
   "roads": 364294,
   "rail": 4002,
   "stations": 1529,
-  "buildings": 2099554,
+  "bk": 57,
+  "buildings": 2148127,
   "trees": 16475,
-  "hills": 11365,
+  "hills": 11493,
   "landmarks": 9623
  },
  "counts": {
@@ -30,90 +31,159 @@
   "roads": 10282,
   "rail": 66,
   "stations": 21,
-  "buildings": 17237,
+  "bk": 7,
+  "buildings": 53640,
   "trees": 1396,
   "hills": 8,
   "landmarks": 37
  },
  "building_stats": {
+  "h_estimated": 50513,
+  "church": 142,
+  "h_levels": 1678,
   "civic": 426,
-  "h_default": 14114,
   "museum": 55,
-  "res": 15445,
-  "h_levels": 1674,
-  "com": 899,
-  "ancient": 67,
+  "res": 51676,
+  "com": 1033,
   "h_height": 1449,
-  "church": 141,
-  "other": 204,
-  "merged_from": 50138
+  "ancient": 70,
+  "other": 238
  },
  "districts": {
-  "syntagma": "voronoi of fallback coordinate",
-  "plaka": "voronoi of place node n952120095",
-  "anafiotika": "voronoi of place node n3828340298",
-  "monastiraki": "voronoi of place node n2096080283",
-  "psyrri": "voronoi of place node n2096026721",
-  "thiseio": "voronoi of place node n2096194561",
-  "kerameikos": "voronoi of place node n2096172464",
-  "gazi": "voronoi of place node n2096164822",
-  "omonia": "voronoi of place node n2096082898",
+  "syntagma": "voronoi of fallback coordinate, snapped to roads",
+  "plaka": "voronoi of place node n952120095, snapped to roads",
+  "anafiotika": "voronoi of place node n3828340298, snapped to roads",
+  "monastiraki": "voronoi of place node n2096080283, snapped to roads",
+  "psyrri": "voronoi of place node n2096026721, snapped to roads",
+  "thiseio": "voronoi of place node n2096194561, snapped to roads",
+  "kerameikos": "voronoi of place node n2096172464, snapped to roads",
+  "gazi": "voronoi of place node n2096164822, snapped to roads",
+  "omonia": "voronoi of place node n2096082898, snapped to roads",
   "exarcheia": "osm polygon r8405749",
-  "kolonaki": "voronoi of place node n661193231",
+  "kolonaki": "voronoi of place node n661193231, snapped to roads",
   "mets": "osm polygon w583517959",
-  "pangrati": "voronoi of place node n6451400978",
-  "koukaki": "voronoi of place node n2096167765",
+  "pangrati": "voronoi of place node n6451400978, snapped to roads",
+  "koukaki": "voronoi of place node n2096167765, snapped to roads",
   "makrygianni": "osm polygon w286686923",
-  "acropolis": "osm-derived polygon (hill/site outline)",
-  "lycabettus": "osm-derived polygon (hill/site outline)",
-  "philopappos": "osm-derived polygon (hill/site outline)",
-  "strefi": "osm-derived polygon (hill/site outline)"
+  "acropolis": "derived from hill contours",
+  "lycabettus": "osm polygon",
+  "philopappos": "osm polygon",
+  "strefi": "osm polygon"
+ },
+ "district_snap": {
+  "snap_distance_m": 120.0,
+  "shared_boundary_m": 10203,
+  "shared_boundary_on_road_pct": 60
  },
  "hills": {
   "acropolis": {
    "peak_elevation": "sourced: OSM relation 4423249 ele=156 (peak placed at polygon centroid)",
+   "osm_ele": 156.0,
+   "elevation_check": {
+    "status": "conflict, kept OSM",
+    "value": null,
+    "note": "Wikipedia (Acropolis of Athens) says the rock 'rises 150 m above sea level'; OSM relation says 156. Kept OSM 156 (highest point vs rock top)",
+    "url": "https://en.wikipedia.org/wiki/Acropolis_of_Athens"
+   },
+   "final_h": 156,
    "base": "estimated (street level at foot)",
    "contours": "derived/approximate: outward from r4423249",
    "n_rings": 5
   },
   "lycabettus": {
    "peak_elevation": "sourced: OSM natural=peak node 835178426 ele=277",
+   "osm_ele": 277.0,
+   "elevation_check": {
+    "status": "verified",
+    "value": 277,
+    "note": "Wikipedia (Lycabettus): 277 m (908 ft) above sea level; matches OSM",
+    "url": "https://en.wikipedia.org/wiki/Lycabettus"
+   },
+   "final_h": 277,
    "base": "estimated (street level at foot)",
    "contours": "derived/approximate: inward from OSM polygon r1928453",
    "n_rings": 6
   },
   "philopappos": {
    "peak_elevation": "sourced: OSM natural=peak node 2119688714 ele=147",
+   "osm_ele": 147.0,
+   "elevation_check": {
+    "status": "unverified, kept OSM",
+    "value": null,
+    "note": "Wikipedia (Philopappos Hill / Monument) article gives no elevation; OSM 147 kept",
+    "url": "https://en.wikipedia.org/wiki/Philopappos_Hill"
+   },
+   "final_h": 147,
    "base": "estimated (street level at foot)",
    "contours": "derived/approximate: outward from w442128059, pk40",
    "n_rings": 5
   },
   "areopagus": {
    "peak_elevation": "sourced: OSM natural=peak node 3242492950 ele=102",
+   "osm_ele": 102.0,
+   "elevation_check": {
+    "status": "unverified, kept OSM",
+    "value": null,
+    "note": "Wikipedia (Areopagus) gives no elevation; OSM 102 kept",
+    "url": "https://en.wikipedia.org/wiki/Areopagus"
+   },
+   "final_h": 102,
    "base": "estimated (street level at foot)",
    "contours": "derived/approximate: outward from w317915131, pk14",
    "n_rings": 3
   },
   "pnyx": {
    "peak_elevation": "sourced: OSM natural=peak node 4763895701 ele=94",
+   "osm_ele": 94.0,
+   "elevation_check": {
+    "status": "unverified, kept OSM",
+    "value": null,
+    "note": "Wikipedia (Pnyx) article text has no elevation; OSM 94 kept",
+    "url": "https://en.wikipedia.org/wiki/Pnyx"
+   },
+   "final_h": 94,
    "base": "estimated (street level at foot)",
    "contours": "derived/approximate: outward from w317915132",
    "n_rings": 3
   },
   "nymphs": {
    "peak_elevation": "sourced: OSM natural=peak node 4763812123 ele=85",
+   "osm_ele": 85.0,
+   "elevation_check": {
+    "status": "unverified, kept OSM",
+    "value": null,
+    "note": "Wikipedia 'Hill of the Nymphs' redirects to the Philopappos Hill article, which gives no elevation; OSM 85 kept",
+    "url": "https://en.wikipedia.org/wiki/Philopappos_Hill"
+   },
+   "final_h": 85,
    "base": "estimated (street level at foot)",
    "contours": "derived/approximate: outward from pk28",
    "n_rings": 3
   },
   "strefi": {
-   "peak_elevation": "sourced: OSM natural=peak node 13521404738 ele=159",
+   "peak_elevation": "sourced: OSM natural=peak node 13521404738 ele=159; replaced by Wikipedia value 150",
+   "osm_ele": 159.0,
+   "elevation_check": {
+    "status": "corrected from Wikipedia",
+    "value": 150,
+    "note": "Wikipedia (Strefi Hill): 'approximately 150 meters above sea level'; OSM said 159, replaced by 150",
+    "url": "https://en.wikipedia.org/wiki/Strefi_Hill"
+   },
+   "final_h": 150,
    "base": "estimated (street level at foot)",
    "contours": "derived/approximate: inward from OSM polygon w26976357",
    "n_rings": 4
   },
   "ardittos": {
    "peak_elevation": "sourced: OSM natural=peak node 8729317295 ele=133",
+   "osm_ele": 133.0,
+   "elevation_check": {
+    "status": "verified",
+    "value": 133,
+    "note": "Wikipedia (Ardittos Hill): 'height of 133 meters'; matches OSM",
+    "url": "https://en.wikipedia.org/wiki/Ardittos_Hill"
+   },
+   "final_h": 133,
    "base": "estimated (street level at foot)",
    "contours": "derived/approximate: inward from OSM polygon w25111600",
    "n_rings": 4

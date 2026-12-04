@@ -59,24 +59,50 @@ def building_height(t, kind):
     return DEFAULT_H[kind], "default"
 
 
-GRID = 140.0
-MERGED_TOL = 2.4
+BK = ["res", "com", "civic", "church", "ancient", "museum", "other"]
+LOW = {"plaka", "anafiotika", "thiseio", "psyrri"}
+BLOCK = {"kolonaki", "omonia", "syntagma", "exarcheia", "pangrati", "koukaki"}
 
 
-def _is_special(t, kind, hsrc):
-    """Buildings that keep their own entry: anything with identity, a measured height or a notable kind."""
-    return kind in ("church", "museum", "civic", "ancient") or hsrc != "default" or t.get("wikidata") or t.get("historic")
+def estimate_height(osm_id, kind, area, district):
+    """Deterministic per-building estimate seeded from the OSM id (see DATA_CONTRACT)."""
+    import random
+    r = random.Random(osm_id)
+    if kind == "church":
+        return 8 + int(r.random() * 3) + min(4, int(area / 250))
+    if kind == "ancient":
+        return 3 + int(r.random() * 5)
+    if kind == "museum":
+        return 10 + int(r.random() * 4) + min(3, int(area / 600))
+    if kind == "other":
+        return 3 + int(r.random() * 3)
+    if kind == "civic":
+        floors = 3 + int(r.random() * 3) + min(2, int(area / 500))
+        return round(floors * 3.4)
+    if district in LOW:
+        floors = 2 + int(r.random() * 3)                      # 2 to 4
+        floors = min(4, floors + (1 if area > 280 and r.random() < 0.5 else 0))
+    elif district in BLOCK:
+        floors = 5 + int(r.random() * 3)                      # 5 to 7
+        floors += min(1, int(area / 260))                     # larger footprints taller, max 8
+        floors = min(8, floors)
+    else:
+        floors = 3 + int(r.random() * 4)                      # 3 to 6
+        floors = min(7, floors + (1 if area > 300 else 0))    # max 7
+    h = floors * 3.2 + (r.random() - 0.5) * 1.2
+    return max(4, int(round(h)))
 
 
-def buildings(o, tol=1.5, min_area=20, merge=True):
+def buildings(o, district_of, tol=1.5, min_area=12):
+    """One entry per OSM footprint, compact delta form [kIdx, h, x0, y0, dx1, dy1, ...]."""
     out, stats = [], defaultdict(int)
+    items = []     # (osm_id, polygon, tags)
     seen_rel_ways = set()
-    items = []
     for rid, (mem, t) in o.rels.items():
         if "building" in t and t.get("type") == "multipolygon":
             g = rel_polygon(o, rid)
             if g is not None:
-                items.append((g, t))
+                items.append((rid + (1 << 40), g, t))
                 for typ, ref, role in mem:
                     if typ == "way" and role == "outer":
                         seen_rel_ways.add(ref)
@@ -85,28 +111,25 @@ def buildings(o, tol=1.5, min_area=20, merge=True):
             continue
         g = way_polygon(o, wid)
         if g is not None:
-            items.append((g, t))
-    anon = defaultdict(list)      # (kind, gx, gy) -> [Polygon]
-    for g, t in items:
+            items.append((wid, g, t))
+    items.sort(key=lambda it: it[0])
+    for oid, g, t in items:
         kind = building_kind(t)
-        h, src = building_height(t, kind)
-        hh = round(h, 1) if h % 1 else int(h)
-        if merge and not _is_special(t, kind, src):
-            c = g.representative_point()
-            anon[(kind, int(c.x // GRID), int(c.y // GRID))].append(g)
-            continue
-        for p in clip_polys(g, tol, min_area=min_area, hole_min=1e12):
-            out.append({"p": p[0], "h": hh, "k": kind})
+        explicit, src = building_height(t, kind)
+        for n, p in enumerate(clip_polys(g, tol, min_area=min_area, hole_min=1e12)):
+            ring = p[0]
+            if src == "default":
+                c = Polygon(ring).representative_point()
+                h = estimate_height(oid * 8 + n, kind, geo.ring_area(ring), district_of(c.x, c.y))
+                stats["h_estimated"] += 1
+            else:
+                h = max(2, int(round(explicit)))
+                stats["h_" + src] += 1
+            row = [BK.index(kind), h, ring[0][0], ring[0][1]]
+            for i in range(1, len(ring)):
+                row += [ring[i][0] - ring[i - 1][0], ring[i][1] - ring[i - 1][1]]
+            out.append(row)
             stats[kind] += 1
-            stats["h_" + src] += 1
-    for (kind, gx, gy), gs in anon.items():
-        u = shapely.union_all([g.buffer(0.35, join_style=2) for g in gs]).buffer(-0.35, join_style=2)
-        for part in polys_of(u):
-            for p in clip_polys(part, MERGED_TOL, min_area=min_area, hole_min=1e12):
-                out.append({"p": p[0], "h": int(DEFAULT_H[kind]), "k": kind})
-                stats[kind] += 1
-                stats["h_default"] += 1
-        stats["merged_from"] += len(gs)
     return out, dict(stats)
 
 
