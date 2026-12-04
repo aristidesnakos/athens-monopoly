@@ -41,7 +41,7 @@ export const PALETTES: Record<PaletteName, Palette> = {
 };
 
 /** Floodlight tint used for monuments at night. */
-const FLOOD_LO: V3 = [0.5, 0.33, 0.16], FLOOD_HI: V3 = [1.16, 0.98, 0.66];
+const FLOOD_LO: V3 = [0.4, 0.25, 0.13], FLOOD_HI: V3 = [1.12, 0.96, 0.7];
 
 export class Shader {
   private memo = new Map<number, string>();

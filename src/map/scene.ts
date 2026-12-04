@@ -137,6 +137,7 @@ export class Scene {
     const inPark = (x: number, y: number) => parkZones.some(z => x >= z.bb[0] && x <= z.bb[2] && y >= z.bb[1] && y <= z.bb[3] && pointInRing(x, y, z.ring));
     const acro = (city.hills ?? []).find(hl => hl.id === 'acropolis')?.peak;
     const peaks = (city.hills ?? []).map(hl => hl.peak);
+    const acroTop = acro ? t.height(acro[0], acro[1]) : 0;
     const inArch = (x: number, y: number) => archZones.some(z => x >= z.bb[0] && x <= z.bb[2] && y >= z.bb[1] && y <= z.bb[3] && pointInRing(x, y, z.ring));
     const fpBoxes = clear.map(l => ({ l, m: landmarkMeta(l.id), bb: l.fp && l.fp.length > 2 ? bbox(l.fp) : null }));
     const cleared = (ring: Ring, c: Pt): boolean => {
@@ -166,7 +167,7 @@ export class Scene {
       let h = Math.max(1, h0 || 9);
       const generic = k === 'res' || k === 'other' || k === 'com';
       const defaulted = generic && Math.abs(h - 16) < 0.01;
-      const onRock = t.isWall(c[0], c[1]) || (inArch(c[0], c[1]) && generic) || (generic && z0 >= STEP && !old && acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 400);
+      const onRock = t.isWall(c[0], c[1]) || (acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 210 && t.height(c[0], c[1]) > acroTop * 0.6) || (inArch(c[0], c[1]) && generic) || (generic && z0 >= STEP && !old && acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 400);
       let style: Style;
       if (onRock) { style = Style.Ruin; h = area < 40 ? 2.2 : area > 160 ? 0.5 : 0.7 + v * 0.9; }
       else if (k === 'church') style = Style.Church;

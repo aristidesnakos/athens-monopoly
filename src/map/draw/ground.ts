@@ -343,7 +343,7 @@ export class Ground {
         // top
         this.applyGround(ctx, base, r, z);
         const topCol = td.masonry ? M.plateau : mixc(mixc(M.earth, M.rock, 0.55), M.rockPale, Math.min(1, td.frac * 1.15));
-        ctx.fillStyle = (night && td.masonry ? shFlood : sh).lit(topCol, night && td.masonry ? 0.55 : 1); ctx.fill(td.path, 'evenodd');
+        ctx.fillStyle = (night && td.masonry ? shFlood : sh).lit(topCol, night && td.masonry ? 0.34 : 1); ctx.fill(td.path, 'evenodd');
         if (reg.hasPark || reg.hasArch || reg.roads.some(Boolean)) {
           ctx.save(); ctx.clip(td.path, 'evenodd');
           if (reg.hasArch && !td.masonry) { ctx.globalAlpha = Math.max(0, 0.85 - td.frac * 0.9); ctx.fillStyle = sh.flat(M.scrub); ctx.fill(reg.arch, 'evenodd'); }

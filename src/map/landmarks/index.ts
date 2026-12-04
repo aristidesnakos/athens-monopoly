@@ -10,8 +10,8 @@ export { REGISTRY };
 
 /** Icons grow at city zoom so the monuments stay recognisable from across the map. */
 export function landmarkScale(tier: number, zoomCss: number): number {
-  if (tier === 1) return Math.min(3.4, Math.max(1, 1.15 / zoomCss));
-  if (tier === 2) return Math.min(2.4, Math.max(1, 0.8 / zoomCss));
+  if (tier === 1) return Math.min(3.2, Math.max(1, 1.7 / zoomCss));
+  if (tier === 2) return Math.min(2.4, Math.max(1, 1.0 / zoomCss));
   return 1;
 }
 
