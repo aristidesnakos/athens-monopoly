@@ -22,7 +22,7 @@ describe('landing on property', () => {
     expect(r.state.pending).toMatchObject({ kind: 'buy', space: 'neapoli', price: 100 });
     const b = act(r, { type: 'buy', seat: 0 });
     expect(b.state.props.neapoli.owner).toBe(0);
-    expect(b.state.players[0].cash).toBe(1200);
+    expect(b.state.players[0].cash).toBe(1200 + 20); // ₯100 price, then the housewarming arrival gift
     const d = act(r, { type: 'decline', seat: 0 });
     expect(d.state.props.neapoli.owner).toBeNull();
     expect(d.state.pending).toMatchObject({ kind: 'manage' });
@@ -46,10 +46,10 @@ describe('landing on property', () => {
     expect(rentPaid(s, 'neapoli')).toBe(24);
     expect(rentPaid(s, 'exarcheia_sq')).toBe(0);
     s = tweak(s, (c) => (c.props.kallidromiou.level = 2));
-    expect(rentPaid(s, 'kallidromiou')).toBe(160);
+    expect(rentPaid(s, 'kallidromiou')).toBe(100);
     expect(rentPaid(tweak(s, (c) => own(c, 0, 'neapoli')), 'neapoli')).toBe(0);
     const held = tweak(s, (c) => Object.assign(c.players[1], { hold: 2, exiled: true }));
-    expect(rentPaid(held, 'kallidromiou')).toBe(160);
+    expect(rentPaid(held, 'kallidromiou')).toBe(100);
   });
 
   it('passing Syntagma by dice or move pays the salary; landing on it pays once', () => {

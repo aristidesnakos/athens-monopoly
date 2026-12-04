@@ -20,6 +20,7 @@ import {
   canUpgradeIgnoringCash,
   ceil10,
   citizens,
+  finishTarget,
   floor10,
   leaders,
   levelsOf,
@@ -101,14 +102,18 @@ export function newGame(board: unknown, cards: unknown, cfg: CreateGameConfig): 
   const st = rules.settings;
   const props: Record<string, PropState> = {};
   for (const sp of rules.spaces) if (sp.kind === 'property') props[sp.id] = { owner: null, level: 0, pledged: false };
-  const rounds = opt.rounds !== undefined ? opt.rounds : st.rounds_by_players[String(n)];
+  const fin = rules.finish;
+  const circuits = !fin ? null : opt.circuits !== undefined ? opt.circuits : fin.circuits[String(n)];
+  if (circuits !== null && (!Number.isInteger(circuits) || circuits < 0)) throw new RangeError('options.circuits must be a non-negative integer or null');
+  const defaultRounds = circuits !== null ? fin!.maxRounds : (st.rounds_by_players?.[String(n)] ?? fin?.maxRounds ?? null);
+  const rounds = opt.rounds !== undefined ? opt.rounds : defaultRounds;
   if (rounds !== null && (!Number.isInteger(rounds) || rounds < 1)) throw new RangeError('options.rounds must be a positive integer or null');
   const s: GameState = {
-    schema: 1,
+    schema: 2,
     rules,
     seed: cfg.seed,
     rng,
-    options: { rounds, maxNesting: opt.maxNesting ?? 3 },
+    options: { rounds, circuits, maxNesting: opt.maxNesting ?? 3 },
     round: 1,
     turn: 0,
     current: 0,
@@ -124,15 +129,18 @@ export function newGame(board: unknown, cards: unknown, cfg: CreateGameConfig): 
       bankrupt: false,
       returning: false,
       bankruptOrder: null,
+      steps: 0,
+      finished: null,
     })),
     props,
     decks,
     stack: [{ t: 'start_turn' }],
     pending: null,
     bankruptcies: 0,
+    finale: null,
     result: null,
   };
-  const ev: Ev = [{ type: 'game_started', players: n, rounds, seed: cfg.seed }, { type: 'round_started', round: 1 }];
+  const ev: Ev = [{ type: 'game_started', players: n, rounds, circuits, seed: cfg.seed }, { type: 'round_started', round: 1 }];
   run(s, ev);
   return { state: s, events: ev };
 }
@@ -225,6 +233,8 @@ function exec(s: GameState, t: Task, ev: Ev): void {
       return walk(s, t, ev);
     case 'land':
       return land(s, t.seat, t.depth, ev);
+    case 'finish':
+      return finishWalk(s, t.seat, ev);
     case 'effect':
       return execEffect(s, t.e, t.ctx, ev);
     case 'target':
@@ -271,13 +281,21 @@ function endTurn(s: GameState, ev: Ev): void {
   const act = activeSeats(s);
   if (act.length <= 1) return finish(s, ev, 'last_player');
   const n = s.players.length;
-  let next = s.current;
-  for (let k = 1; k <= n; k++) {
-    const q = (s.current + k) % n;
-    if (!s.players[q].bankrupt) {
-      next = q;
-      break;
+  let next = -1;
+  if (s.finale) {
+    // ENGINE_NOTES §4.5: everyone who has not finished gets exactly one last turn.
+    s.finale.toPlay = s.finale.toPlay.filter((q) => q !== s.current && !s.players[q].bankrupt && s.players[q].finished === null);
+    if (!s.finale.toPlay.length) return finish(s, ev, 'finish');
+    next = s.finale.toPlay[0];
+  } else {
+    for (let k = 1; k <= n; k++) {
+      const q = (s.current + k) % n;
+      if (!s.players[q].bankrupt && s.players[q].finished === null) {
+        next = q;
+        break;
+      }
     }
+    if (next < 0) return finish(s, ev, 'finish');
   }
   if (next <= s.current) {
     // round complete
@@ -334,15 +352,25 @@ function startWalk(
   via: 'dice' | 'move' | 'move_to' | 'ride',
 ): void {
   const N = boardSize(s);
-  const from = s.players[seat].pos;
+  const me = s.players[seat];
+  const from = me.pos;
+  // The final approach: the token stops at the finish whatever would carry it further.
+  const target = finishTarget(s);
+  let toFinish = false;
+  if (target !== null && me.finished === null && steps > 0 && me.steps < target && me.steps + steps >= target) {
+    steps = target - me.steps;
+    toFinish = true;
+  }
   const path: number[] = [];
   for (let k = 1; k <= steps; k++) path.push((from + k) % N);
-  ev.push({ type: 'moved', seat, from, to: path[path.length - 1] ?? from, path, via, backward: false });
+  const mv: GameEvent = { type: 'moved', seat, from, to: path[path.length - 1] ?? from, path, via, backward: false };
+  if (toFinish) mv.finish = true;
+  ev.push(mv);
   if (steps <= 0) {
     push(s, { t: 'land', seat, depth });
     return;
   }
-  push(s, { t: 'walk', seat, remaining: steps, mode, arrive, depth });
+  push(s, { t: 'walk', seat, remaining: steps, mode, arrive, depth, ...(toFinish ? { finish: true } : {}) });
 }
 
 function walk(s: GameState, t: Extract<Task, { t: 'walk' }>, ev: Ev): void {
@@ -352,10 +380,17 @@ function walk(s: GameState, t: Extract<Task, { t: 'walk' }>, ev: Ev): void {
   let remaining = t.remaining;
   while (remaining > 0) {
     p.pos = (p.pos + 1) % N;
+    p.steps += 1;
     remaining -= 1;
+    if (p.steps > 0 && p.steps % N === 0) {
+      const c = p.steps / N;
+      const req = finishTarget(s) === null ? null : s.options.circuits;
+      ev.push({ type: 'circuit_completed', seat: t.seat, circuits: c, required: req, finalApproach: req !== null && c >= req });
+    }
     const sp = s.rules.spaces[p.pos];
     if (remaining === 0) {
-      if (t.arrive === 'land' || sp.kind === 'start') push(s, { t: 'land', seat: t.seat, depth: t.depth });
+      if (t.finish) push(s, { t: 'finish', seat: t.seat });
+      else if (t.arrive === 'land' || sp.kind === 'start') push(s, { t: 'land', seat: t.seat, depth: t.depth });
       else ev.push({ type: 'arrived', seat: t.seat, space: sp.id });
       return;
     }
@@ -380,8 +415,13 @@ function land(s: GameState, seat: Seat, depth: number, ev: Ev): void {
     return;
   }
   ev.push({ type: 'landed', seat, space: sp.id, depth, ignored: false });
+  const arr = sp.arrival;
+  const actx: EffectCtx = { actor: seat, depth, source: { space: sp.id, arrival: arr.id } };
+  ev.push({ type: 'arrival', seat, space: sp.id, card: arr.id, owner: sp.kind === 'property' ? s.props[sp.id].owner : null });
   if (sp.kind === 'property') {
     const ps = s.props[sp.id];
+    // ENGINE_NOTES §4.5: business first (buy or rent), then the arrival effect.
+    if (arr.effect) push(s, { t: 'effect', e: arr.effect, ctx: actx });
     if (ps.owner === null) {
       const price = sp.price ?? 0;
       if (p.cash >= price) s.pending = { kind: 'buy', seats: [seat], space: sp.id, price };
@@ -392,7 +432,28 @@ function land(s: GameState, seat: Seat, depth: number, ev: Ev): void {
     if (r > 0) push(s, { t: 'pay', payer: seat, amount: r, to: [ps.owner], reason: 'rent', space: sp.id });
     return;
   }
-  if (sp.effect) push(s, { t: 'effect', e: sp.effect, ctx: { actor: seat, depth, source: { space: sp.id } } });
+  if (arr.effect) push(s, { t: 'effect', e: arr.effect, ctx: actx });
+}
+
+/** The player's walk reaches the finish (ENGINE_NOTES §4.5). */
+function finishWalk(s: GameState, seat: Seat, ev: Ev): void {
+  const p = s.players[seat];
+  if (p.bankrupt || p.finished !== null) return;
+  const f = s.rules.finish!;
+  ev.push({ type: 'landed', seat, space: f.space, depth: 0, ignored: false });
+  const place = s.players.filter((q) => q.finished !== null).length + 1;
+  const kleos = f.kleos[Math.min(place, f.kleos.length) - 1];
+  p.finished = place;
+  p.hold = 0;
+  p.exiled = false;
+  p.returning = false;
+  ev.push({ type: 'finished', seat, place, space: f.space, kleos });
+  if (kleos) changeKleos(s, ev, seat, kleos);
+  if (!s.finale) {
+    const toPlay = othersAfter(s, seat).filter((q) => s.players[q].finished === null);
+    s.finale = { by: seat, round: s.round, toPlay };
+    ev.push({ type: 'finale_started', by: seat, lastTurns: [...toPlay] });
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -563,6 +624,7 @@ function execEffect(s: GameState, e: Effect, ctx: EffectCtx, ev: Ev): void {
         const path: number[] = [];
         for (let k = 1; k <= -e.steps; k++) path.push((((from - k) % N) + N) % N);
         me.pos = path[path.length - 1];
+        me.steps += e.steps;
         ev.push({ type: 'moved', seat: actor, from, to: me.pos, path, via: 'move', backward: true });
         push(s, { t: 'land', seat: actor, depth: ctx.depth + 1 });
       }
@@ -626,6 +688,13 @@ function execEffect(s: GameState, e: Effect, ctx: EffectCtx, ev: Ev): void {
       return openOstracism(s, ev, e.turns, e.kleos, ctx);
     case 'race':
       return race(s, ev, e.prize, e.kleos, ctx);
+    case 'if_owner': {
+      const sp = ctx.source?.space;
+      const owns = !!sp && !!s.props[sp] && s.props[sp].owner === actor;
+      const next = owns ? e.then : e.else;
+      if (next) push(s, { t: 'effect', e: next, ctx });
+      return;
+    }
     case 'market': {
       const buy: string[] = [];
       const compel: { space: string; price: number }[] = [];
@@ -767,7 +836,7 @@ function resolveOstracism(
 function race(s: GameState, ev: Ev, prize: number, kleos: number, ctx: EffectCtx): void {
   const actor = ctx.actor;
   const order = [actor, ...othersAfter(s, actor)];
-  let field = order.filter((q) => q === actor || (s.players[q].hold === 0 && !s.players[q].exiled));
+  let field = order.filter((q) => q === actor || (s.players[q].hold === 0 && !s.players[q].exiled && s.players[q].finished === null));
   for (let heat = 0; heat < 3; heat++) {
     const rolls = field.map((q) => {
       const roll = rollDie(s.rng);

@@ -3,7 +3,7 @@
  * Public: the UI uses these to display numbers consistent with the engine.
  */
 import type { RuleSpace, Who } from './content';
-import type { GameState, Player, Seat } from './types';
+import type { GameState, Player, Progress, Seat } from './types';
 
 /** RULES.md §8: whole drachmas; any fraction rounds up to the next ₯10. */
 export function roundAmount(x: number): number {
@@ -202,7 +202,7 @@ export function citizens(s: GameState): Seat[] {
 /** RULES.md §8.5 ostracism candidates. */
 export function ostracismCandidates(s: GameState, actor: Seat): Seat[] {
   return s.players
-    .filter((p) => !p.bankrupt && !p.exiled && !p.returning && (p.hold === 0 || p.seat === actor))
+    .filter((p) => !p.bankrupt && !p.exiled && !p.returning && p.finished === null && (p.hold === 0 || p.seat === actor))
     .map((p) => p.seat);
 }
 
@@ -214,4 +214,45 @@ export function tradePartners(s: GameState, seat: Seat): Seat[] {
 /** Properties a player could put in a trade: own, level 0. */
 export function tradeable(s: GameState, seat: Seat): string[] {
   return propertiesOf(s, seat).filter((id) => s.props[id].level === 0);
+}
+
+// ---------------------------------------------------------------------------
+// The walk: circuits, final approach, finish (ENGINE_NOTES.md §4)
+// ---------------------------------------------------------------------------
+
+/** Total `steps` at which a player reaches the finish, or null when the game has no finish. */
+export function finishTarget(s: GameState): number | null {
+  const f = s.rules.finish;
+  if (!f || s.options.circuits === null) return null;
+  return s.options.circuits * boardSize(s) + f.order;
+}
+
+export function progressOf(s: GameState, seat: Seat): Progress {
+  const p = s.players[seat];
+  const N = boardSize(s);
+  const target = finishTarget(s);
+  const circuits = Math.max(0, Math.floor(p.steps / N));
+  const req = target === null ? null : s.options.circuits;
+  const done = p.finished !== null;
+  return {
+    seat,
+    circuits: req === null ? circuits : Math.min(circuits, req),
+    circuitsRequired: req,
+    finalApproach: req !== null && !done && circuits >= req,
+    stepsToFinish: target === null || done || p.bankrupt ? null : Math.max(0, target - p.steps),
+    finished: p.finished,
+    lastTurn: !!s.finale && s.finale.toPlay.includes(seat),
+  };
+}
+
+export function progress(s: GameState): Progress[] {
+  return s.players.map((p) => progressOf(s, p.seat));
+}
+
+/** Seats that have finished, in order of arrival. */
+export function finishOrder(s: GameState): Seat[] {
+  return s.players
+    .filter((p) => p.finished !== null)
+    .sort((a, b) => (a.finished as number) - (b.finished as number))
+    .map((p) => p.seat);
 }

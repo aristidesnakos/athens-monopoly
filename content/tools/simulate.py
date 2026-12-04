@@ -21,6 +21,9 @@ CONTENT = os.path.dirname(HERE)
 # Seconds of table time attributed to each kind of moment, for the game-length model.
 TIME = dict(turn=22, held_turn=6, buy=10, rent=4, card=15, choice=8, vote=45, race=20,
             ride=8, upgrade=6, trade=30, pledge=5, market=15)
+# One human (seat 0) against bots (the main mode): see DESIGN.md §6. Bots take about 4 s a turn.
+SOLO = dict(human_turn=25, bot_turn=4, human_held=5, bot_held=2, human_buy=5, human_choice=6,
+            human_card=8, bot_card=3, vote=10, race=5)
 
 
 class Bankrupt(Exception):
@@ -45,9 +48,22 @@ class Game:
         self.n = n
         bonus = self.cfg.get("seat_bonus", 0)
         self.P = [dict(seat=i, cash=self.cfg["starting_cash"] + bonus * i, pos=0, hold=0, exiled=False, kleos=0,
-                       bankrupt=False, out_turn=None, held_turns=0, max_hold=0, streak=0) for i in range(n)]
+                       bankrupt=False, out_turn=None, held_turns=0, max_hold=0, streak=0, steps=0, finished=None,
+                       turns=0, hist=[]) for i in range(n)]
+        fin = board.get("finish")
+        if fin:
+            self.circuits = int(fin["circuits_by_players"][str(n)])
+            self.target = self.circuits * self.N + self.idx[fin["space"]]
+            self.finish_kleos = fin["kleos"]
+            self.finish_order = self.idx[fin["space"]]
+        else:
+            self.circuits = self.target = None
+        self.finale = None
+        self.solo = 0.0
+        self.src_space = None
+        self.reason = None
         self.owner, self.level, self.pledged = {}, defaultdict(int), set()
-        self.rounds = int(self.cfg["rounds_by_players"][str(n)])
+        self.rounds = int(board["finish"]["max_rounds"]) if board.get("finish") else int(self.cfg["rounds_by_players"][str(n)])
         self.round, self.turns, self.secs = 1, 0, 0.0
         self.depth = 0
         self.bound_leaders = None
@@ -185,15 +201,37 @@ class Game:
 
     # ---------------- movement ----------------
     def step_forward(self, p, steps, mode):
-        """mode: 'all' = pass effects apply; 'salary' = only the start's pass effect; 'none'."""
+        """mode: 'all' = pass effects apply; 'salary' = only the start's pass effect; 'none'.
+        Returns True when the walk was cut at the finish (the final approach, ENGINE_NOTES §4.5)."""
+        finish = False
+        if self.target is not None and p["finished"] is None and p["steps"] < self.target <= p["steps"] + steps:
+            steps = self.target - p["steps"]
+            finish = True
         for k in range(steps):
             p["pos"] = (p["pos"] + 1) % self.N
+            p["steps"] += 1
             if k == steps - 1:
                 break
             s = self.S[p["pos"]]
             pe = s.get("pass_effect")
             if pe and (mode == "all" or (mode == "salary" and s["kind"] == "start")):
                 self.apply(pe, p)
+        return finish
+
+    def finish_walk(self, p):
+        place = sum(1 for q in self.P if q["finished"] is not None) + 1
+        p["finished"] = place
+        p["hold"], p["exiled"], p["returned"] = 0, False, False
+        p["kleos"] += self.finish_kleos[min(place, len(self.finish_kleos)) - 1]
+        self.st["finish_place"][place] += 1
+        if self.finale is None:
+            self.finale = [q for q in self.others(p) if q["finished"] is None]
+
+    def arrive(self, p, finish):
+        if finish:
+            self.finish_walk(p)
+        else:
+            self.land(p)
 
     def land(self, p):
         if self.depth > 3:  # dice landing = depth 0; effect-caused landings 1..3 resolve (RULES.md §4)
@@ -208,6 +246,8 @@ class Game:
                 o = self.owner.get(i)
                 if o is None:
                     self.secs += TIME["buy"]
+                    if p is self.P[0]:
+                        self.solo += SOLO["human_buy"]
                     if self.bot_buy(p, i):
                         p["cash"] -= s["price"]
                         self.owner[i] = p["seat"]
@@ -216,6 +256,15 @@ class Game:
                     self.st["rent_group"][s["group"]] += r
                     self.secs += TIME["rent"]
                     self.pay(p, r, self.P[o])
+                # ENGINE_NOTES §4.5: business first, then the arrival event (for everyone)
+                arr = (s.get("arrival") or {}).get("effect")
+                if arr and not p["bankrupt"]:
+                    outer, self.src_space = self.src_space, i
+                    try:
+                        self.st["arrivals"][s["id"]] += 1
+                        self.apply(arr, p)
+                    finally:
+                        self.src_space = outer
             elif s.get("effect"):
                 self.apply(s["effect"], p)
         finally:
@@ -273,14 +322,22 @@ class Game:
             return
         if t == "hold":
             p["hold"] = max(p["hold"], e["turns"])
+            self.st["holds"][self.S[p["pos"]]["id"]] += 1
+            return
+        if t == "if_owner":
+            owns = self.src_space is not None and self.owner.get(self.src_space) == p["seat"]
+            nxt = e.get("then") if owns else e.get("else")
+            if nxt:
+                self.apply(nxt, p)
             return
         if t == "move":
             n = e["steps"]
             if n >= 0:
-                self.step_forward(p, n, "all")
+                self.arrive(p, self.step_forward(p, n, "all"))
             else:
                 p["pos"] = (p["pos"] + n) % self.N
-            self.land(p)
+                p["steps"] += n
+                self.land(p)
             return
         if t == "move_to":
             tgt = e["target"]
@@ -289,8 +346,7 @@ class Game:
                 d = next(k for k in range(1, self.N + 1) if self.S[(p["pos"] + k) % self.N]["kind"] == kind)
             else:
                 d = (self.idx[tgt] - p["pos"]) % self.N or self.N
-            self.step_forward(p, d, "all" if e.get("pass", True) else "none")
-            self.land(p)
+            self.arrive(p, self.step_forward(p, d, "all" if e.get("pass", True) else "none"))
             return
         if t == "draw":
             deck = self.decks[e["deck"]]
@@ -298,7 +354,12 @@ class Game:
             deck.append(c)
             st["cards"][c["id"]] += 1
             self.secs += TIME["card"]
-            self.apply(c["effect"], p)
+            self.solo += SOLO["human_card"] if p is self.P[0] else SOLO["bot_card"]
+            outer, self.src_space = self.src_space, None
+            try:
+                self.apply(c["effect"], p)
+            finally:
+                self.src_space = outer
             return
         if t == "seq":
             # RULES.md §8.2: "leader" targets are bound once when a seq starts (ENGINE_NOTES #1)
@@ -315,6 +376,8 @@ class Game:
             return
         if t == "choice":
             self.secs += TIME["choice"]
+            if p is self.P[0]:
+                self.solo += SOLO["human_choice"]
             opt = self.bot_choice(p, e["options"])
             st["choices"][opt["id"]] += 1
             self.apply(opt["effect"], p)
@@ -345,24 +408,29 @@ class Game:
                 st["rides"] += 1
                 p["cash"] -= e["fare"]
                 d = (dest - p["pos"]) % self.N
-                self.step_forward(p, d, "salary")
-                if self.S[dest]["kind"] == "start":
+                if self.step_forward(p, d, "salary"):
+                    self.finish_walk(p)
+                elif self.S[dest]["kind"] == "start":
                     self.apply(self.S[dest]["effect"], p)
             return
         if t == "vote":
             self.secs += TIME["vote"]
+            self.solo += SOLO["vote"]
             self.do_vote(p, e)
             return
         if t == "trial":
             self.secs += TIME["vote"]
+            self.solo += SOLO["vote"]
             self.do_trial(p, e)
             return
         if t == "ostracism":
             self.secs += TIME["vote"]
+            self.solo += SOLO["vote"]
             self.do_ostracism(p, e)
             return
         if t == "race":
             self.secs += TIME["race"]
+            self.solo += SOLO["race"]
             self.do_race(p, e)
             return
         if t == "market":
@@ -434,7 +502,7 @@ class Game:
     def do_ostracism(self, p, e):
         V = self.voters()
         cands = [q for q in self.active()
-                 if not q["exiled"] and not q.get("returned") and (q["hold"] == 0 or q is p)]
+                 if not q["exiled"] and not q.get("returned") and q["finished"] is None and (q["hold"] == 0 or q is p)]
         target = None
         if len(V) <= 2:
             oth = [q for q in cands if q is not p]
@@ -465,7 +533,7 @@ class Game:
         target["kleos"] = max(0, target["kleos"] + e.get("kleos", 0))
 
     def do_race(self, p, e):
-        field = [q for q in self.active() if q["hold"] == 0 or q is p]
+        field = [q for q in self.active() if (q["hold"] == 0 and not q["exiled"] and q["finished"] is None) or q is p]
         rolls = {q["seat"]: self.roll() + (1 if q is p else 0) for q in field}
         for _ in range(3):
             m = max(rolls.values())
@@ -528,12 +596,19 @@ class Game:
         completes = all(self.owner.get(j) == p["seat"] for j in self.gprops[g] if j != i)
         return completes or p["cash"] - price >= 80
 
+    def late(self, p):
+        if self.target is not None:
+            return p["steps"] > 0.6 * self.target or self.finale is not None
+        return self.round > 0.6 * self.rounds
+
     def bot_choice(self, p, options):
-        late = self.round > 0.6 * self.rounds
+        late = self.late(p)
+        hold = 20 if late else -10
         def val(o):
             oid = o["id"]
-            base = {"chapel": 50, "rock": 60, "bread": 60, "education": 40, "freedom": 50,
-                    "accept": 100 - (20 if not late else -40), "crito": -60 - 40,
+            base = {"chapel": 50, "rock": 0.6 * (100 + hold), "bread": 60, "education": 40, "freedom": 50,
+                    "accept": 100 + hold, "crito": -60,
+                    "stay": 50 + hold, "walk_on": 0,
                     "tragedy": 50, "share": 100, "fleet": 100}.get(oid, 0)
             if oid == "comedy":
                 oth = self.others(p)
@@ -628,23 +703,38 @@ class Game:
     def play(self):
         while True:
             for p in self.P:
-                if p["bankrupt"]:
+                if p["bankrupt"] or p["finished"] is not None:
+                    continue
+                if self.finale is not None and p not in self.finale:
                     continue
                 self.cur = p
                 self.turns += 1
+                p["turns"] += 1
                 try:
                     self.turn(p)
                 except Bankrupt:
                     pass
                 if len(self.active()) <= 1:
+                    self.reason = "last_player"
                     return self.finish()
+                if self.finale is not None:
+                    if p in self.finale:
+                        self.finale.remove(p)
+                    self.finale = [q for q in self.finale if not q["bankrupt"] and q["finished"] is None]
+                    if not self.finale:
+                        self.reason = "finish"
+                        return self.finish()
             if self.round >= self.rounds:
+                self.reason = "rounds"
                 return self.finish()
             self.round += 1
 
     def turn(self, p):
+        human = p is self.P[0]
         if p["hold"] > 0:
             self.secs += TIME["held_turn"]
+            self.solo += SOLO["human_held"] if human else SOLO["bot_held"]
+            p["hist"].append(1)
             p["held_turns"] += 1
             p["streak"] += 1
             p["max_hold"] = max(p["max_hold"], p["streak"])
@@ -656,17 +746,22 @@ class Game:
                 p["returned"] = True  # RULES.md §8.5: cannot be ostracised until after their next turn
             return
         self.secs += TIME["turn"]
+        self.solo += SOLO["human_turn"] if human else SOLO["bot_turn"]
+        p["hist"].append(0)
         p["streak"] = 0
         self.manage(p)
-        self.step_forward(p, self.roll(self.cfg["dice"]), "all")
-        self.land(p)
+        self.arrive(p, self.step_forward(p, self.roll(self.cfg["dice"]), "all"))
         if not p["bankrupt"]:
             self.manage(p)
         p["returned"] = False
 
     def finish(self):
-        sc = sorted(self.P, key=lambda q: (self.score(q), q["kleos"]), reverse=True)
+        sc = sorted(self.P, key=lambda q: (q["bankrupt"] is False, self.score(q), q["kleos"]), reverse=True)
         return dict(rounds=self.round, turns=self.turns, minutes=self.secs / 60.0, winner=sc[0]["seat"],
+                    solo_minutes=self.solo / 60.0, reason=self.reason, player_turns=[q["turns"] for q in self.P],
+                    first_finisher=next((q["seat"] for q in self.P if q["finished"] == 1), None),
+                    finishers=sum(1 for q in self.P if q["finished"] is not None),
+                    dull=[max([sum(q["hist"][i:i + 4]) for i in range(max(1, len(q["hist"]) - 3))] or [0]) >= 3 for q in self.P],
                     scores=[self.score(q) for q in self.P], kleos=[q["kleos"] for q in self.P],
                     cash=[q["cash"] for q in self.P],
                     held=[q["held_turns"] for q in self.P], streak=[q["max_hold"] for q in self.P],
@@ -681,7 +776,8 @@ class Game:
 def new_stats():
     return dict(land=Counter(), rent_group=Counter(), effects=Counter(), cards=Counter(), choices=Counter(),
                 decrees=Counter(), trial=Counter(), ostracism=Counter(), race=Counter(), market=Counter(),
-                bankruptcies=0, trades=0, rides=0, kleos_gained=0, nesting_ignored=0)
+                bankruptcies=0, trades=0, rides=0, kleos_gained=0, nesting_ignored=0,
+                arrivals=Counter(), holds=Counter(), finish_place=Counter())
 
 
 def pct(xs, q):
@@ -704,9 +800,20 @@ def report(board, n, st, res, out):
     rounds = [r["rounds"] for r in res]
     held = [h for r in res for h in r["held"]]
     print(f"\n=== {n} players, {G} games ===")
-    print(f"modelled minutes: median {statistics.median(mins):.0f}, p10 {pct(mins,.1):.0f}, p90 {pct(mins,.9):.0f}")
-    print(f"rounds: median {statistics.median(rounds)}, ended early (<=1 solvent) "
-          f"{sum(1 for r in res if r['rounds'] < int(board['settings']['rounds_by_players'][str(n)]))/G:.1%}")
+    smins = [r["solo_minutes"] for r in res]
+    print(f"modelled minutes, all at one table (hot seat): median {statistics.median(mins):.0f}, p10 {pct(mins,.1):.0f}, p90 {pct(mins,.9):.0f}")
+    print(f"modelled minutes, 1 human + {n-1} bot(s): median {statistics.median(smins):.0f}, p10 {pct(smins,.1):.0f}, p90 {pct(smins,.9):.0f}")
+    ends = Counter(r["reason"] for r in res)
+    print(f"rounds: median {statistics.median(rounds)}; turns per player: mean {statistics.mean(t for r in res for t in r['player_turns']):.1f}; "
+          f"ended by: " + ", ".join(f"{k} {v/G:.1%}" for k, v in sorted(ends.items())))
+    ff = [r for r in res if r["first_finisher"] is not None]
+    if ff:
+        print(f"first finisher wins {sum(1 for r in ff if r['winner'] == r['first_finisher'])/len(ff):.1%} of games with a finisher; "
+              f"finishers per game {statistics.mean(r['finishers'] for r in res):.2f}")
+    dull = [d for r in res for d in r["dull"]]
+    print(f"players held in 3 or more of 4 consecutive turns at least once: {sum(dull)/len(dull):.1%}")
+    hs = st["holds"]
+    print("holds started by space:", ", ".join(f"{k} {v/G:.2f}" for k, v in hs.most_common()))
     print(f"bankruptcies per game {st['bankruptcies']/G:.2f}; trades/game {st['trades']/G:.2f}; rides/game {st['rides']/G:.2f}")
     wins = Counter(r["winner"] for r in res)
     print("win rate by seat:", " ".join(f"{s}:{wins[s]/G:.0%}" for s in range(n)))
@@ -733,6 +840,8 @@ def report(board, n, st, res, out):
     print("landing share top 6:", ", ".join(f"{i} {v:.2%}" for v, i in land[:6]))
     print("landing share bottom 4:", ", ".join(f"{i} {v:.2%}" for v, i in land[-4:]))
     out[str(n)] = dict(minutes_median=statistics.median(mins), minutes_p10=pct(mins, .1), minutes_p90=pct(mins, .9),
+                       solo_minutes_median=statistics.median(smins), solo_minutes_p10=pct(smins, .1), solo_minutes_p90=pct(smins, .9),
+                       ended_by={k: v / G for k, v in ends.items()},
                        rounds_median=statistics.median(rounds), bankruptcies=st["bankruptcies"] / G,
                        win_by_seat={s: wins[s] / G for s in range(n)}, held_mean=statistics.mean(held),
                        held_max=max(held), longest_hold=dict(sorted(streak.items())), landing={i: v for v, i in land},

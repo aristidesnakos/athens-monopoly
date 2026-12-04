@@ -13,6 +13,40 @@ import { Tracker } from './invariants';
 // DESIGN.md §6 time model (seconds).
 const TIME = { turn: 22, held: 6, buy: 10, rent: 4, card: 15, choice: 8, vote: 45, race: 20, ride: 8, upgrade: 6, trade: 30, pledge: 5, market: 15 };
 
+/**
+ * One human (seat 0) against bots, ENGINE_NOTES §4 / DESIGN.md §6: the human takes about 25 s
+ * per turn (roll, watch the walk, read the arrival card, decide), a bot about 4 s (animation);
+ * a held turn 5 s / 2 s. Extra seconds when the human must decide or read something.
+ */
+const SOLO = { humanTurn: 25, botTurn: 4, humanHeld: 5, botHeld: 2, humanBuy: 5, humanChoice: 6, humanCard: 8, botCard: 3, vote: 10, race: 5, tradeToHuman: 10, liquidate: 5 };
+const HUMAN = 0;
+
+function soloSeconds(e: GameEvent, decider: number | null): number {
+  switch (e.type) {
+    case 'turn_started':
+      return e.seat === HUMAN ? (e.held ? SOLO.humanHeld : SOLO.humanTurn) : e.held ? SOLO.botHeld : SOLO.botTurn;
+    case 'bought':
+    case 'declined':
+      return decider === HUMAN && (e.type === 'declined' || e.via === 'landing') ? SOLO.humanBuy : 0;
+    case 'choice_made':
+      return e.seat === HUMAN ? SOLO.humanChoice : 0;
+    case 'card_drawn':
+      return e.seat === HUMAN ? SOLO.humanCard : SOLO.botCard;
+    case 'decree_proposed':
+    case 'trial_opened':
+    case 'ostracism_opened':
+      return SOLO.vote;
+    case 'race_result':
+      return SOLO.race;
+    case 'trade_proposed':
+      return e.offer.to === HUMAN ? SOLO.tradeToHuman : 0;
+    case 'debt':
+      return e.seat === HUMAN ? SOLO.liquidate : 0;
+    default:
+      return 0;
+  }
+}
+
 function seconds(e: GameEvent): number {
   switch (e.type) {
     case 'turn_started':
@@ -54,6 +88,13 @@ function seconds(e: GameEvent): number {
 
 interface GameStats {
   minutes: number;
+  soloMinutes: number;
+  reason: string;
+  turnsPerPlayer: number;
+  heldShare: number;
+  eventBankruptcies: number;
+  finishers: number;
+  firstFinisherWon: boolean;
   rounds: number;
   early: boolean;
   bankruptcies: number;
@@ -74,8 +115,18 @@ function playOne(n: number, seed: number, kind: 'heuristic' | 'random'): GameSta
   const tr = new Tracker(s0);
   tr.check(s0);
   let secs = 0;
+  let solo = 0;
+  let turns = 0;
+  let held = 0;
   const st: GameStats = {
     minutes: 0,
+    soloMinutes: 0,
+    reason: '',
+    turnsPerPlayer: 0,
+    heldShare: 0,
+    eventBankruptcies: 0,
+    finishers: 0,
+    firstFinisherWon: false,
     rounds: 0,
     early: false,
     bankruptcies: 0,
@@ -90,9 +141,15 @@ function playOne(n: number, seed: number, kind: 'heuristic' | 'random'): GameSta
     market: { buy: 0, compel: 0, pass: 0 },
   };
   let leadersBefore: number[] = [];
-  const onStep = (next: GameState, evs: GameEvent[], _a: unknown, prev: GameState) => {
+  const onStep = (next: GameState, evs: GameEvent[], a: { seat: number }, prev: GameState) => {
     for (const e of evs) {
       secs += seconds(e);
+      solo += soloSeconds(e, a.seat);
+      if (e.type === 'turn_started') {
+        turns++;
+        if (e.held) held++;
+      }
+      if (e.type === 'bankrupt' && e.creditors === 'bank') st.eventBankruptcies++;
       if (e.type === 'ostracism_opened') {
         const sc = prev.players.map((p) => scoreOf(prev, p.seat));
         const m = Math.max(...sc);
@@ -117,10 +174,19 @@ function playOne(n: number, seed: number, kind: 'heuristic' | 'random'): GameSta
   };
   // events emitted while creating the game (first turn start)
   secs += TIME.turn;
+  solo += SOLO.humanTurn;
+  turns++;
   const { state, steps } = playGame(s0, bots, { onStep, maxSteps: 50_000 });
   const res = state.result!;
   const R = state.options.rounds!;
   st.minutes = secs / 60;
+  st.soloMinutes = solo / 60;
+  st.reason = res.reason;
+  st.turnsPerPlayer = turns / n;
+  st.heldShare = held / turns;
+  const fin = state.players.filter((p) => p.finished !== null);
+  st.finishers = fin.length;
+  st.firstFinisherWon = fin.some((p) => p.finished === 1 && res.winners.includes(p.seat));
   st.rounds = res.round;
   st.early = res.reason === 'last_player';
   st.bankruptcies = state.players.filter((p) => p.bankrupt).length;
@@ -131,6 +197,7 @@ function playOne(n: number, seed: number, kind: 'heuristic' | 'random'): GameSta
   st.maxHeld = tr.maxHeldStreak;
   expect(res.round).toBeLessThanOrEqual(R);
   if (res.reason === 'rounds') expect(res.round).toBe(R);
+  if (res.reason === 'finish') expect(fin.length).toBeGreaterThanOrEqual(1);
   return st;
 }
 
@@ -148,7 +215,9 @@ const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 describe('bot simulation', () => {
   it('plays 1,000 heuristic games (200 per player count) with no illegal state', () => {
     const lines: string[] = [];
-    lines.push('players | games | median min (p10-p90) | ended by bankruptcy | bankruptcies/game | win rate by seat | Kleos share of winner | trades/game | max consecutive held');
+    lines.push(
+      'players | games | hot-seat min (p10-p90) | 1 human + bots min (p10-p90) | rounds (median) | turns/player | held share | ended finish/bankruptcy/cap | bankruptcies/game (by events) | win rate by seat | first finisher wins | finishers/game | Kleos share of winner | trades/game | max consecutive held',
+    );
     for (let n = 2; n <= 6; n++) {
       const G = 200;
       const all: GameStats[] = [];
@@ -156,14 +225,22 @@ describe('bot simulation', () => {
       const wins = Array(n).fill(0);
       for (const r of all) for (const w of r.winners) wins[w] += 1 / r.winners.length;
       const mins = all.map((r) => r.minutes);
+      const smins = all.map((r) => r.soloMinutes);
+      const share = (k: string) => `${((100 * all.filter((r) => r.reason === k).length) / G).toFixed(0)}%`;
       lines.push(
         [
           n,
           G,
           `${median(mins).toFixed(0)} (${pct(mins, 0.1).toFixed(0)}-${pct(mins, 0.9).toFixed(0)})`,
-          `${((100 * all.filter((r) => r.early).length) / G).toFixed(0)}%`,
-          mean(all.map((r) => r.bankruptcies)).toFixed(2),
+          `${median(smins).toFixed(0)} (${pct(smins, 0.1).toFixed(0)}-${pct(smins, 0.9).toFixed(0)})`,
+          median(all.map((r) => r.rounds)),
+          mean(all.map((r) => r.turnsPerPlayer)).toFixed(1),
+          `${(100 * mean(all.map((r) => r.heldShare))).toFixed(1)}%`,
+          `${share('finish')} / ${share('last_player')} / ${share('rounds')}`,
+          `${mean(all.map((r) => r.bankruptcies)).toFixed(2)} (${mean(all.map((r) => r.eventBankruptcies)).toFixed(2)})`,
           wins.map((w) => ((100 * w) / G).toFixed(0)).join(' / '),
+          `${((100 * all.filter((r) => r.firstFinisherWon).length) / G).toFixed(0)}%`,
+          mean(all.map((r) => r.finishers)).toFixed(2),
           `${(100 * mean(all.map((r) => r.kleosShare))).toFixed(0)}%`,
           mean(all.map((r) => r.trades)).toFixed(2),
           Math.max(...all.map((r) => r.maxHeld)),
@@ -181,6 +258,8 @@ describe('bot simulation', () => {
         lines.push(`  4p decrees: ${JSON.stringify(dec)}`);
       }
       expect(Math.max(...all.map((r) => r.maxHeld))).toBeLessThanOrEqual(2);
+      // the cap is a safety net, never the normal ending
+      expect(all.filter((r) => r.reason === 'rounds').length).toBe(0);
     }
     console.log('\n' + lines.join('\n'));
   });
