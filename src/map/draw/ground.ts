@@ -180,6 +180,7 @@ export class Ground {
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
 
     ctx.fillStyle = sh.flat(M.land); ctx.fill(this.land, 'evenodd');
+    if (lod >= 2) this.paving(ctx, sh, wb);
 
     // districts: strong tints and glowing outlines at city zoom, fading as buildings take over
     const dA = lod === 0 ? 0.62 : lod === 1 ? Math.max(0.12, 0.5 - zoomCss * 0.3) : 0.06;
@@ -262,7 +263,9 @@ export class Ground {
     const casing = sh.flat(M.casing);
     if (lod >= 1) {
       pass(5, sh.flat(0xe6d6b4), W(5, 0.8));
-      pass(3, sh.flat(M.road3), W(3, 1));
+      // local streets: pale pavement either side of a strip of asphalt
+      if (lod >= 2) pass(3, sh.flat(M.kerb), W(3, 1) + 3.2);
+      pass(3, sh.flat(M.road3), lod >= 2 ? W(3, 1) - 0.6 : W(3, 1));
       pass(4, casing, W(4, 1.6) + Math.max(1.2, pw));
       pass(4, sh.flat(M.road4), W(4, 1.6));
       if (lod >= 2) { // marble pavers
@@ -293,6 +296,20 @@ export class Ground {
       }
     }
     ctx.lineCap = 'round';
+  }
+
+  /** Courtyards and pavements: soft patches of paving and planted yards between the buildings. */
+  private paving(ctx: CanvasRenderingContext2D, sh: Shader, wb: number[]): void {
+    const G = 22, a = new Path2D(), b = new Path2D(), g = new Path2D();
+    for (let gx = Math.floor(wb[0] / G); gx <= wb[2] / G; gx++) for (let gy = Math.floor(wb[1] / G); gy <= wb[3] / G; gy++) {
+      const h = hashf(gx, gy, 61);
+      const x = (gx + hashf(gx, gy, 62)) * G, y = (gy + hashf(gx, gy, 63)) * G, w = 5 + hashf(gx, gy, 64) * 9, d = 4 + hashf(gx, gy, 65) * 7;
+      const p = h < 0.4 ? a : h < 0.75 ? b : h < 0.86 ? g : null;
+      if (p) p.rect(x - w / 2, y - d / 2, w, d);
+    }
+    ctx.fillStyle = sh.flat(0xf1e8d4); ctx.fill(a);
+    ctx.fillStyle = sh.flat(0xdfd3b8); ctx.fill(b);
+    ctx.fillStyle = sh.flat(0xbccb92); ctx.fill(g);
   }
 
   /** Deterministic ground texture: scrub and stones in parks and archaeological sites. */
