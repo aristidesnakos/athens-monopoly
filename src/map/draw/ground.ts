@@ -4,13 +4,14 @@
 import type { Pt, Ring } from '../types';
 import { K, isoU, isoV, rotX, rotY } from '../projection';
 import { DISTRICT_HUES, M, hex, mixc, type Shader } from '../palette';
-import type { Scene } from '../scene';
+import { Style, type Scene } from '../scene';
 import { STEP, type Terrace } from '../terrain';
 import { bbox, signedArea } from '../geom';
 import { hashf, noise2 } from '../prng';
 import { bright } from './kit';
 
 const CELL = 384;
+const TILES = new Set<number>(M.tile);
 const COS = [1, 0, -1, 0], SIN = [0, 1, 0, -1];
 const ROAD_W = [24, 18, 12, 6.5, 8, 2.8]; // class 0..4, 5 = unnamed footpath
 
@@ -18,6 +19,19 @@ function ringPath(p: Path2D, r: Ring): void {
   p.moveTo(r[0][0], r[0][1]);
   for (let i = 1; i < r.length; i++) p.lineTo(r[i][0], r[i][1]);
   p.closePath();
+}
+interface Culled { path: Path2D; bb: number[] }
+/** One Path2D per polygon with its bbox, so a tile only fills what it can see. */
+function culled(polys: Ring[][]): Culled[] {
+  const out: Culled[] = [];
+  for (const poly of polys ?? []) { if (!poly[0] || poly[0].length < 3) continue; out.push({ path: polysPath([poly]), bb: bbox(poly[0]) }); }
+  return out;
+}
+function fillCulled(ctx: CanvasRenderingContext2D, list: Culled[], wb: number[], stroke = false): void {
+  for (const c of list) {
+    if (c.bb[0] > wb[2] || c.bb[2] < wb[0] || c.bb[1] > wb[3] || c.bb[3] < wb[1]) continue;
+    if (stroke) ctx.stroke(c.path); else ctx.fill(c.path, 'evenodd');
+  }
 }
 function polysPath(polys: Ring[][]): Path2D {
   const p = new Path2D();
@@ -33,9 +47,10 @@ interface TerraceDraw { t: Terrace; path: Path2D; sg: number[]; masonry: boolean
 interface RegionDraw { bb: number[]; top: number; terraces: TerraceDraw[]; roads: (Path2D | null)[]; park: Path2D; arch: Path2D; hasPark: boolean; hasArch: boolean }
 
 export class Ground {
-  private land: Path2D; private park: Path2D; private cem: Path2D; private arch: Path2D; private water: Path2D;
+  private land: Path2D; private park: Culled[]; private cem: Culled[]; private arch: Culled[]; private water: Culled[];
+  private districtBB: number[][] = [];
   private roadCells = new Map<number, (Path2D | null)[]>();
-  private bldCells = new Map<number, Path2D>();
+  private bldCells = new Map<number, [Path2D, Path2D]>(); // [flat roofs, tile roofs]
   private districtPaths: Path2D[] = [];
   private rail: { kind: string; path: Path2D }[] = [];
   private regions: RegionDraw[] = [];
@@ -47,9 +62,9 @@ export class Ground {
     this.land = polysPath(c.land);
     for (const poly of c.land ?? []) if (poly[0]) this.landRings.push(poly[0]);
     const g = c.green ?? { park: [], cem: [], arch: [] };
-    this.park = polysPath(g.park); this.cem = polysPath(g.cem); this.arch = polysPath(g.arch);
-    this.water = polysPath(c.water);
-    for (const d of scene.districts) this.districtPaths.push(polysPath(d.rings));
+    this.park = culled(g.park); this.cem = culled(g.cem); this.arch = culled(g.arch);
+    this.water = culled(c.water);
+    for (const d of scene.districts) { this.districtPaths.push(polysPath(d.rings)); this.districtBB.push(d.bb); }
     for (const [kind, line] of c.rail ?? []) { if (line.length < 2) continue; const p = new Path2D(); linePath(p, line); this.rail.push({ kind, path: p }); }
 
     // roads into cells, split so no piece is larger than a cell
@@ -77,8 +92,8 @@ export class Ground {
     for (const b of scene.buildings) {
       const key = (Math.floor(b.cx / CELL) + 512) * 1024 + Math.floor(b.cy / CELL) + 512;
       let p = this.bldCells.get(key);
-      if (!p) this.bldCells.set(key, p = new Path2D());
-      ringPath(p, b.ring);
+      if (!p) this.bldCells.set(key, p = [new Path2D(), new Path2D()]);
+      if (b.style !== Style.Ruin) ringPath(p[TILES.has(b.roof) ? 1 : 0], b.ring);
     }
     (g.park ?? []).forEach(p => this.fleckZones.push({ ring: p[0], bb: bbox(p[0]), kind: 0 }));
     (g.arch ?? []).forEach(p => this.fleckZones.push({ ring: p[0], bb: bbox(p[0]), kind: 2 }));
@@ -107,7 +122,13 @@ export class Ground {
         let wallN = 0, tot = 0;
         for (const ring of t.rings) {
           ringPath(path, ring);
-          for (let i = 0; i < ring.length; i += 3) { tot++; if (terr.isWall(ring[i][0], ring[i][1])) wallN++; }
+          const sgn = signedArea(ring) >= 0 ? 1 : -1;
+          for (let i = 0; i < ring.length; i += 3) {
+            // sample a little inside the ring
+            const p0 = ring[(i + ring.length - 1) % ring.length], p1 = ring[(i + 1) % ring.length];
+            const l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1;
+            tot++; if (terr.isWall(ring[i][0] - ((p1[1] - p0[1]) / l) * sgn * 6, ring[i][1] + ((p1[0] - p0[0]) / l) * sgn * 6)) wallN++;
+          }
         }
         const flood = t.rings.map(r => !!acro && Math.hypot(r[0][0] - acro[0], r[0][1] - acro[1]) < 330 && t.z > STEP * 2);
         return { t, path, sg: t.rings.map(r => (signedArea(r) >= 0 ? 1 : -1)), masonry: wallN > tot * 0.6, frac: t.z / Math.max(1, top), flood };
@@ -162,23 +183,19 @@ export class Ground {
 
     // districts: strong tints and glowing outlines at city zoom, fading as buildings take over
     const dA = lod === 0 ? 0.62 : lod === 1 ? Math.max(0.12, 0.5 - zoomCss * 0.3) : 0.06;
+    const seen = (i: number) => { const q = this.districtBB[i]; return !(q[0] > wb[2] || q[2] < wb[0] || q[1] > wb[3] || q[3] < wb[1]); };
     this.scene.districts.forEach((d, i) => {
+      if (!seen(i)) return;
       ctx.globalAlpha = dA; ctx.fillStyle = sh.flat(DISTRICT_HUES[d.hue % DISTRICT_HUES.length]); ctx.fill(this.districtPaths[i], 'evenodd');
     });
     ctx.globalAlpha = 1;
 
-    ctx.fillStyle = sh.flat(M.arch); ctx.fill(this.arch, 'evenodd');
-    ctx.fillStyle = sh.flat(M.cem); ctx.fill(this.cem, 'evenodd');
-    ctx.fillStyle = sh.flat(M.park); ctx.fill(this.park, 'evenodd');
-    if (lod >= 1) { ctx.strokeStyle = sh.flat(M.parkDark); ctx.lineWidth = Math.max(1.2, pw); ctx.stroke(this.park); }
-    ctx.fillStyle = sh.flat(M.water); ctx.fill(this.water, 'evenodd');
+    ctx.fillStyle = sh.flat(M.arch); fillCulled(ctx, this.arch, wb);
+    ctx.fillStyle = sh.flat(M.cem); fillCulled(ctx, this.cem, wb);
+    ctx.fillStyle = sh.flat(M.park); fillCulled(ctx, this.park, wb);
+    if (lod >= 1) { ctx.strokeStyle = sh.flat(M.parkDark); ctx.lineWidth = Math.max(1.2, pw); fillCulled(ctx, this.park, wb, true); }
+    ctx.fillStyle = sh.flat(M.water); fillCulled(ctx, this.water, wb);
     if (lod >= 2) this.flecks(ctx, sh, wb, 0, pw);
-
-    if (lod === 0) {
-      // urban grain: flat footprints
-      ctx.fillStyle = night ? 'rgba(255,214,150,0.16)' : 'rgba(120,96,70,0.2)';
-      this.cellsIn(wb, CELL, key => { const p = this.bldCells.get(key); if (p) ctx.fill(p); });
-    }
 
     this.strokeRoads(ctx, sh, lod, pw, key => this.roadCells.get(key), wb);
 
@@ -195,11 +212,30 @@ export class Ground {
       }
     }
 
+    // city zoom: the urban fabric as a cheap swept extrusion of whole cells of footprints
+    if (lod === 0) {
+      const cells: [Path2D, Path2D][] = [];
+      this.cellsIn(wb, CELL, key => { const p = this.bldCells.get(key); if (p) cells.push(p); });
+      const sweep = (which: 0 | 1, h: number, wallCol: number, roofCol: number) => {
+        for (const z of [0, h * 0.5]) { this.applyGround(ctx, base, r, z); ctx.fillStyle = sh.lit(wallCol, 0.3); for (const c of cells) ctx.fill(c[which]); }
+        this.applyGround(ctx, base, r, h); ctx.fillStyle = sh.lit(roofCol, 1); for (const c of cells) ctx.fill(c[which]);
+      };
+      sweep(0, 15, M.poly[2], M.flatRoof[0]);
+      sweep(1, 8, M.neo[1], M.tile[0]);
+      if (night) { this.applyGround(ctx, base, r, 15); ctx.fillStyle = 'rgba(255,205,130,0.13)'; for (const c of cells) ctx.fill(c[0]); }
+      this.applyGround(ctx, base, r, 0);
+      // re-tint the fabric so each district keeps its colour identity at city zoom
+      ctx.globalAlpha = zoomCss < 0.36 ? 0.34 : 0.2;
+      this.scene.districts.forEach((d, i) => { if (!seen(i)) return; ctx.fillStyle = sh.flat(DISTRICT_HUES[d.hue % DISTRICT_HUES.length]); ctx.fill(this.districtPaths[i], 'evenodd'); });
+      ctx.globalAlpha = 1;
+    }
+
     // district outlines
     if (lod <= 1) {
       const a = lod === 0 ? 1 : Math.max(0, 0.9 - zoomCss * 0.55);
       if (a > 0.02) {
         this.scene.districts.forEach((d, i) => {
+          if (!seen(i)) return;
           const hue = DISTRICT_HUES[d.hue % DISTRICT_HUES.length];
           ctx.globalAlpha = a * 0.3; ctx.strokeStyle = sh.pal.glow; ctx.lineWidth = pw * 9; ctx.stroke(this.districtPaths[i]);
           ctx.globalAlpha = a * 0.75; ctx.lineWidth = pw * 3.4; ctx.stroke(this.districtPaths[i]);
@@ -318,16 +354,14 @@ export class Ground {
             pax = bx; pay = by;
           }
         }
-        const wallCol = td.masonry ? M.masonry : mixc(M.rockDark, M.cliff, td.frac);
+        const green = reg.hasPark ? Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)) : reg.hasArch ? Math.max(0, 0.7 - td.frac) : 0;
+        const wallCol = td.masonry ? M.masonry : mixc(mixc(M.rockDark, M.cliff, td.frac), 0x8a9562, green * 0.5);
         for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.fillStyle = (bi >= 8 ? shFlood : sh).lit(wallCol, bi >= 8 && !td.masonry ? ((bi & 7) / 7) * 0.55 * td.frac : (bi & 7) / 7); ctx.fill(buckets[bi]); }
-        if (td.masonry && lod >= 2) { // coursing line
-          for (let bi = 0; bi < 16; bi++) if (buckets[bi]) { ctx.strokeStyle = (bi >= 8 ? shFlood : sh).lit(M.rockDark, (bi & 7) / 7); ctx.lineWidth = Math.max(px * 0.6, 0.12); ctx.stroke(buckets[bi]); }
-        }
         // top
         this.applyGround(ctx, base, r, z);
         const topCol = td.masonry ? M.plateau : mixc(mixc(M.earth, M.rock, 0.55), M.rockPale, Math.min(1, td.frac * 1.15));
-        ctx.fillStyle = (night && td.masonry ? shFlood : sh).lit(topCol, night && td.masonry ? 0.55 : 1); ctx.fill(td.path, 'evenodd');
-        if (lod >= 1 && (reg.hasPark || reg.hasArch || reg.roads.some(Boolean))) {
+        ctx.fillStyle = (night && td.masonry ? shFlood : sh).lit(topCol, night && td.masonry ? 0.34 : 1); ctx.fill(td.path, 'evenodd');
+        if (reg.hasPark || reg.hasArch || reg.roads.some(Boolean)) {
           ctx.save(); ctx.clip(td.path, 'evenodd');
           if (reg.hasArch && !td.masonry) { ctx.globalAlpha = Math.max(0, 0.85 - td.frac * 0.9); ctx.fillStyle = sh.flat(M.scrub); ctx.fill(reg.arch, 'evenodd'); }
           if (reg.hasPark) { ctx.globalAlpha = Math.max(0, Math.min(1, 1.25 - td.frac * 1.25)); ctx.fillStyle = sh.flat(mixc(M.park, M.pine, 0.25 * td.frac)); ctx.fill(reg.park, 'evenodd'); }

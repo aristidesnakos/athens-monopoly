@@ -2,7 +2,7 @@
 import type { BuildingKind, City, Pt, Ring } from './types';
 import { Terrain, STEP } from './terrain';
 import { bbox, centroid, orientedBox, pointInRing, signedArea, type OBB } from './geom';
-import { hash3 } from './prng';
+import { hash3, hashf, mulberry32 } from './prng';
 import { K, depth, isoInverse, isoU, isoV, rotX, rotY } from './projection';
 import { M } from './palette';
 import { LANDMARK_META, landmarkMeta } from './landmarks/meta';
@@ -11,7 +11,7 @@ export const enum Style { Poly, House, Glass, Office, Civic, Church, Ruin, Cycla
 export const enum Species { Orange, Pine, Cypress, Olive, Plane }
 
 export interface BItem {
-  idx: number; ring: Ring; sg: number; cx: number; cy: number; z0: number; h: number; kind: BuildingKind;
+  idx: number; src: number; ring: Ring; sg: number; cx: number; cy: number; z0: number; h: number; kind: BuildingKind;
   style: Style; wall: number; roof: number; trim: number; seed: number; obb: OBB; area: number; floors: number; shop: boolean;
 }
 export interface TItem { x: number; y: number; z0: number; sp: Species; size: number; seed: number; live: boolean }
@@ -93,7 +93,10 @@ export class Scene {
       const m = landmarkMeta(id);
       let rot = d.rot ?? 0;
       const [x, y] = d.p;
-      if (m.front !== undefined) { const dd = (((rot + 90 - m.front) % 360) + 540) % 360 - 180; if (Math.abs(dd) > 90) rot += 180; }
+      if (m.front !== undefined) { // snap to whichever of the four axis orientations faces the known front
+        let best = 999;
+        for (let q = 0; q < 4; q++) { const cand = (d.rot ?? 0) + q * 90; const dd = Math.abs((((cand + 90 - m.front) % 360) + 540) % 360 - 180); if (dd < best) { best = dd; rot = cand; } }
+      }
       if (m.orient === 'downhill') {
         const th = ((rot + 90) * Math.PI) / 180, bx = Math.sin(th), by = -Math.cos(th);
         if (t.height(x + bx * 40, y + by * 40) > t.height(x - bx * 40, y - by * 40)) rot += 180;
@@ -127,39 +130,65 @@ export class Scene {
       return '';
     };
 
-    // buildings
-    const src = city.buildings ?? [];
-    for (let i = 0; i < src.length; i++) {
-      const b = src[i];
-      if (!b.p || b.p.length < 3) continue;
-      const c = centroid(b.p);
-      let skip = false;
-      for (const l of clear) {
-        const m = landmarkMeta(l.id);
-        if (l.fp && l.fp.length > 2 ? (pointInRing(c[0], c[1], l.fp) || Math.hypot(c[0] - l.x, c[1] - l.y) < m.clear * 0.5) : Math.hypot(c[0] - l.x, c[1] - l.y) < m.clear) { skip = true; break; }
+    // buildings. The pipeline merges adjoining footprints into block polygons and most carry a
+    // default height, so blocks are sliced back into lots and given plausible storeys here.
+    const archZones = zones.filter(z => z.kind === 2);
+    const parkZones = zones.filter(z => z.kind === 0);
+    const inPark = (x: number, y: number) => parkZones.some(z => x >= z.bb[0] && x <= z.bb[2] && y >= z.bb[1] && y <= z.bb[3] && pointInRing(x, y, z.ring));
+    const acro = (city.hills ?? []).find(hl => hl.id === 'acropolis')?.peak;
+    const peaks = (city.hills ?? []).map(hl => hl.peak);
+    const acroTop = acro ? t.height(acro[0], acro[1]) : 0;
+    const inArch = (x: number, y: number) => archZones.some(z => x >= z.bb[0] && x <= z.bb[2] && y >= z.bb[1] && y <= z.bb[3] && pointInRing(x, y, z.ring));
+    const fpBoxes = clear.map(l => ({ l, m: landmarkMeta(l.id), bb: l.fp && l.fp.length > 2 ? bbox(l.fp) : null }));
+    const cleared = (ring: Ring, c: Pt): boolean => {
+      for (const { l, m, bb } of fpBoxes) {
+        const d = Math.hypot(c[0] - l.x, c[1] - l.y);
+        if (d > m.clear + 150) continue;
+        if (d < (bb && !m.ancient ? m.clear * 0.45 : m.clear)) return true;
+        if (bb && l.fp) {
+          if (pointInRing(c[0], c[1], l.fp)) return true;
+          let inside = 0;
+          for (const p of ring) if (p[0] >= bb[0] && p[0] <= bb[2] && p[1] >= bb[1] && p[1] <= bb[3] && pointInRing(p[0], p[1], l.fp)) inside++;
+          if (inside >= Math.max(2, ring.length * 0.4)) return true;
+        }
       }
-      if (skip) continue;
-      const area = Math.abs(signedArea(b.p));
-      if (area < 6) continue;
-      const seed = hash3(Math.round(c[0]), Math.round(c[1]), 7);
+      return false;
+    };
+    const add = (ring: Ring, h0: number, k: BuildingKind, srcIdx: number, lot: number) => {
+      const c = centroid(ring);
+      const area = Math.abs(signedArea(ring));
+      if (area < 8) return;
+      const seed = hash3(Math.round(c[0] * 2), Math.round(c[1] * 2), 7 + lot);
       const z0 = t.ground(c[0], c[1]);
-      const h = Math.max(1, b.h || 9);
-      const obb = orientedBox(b.p);
+      const obb = orientedBox(ring);
       const dist = districtAt(c[0], c[1]);
       const old = OLD_TOWN.has(dist);
-      const u = (seed & 1023) / 1023;
+      const u = (seed & 1023) / 1023, v = ((seed >>> 10) & 1023) / 1023;
+      let h = Math.max(1, h0 || 9);
+      const generic = k === 'res' || k === 'other' || k === 'com';
+      const defaulted = generic && Math.abs(h - 16) < 0.01;
+      const onRock = t.isWall(c[0], c[1]) || (acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 210 && t.height(c[0], c[1]) > acroTop * 0.6) || (inArch(c[0], c[1]) && generic) || (generic && z0 >= STEP && !old && acro !== undefined && Math.hypot(c[0] - acro[0], c[1] - acro[1]) < 400);
       let style: Style;
-      const k = b.k;
-      if (k === 'church') style = Style.Church;
-      else if (k === 'ancient') style = Style.Ruin;
+      if (onRock) { style = Style.Ruin; h = area < 40 ? 2.2 : area > 160 ? 0.5 : 0.7 + v * 0.9; }
+      else if (k === 'church') style = Style.Church;
+      else if (k === 'ancient') { style = Style.Ruin; h = area > 160 ? 0.6 : Math.min(h, 2.2); }
       else if (k === 'civic' || k === 'museum') style = Style.Civic;
-      else if (k === 'com') style = h > 27 ? Style.Glass : Style.Office;
-      else if (z0 > 0 && h < 8 && area < 120 && dist !== '' && (old || dist === 'acropolis')) style = Style.Cyclades;
-      else if (h <= 10.5 && area < 420 && u < (old ? 0.92 : 0.3)) style = Style.House;
-      else if (k === 'other' && h < 7) style = Style.Shed;
-      else style = Style.Poly;
+      else {
+        if (defaulted) {
+          if (inPark(c[0], c[1]) || (z0 > 0 && peaks.some(pk => Math.hypot(c[0] - pk[0], c[1] - pk[1]) < 130))) h = 3.2 + v * 1.6;
+          else if (dist === 'anafiotika') h = 3.2 + Math.floor(v * 2) * 2.6;
+          else if (old) h = 6.4 + Math.floor(v * v * 3.4) * 3.2;
+          else if (z0 > STEP * 3) h = 6.4 + Math.floor(v * 3) * 3.2;
+          else h = 12.8 + Math.floor(v * 4.4) * 3.2;
+        } else if (lot > 0) h = Math.max(3.2, h + (Math.floor(v * 3) - 1) * 3.2);
+        if (k === 'com') style = h > 27 ? Style.Glass : Style.Office;
+        else if (dist === 'anafiotika' && h < 9) style = Style.Cyclades;
+        else if (h <= 13 && area < 520 && u < (old ? 0.9 : h <= 10 ? 0.4 : 0.12)) style = Style.House;
+        else if (k === 'other' && h < 7) style = Style.Shed;
+        else style = Style.Poly;
+      }
       let wall: number, roof: number;
-      const pick = (a: number[], sh: number) => a[(seed >>> sh) % a.length];
+      const pick = (arr: number[], sh: number) => arr[(seed >>> sh) % arr.length];
       switch (style) {
         case Style.House: wall = pick(M.neo, 3); roof = pick(M.tile, 9); break;
         case Style.Cyclades: wall = M.white; roof = (seed >>> 5) % 3 === 0 ? pick(M.tile, 9) : 0xf1ece0; break;
@@ -172,9 +201,36 @@ export class Scene {
         default: wall = pick(M.poly, 3); roof = pick(M.flatRoof, 9);
       }
       this.buildings.push({
-        idx: i, ring: b.p, sg: signedArea(b.p) >= 0 ? 1 : -1, cx: c[0], cy: c[1], z0, h, kind: k, style, wall, roof,
+        idx: this.buildings.length, src: srcIdx, ring, sg: signedArea(ring) >= 0 ? 1 : -1, cx: c[0], cy: c[1], z0, h, kind: k, style, wall, roof,
         trim: (seed >>> 14) & 255, seed, obb, area, floors: Math.max(1, Math.round(h / 3.2)), shop: k === 'com' || ((seed >>> 22) & 3) === 0,
       });
+    };
+    const src = city.buildings ?? [];
+    for (let i = 0; i < src.length; i++) {
+      const b = src[i];
+      if (!b.p || b.p.length < 3) continue;
+      const c = centroid(b.p);
+      if (cleared(b.p, c)) continue;
+      const generic = b.k === 'res' || b.k === 'other' || b.k === 'com';
+      const o = orientedBox(b.p);
+      if (!generic || (o.hl * 2 < 27 && o.hw * 2 < 27)) { add(b.p, b.h, b.k, i, 0); continue; }
+      // slice in the block's own frame
+      const loc = b.p.map(p => [(p[0] - o.cx) * o.ax + (p[1] - o.cy) * o.ay, -(p[0] - o.cx) * o.ay + (p[1] - o.cy) * o.ax] as Pt);
+      const rows = o.hw * 2 > 30 ? Math.max(2, Math.round((o.hw * 2) / 17)) : 1;
+      let lot = 0;
+      for (let rw = 0; rw < rows; rw++) {
+        const b0 = -o.hw + (2 * o.hw * rw) / rows, b1 = -o.hw + (2 * o.hw * (rw + 1)) / rows;
+        let a0 = -o.hl;
+        while (a0 < o.hl - 0.5) {
+          let w = 9 + hashf(i, lot, 3) * 11;
+          if (o.hl - (a0 + w) < 7) w = o.hl - a0;
+          const a1 = a0 + w;
+          let piece = clipHalf(loc, 0, a0, 1); piece = clipHalf(piece, 0, a1, -1); piece = clipHalf(piece, 1, b0, 1); piece = clipHalf(piece, 1, b1, -1);
+          lot++;
+          if (piece.length >= 3) add(piece.map(q => [Math.round((o.cx + q[0] * o.ax - q[1] * o.ay) * 10) / 10, Math.round((o.cy + q[0] * o.ay + q[1] * o.ax) * 10) / 10] as Pt), b.h, b.k, i, lot);
+          a0 = a1;
+        }
+      }
     }
 
     // trees
@@ -196,7 +252,76 @@ export class Scene {
       for (const l of clear) if (Math.hypot(x - l.x, y - l.y) < landmarkMeta(l.id).clear * 0.8) { near = true; break; }
       if (!near) this.trees.push({ x, y, z0, sp, size, seed, live: false });
     }
+    this.growTrees(zones, clear);
     this.markLiveTrees();
+  }
+
+  /** OSM maps few trees. Plant the parks, the hillsides and the pavements, seeded. */
+  private growTrees(zones: { ring: Ring; bb: number[]; kind: number }[], clear: LItem[]): void {
+    const t = this.terrain, rnd = mulberry32(20261204);
+    const acro = (this.city.hills ?? []).find(hl => hl.id === 'acropolis')?.peak;
+    const acroTop = acro ? t.height(acro[0], acro[1]) : 0;
+    const G = 6, occ = new Set<number>();
+    const key = (x: number, y: number) => (Math.floor(x / G) + 4096) * 8192 + Math.floor(y / G) + 4096;
+    for (const b of this.buildings) {
+      const q = bbox(b.ring);
+      for (let x = q[0] - 2; x <= q[2] + 2; x += G) for (let y = q[1] - 2; y <= q[3] + 2; y += G) occ.add(key(x, y));
+    }
+    const roadOcc = new Set<number>();
+    for (const r of this.city.roads ?? []) {
+      if (r[0] > 3) continue;
+      const hw = [12, 9, 6, 3.5][r[0]];
+      for (let i = 1; i < r[1].length; i++) {
+        const a = r[1][i - 1], b = r[1][i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        for (let d = 0; d <= len; d += 4) { const x = a[0] + ((b[0] - a[0]) * d) / (len || 1), y = a[1] + ((b[1] - a[1]) * d) / (len || 1); for (let ox = -hw; ox <= hw; ox += 4) for (let oy = -hw; oy <= hw; oy += 4) roadOcc.add(key(x + ox, y + oy)); }
+      }
+    }
+    for (const tr of this.trees) occ.add(key(tr.x, tr.y));
+    const nearLm = (x: number, y: number) => clear.some(l => Math.hypot(x - l.x, y - l.y) < landmarkMeta(l.id).clear * 0.85);
+    const plant = (x: number, y: number, zone: number) => {
+      const kk = key(x, y);
+      if (occ.has(kk) || roadOcc.has(kk) || nearLm(x, y)) return;
+      occ.add(kk);
+      const z0 = t.ground(x, y), seed = hash3(Math.round(x), Math.round(y), 11), u = (seed & 255) / 255, v = ((seed >>> 8) & 255) / 255;
+      let sp: Species;
+      if (zone === 1) sp = u < 0.7 ? Species.Cypress : Species.Pine;
+      else if (zone === 2) sp = u < 0.5 ? Species.Olive : u < 0.75 ? Species.Cypress : Species.Pine;
+      else if (z0 > 0) sp = u < 0.6 ? Species.Pine : u < 0.82 ? Species.Cypress : Species.Olive;
+      else if (zone === 0) sp = u < 0.3 ? Species.Pine : u < 0.55 ? Species.Plane : u < 0.7 ? Species.Cypress : u < 0.85 ? Species.Olive : Species.Orange;
+      else sp = u < 0.78 ? Species.Orange : u < 0.92 ? Species.Plane : Species.Olive;
+      const size = sp === Species.Orange ? 1.7 + v * 0.7 : sp === Species.Cypress ? 1.3 + v * 0.5 : sp === Species.Olive ? 2.4 + v * 1.2 : 3.2 + v * 1.8;
+      this.trees.push({ x, y, z0, sp, size, seed, live: false });
+    };
+    for (const zn of zones) {
+      const w = zn.bb[2] - zn.bb[0], h = zn.bb[3] - zn.bb[1];
+      const onHill = t.height((zn.bb[0] + zn.bb[2]) / 2, (zn.bb[1] + zn.bb[3]) / 2) > 0;
+      const n = Math.min(2600, Math.round((w * h) / (zn.kind === 2 ? 700 : onHill ? 240 : 300)));
+      for (let i = 0; i < n; i++) {
+        const x = zn.bb[0] + rnd() * w, y = zn.bb[1] + rnd() * h;
+        if (!pointInRing(x, y, zn.ring)) continue;
+        // clumps, and bare rock near the summits
+        if (hashf(Math.floor(x / 40), Math.floor(y / 40), 5) < 0.22) continue;
+        const hh = t.height(x, y);
+        if (hh > t.maxH * 0.28 && rnd() < Math.min(0.92, hh / (t.maxH * 0.55))) continue;
+        if (t.isWall(x, y) || (acro && Math.hypot(x - acro[0], y - acro[1]) < 330 && hh > acroTop * 0.45)) continue;
+        plant(x, y, zn.kind);
+      }
+    }
+    for (const r of this.city.roads ?? []) {
+      if (r[0] < 1 || r[0] > 3) continue;
+      const off = [0, 11.5, 8, 4.6][r[0]];
+      for (let i = 1; i < r[1].length; i++) {
+        const a = r[1][i - 1], b = r[1][i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (len < 12) continue;
+        const nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len;
+        for (let d = 7; d < len - 5; d += 15) for (const sd of [-1, 1]) {
+          if (rnd() < (r[0] === 3 ? 0.72 : 0.4)) continue;
+          const x = a[0] + ((b[0] - a[0]) * d) / len + nx * off * sd, y = a[1] + ((b[1] - a[1]) * d) / len + ny * off * sd;
+          if (t.height(x, y) > 0) continue;
+          plant(x, y, -1);
+        }
+      }
+    }
   }
 
   /** Trees with no building close by can be drawn live (and sway) without depth errors. */
@@ -288,3 +413,15 @@ export class Scene {
 }
 
 export { LANDMARK_META };
+
+/** Clip a polygon to the half-plane axis >= v (sign 1) or <= v (sign -1). */
+function clipHalf(poly: Pt[], axis: 0 | 1, v: number, sign: 1 | -1): Pt[] {
+  const out: Pt[] = [];
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length];
+    const dp = (p[axis] - v) * sign, dq = (q[axis] - v) * sign;
+    if (dp >= 0) out.push(p);
+    if ((dp > 0 && dq < 0) || (dp < 0 && dq > 0)) { const tt = dp / (dp - dq); out.push([p[0] + (q[0] - p[0]) * tt, p[1] + (q[1] - p[1]) * tt]); }
+  }
+  return out;
+}

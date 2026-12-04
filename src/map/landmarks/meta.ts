@@ -1,14 +1,14 @@
 // Static facts about each landmark id: footprint radius, height, how much generic fabric to
 // clear around it, and (where the long axis alone is ambiguous) the compass bearing its front faces.
-export interface LandmarkMeta { en: string; el: string; tier: number; r: number; h: number; clear: number; flood: boolean; front?: number; prio: number; orient?: 'downhill' | 'gradient' | 'open-origin' }
+export interface LandmarkMeta { en: string; el: string; tier: number; r: number; h: number; clear: number; flood: boolean; front?: number; prio: number; orient?: 'downhill' | 'gradient' | 'open-origin'; ancient?: boolean }
 
 const m = (en: string, el: string, tier: number, r: number, h: number, clear: number, flood: boolean, prio: number, front?: number): LandmarkMeta =>
   ({ en, el, tier, r, h, clear, flood, front, prio });
 
 export const LANDMARK_META: Record<string, LandmarkMeta> = {
   parthenon: m('Parthenon', 'Παρθενώνας', 1, 40, 20, 38, true, 10),
-  erechtheion: m('Erechtheion', 'Ερέχθειο', 1, 16, 12, 16, true, 6, 200),
-  propylaea: m('Propylaea', 'Προπύλαια', 1, 22, 14, 22, true, 5, 257),
+  erechtheion: m('Erechtheion', 'Ερέχθειο', 2, 16, 12, 16, true, 6, 200),
+  propylaea: m('Propylaea', 'Προπύλαια', 2, 22, 14, 22, true, 5, 257),
   athena_nike: m('Temple of Athena Nike', 'Ναός Αθηνάς Νίκης', 2, 7, 8, 7, true, 3),
   herodes_atticus: m('Odeon of Herodes Atticus', 'Ωδείο Ηρώδου του Αττικού', 1, 46, 28, 44, true, 7),
   theatre_dionysus: m('Theatre of Dionysus', 'Θέατρο του Διονύσου', 1, 50, 14, 48, true, 6),
@@ -18,7 +18,7 @@ export const LANDMARK_META: Record<string, LandmarkMeta> = {
   areopagus: m('Areopagus', 'Άρειος Πάγος', 2, 20, 6, 0, false, 4),
   pnyx: m('Pnyx', 'Πνύκα', 2, 45, 6, 30, false, 4),
   philopappos_monument: m('Philopappos Monument', 'Μνημείο Φιλοπάππου', 1, 10, 14, 12, true, 7, 20),
-  socrates_prison: m('Prison of Socrates', 'Φυλακή του Σωκράτη', 1, 16, 9, 14, false, 7, 20),
+  socrates_prison: m('Prison of Socrates', 'Φυλακή του Σωκράτη', 1, 16, 9, 22, false, 7, 20),
   tower_of_winds: m('Tower of the Winds', 'Αέρηδες', 1, 8, 14, 9, true, 6),
   roman_agora: m('Roman Agora', 'Ρωμαϊκή Αγορά', 2, 55, 9, 40, false, 4, 265),
   hadrians_library: m("Hadrian's Library", 'Βιβλιοθήκη του Αδριανού', 2, 50, 12, 40, false, 4, 265),
@@ -45,6 +45,7 @@ export const LANDMARK_META: Record<string, LandmarkMeta> = {
   lysicrates: m('Lysicrates Monument', 'Μνημείο Λυσικράτους', 2, 5, 10, 7, true, 3),
 };
 
+for (const id of ['parthenon', 'erechtheion', 'propylaea', 'athena_nike', 'herodes_atticus', 'theatre_dionysus', 'hephaestus', 'stoa_attalos', 'pnyx', 'philopappos_monument', 'socrates_prison', 'tower_of_winds', 'roman_agora', 'hadrians_library', 'kerameikos', 'hadrians_arch', 'olympieion', 'panathenaic_stadium', 'lycabettus_chapel', 'lysicrates']) LANDMARK_META[id].ancient = true;
 LANDMARK_META.herodes_atticus.orient = 'downhill';
 LANDMARK_META.theatre_dionysus.orient = 'downhill';
 LANDMARK_META.pnyx.orient = 'downhill';

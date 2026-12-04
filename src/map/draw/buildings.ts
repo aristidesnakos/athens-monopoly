@@ -60,6 +60,47 @@ export function drawBuilding(ctx: CanvasRenderingContext2D, b: BItem, r: number,
   if (b.style === Style.Ruin && lod >= 2) ruinColumns(ctx, b, r, sh, px);
 }
 
+const TILE_SET = new Set<number>(M.tile);
+
+/** Far level of detail: two wall tones and a roof, three fills per building. */
+export function drawBuildingFar(ctx: CanvasRenderingContext2D, b: BItem, r: number, sh: Shader): void {
+  const ring = b.ring, n = ring.length;
+  const c = r === 0 || r === 3 ? 1 : -1, sw = r === 1 || r === 3;
+  const z0 = b.z0, z1k = (z0 + b.h + (TILE_SET.has(b.roof) ? 1 : 0)) * K, z0k = (z0 > 0 ? z0 - STEP * 0.7 : z0) * K;
+  let anyL = false, anyR = false;
+  // rotated coords without function calls: r0 (x,y) r1 (-y,x) r2 (-x,-y) r3 (y,-x)
+  for (let i = 0; i < n; i++) {
+    const x = ring[i][0], y = ring[i][1];
+    if (sw) { RX[i] = -y * c * -1; RY[i] = x * c * -1; } else { RX[i] = x * c; RY[i] = y * c; }
+  }
+  if (sw) for (let i = 0; i < n; i++) { const x = ring[i][0], y = ring[i][1]; if (r === 1) { RX[i] = -y; RY[i] = x; } else { RX[i] = y; RY[i] = -x; } }
+  const left = PATH_L, right = PATH_R;
+  left.length = 0; right.length = 0;
+  for (let i = 0; i < n; i++) {
+    const j = i + 1 === n ? 0 : i + 1;
+    const dx = RX[j] - RX[i], dy = RY[j] - RY[i];
+    const nx = dy * b.sg, ny = -dx * b.sg;
+    if (nx + ny <= 0) continue;
+    const arr = ny * 0.6 - nx * 0.25 > 0 ? left : right;
+    arr.push((RX[i] - RY[i]) * 0.5, (RX[i] + RY[i]) * 0.25, (RX[j] - RY[j]) * 0.5, (RX[j] + RY[j]) * 0.25);
+  }
+  for (let pass = 0; pass < 2; pass++) {
+    const arr = pass ? left : right;
+    if (!arr.length) continue;
+    ctx.beginPath();
+    for (let q = 0; q < arr.length; q += 4) {
+      ctx.moveTo(arr[q], arr[q + 1] - z0k); ctx.lineTo(arr[q + 2], arr[q + 3] - z0k); ctx.lineTo(arr[q + 2], arr[q + 3] - z1k); ctx.lineTo(arr[q], arr[q + 1] - z1k);
+    }
+    ctx.fillStyle = sh.lit(b.wall, pass ? 0.74 : 0.14); ctx.fill();
+  }
+  ctx.beginPath();
+  ctx.moveTo((RX[0] - RY[0]) * 0.5, (RX[0] + RY[0]) * 0.25 - z1k);
+  for (let i = 1; i < n; i++) ctx.lineTo((RX[i] - RY[i]) * 0.5, (RX[i] + RY[i]) * 0.25 - z1k);
+  ctx.fillStyle = sh.lit(b.roof, 1); ctx.fill();
+  void anyL; void anyR;
+}
+const PATH_L: number[] = [], PATH_R: number[] = [];
+
 function rectPath(ctx: CanvasRenderingContext2D, ua: number, va: number, ub: number, vb: number, t0: number, t1: number, za: number, zb: number): void {
   const u0 = ua + (ub - ua) * t0, v0 = va + (vb - va) * t0, u1 = ua + (ub - ua) * t1, v1 = va + (vb - va) * t1;
   ctx.moveTo(u0, v0 - za * K); ctx.lineTo(u1, v1 - za * K); ctx.lineTo(u1, v1 - zb * K); ctx.lineTo(u0, v0 - zb * K); ctx.closePath();
@@ -259,7 +300,7 @@ function roofClutter(ctx: CanvasRenderingContext2D, b: BItem, r: number, sh: Sha
     for (let i = 0; i < nh; i++) {
       const a = hl * 1.5 * j(10 + i), c = hw * 1.5 * j(20 + i);
       if (Math.abs(a) > hl - 1.2 || Math.abs(c) > hw - 1.2) continue;
-      kit.poly([a, c, 0.2, a + 1.9, c, 0.2, a + 1.9, c + 1.1, 1.0, a, c + 1.1, 1.0], 0x35506e, 0.7);
+      kit.poly([a, c, 0.2, a + 1.9, c, 0.2, a + 1.9, c + 1.1, 1.0, a, c + 1.1, 1.0], 0x56799c, 0.8);
       kit.poly([a, c + 1.0, 1.0, a + 1.9, c + 1.0, 1.0, a + 1.9, c + 1.5, 1.25, a, c + 1.5, 1.25], 0xf4f4f0, 1);
     }
   }
