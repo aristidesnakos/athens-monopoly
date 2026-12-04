@@ -8,12 +8,12 @@
     {
       "id": "goal",
       "title": {
-        "en": "How to win",
-        "el": "Πώς κερδίζεις"
+        "en": "Start, finish, and how to win",
+        "el": "Αφετηρία, τερματισμός και πώς κερδίζεις"
       },
       "body": {
-        "en": "Walk a loop through real central Athens, buy streets and squares, and collect rent. The game lasts a fixed number of rounds (16 to 38, depending on how many play). At the end, the player with the highest score wins: cash, plus the value of your property and buildings, plus ₯50 for every point of Kleos (glory).",
-        "el": "Περπάτησε μια διαδρομή μέσα στο πραγματικό κέντρο της Αθήνας, αγόρασε δρόμους και πλατείες και εισέπραξε ενοίκια. Το παιχνίδι κρατά ορισμένους γύρους (16 έως 38, ανάλογα με τον αριθμό των παικτών). Στο τέλος κερδίζει όποιος έχει το μεγαλύτερο σκορ: μετρητά, την αξία των ακινήτων και των κτιρίων του, και ₯50 για κάθε πόντο Κλέους (δόξας)."
+        "en": "Everyone starts at Syntagma Square. Walk the loop through real central Athens, buying streets and collecting rent; each time you get back to Syntagma you have completed a circuit (6 to 9 are needed, depending on how many play). Then comes the final approach: walk on to the Acropolis, where your walk ends at sunset. The first to arrive gains 4 Kleos and everyone else has one last turn; later arrivals gain 3, then 2. Then the game ends and the highest score wins: cash, plus property and buildings, plus ₯50 for every Kleos (glory).",
+        "el": "Όλοι ξεκινούν από την πλατεία Συντάγματος. Περπάτησε τη διαδρομή μέσα στο πραγματικό κέντρο της Αθήνας, αγόρασε δρόμους και εισέπραξε ενοίκια· κάθε φορά που επιστρέφεις στο Σύνταγμα ολοκληρώνεις έναν γύρο (χρειάζονται 6 έως 9, ανάλογα με τους παίκτες). Ακολουθεί η τελική ευθεία: συνέχισε ως την Ακρόπολη, όπου ο περίπατός σου τελειώνει με το ηλιοβασίλεμα. Όποιος φτάσει πρώτος κερδίζει 4 Κλέος και όλοι οι άλλοι παίζουν μία τελευταία φορά· όσοι φτάσουν μετά κερδίζουν 3, έπειτα 2. Μετά το παιχνίδι τελειώνει και κερδίζει το μεγαλύτερο σκορ: μετρητά, ακίνητα και κτίρια, και ₯50 για κάθε Κλέος (δόξα)."
       }
     },
     {
@@ -23,8 +23,8 @@
         "el": "Η σειρά σου"
       },
       "body": {
-        "en": "Before you roll you may build, sell, pledge or trade. Then roll two dice and walk forward that many stops. Whatever you pass may pay you something; the stop you land on decides what happens next. After that you may manage your property again, and the turn passes on.",
-        "el": "Πριν ρίξεις τα ζάρια μπορείς να χτίσεις, να πουλήσεις, να υποθηκεύσεις ή να ανταλλάξεις. Μετά ρίχνεις δύο ζάρια και προχωράς τόσες στάσεις. Ό,τι προσπερνάς μπορεί να σου δώσει κάτι· η στάση όπου σταματάς αποφασίζει τι γίνεται. Ύστερα μπορείς ξανά να διαχειριστείς τα ακίνητά σου, και η σειρά πάει στον επόμενο."
+        "en": "Before you roll you may build, sell, pledge or trade. Then roll two dice and walk forward that many stops. Whatever you pass may pay you something. Something happens at every stop: on a street you buy it or pay rent, and then the place itself has a small event for you, a gift, a toll, a card or a moment of glory. After that you may manage your property again, and the turn passes on.",
+        "el": "Πριν ρίξεις τα ζάρια μπορείς να χτίσεις, να πουλήσεις, να υποθηκεύσεις ή να ανταλλάξεις. Μετά ρίχνεις δύο ζάρια και προχωράς τόσες στάσεις. Ό,τι προσπερνάς μπορεί να σου δώσει κάτι. Σε κάθε στάση κάτι συμβαίνει: σε έναν δρόμο τον αγοράζεις ή πληρώνεις ενοίκιο, κι ύστερα ο ίδιος ο τόπος σού επιφυλάσσει ένα μικρό γεγονός, ένα δώρο, ένα αντίτιμο, μια κάρτα ή λίγη δόξα. Ύστερα μπορείς ξανά να διαχειριστείς τα ακίνητά σου, και η σειρά πάει στον επόμενο."
       }
     },
     {
@@ -45,8 +45,8 @@
         "el": "Περνώντας από…"
       },
       "body": {
-        "en": "You don't have to stop to gain. Every time you pass Syntagma you collect your salary, ₯150. Every time you pass beneath the Acropolis you gain 1 Kleos; stop at its gate and you gain 2.",
-        "el": "Δεν χρειάζεται να σταματήσεις για να κερδίσεις. Κάθε φορά που περνάς από το Σύνταγμα εισπράττεις τον μισθό σου, ₯150. Κάθε φορά που περνάς κάτω από την Ακρόπολη κερδίζεις 1 Κλέος· αν σταματήσεις στην πύλη της, κερδίζεις 2."
+        "en": "You don't have to stop to gain. Every time you pass Syntagma you collect your salary, ₯150. Every time you pass beneath the Acropolis you gain 1 Kleos. Stop at its gate before your final approach and you stay to watch the sunset: you skip your next turn but gain 2 Kleos.",
+        "el": "Δεν χρειάζεται να σταματήσεις για να κερδίσεις. Κάθε φορά που περνάς από το Σύνταγμα εισπράττεις τον μισθό σου, ₯150. Κάθε φορά που περνάς κάτω από την Ακρόπολη κερδίζεις 1 Κλέος. Αν σταματήσεις στην πύλη της πριν από την τελική ευθεία, μένεις να δεις το ηλιοβασίλεμα: χάνεις την επόμενη σειρά σου αλλά κερδίζεις 2 Κλέος."
       }
     },
     {
@@ -67,8 +67,8 @@
         "el": "Ξεχωριστά σημεία"
       },
       "body": {
-        "en": "The Prison of Socrates always holds you: accept the verdict (stay 2 turns, gain 2 Kleos) or bribe the guards like Crito offered (pay ₯60, stay 1 turn). At the Ancient Agora you can buy any free street, or force a rival to sell you one. At the Panathenaic Stadium everyone races for a prize. The metro lets you ride underground to another station for ₯20. Card spaces and the Tower of the Winds give you a card to read aloud.",
-        "el": "Η Φυλακή του Σωκράτη πάντα σε κρατά: δέξου την ετυμηγορία (μένεις 2 γύρους, κερδίζεις 2 Κλέος) ή δωροδόκησε τους φύλακες όπως πρότεινε ο Κρίτων (πληρώνεις ₯60, μένεις 1 γύρο). Στην Αρχαία Αγορά μπορείς να αγοράσεις οποιονδήποτε ελεύθερο δρόμο ή να αναγκάσεις έναν αντίπαλο να σου πουλήσει έναν. Στο Παναθηναϊκό Στάδιο τρέχουν όλοι για ένα έπαθλο. Με το μετρό πας υπογείως σε άλλον σταθμό για ₯20. Οι θέσεις με κάρτες και οι Αέρηδες σού δίνουν μια κάρτα να διαβάσεις δυνατά."
+        "en": "At the Prison of Socrates accept the verdict (stay 1 turn, gain 2 Kleos) or bribe the guards as Crito offered (pay ₯60 and walk out). At the Ancient Agora you can buy any free street, or force a rival to sell you one. At the Panathenaic Stadium everyone races for a prize. The metro lets you ride underground to another station for ₯20. Card spaces and the Tower of the Winds give you a card to read aloud.",
+        "el": "Στη Φυλακή του Σωκράτη δέξου την ετυμηγορία (μένεις 1 γύρο, κερδίζεις 2 Κλέος) ή δωροδόκησε τους φύλακες όπως πρότεινε ο Κρίτων (πληρώνεις ₯60 και φεύγεις). Στην Αρχαία Αγορά μπορείς να αγοράσεις οποιονδήποτε ελεύθερο δρόμο ή να αναγκάσεις έναν αντίπαλο να σου πουλήσει έναν. Στο Παναθηναϊκό Στάδιο όλοι τρέχουν για ένα έπαθλο. Το μετρό σε πάει υπογείως σε άλλον σταθμό για ₯20. Οι στάσεις με κάρτες και οι Αέρηδες σού δίνουν μια κάρτα να διαβάσεις δυνατά."
       }
     },
     {
