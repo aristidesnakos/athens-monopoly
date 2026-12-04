@@ -50,6 +50,7 @@ class Game:
         self.rounds = int(self.cfg["rounds_by_players"][str(n)])
         self.round, self.turns, self.secs = 1, 0, 0.0
         self.depth = 0
+        self.bound_leaders = None
 
     # ---------------- helpers ----------------
     def active(self):
@@ -195,7 +196,8 @@ class Game:
                 self.apply(pe, p)
 
     def land(self, p):
-        if self.depth >= 3:
+        if self.depth > 3:  # dice landing = depth 0; effect-caused landings 1..3 resolve (RULES.md §4)
+            self.st["nesting_ignored"] += 1
             return
         self.depth += 1
         try:
@@ -227,7 +229,7 @@ class Game:
         if w == "all":
             return [p] + self.others(p)
         if w == "leader":
-            return self.leaders()
+            return self.bound_leaders if self.bound_leaders is not None else self.leaders()
         if w == "others":
             return self.others(p)
         raise ValueError(w)
@@ -299,8 +301,17 @@ class Game:
             self.apply(c["effect"], p)
             return
         if t == "seq":
-            for x in e["effects"]:
-                self.apply(x, p)
+            # RULES.md §8.2: "leader" targets are bound once when a seq starts (ENGINE_NOTES #1)
+            outer = self.bound_leaders
+            if outer is None:
+                self.bound_leaders = self.leaders()
+            try:
+                for x in e["effects"]:
+                    if p["bankrupt"]:
+                        break
+                    self.apply(x, p)
+            finally:
+                self.bound_leaders = outer
             return
         if t == "choice":
             self.secs += TIME["choice"]
@@ -329,12 +340,10 @@ class Game:
             return
         if t == "ride":
             self.secs += TIME["ride"]
-            dest = self.bot_ride(p)
+            dest = self.bot_ride(p, e["fare"])
             if dest is not None:
                 st["rides"] += 1
-                self.pay(p, e["fare"])
-                if p["bankrupt"]:
-                    return
+                p["cash"] -= e["fare"]
                 d = (dest - p["pos"]) % self.N
                 self.step_forward(p, d, "salary")
                 if self.S[dest]["kind"] == "start":
@@ -534,10 +543,26 @@ class Game:
             return base + self.rng.uniform(-30, 30)
         return max(options, key=val)
 
-    def bot_ride(self, p):
-        if p["cash"] < 300:
+    def bot_ride(self, p, fare=20):
+        if fare <= p["cash"] < 300:
             return self.idx[self.b["start"]]
         return None
+
+    def trade_gain(self, q, give_cash, give, get):
+        """Value of a trade to the responder q (positive = good for q): cash and list prices,
+        plus half a district's price for a majority gained, minus it for a majority lost.
+        Same rule as tradeGain() in src/game/bots.ts. `give` goes to q, `get` leaves q."""
+        gain = give_cash + sum(self.S[i]["price"] for i in give) - sum(self.S[i]["price"] for i in get)
+        for g in {self.S[i]["group"] for i in give + get}:
+            ids = self.gprops[g]
+            before = 2 * sum(1 for i in ids if self.owner.get(i) == q["seat"]) > len(ids)
+            after = 2 * sum(1 for i in ids if (i in give) or (i not in get and self.owner.get(i) == q["seat"])) > len(ids)
+            worth = sum(self.S[i]["price"] for i in ids) * 0.5
+            if after and not before:
+                gain += worth
+            if before and not after:
+                gain -= worth
+        return gain
 
     def manage(self, p):
         if p["exiled"] or p["bankrupt"]:
@@ -561,7 +586,8 @@ class Game:
                 if q["exiled"] or self.owns_group(q, g):
                     continue
                 offer = int(math.ceil(self.S[i]["price"] * 1.6 / 10) * 10)
-                if p["cash"] - offer >= res and self.score(p) < self.score(q) + 400 and self.rng.random() < 0.5:
+                if (p["cash"] - offer >= res and self.score(p) < self.score(q) + 400 and self.rng.random() < 0.5
+                        and self.trade_gain(q, give_cash=offer, give=[], get=[i]) >= 0):
                     p["cash"] -= offer
                     q["cash"] += offer
                     self.owner[i] = p["seat"]
@@ -579,6 +605,7 @@ class Game:
                 give = [j for j in self.props_of(p) if self.S[j]["group"] != g and self.level[j] == 0
                         and j not in self.pledged and not self.majority(p, self.S[j]["group"])
                         and abs(self.S[j]["price"] - self.S[i]["price"]) <= 80]
+                give = [j for j in give if self.trade_gain(q, give_cash=0, give=[j], get=[i]) >= 0]
                 if give and self.rng.random() < 0.3:
                     j = max(give, key=lambda k: self.S[k]["price"])
                     self.owner[i], self.owner[j] = p["seat"], q["seat"]
@@ -654,7 +681,7 @@ class Game:
 def new_stats():
     return dict(land=Counter(), rent_group=Counter(), effects=Counter(), cards=Counter(), choices=Counter(),
                 decrees=Counter(), trial=Counter(), ostracism=Counter(), race=Counter(), market=Counter(),
-                bankruptcies=0, trades=0, rides=0, kleos_gained=0)
+                bankruptcies=0, trades=0, rides=0, kleos_gained=0, nesting_ignored=0)
 
 
 def pct(xs, q):
