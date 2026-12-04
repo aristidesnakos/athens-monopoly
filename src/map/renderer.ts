@@ -25,6 +25,8 @@ export interface MapOptions {
   interactive?: boolean;
   /** Initial rotation 0..3. Default 3: looking north-east, the Acropolis seen from Philopappos. */
   rot?: number;
+  /** Board loop polylines (world metres) to bake into the ground. */
+  route?: [number, number][][];
 }
 
 export interface MapEvents {
@@ -81,6 +83,7 @@ export class AthensMap {
     this.scene = new Scene(normalizeCity(opts.city));
     this.stats.sceneMs = performance.now() - t0;
     this.tr = new TileRenderer(this.scene);
+    if (opts.route) this.tr.ground.setRoute(opts.route);
     this.cache = new TileCache(this.tr);
     this.labels = new Labels(this.scene);
     this.ambient = new Ambient(this.scene);
@@ -149,6 +152,8 @@ export class AthensMap {
     const o = { fn, hit }; this.overlays.push(o);
     return () => { const i = this.overlays.indexOf(o); if (i >= 0) this.overlays.splice(i, 1); };
   }
+  /** Set or clear the board loop baked into the ground (repaints the tiles). */
+  setRoute(lines: [number, number][][] | null): void { this.tr.ground.setRoute(lines ?? []); this.cache.clear(); }
   setPalette(name: PaletteName | 'auto'): void {
     this.palMode = name;
     const resolved = name === 'auto' ? athensPalette() : name;
@@ -231,7 +236,7 @@ export class AthensMap {
       this.canvas.width = Math.round(w * dpr); this.canvas.height = Math.round(h * dpr);
     }
     this.camera.setViewport(w, h);
-    this.cache.max = Math.max(120, Math.ceil(((w * dpr * 1.42) / TILE + 2) * ((h * dpr * 1.42) / TILE + 2) * 2.2));
+    this.cache.max = Math.max(120, Math.ceil(((w * dpr * 1.42) / TILE + 2) * ((h * dpr * 1.42) / TILE + 2) * 2.6));
   }
 
   private moved(): void { const c = this.camera; this.emit('move', { cx: c.cx, cy: c.cy, zoom: c.zoom, rot: c.rot }); }
@@ -423,9 +428,10 @@ export class AthensMap {
     for (let ty = cur.ty0; ty <= cur.ty1; ty++) for (let tx = cur.tx0; tx <= cur.tx1; tx++) {
       if (!this.cache.get(r, pal.name, band, tx, ty)) { const dx = (tx + 0.5) * TILE - cu * bz, dy = (ty + 0.5) * TILE - cv * bz; missing.push([tx, ty, dx * dx + dy * dy]); }
     }
-    ctx.imageSmoothingQuality = scale > 0.86 ? 'low' : 'medium';
     const camKey = cam.cx * 3 + cam.cy * 7 + cam.zoom * 1000 + r;
     if (camKey !== this.camKey) { this.camKey = camKey; this.idleSince = now; }
+    // better downscaling only once the camera rests: it costs several ms per frame at high pixel ratios
+    ctx.imageSmoothingQuality = scale > 0.86 || now - this.idleSince < 140 ? 'low' : 'medium';
     if (missing.length) {
       // stand-ins from coarser, then finer bands while the right ones are painted
       for (let b = band - 6; b < band; b++) blit(b, true);
@@ -472,6 +478,8 @@ export class AthensMap {
   private camKey = 0;
   private slow = 0;
   private prebake(r: number, pal: Palette, band: number, cu: number, cv: number, dz: number, W: number, H: number, now: number): void {
+    // never pre-bake into a full cache: that evicts tiles the next idle frame bakes again, forever
+    if (this.cache.size >= this.cache.max - 8) return;
     for (const [b, margin] of [[band, 1], [band - 1, 0], [band + 1, 0]] as [number, number][]) {
       const z = TileCache.bandZoom(b), s = dz / z;
       const tx0 = Math.floor((cu * z - W / 2 / s) / TILE) - margin, tx1 = Math.floor((cu * z + W / 2 / s) / TILE) + margin;
