@@ -168,10 +168,15 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
       }
       playersEl.append(row);
     });
+    placePlayers();
   }
   /** Keep the player table below the head card, whatever the head currently holds. */
   function placePlayers(): void {
-    playersEl.style.top = map.camera.w >= 720 ? chrome.head.offsetTop + chrome.head.offsetHeight + 8 + 'px' : '';
+    // on phones too: the head card grows when it carries the lap line
+    const top = chrome.head.offsetTop + chrome.head.offsetHeight + (map.camera.w >= 720 ? 8 : 5);
+    playersEl.style.top = top + 'px';
+    // the guide, log and tile card open below the player strip on a phone
+    ui.style.setProperty('--below-players', top + playersEl.offsetHeight + 6 + 'px');
   }
   new ResizeObserver(placePlayers).observe(chrome.head);
   function flashCash(seat: Seat, up: boolean): void {
@@ -229,6 +234,8 @@ export function mountPlay(map: AthensMap, route: RouteData | null, opts: PlayOpt
     const m = layer.space(id);
     if (!m) return;
     follow = false;
+    // on a phone the drawer and the tile card share the same place: one at a time
+    if (map.camera.w < 720 && drawerTab) { drawerTab = null; renderDrawer(); }
     focus(m.x, m.y, Math.max(map.camera.zoom, 1.8));
     chrome.showInfo({ type: 'space', id });
   }
