@@ -1,0 +1,658 @@
+{
+ "generated_at": "2026-12-27T22:03:14Z",
+ "bbox_deg": [
+  22.915,
+  40.605,
+  22.985,
+  40.65
+ ],
+ "extent_km2": 29.59,
+ "land_km2": 20.15,
+ "bytes": 1435827,
+ "bytes_per_key": {
+  "schema": 41,
+  "name": 14,
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "attribution": 279,
+  "sources": 71,
+  "land": 858,
+  "sea": 853,
+  "districts": 11136,
+  "water": 1555,
+  "green": 41839,
+  "roads": 243392,
+  "rail": 13880,
+  "stations": 1043,
+  "bk": 57,
+  "buildings": 998034,
+  "trees": 6229,
+  "hills": 2,
+  "terrain": 94568,
+  "landmarks": 15896
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 1,
+  "districts": 24,
+  "water": 10,
+  "green": 3,
+  "roads": 6096,
+  "rail": 305,
+  "stations": 11,
+  "bk": 7,
+  "buildings": 26374,
+  "trees": 561,
+  "hills": 0,
+  "terrain": 7,
+  "landmarks": 60
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 25242,
+   "com": 515,
+   "other": 250,
+   "civic": 274,
+   "church": 91,
+   "ancient": 2
+  },
+  "height_source": {
+   "est_neighbours": 19739,
+   "est_default": 3616,
+   "floors": 2443,
+   "est_kind": 250,
+   "zone_park": 201,
+   "height": 123,
+   "zone_arch": 2
+  },
+  "tagged_neighbours_used": 2407
+ },
+ "road_class_counts": {
+  "0": 44,
+  "1": 37,
+  "2": 357,
+  "3": 4327,
+  "4": 1331
+ },
+ "districts": {
+  "kharilaou": "polygon from Overture divisions (macrohood), 41202 m2",
+  "ampelokipi_municipal_unit": "polygon from Overture divisions (macrohood), 96689 m2",
+  "panagia_faneromeni": "polygon from Overture divisions (neighborhood), 270431 m2",
+  "kamara": "polygon from Overture divisions (macrohood), 567291 m2",
+  "dioikitirio": "polygon from Overture divisions (macrohood), 573776 m2",
+  "upper_town": "polygon from Overture divisions (macrohood), 816925 m2",
+  "mitropolitiki_periochi_thessalonikis": "polygon from Overture divisions (macrohood), 1511765 m2",
+  "kryoneri": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "ano_toumba": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "faliro": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "agia_triada": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "triandria": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "analipsi": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "kato_toumpa": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "malakopi": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "vardaris": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "fragomachalas": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "ladadika": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "louloudadika": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "agios_pavlos": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "paraschou": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kallithea": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "sykies": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "rodochori": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {},
+ "landmarks": {
+  "aristotelous_square": {
+   "score": 12.5,
+   "signals": [
+    "footprint",
+    "historic=monument",
+    "place:monument",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "baptistery_of_st_john_the_baptist": {
+   "score": 9.9,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "size",
+    "wikidata"
+   ]
+  },
+  "pyrgos_alyseos": {
+   "score": 8.7,
+   "signals": [
+    "defensive",
+    "footprint",
+    "historic=citywalls",
+    "kind=civic",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "ote_tower": {
+   "score": 8.6,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "paok_stadium": {
+   "score": 8.5,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "cistern_of_agioi_apostoloi": {
+   "score": 7.6,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=cistern",
+    "historic=reservoir_covered",
+    "size",
+    "wikidata"
+   ]
+  },
+  "archaeological_museum_of_thessaloniki": {
+   "score": 7.5,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "elefterias_square": {
+   "score": 7.5,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "kaftanzoglio_stadium": {
+   "score": 7.5,
+   "signals": [
+    "footprint",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "museum_of_byzantine_culture": {
+   "score": 7.5,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "macedonian_museum_of_contemporary_art": {
+   "score": 7.5,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "arch_of_galerius": {
+   "score": 7.1,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:monument",
+    "size"
+   ]
+  },
+  "the_garden_of_alexander": {
+   "score": 7.0,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size",
+    "wikidata"
+   ]
+  },
+  "white_tower_of_thessaloniki": {
+   "score": 7.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "place:monument",
+    "size"
+   ]
+  },
+  "thessaloniki_museum_of_cinema": {
+   "score": 6.7,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "peiramatiko_scholeio_panepistimiou_thess": {
+   "score": 6.5,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "parko_georgiou_ivanof": {
+   "score": 6.5,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:monument",
+    "size"
+   ]
+  },
+  "university_hospital_ahepa": {
+   "score": 6.5,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "jewish_museum_of_thessaloniki": {
+   "score": 6.4,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "church_of_the_holy_apostles": {
+   "score": 6.2,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "archaeological_museum_of_ancient_roman_f": {
+   "score": 6.0,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "geniko_nosokomeio_thessalonikis_ippokrat": {
+   "score": 6.0,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "st_george": {
+   "score": 6.0,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "plaza",
+    "size"
+   ]
+  },
+  "mitropoli_thessalonikis": {
+   "score": 5.6,
+   "signals": [
+    "footprint",
+    "place:christian_place_of_worship",
+    "place:museum",
+    "size"
+   ]
+  },
+  "kyrillou_methodiou_church": {
+   "score": 5.5,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "large park",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "ottoman_fountain": {
+   "score": 5.5,
+   "signals": [
+    "heritage",
+    "historic=drinking_fountain",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "plateia_dimokratias": {
+   "score": 5.5,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata"
+   ]
+  },
+  "teloglion_foundation_of_art_a_u_th": {
+   "score": 5.4,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "vardari_fortress": {
+   "score": 5.3,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "modiano_market": {
+   "score": 5.2,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "i_n_agiou_dimitriou": {
+   "score": 5.0,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size",
+    "wikidata"
+   ]
+  },
+  "memorial_to_genocide_of_pontian_hellenis": {
+   "score": 5.0,
+   "signals": [
+    "historic=memorial",
+    "place:monument",
+    "wikidata"
+   ]
+  },
+  "parko_agias_sofias": {
+   "score": 5.0,
+   "signals": [
+    "footprint",
+    "place:christian_place_of_worship",
+    "size",
+    "wikidata"
+   ]
+  },
+  "pashina_gardens": {
+   "score": 5.0,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata"
+   ]
+  },
+  "ymca_park": {
+   "score": 5.0,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata"
+   ]
+  },
+  "aristoteles_university_thessaloniki": {
+   "score": 5.0,
+   "signals": [
+    "footprint",
+    "historic=monument",
+    "size",
+    "wikidata"
+   ]
+  },
+  "islachane": {
+   "score": 5.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "alaca_imaret_mosque": {
+   "score": 4.9,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "new_mosque": {
+   "score": 4.7,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "agia_varvara": {
+   "score": 4.5,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "agios_vasileios": {
+   "score": 4.5,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "department_of_chemistry": {
+   "score": 4.5,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "plaza",
+    "size"
+   ]
+  },
+  "panagia_faneromeni": {
+   "score": 4.5,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "plateia": {
+   "score": 4.5,
+   "signals": [
+    "footprint",
+    "historic=archaeological_site",
+    "size"
+   ]
+  },
+  "bedesten": {
+   "score": 4.4,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "giahoudi_haman_turkish_bath": {
+   "score": 4.3,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "bit_pazar": {
+   "score": 4.2,
+   "signals": [
+    "footprint",
+    "size",
+    "tourism=attraction"
+   ]
+  },
+  "pasha_hamam": {
+   "score": 4.2,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "kapi_evangelistrias": {
+   "score": 4.2,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "joseph_modiano_villa": {
+   "score": 4.2,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "bensousan_han": {
+   "score": 4.1,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "vila_petridi": {
+   "score": 4.1,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "hagios_demetrios": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "tourmpes_mousa_bampa": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "aristotelous_pedestrian_ave": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "dicastirion_square": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size"
+   ]
+  },
+  "faculty_of_agrarian_sciences_and_forest_": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "size"
+   ]
+  },
+  "georgios_gennimatas_hospital": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "parko_ethnikis_amynis_pavlou_mela": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size"
+   ]
+  },
+  "plateia_alexandrou_galopoulou_kentriki": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size"
+   ]
+  }
+ },
+ "landmark_candidates": 167,
+ "elapsed_s": 3.9
+}

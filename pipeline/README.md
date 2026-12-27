@@ -99,3 +99,8 @@ Notes:
 - `national_library`: the Vallianeios building (the neoclassical National Library). `zappeion`: the Zappeion Megaron.
 - `olympieion`: the temple ruins way (not the larger archaeological-site polygon, which is in `green.arch`).
 - `national_garden`, `kerameikos`, squares: the area polygons, so `fp` is large; the anchor is the polygon centroid.
+
+## Other cities
+
+`pipeline/openslice/` is a city-agnostic prototype of this pipeline (Overture Maps + Copernicus DEM, any bbox).
+See `pipeline/openslice/README.md` and `docs/OPEN_PIPELINE.md`. The Athens build above is unchanged.
