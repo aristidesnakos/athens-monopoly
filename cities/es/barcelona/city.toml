@@ -1,0 +1,65 @@
+id = "Q1492"                 # Wikidata item of the city; the stable identity
+name = "Barcelona"
+local_name = "Barcelona"
+local_lang = "ca"
+country = "ES"
+continent = "EU"
+tier = "reviewed"
+issues = ["Not found: Palau de la Música, Palau Sant Jordi."]
+tags = ["coastal", "grid", "port", "metro"]
+
+[extents.centre]
+bbox = [2.14, 41.365, 2.2, 41.41]     # west, south, east, north
+origin = [41.387, 2.17]                # lat, lon of local (0,0): Plaça de Catalunya
+origin_name = "Plaça de Catalunya"
+
+[landmarks]
+limit = 44
+pin = [
+  "Basilica of the Holy Family=Sagrada Família",
+  "Batlló House=Casa Batlló",
+  "La Pedrera - Casa Milà",
+  "Catalonia Square=Plaça de Catalunya",
+  "Santa Maria del Mar",
+  "Palau Nacional=Palau Nacional (MNAC)",
+  "Magic Fountain of Montjuïc",
+  "Arenas de Barcelona",
+  "Arc de Triomf",
+  "Columbus",
+  "Boqueria",
+  "Liceu",
+  "Royal Square=Plaça Reial",
+  "Barcelona Museum of Contemporary Art=MACBA",
+  "Pavelló Mies van der Rohe=Barcelona Pavilion",
+  "Drassanes Reials de Barcelona=Royal Shipyards (Drassanes)",
+  "Casa de les Punxes",
+  "Estació de França",
+  "La Monumental",
+  "Cascada del Parc de la Ciutadella=Parc de la Ciutadella (Cascada)",
+  "Castle of the Three Dragons",
+  "Museu Picasso de Barcelona=Museu Picasso",
+  "Olympic Stadium Lluís Companys",
+  "Torre Glòries",
+  "Font de Canaletes",
+  "Palau Güell",
+  "Fountain of Plaça d'Espanya=Plaça d'Espanya",
+  "Palau Reial Major",
+  "Parròquia Basílica de Santa Maria del Pi=Santa Maria del Pi",
+  "Torre de Jaume I",
+  "Palau de la Generalitat",
+  "Casa Amatller",
+  "Parlament",
+  "Mercat de Sant Antoni",
+  "Poble Espanyol",
+  "Fundació Joan Miró",
+  "Cathedral of Santa Eulalia=Barcelona Cathedral",
+  "l'Aquàrium de Barcelona=Barcelona Aquarium",
+  "Sant Pau del Camp",
+  "Platja de la Barceloneta=Barceloneta Beach",
+  "Castell de Monjuic=Montjuïc Castle",
+  "Roman walls of Barcelona",
+  "Torre de Sant Sebastià",
+  "Dona i Ocell",
+  "Golden Fish",
+]
+drop = ["^Jardins de", "Pla de Palau", "^Roman Wall$"]

@@ -1,0 +1,13 @@
+name: Report a data problem
+description: Wrong landmark, bad height, missing coast, broken district
+title: "Data: "
+labels: ["data"]
+body:
+  - type: input
+    id: city
+    attributes: { label: City path, placeholder: "gr/rhodes" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong and where, description: "If the source is OpenStreetMap, fixing it there fixes it here at the next build." }
+    validations: { required: true }

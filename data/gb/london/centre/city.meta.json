@@ -1,0 +1,711 @@
+{
+ "generated_at": "2026-12-27T22:58:23Z",
+ "bbox_deg": [
+  -0.165,
+  51.49,
+  -0.07,
+  51.53
+ ],
+ "extent_km2": 29.36,
+ "land_km2": 29.36,
+ "bytes": 2449217,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 11,
+  "proj": 37,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 57,
+  "sea": 2,
+  "districts": 22563,
+  "water": 10350,
+  "green": 83726,
+  "roads": 576924,
+  "rail": 32739,
+  "stations": 6489,
+  "bk": 57,
+  "buildings": 1342802,
+  "trees": 262482,
+  "hills": 2,
+  "terrain": 90332,
+  "landmarks": 19870
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 0,
+  "districts": 92,
+  "water": 34,
+  "green": 3,
+  "roads": 14326,
+  "rail": 791,
+  "stations": 66,
+  "bk": 7,
+  "buildings": 31823,
+  "trees": 22067,
+  "hills": 0,
+  "terrain": 7,
+  "landmarks": 50
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 25128,
+   "com": 5216,
+   "civic": 1021,
+   "other": 255,
+   "church": 203
+  },
+  "height_source": {
+   "floors": 13533,
+   "est_neighbours": 13750,
+   "height": 3794,
+   "zone_park": 104,
+   "est_kind": 642
+  },
+  "tagged_neighbours_used": 16723,
+  "footprint_sources": {
+   "OpenStreetMap": 31495,
+   "Microsoft ML Buildings": 328
+  }
+ },
+ "road_class_counts": {
+  "0": 242,
+  "1": 666,
+  "2": 384,
+  "3": 7512,
+  "4": 5522
+ },
+ "districts": {
+  "china_walk_estate": "polygon from Overture divisions (neighborhood), 40895 m2",
+  "boundary_estate": "polygon from Overture divisions (neighborhood), 43598 m2",
+  "regents_park_estate": "polygon from Overture divisions (neighborhood), 57862 m2",
+  "little_italy": "polygon from Overture divisions (neighborhood), 60294 m2",
+  "inner_and_middle_temples": "polygon from Overture divisions (neighborhood), 63482 m2",
+  "tabard_gardens_estate": "polygon from Overture divisions (neighborhood), 56991 m2",
+  "somers_town": "polygon from Overture divisions (macrohood), 90117 m2",
+  "ethelred_estate": "polygon from Overture divisions (neighborhood), 99769 m2",
+  "soho": "polygon from Overture divisions (macrohood), 395915 m2",
+  "st_pancras": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "fitzrovia": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "marylebone": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "bloomsbury": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "holborn": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "gray_s_inn": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "hatton_garden": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "bourne_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "finsbury_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "percival_street_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "clerkenwell": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "clerkenwell_green": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "golden_lane_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "peabody_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "whitecross_street_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "st_luke_s": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "pleydell_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "shoreditch": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "finsbury": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "farringdon": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "west_smithfield": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "bishopsgate_without": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "devonshire_square_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "newling_north_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "dorset_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "pitfield_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "hoffman_square": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "haberdasher_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "windsor_terrace_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "earlstoke_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "spa_green": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "king_s_cross": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "east_smithfield": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "leadenhall_market": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "st_giles": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "seven_dials": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "st_clement_danes": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "covent_garden": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "southwark": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "southwark_street_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "borough_market": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "triptych_bankside": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "st_olave_s_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "st_john_s_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kipling_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "lockyer_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "tyer_s_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "empire_square": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "the_borough": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "scovell_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "tanswell_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "waterloo": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "cooper_close": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "jubilee_hills": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "william_blake_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "lambeth": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "elephant_and_castle": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "elim_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "purbrook_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "meakin_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "haddonhall_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "bermondsey_spa": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "arnold_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "butler_s_wharf": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "longfield_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "salisbury_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "walworth": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "bayliss_old_school": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "abbots_manor_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "lillington_gardens_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "millbank_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "longmoore_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "regency_apartments": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "millbank": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "grosvenor_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "wiltshire_close_estate": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "hans_town": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "victoria": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "belgravia": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "st_james_s": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "city_of_westminster": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "mayfair": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "chinatown": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {},
+ "landmarks": {
+  "st_paul_s_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "buckingham_palace": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "place:historic_site",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "westminster_abbey": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "palace_of_westminster": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "big_ben_elizabeth_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "tower_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=yes",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "tower_of_london_white_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "london_eye": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "trafalgar_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "nelson_s_column": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=monument",
+    "place:monument",
+    "size"
+   ]
+  },
+  "british_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "the_shard": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "tate_modern": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:art_gallery",
+    "place:museum",
+    "size"
+   ]
+  },
+  "piccadilly_circus": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "national_gallery": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "westminster_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "shakespeare_s_globe": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "bt_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "30_st_mary_axe_the_gherkin": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "horse_guards": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "somerset_house": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "royal_opera_house": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "westminster_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "millennium_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "leadenhall_market": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "the_monument_to_the_great_fire_of_london": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size"
+   ]
+  },
+  "marble_arch": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "imperial_war_museum_london": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "covent_garden_market": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:christian_place_of_worship",
+    "size",
+    "wikidata"
+   ]
+  },
+  "southwark_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "royal_courts_of_justice": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "bank_of_england": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "size"
+   ]
+  },
+  "guildhall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size",
+    "wikidata"
+   ]
+  },
+  "10_downing_street": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "wellington_arch": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size"
+   ]
+  },
+  "20_fenchurch_street_walkie_talkie": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "barbican_centre": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "national_theatre": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "royal_festival_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "old_bailey": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "temple_church": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "harrods": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size"
+   ]
+  },
+  "british_library": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "hms_belfast": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "royal_exchange": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "mansion_house": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "london_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "st_bartholomew_the_less": {
+   "score": 11.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:museum",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "eaton_square": {
+   "score": 10.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "green_park_station": {
+   "score": 10.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=park",
+    "kind=civic",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  }
+ },
+ "landmark_candidates": 1031,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.1192,
+  "heights_from_floors": 0.4253,
+  "heights_estimated": 0.4555,
+  "footprints_osm": 0.9897,
+  "footprints_other": 0.0103,
+  "footprint_sources": {
+   "OpenStreetMap": 31495,
+   "Microsoft ML Buildings": 328
+  },
+  "landmarks_pinned": 47,
+  "landmarks_auto": 3
+ },
+ "elapsed_s": 6.4,
+ "validator": "pass",
+ "bytes_gzip": 806639,
+ "build": "2026-12-16.0-p1"
+}

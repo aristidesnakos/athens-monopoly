@@ -1,0 +1,62 @@
+id = "Q727"                 # Wikidata item of the city; the stable identity
+name = "Amsterdam"
+local_name = "Amsterdam"
+local_lang = "nl"
+country = "NL"
+continent = "EU"
+tier = "reviewed"
+issues = ["Not found: Nieuwe Kerk, Begijnhof, Carré.", "Canals are in the water layer."]
+tags = ["capital", "canals", "flat", "port"]
+
+[extents.centre]
+bbox = [4.865, 52.35, 4.93, 52.39]     # west, south, east, north
+origin = [52.3731, 4.8926]                # lat, lon of local (0,0): Dam Square
+origin_name = "Dam Square"
+
+[landmarks]
+limit = 44
+pin = [
+  "Royal Palace",
+  "Dam Square",
+  "Rijksmuseumgebouw=Rijksmuseum",
+  "Van Gogh Museum",
+  "Anne Frank House",
+  "Westerkerk",
+  "Central Station=Amsterdam Centraal",
+  "Stedelijk Museum Amsterdam=Stedelijk Museum",
+  "Concertgebouw",
+  "Oude Kerk",
+  "Magere Brug",
+  "Rembrandt Square",
+  "Leiden Square",
+  "Museum Square",
+  "Hortus Botanicus",
+  "Heineken Brouwerij=Heineken Brewery",
+  "Zuiderkerk",
+  "Waag",
+  "Munttoren",
+  "NEMO",
+  "Het Scheepvaartmuseum=Maritime Museum (Het Scheepvaartmuseum)",
+  "Vondelpark Open Air Theater=Vondelpark (Open Air Theatre)",
+  "Rembrandthuis",
+  "Montelbaanstoren",
+  "Eye Film",
+  "A'DAM",
+  "Jewish Museum",
+  "Portuge",
+  "De Gooyer=De Gooyer Windmill",
+  "The Shipping House=Scheepvaarthuis",
+  "oude hoofdgebouw Artis=Artis Zoo",
+  "Nieuwmarkt",
+  "Noorderkerk",
+  "Schreierstoren",
+  "Beurs van Berlage",
+  "H'ART Museum",
+  "Stopera",
+  "Homomonument",
+  "Spui",
+  "Haarlemmerpoort",
+  "Royal Tropical Institute",
+  "Waterlooplein",
+]
+drop = ["Singelgrachtbrug", "Oosterparkkerk"]

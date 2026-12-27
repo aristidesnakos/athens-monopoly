@@ -1,0 +1,58 @@
+id = "Q174"                 # Wikidata item of the city; the stable identity
+name = "São Paulo"
+local_name = "São Paulo"
+local_lang = "pt"
+country = "BR"
+continent = "SA"
+tier = "reviewed"
+issues = ["Not found: Conjunto Nacional, Japan House, Centro Cultural São Paulo.", "5 % of footprints are machine-traced."]
+tags = ["hilly", "metro"]
+
+[extents.centre]
+bbox = [-46.67, -23.575, -46.615, -23.53]     # west, south, east, north
+origin = [-23.5505, -46.6333]                # lat, lon of local (0,0): Praça da Sé
+origin_name = "Praça da Sé"
+
+[landmarks]
+limit = 40
+pin = [
+  "São Paulo Museum of Art=MASP (São Paulo Museum of Art)",
+  "Sé Square=Praça da Sé",
+  "Catedral",
+  "Municipal Theatre of São Paulo",
+  "Copan Building",
+  "Edifício Martinelli",
+  "Altino Arantes Building",
+  "Pateo do Collegio",
+  "Mosteiro de São Bento",
+  "Pinacotheca of the State",
+  "Mercado Municipal",
+  "Estação da Luz",
+  "Parque da Luz",
+  "Vale do Anhangabaú",
+  "Viaduto do Chá",
+  "Viaduto Santa Ifigênia",
+  "Edifício Itália",
+  "Coreto da Praça da República=Praça da República (bandstand)",
+  "Trianon Park",
+  "Biblioteca Mário de Andrade",
+  "Sala São Paulo",
+  "Museu da Língua Portuguesa",
+  "Palácio das Indústrias",
+  "Solar da Marquesa de Santos",
+  "Mirante do Vale",
+  "Museum of Sacred Art",
+  "Praça da Liberdade",
+  "Faculdade de Direito",
+  "Cemitério da Consolação",
+  "Parque Augusta",
+  "Casa das Rosas",
+  "Largo do Arouche",
+  "Mosteiro Nossa Senhora da Imaculada Conceição da Luz=Mosteiro da Luz",
+  "Arcos do Jânio",
+  "Convento São Francisco",
+  "Instituto Moreira Salles - IMS Paulista=IMS Paulista",
+  "Museu Judaico de São Paulo",
+  "Praça do Patriarca",
+]
+drop = ["Bicicletário", "Complexo Hospitalar", "Ciências Médicas", "Beneficiencia", "Mirante do Parque", "Ginásio", "Construção", "Nações Unidas"]

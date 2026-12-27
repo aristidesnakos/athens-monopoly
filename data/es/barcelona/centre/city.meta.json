@@ -1,0 +1,581 @@
+{
+ "generated_at": "2026-12-27T22:58:01Z",
+ "bbox_deg": [
+  2.14,
+  41.365,
+  2.2,
+  41.41
+ ],
+ "extent_km2": 25.07,
+ "land_km2": 22.66,
+ "bytes": 2002530,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 14,
+  "proj": 34,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 2525,
+  "sea": 2512,
+  "districts": 7307,
+  "water": 9947,
+  "green": 64311,
+  "roads": 275917,
+  "rail": 6401,
+  "stations": 4875,
+  "bk": 57,
+  "buildings": 1181145,
+  "trees": 350519,
+  "hills": 2,
+  "terrain": 80306,
+  "landmarks": 15611
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 3,
+  "sea": 4,
+  "districts": 14,
+  "water": 89,
+  "green": 3,
+  "roads": 6905,
+  "rail": 148,
+  "stations": 51,
+  "bk": 7,
+  "buildings": 26520,
+  "trees": 28576,
+  "hills": 0,
+  "terrain": 7,
+  "landmarks": 44
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 23408,
+   "com": 1863,
+   "other": 470,
+   "civic": 712,
+   "church": 67
+  },
+  "height_source": {
+   "floors": 15538,
+   "height": 3903,
+   "est_neighbours": 6537,
+   "zone_park": 360,
+   "est_kind": 182
+  },
+  "tagged_neighbours_used": 18953,
+  "footprint_sources": {
+   "OpenStreetMap": 25899,
+   "Microsoft ML Buildings": 271,
+   "Instituto Geográfico Nacional (España)": 350
+  }
+ },
+ "road_class_counts": {
+  "0": 21,
+  "1": 78,
+  "2": 368,
+  "3": 3228,
+  "4": 3210
+ },
+ "districts": {
+  "les_corts": "polygon from Overture divisions (macrohood), 209270 m2",
+  "gr_cia": "polygon from Overture divisions (macrohood), 2046508 m2",
+  "sant_mart": "polygon from Overture divisions (macrohood), 3068164 m2",
+  "ciutat_vella": "polygon from Overture divisions (macrohood), 4195158 m2",
+  "l_eixample": "polygon from Overture divisions (macrohood), 7452977 m2",
+  "mag_ria": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "sants_montju_c": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "satalia": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "fran_a_xica": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "santa_madrona": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "les_hortes_de_sant_bertran": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "galvany": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "el_putxet": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "el_farr": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {},
+ "landmarks": {
+  "sagrada_fam_lia": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:museum",
+    "size"
+   ]
+  },
+  "casa_batll": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=heritage",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "la_pedrera_casa_mil": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "pla_a_de_catalunya": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "santa_maria_del_mar": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:art_gallery",
+    "place:christian_place_of_worship",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "palau_nacional_mnac": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "magic_fountain_of_montju_c": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=yes",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "arenas_de_barcelona": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "triumphal_arch": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "columbus_monument": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "mercat_de_sant_josep_la_boqueria": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "gran_teatre_del_liceu": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "pla_a_reial": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "macba": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "barcelona_pavilion": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "royal_shipyards_drassanes": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "casa_de_les_punxes": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=building",
+    "kind=civic",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "estaci_de_fran_a": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=building",
+    "kind=civic",
+    "size",
+    "wikidata"
+   ]
+  },
+  "la_monumental": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "place:stadium_arena",
+    "size",
+    "stadium",
+    "wikidata"
+   ]
+  },
+  "parc_de_la_ciutadella_cascada": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata"
+   ]
+  },
+  "castle_of_the_three_dragons": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "place:museum",
+    "size"
+   ]
+  },
+  "museu_picasso": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "gl_ries_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size"
+   ]
+  },
+  "font_de_canaletes": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "palau_g_ell": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "pla_a_d_espanya": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=monument",
+    "kind=civic",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "palau_reial_major": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:monument",
+    "size"
+   ]
+  },
+  "santa_maria_del_pi": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=monument",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "torre_de_jaume_i": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=tower",
+    "place:monument",
+    "size",
+    "wikidata"
+   ]
+  },
+  "palau_de_la_generalitat_de_catalunya": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size"
+   ]
+  },
+  "palau_del_parlament_de_catalunya": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "mercat_de_sant_antoni": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "poble_espanyol": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "fundaci_joan_mir": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "barcelona_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "barcelona_aquarium": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "sant_pau_del_camp": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size",
+    "wikidata"
+   ]
+  },
+  "barceloneta_beach": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "montju_c_castle": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "roman_walls_of_barcelona": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "city_wall",
+    "heritage",
+    "historic=citywalls",
+    "place:christian_place_of_worship",
+    "place:monument",
+    "place:museum",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "torre_de_sant_sebasti": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=tower",
+    "place:historic_site",
+    "size",
+    "wikidata"
+   ]
+  },
+  "dona_i_ocell": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "golden_fish": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "water_tower_for_la_catalana_de_gas_compa": {
+   "score": 10.1,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  }
+ },
+ "landmark_candidates": 603,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.1472,
+  "heights_from_floors": 0.5859,
+  "heights_estimated": 0.2669,
+  "footprints_osm": 0.9766,
+  "footprints_other": 0.0234,
+  "footprint_sources": {
+   "OpenStreetMap": 25899,
+   "Microsoft ML Buildings": 271,
+   "Instituto Geográfico Nacional (España)": 350
+  },
+  "landmarks_pinned": 43,
+  "landmarks_auto": 1
+ },
+ "elapsed_s": 4.7,
+ "validator": "pass",
+ "bytes_gzip": 645131,
+ "build": "2026-12-16.0-p1"
+}

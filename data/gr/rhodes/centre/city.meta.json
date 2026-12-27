@@ -1,0 +1,457 @@
+{
+ "generated_at": "2026-12-27T22:58:37Z",
+ "bbox_deg": [
+  28.195,
+  36.415,
+  28.245,
+  36.462
+ ],
+ "extent_km2": 23.38,
+ "land_km2": 11.83,
+ "bytes": 552133,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 11,
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 4202,
+  "sea": 4134,
+  "districts": 4455,
+  "water": 4134,
+  "green": 36062,
+  "roads": 96166,
+  "rail": 2,
+  "stations": 2,
+  "bk": 57,
+  "buildings": 314779,
+  "trees": 10748,
+  "hills": 1417,
+  "terrain": 64278,
+  "landmarks": 8673
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 1,
+  "districts": 2,
+  "water": 1,
+  "green": 3,
+  "roads": 2194,
+  "rail": 0,
+  "stations": 0,
+  "bk": 7,
+  "buildings": 8316,
+  "trees": 976,
+  "hills": 1,
+  "terrain": 7,
+  "landmarks": 36
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 7705,
+   "church": 56,
+   "other": 269,
+   "com": 188,
+   "civic": 71,
+   "ancient": 27
+  },
+  "height_source": {
+   "est_neighbours": 5228,
+   "floors": 315,
+   "est_default": 2355,
+   "est_kind": 164,
+   "zone_park": 223,
+   "zone_arch": 27,
+   "height": 4
+  },
+  "tagged_neighbours_used": 311,
+  "footprint_sources": {
+   "Microsoft ML Buildings": 1737,
+   "OpenStreetMap": 6579
+  }
+ },
+ "road_class_counts": {
+  "1": 22,
+  "2": 173,
+  "3": 1222,
+  "4": 777
+ },
+ "districts": {
+  "agios_nikolaos": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "neochori": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {
+  "hill_1": "unnamed (DEM local maximum)"
+ },
+ "landmarks": {
+  "palace_of_the_grand_master": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "acropolis_of_rhodes": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=archaeological_site",
+    "large park",
+    "place:historic_site",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "archaeological_museum_hospital_of_the_kn": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "mandraki_harbour": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "fort_of_st_nicholas": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "aquarium_of_rhodes": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "plaza",
+    "size",
+    "wikidata"
+   ]
+  },
+  "d_amboise_gate": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "roloi_clock_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "hippocrates_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "panagia_tou_kastrou": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:museum",
+    "size"
+   ]
+  },
+  "panagia_tou_bourgou": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "murat_reis_mosque": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:muslim_place_of_worship",
+    "size"
+   ]
+  },
+  "jewish_museum_of_rhodes": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "diagoras_stadium": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "moat_of_medieval_city": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "suleiman_mosque": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size"
+   ]
+  },
+  "marine_gate": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "rodini_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata"
+   ]
+  },
+  "muslim_library_of_hafiz_ahmed_aga": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "de_milly_armory": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "museum_of_modern_greek_art": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "national_theatre_of_rhodes": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "bastion_of_st_john": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "city_wall",
+    "footprint",
+    "historic=fort",
+    "size"
+   ]
+  },
+  "recep_pasha_mosque": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:muslim_place_of_worship",
+    "size"
+   ]
+  },
+  "eleftherias_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "new_market_nea_agora": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "rhodes_war_cemetery": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=yes",
+    "size",
+    "wikidata"
+   ]
+  },
+  "gate_of_st_athanasios": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "st_paul_s_gate": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "del_carretto_bastion": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "sound_and_light_garden": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size"
+   ]
+  },
+  "agios_georgios": {
+   "score": 5.1,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "agios_dimitrios": {
+   "score": 3.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size"
+   ]
+  },
+  "san_francesco": {
+   "score": 3.3,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "santa_maria": {
+   "score": 3.3,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "eisodia": {
+   "score": 3.1,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  }
+ },
+ "landmark_candidates": 54,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.0005,
+  "heights_from_floors": 0.0379,
+  "heights_estimated": 0.9616,
+  "footprints_osm": 0.7911,
+  "footprints_other": 0.2089,
+  "footprint_sources": {
+   "Microsoft ML Buildings": 1737,
+   "OpenStreetMap": 6579
+  },
+  "landmarks_pinned": 31,
+  "landmarks_auto": 5
+ },
+ "elapsed_s": 1.5,
+ "validator": "pass",
+ "bytes_gzip": 176852,
+ "build": "2026-12-16.0-p1"
+}

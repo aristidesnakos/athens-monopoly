@@ -1,0 +1,58 @@
+id = "Q60"                 # Wikidata item of the city; the stable identity
+name = "New York"
+local_name = "New York"
+local_lang = "en"
+country = "US"
+continent = "NA"
+tier = "reviewed"
+issues = ["Not found as a nameable feature: Chrysler Building, New York Public Library, MoMA, City Hall. Their buildings are in the model, but without a landmark entry.", "Times Square, Bryant Park and Union Square are anchored on a named building or structure at the place, and labelled as such.", "The extent is Lower and Midtown Manhattan to about 59th Street, plus the facing waterfronts."]
+tags = ["coastal", "island", "grid", "port", "metro"]
+
+[extents.centre]
+bbox = [-74.02, 40.7, -73.955, 40.77]     # west, south, east, north
+origin = [40.7484, -73.9857]                # lat, lon of local (0,0): Empire State Building
+origin_name = "Empire State Building"
+
+[landmarks]
+limit = 44
+pin = [
+  "Empire State Building",
+  "Grand Central Terminal",
+  "One World Trade Center",
+  "9/11 Memorial",
+  "Brooklyn Bridge",
+  "20 Times Square=Times Square (20 Times Square)",
+  "30 Rockefeller Plaza",
+  "Flatiron",
+  "LOR Porch at Bryant Park=Bryant Park",
+  "Washington Square Arch",
+  "United Nations Headquarters",
+  "Madison Square Garden",
+  "Saint Patrick’s Cathedral=St. Patrick's Cathedral",
+  "Trinity Church",
+  "New York Stock Exchange",
+  "Woolworth Building",
+  "Charging Bull",
+  "Vessel",
+  "Whitney Museum",
+  "Intrepid Museum",
+  "Carnegie hall=Carnegie Hall",
+  "Radio City",
+  "Manhattan Bridge",
+  "Little Island",
+  "44 Union Square=Union Square (44 Union Square)",
+  "Federal Hall",
+  "Stonewall",
+  "Macy's",
+  "Hudson Yards",
+  "Central Park Zoo",
+  "Central Park Tower",
+  "Battery Maritime Building",
+  "Summit=Summit One Vanderbilt",
+  "African Burial Ground National Monument",
+  "FDR Four Freedoms State Park",
+  "Domino Park",
+  "Pier 40",
+  "3 World Trade Center",
+]
+drop = ["NYPD", "Property Clerk", "Grand Madison", "100 Park Avenue", "200 Liberty", "3 Hudson Boulevard", "^3 Times Square", "One High Line", "Quik Park"]

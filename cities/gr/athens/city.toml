@@ -1,0 +1,20 @@
+id = "Q1524"                 # Wikidata item of the city; the stable identity
+name = "Athens"
+local_name = "Αθήνα"
+local_lang = "el"
+country = "GR"
+continent = "EU"
+tier = "curated"
+issues = ["Districts, hills and landmarks are the hand-curated layers of the Athens game project, not the automatic ones. Buildings, roads, terrain, water and green areas are automatic.", "Only about 6 % of building heights are real; the rest are estimates."]
+tags = ["capital", "hilly", "ancient-site", "metro"]
+
+[extents.centre]
+bbox = [23.702, 37.952, 23.764, 37.996]     # west, south, east, north
+origin = [37.9755, 23.7348]                # lat, lon of local (0,0): Syntagma Square
+origin_name = "Syntagma Square"
+overlay = "overlay.json"         # curated districts, hills and landmarks replace the automatic ones
+
+[landmarks]
+limit = 40
+pin = []
+drop = []

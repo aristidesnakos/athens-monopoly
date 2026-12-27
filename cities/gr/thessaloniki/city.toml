@@ -1,0 +1,55 @@
+id = "Q17151"                 # Wikidata item of the city; the stable identity
+name = "Thessaloniki"
+local_name = "Θεσσαλονίκη"
+local_lang = "el"
+country = "GR"
+continent = "EU"
+tier = "reviewed"
+issues = ["No hills are detected (the upper town rises steadily, without separate summits). The terrain grid still carries the slope.", "Not found in the source under any name tried: Acheiropoietos, Hosios David, Kapani market, the Umbrellas sculpture, the Alexander statue.", "About 10 % of heights are real."]
+tags = ["coastal", "port", "hilly", "metro"]
+
+[extents.centre]
+bbox = [22.915, 40.605, 22.985, 40.65]     # west, south, east, north
+origin = [40.6325, 22.9409]                # lat, lon of local (0,0): Aristotelous Square
+origin_name = "Aristotelous Square"
+
+[landmarks]
+limit = 40
+pin = [
+  "Λευκός Πύργος=White Tower",
+  "Αψίδα Γαλερίου=Arch of Galerius (Kamara)",
+  "Ροτόντα=Rotunda",
+  "Αγία Σοφία=Hagia Sophia",
+  "Ιερός Ναός Αγίου Δημητρίου=Hagios Demetrios",
+  "Πλατεία Αριστοτέλους=Aristotelous Square",
+  "Αρχαιολογικό Μουσείο Θεσσαλονίκης=Archaeological Museum of Thessaloniki",
+  "Μουσείο Βυζαντινού Πολιτισμού=Museum of Byzantine Culture",
+  "Πύργος του ΟΤΕ=OTE Tower",
+  "Πύργος Τριγωνίου=Trigonion Tower",
+  "Επταπύργιο=Heptapyrgion",
+  "Αλατζά Ιμαρέτ=Alaca Imaret",
+  "Γενί Τζαμί=Yeni Mosque",
+  "Μπεζεστένι=Bezesteni",
+  "Αγορά Μοδιάνο=Modiano Market",
+  "Πλατεία Ελευθερίας=Eleftherias Square",
+  "Παναγία Χαλκέων=Panagia Chalkeon",
+  "Βασιλικό Θέατρο=Royal Theatre",
+  "Δημαρχείο=City Hall",
+  "Μπέη Χαμάμ=Bey Hamam",
+  "Εβραϊκό Μουσείο=Jewish Museum of Thessaloniki",
+  "Κήποι του Πασά=Pasha's Gardens",
+  "Εθνικό Καυτανζόγλειο Στάδιο=Kaftanzoglio Stadium",
+  "Στάδιο ΠΑΟΚ=Toumba Stadium",
+  "Μακεδονικό Μουσείο Σύγχρονης Τέχνης=Macedonian Museum of Contemporary Art",
+  "Πύργος Αλύσεως=Chain Tower",
+  "Αγίων Αποστόλων=Church of the Holy Apostles",
+  "Πασά Χαμάμ=Pasha Hamam",
+  "Διοικητήριο=Government House",
+  "Ancient Agora Archeological Site=Roman Forum (Ancient Agora)",
+  "Vlatadon Katholikon=Vlatades Monastery",
+  "Museum of the Macedonian Struggle",
+  "Platia Navarinou=Navarinou Square (Palace of Galerius)",
+  "Thessaloniki Museum of Cinema",
+  "Mitropoli Thessalonikis=Metropolitan Cathedral",
+]
+drop = ["PEiRAMATIKO", "Parko Georgiou"]

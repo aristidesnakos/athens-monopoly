@@ -1,0 +1,6 @@
+pyarrow>=15
+shapely>=2.0
+numpy
+scipy
+rasterio
+matplotlib

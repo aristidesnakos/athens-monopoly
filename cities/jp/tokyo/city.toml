@@ -1,0 +1,57 @@
+id = "Q1490"                 # Wikidata item of the city; the stable identity
+name = "Tokyo"
+local_name = "東京"
+local_lang = "ja"
+country = "JP"
+continent = "AS"
+tier = "reviewed"
+issues = ["The weakest reviewed city. Only 16 % of heights are real.", "Not found under any name tried: Zojo-ji main hall, Yasukuni main shrine, Kanda Myojin, Hie Shrine, Hibiya Park, Tsukiji market, Tokyo Dome. Zojo-ji and Yasukuni are represented by a gate and an assembly hall.", "Districts are chome-level cells, which is too fine for most uses.", "Features with only a Japanese name keep it untranslated."]
+tags = ["capital", "coastal", "river", "metro"]
+
+[extents.centre]
+bbox = [139.735, 35.655, 139.8, 35.7]     # west, south, east, north
+origin = [35.6812, 139.7671]                # lat, lon of local (0,0): Tokyo Station
+origin_name = "Tokyo Station"
+
+[landmarks]
+limit = 40
+pin = [
+  "Tokyo Tower",
+  "Imperial Palace",
+  "Tokyo Station Marunouchu Building=Tokyo Station",
+  "Nihonbashi",
+  "Tokyo International Forum",
+  "Hama-rikyu Gardens",
+  "National Diet",
+  "Kabuki",
+  "Budokan",
+  "Imperial Palace Main Gate Iron Bridge (Nijubashi)=Nijubashi Bridge",
+  "Edo Tokyo Museum",
+  "Kokugikan",
+  "Kokyo Gaien National Garden",
+  "National Museum of Modern Art, Tokyo",
+  "Wako",
+  "Toranomon Hills Mori Tower",
+  "Shiba Park",
+  "Kachidoki Bridge",
+  "Kiyosu Bridge",
+  "Yushimaseido Temple=Yushima Seido",
+  "Akihabara",
+  "Holy Resurrection",
+  "Kyu Shiba Rikyu Garden",
+  "Fukagawa Fudō-son",
+  "Hijiribashi",
+  "The Hibiya Public Hall=Hibiya Public Hall",
+  "Bank of Japan",
+  "大門 (増上寺旧総門)=Zojo-ji Daimon Gate",
+  "Yasukuni Assembly Hall=Yasukuni Shrine (Assembly Hall)",
+  "Ginza Six",
+  "National Theatre",
+  "Chidorigafuchi",
+  "Imperial Palace Frontal Plaza",
+  "Wadakura Fountain Park",
+  "Former Yasuda Gardens",
+  "Great Kanto Earthquake Memorial Museum",
+  "Eitaibashi=Eitai Bridge",
+]
+drop = ["Garden Office", "Kioicho Park Building", "Rest Area", "Maach"]

@@ -1,0 +1,69 @@
+id = "Q90"                 # Wikidata item of the city; the stable identity
+name = "Paris"
+local_name = "Paris"
+local_lang = "fr"
+country = "FR"
+continent = "EU"
+tier = "reviewed"
+issues = ["Not found: Place des Vosges, Moulin Rouge.", "No hills detected, although Montmartre is in the extent. The terrain grid carries it."]
+tags = ["capital", "river", "metro"]
+
+[extents.centre]
+bbox = [2.285, 48.835, 2.375, 48.890]     # west, south, east, north
+origin = [48.853, 2.3499]                # lat, lon of local (0,0): Notre-Dame
+origin_name = "Notre-Dame"
+
+[landmarks]
+limit = 50
+pin = [
+  "Eiffel Tower",
+  "Cathedral of Notre Dame=Notre-Dame Cathedral",
+  "Louvre Palace=Louvre",
+  "Arc de Triomphe",
+  "Sacré",
+  "Pantheon",
+  "Centre Pompidou",
+  "Museum of Orsay=Musée d'Orsay",
+  "Concorde Square=Place de la Concorde",
+  "Sainte-Chapelle",
+  "Garnier",
+  "Hôtel de Ville",
+  "Invalides",
+  "Église de la Madeleine=La Madeleine",
+  "Tuileries Garden",
+  "Luxembourg Palace",
+  "Jardin du Luxembourg",
+  "Grand Palais",
+  "Petit Palais",
+  "Colonne Vendôme=Vendôme Column",
+  "Bastille Square=Place de la Bastille",
+  "Saint-Jacques Tower",
+  "Église Saint-Sulpice=Saint-Sulpice",
+  "Palais de Chaillot",
+  "Royal Palace=Palais-Royal",
+  "Conciergerie",
+  "Orangerie Museum",
+  "Luxor Obelisk",
+  "Triumphal Arch of the Carousel=Arc de Triomphe du Carrousel",
+  "Pont Neuf",
+  "Institut de France",
+  "Église Saint-Germain des Prés=Saint-Germain-des-Prés",
+  "Pont Alexandre III",
+  "Hôtel de Cluny=Musée de Cluny",
+  "Montparnasse Tower",
+  "Élysée Palace",
+  "Palais Bourbon",
+  "Église Saint-Eustache=Saint-Eustache",
+  "Gare du Nord",
+  "Gare de Lyon",
+  "Musée Rodin",
+  "Musée du quai Branly",
+  "Musée National Picasso",
+  "Galeries Lafayette",
+  "Bourse de Commerce",
+  "Moulin de la Galette",
+  "Église du Val-de-Grâce=Val-de-Grâce",
+  "Porte Saint-Denis",
+  "Trocadéro Gardens",
+]
+drop = ["Square Louis-XIII"]

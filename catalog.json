@@ -1,0 +1,924 @@
+{
+ "schema": "citycatalog/1",
+ "build": "2026-12-16.0-p1",
+ "licence": "ODbL-1.0",
+ "attribution": "Map data © OpenStreetMap contributors (ODbL), Overture Maps Foundation. Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. City slice by Open Cities.",
+ "cities": [
+  {
+   "id": "Q174",
+   "path": "br/sao-paulo",
+   "names": {
+    "en": "São Paulo",
+    "pt": "São Paulo"
+   },
+   "alt_names": [],
+   "country": "BR",
+   "continent": "SA",
+   "tier": "reviewed",
+   "tags": [
+    "hilly",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/br/sao-paulo/centre/city.json",
+     "preview": "data/br/sao-paulo/centre/preview.jpg",
+     "bbox": [
+      -46.67,
+      -23.575,
+      -46.615,
+      -23.53
+     ],
+     "origin": [
+      -23.5505,
+      -46.6333
+     ],
+     "origin_name": "Praça da Sé",
+     "frame": "local-equirectangular",
+     "km2": 27.98,
+     "land_km2": 27.98,
+     "bytes": 2927821,
+     "bytes_gzip": 988853,
+     "buildings": 59625,
+     "roads": 5074,
+     "landmarks": 40,
+     "districts": 15,
+     "hills": 0,
+     "stations": 22,
+     "trees": 485,
+     "quality": {
+      "heights_measured": 0.9258,
+      "heights_from_floors": 0.0036,
+      "heights_estimated": 0.0706,
+      "footprints_osm": 0.9499,
+      "footprints_other": 0.0501,
+      "footprint_sources": {
+       "OpenStreetMap": 56639,
+       "Google Open Buildings": 2826,
+       "Microsoft ML Buildings": 160
+      },
+      "landmarks_pinned": 37,
+      "landmarks_auto": 3,
+      "validator": "pass",
+      "issues": [
+       "Not found: Conjunto Nacional, Japan House, Centro Cultural São Paulo.",
+       "5 % of footprints are machine-traced."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    -23.5505,
+    -46.6333
+   ]
+  },
+  {
+   "id": "Q64",
+   "path": "de/berlin",
+   "names": {
+    "en": "Berlin",
+    "de": "Berlin"
+   },
+   "alt_names": [],
+   "country": "DE",
+   "continent": "EU",
+   "tier": "reviewed",
+   "tags": [
+    "capital",
+    "river",
+    "flat",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/de/berlin/centre/city.json",
+     "preview": "data/de/berlin/centre/preview.jpg",
+     "bbox": [
+      13.34,
+      52.495,
+      13.43,
+      52.535
+     ],
+     "origin": [
+      52.5163,
+      13.3777
+     ],
+     "origin_name": "Brandenburg Gate",
+     "frame": "local-equirectangular",
+     "km2": 27.19,
+     "land_km2": 27.19,
+     "bytes": 1662022,
+     "bytes_gzip": 544539,
+     "buildings": 14433,
+     "roads": 8627,
+     "landmarks": 44,
+     "districts": 11,
+     "hills": 0,
+     "stations": 58,
+     "trees": 25736,
+     "quality": {
+      "heights_measured": 0.1381,
+      "heights_from_floors": 0.6615,
+      "heights_estimated": 0.2004,
+      "footprints_osm": 0.9655,
+      "footprints_other": 0.0345,
+      "footprint_sources": {
+       "OpenStreetMap": 13935,
+       "Esri Community Maps": 312,
+       "Microsoft ML Buildings": 186
+      },
+      "landmarks_pinned": 43,
+      "landmarks_auto": 1,
+      "validator": "pass",
+      "issues": [
+       "Alexanderplatz is anchored on its station. Potsdamer Platz, Sony Center, Hackesche Höfe and Friedrichstadt-Palast have no entry.",
+       "The extent is Mitte, eastern Tiergarten and northern Kreuzberg."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    52.5163,
+    13.3777
+   ]
+  },
+  {
+   "id": "Q1492",
+   "path": "es/barcelona",
+   "names": {
+    "en": "Barcelona",
+    "ca": "Barcelona"
+   },
+   "alt_names": [],
+   "country": "ES",
+   "continent": "EU",
+   "tier": "reviewed",
+   "tags": [
+    "coastal",
+    "grid",
+    "port",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/es/barcelona/centre/city.json",
+     "preview": "data/es/barcelona/centre/preview.jpg",
+     "bbox": [
+      2.14,
+      41.365,
+      2.2,
+      41.41
+     ],
+     "origin": [
+      41.387,
+      2.17
+     ],
+     "origin_name": "Plaça de Catalunya",
+     "frame": "local-equirectangular",
+     "km2": 25.07,
+     "land_km2": 22.66,
+     "bytes": 2002530,
+     "bytes_gzip": 645131,
+     "buildings": 26520,
+     "roads": 6905,
+     "landmarks": 44,
+     "districts": 14,
+     "hills": 0,
+     "stations": 51,
+     "trees": 28576,
+     "quality": {
+      "heights_measured": 0.1472,
+      "heights_from_floors": 0.5859,
+      "heights_estimated": 0.2669,
+      "footprints_osm": 0.9766,
+      "footprints_other": 0.0234,
+      "footprint_sources": {
+       "OpenStreetMap": 25899,
+       "Microsoft ML Buildings": 271,
+       "Instituto Geográfico Nacional (España)": 350
+      },
+      "landmarks_pinned": 43,
+      "landmarks_auto": 1,
+      "validator": "pass",
+      "issues": [
+       "Not found: Palau de la Música, Palau Sant Jordi."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    41.387,
+    2.17
+   ]
+  },
+  {
+   "id": "Q90",
+   "path": "fr/paris",
+   "names": {
+    "en": "Paris",
+    "fr": "Paris"
+   },
+   "alt_names": [],
+   "country": "FR",
+   "continent": "EU",
+   "tier": "reviewed",
+   "tags": [
+    "capital",
+    "river",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/fr/paris/centre/city.json",
+     "preview": "data/fr/paris/centre/preview.jpg",
+     "bbox": [
+      2.285,
+      48.835,
+      2.375,
+      48.89
+     ],
+     "origin": [
+      48.853,
+      2.3499
+     ],
+     "origin_name": "Notre-Dame",
+     "frame": "local-equirectangular",
+     "km2": 40.4,
+     "land_km2": 40.4,
+     "bytes": 4294501,
+     "bytes_gzip": 1392407,
+     "buildings": 50701,
+     "roads": 15428,
+     "landmarks": 50,
+     "districts": 57,
+     "hills": 0,
+     "stations": 177,
+     "trees": 57081,
+     "quality": {
+      "heights_measured": 0.035,
+      "heights_from_floors": 0.6567,
+      "heights_estimated": 0.3083,
+      "footprints_osm": 0.9933,
+      "footprints_other": 0.0067,
+      "footprint_sources": {
+       "OpenStreetMap": 50361,
+       "Microsoft ML Buildings": 340
+      },
+      "landmarks_pinned": 48,
+      "landmarks_auto": 2,
+      "validator": "pass",
+      "issues": [
+       "Not found: Place des Vosges, Moulin Rouge.",
+       "No hills detected, although Montmartre is in the extent. The terrain grid carries it."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    48.853,
+    2.3499
+   ]
+  },
+  {
+   "id": "Q84",
+   "path": "gb/london",
+   "names": {
+    "en": "London"
+   },
+   "alt_names": [],
+   "country": "GB",
+   "continent": "EU",
+   "tier": "reviewed",
+   "tags": [
+    "capital",
+    "river",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/gb/london/centre/city.json",
+     "preview": "data/gb/london/centre/preview.jpg",
+     "bbox": [
+      -0.165,
+      51.49,
+      -0.07,
+      51.53
+     ],
+     "origin": [
+      51.508,
+      -0.1281
+     ],
+     "origin_name": "Trafalgar Square",
+     "frame": "local-equirectangular",
+     "km2": 29.36,
+     "land_km2": 29.36,
+     "bytes": 2449217,
+     "bytes_gzip": 806639,
+     "buildings": 31823,
+     "roads": 14326,
+     "landmarks": 50,
+     "districts": 92,
+     "hills": 0,
+     "stations": 66,
+     "trees": 22067,
+     "quality": {
+      "heights_measured": 0.1192,
+      "heights_from_floors": 0.4253,
+      "heights_estimated": 0.4555,
+      "footprints_osm": 0.9897,
+      "footprints_other": 0.0103,
+      "footprint_sources": {
+       "OpenStreetMap": 31495,
+       "Microsoft ML Buildings": 328
+      },
+      "landmarks_pinned": 47,
+      "landmarks_auto": 3,
+      "validator": "pass",
+      "issues": [
+       "Not found: Borough Market.",
+       "Tower Bridge is anchored on its north tower.",
+       "Many districts are small derived cells."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    51.508,
+    -0.1281
+   ]
+  },
+  {
+   "id": "Q1524",
+   "path": "gr/athens",
+   "names": {
+    "en": "Athens",
+    "el": "Αθήνα"
+   },
+   "alt_names": [],
+   "country": "GR",
+   "continent": "EU",
+   "tier": "curated",
+   "tags": [
+    "capital",
+    "hilly",
+    "ancient-site",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/gr/athens/centre/city.json",
+     "preview": "data/gr/athens/centre/preview.jpg",
+     "bbox": [
+      23.702,
+      37.952,
+      23.764,
+      37.996
+     ],
+     "origin": [
+      37.9755,
+      23.7348
+     ],
+     "origin_name": "Syntagma Square",
+     "frame": "local-equirectangular",
+     "km2": 26.6,
+     "land_km2": 26.6,
+     "bytes": 2756721,
+     "bytes_gzip": 909758,
+     "buildings": 54428,
+     "roads": 10447,
+     "landmarks": 37,
+     "districts": 19,
+     "hills": 8,
+     "stations": 23,
+     "trees": 1396,
+     "quality": {
+      "heights_measured": 0.0266,
+      "heights_from_floors": 0.0307,
+      "heights_estimated": 0.9427,
+      "footprints_osm": 0.9857,
+      "footprints_other": 0.0143,
+      "footprint_sources": {
+       "OpenStreetMap": 53647,
+       "Microsoft ML Buildings": 781
+      },
+      "landmarks_pinned": 37,
+      "landmarks_auto": 0,
+      "validator": "pass",
+      "issues": [
+       "Districts, hills and landmarks are the hand-curated layers of the Athens game project, not the automatic ones. Buildings, roads, terrain, water and green areas are automatic.",
+       "Only about 6 % of building heights are real; the rest are estimates."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    37.9755,
+    23.7348
+   ]
+  },
+  {
+   "id": "Q188731",
+   "path": "gr/rhodes",
+   "names": {
+    "en": "Rhodes",
+    "el": "Ρόδος"
+   },
+   "alt_names": [],
+   "country": "GR",
+   "continent": "EU",
+   "tier": "reviewed",
+   "tags": [
+    "coastal",
+    "island",
+    "port",
+    "walled"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/gr/rhodes/centre/city.json",
+     "preview": "data/gr/rhodes/centre/preview.jpg",
+     "bbox": [
+      28.195,
+      36.415,
+      28.245,
+      36.462
+     ],
+     "origin": [
+      36.4456,
+      28.2242
+     ],
+     "origin_name": "Palace of the Grand Master",
+     "frame": "local-equirectangular",
+     "km2": 23.38,
+     "land_km2": 11.83,
+     "bytes": 552133,
+     "bytes_gzip": 176852,
+     "buildings": 8316,
+     "roads": 2194,
+     "landmarks": 36,
+     "districts": 2,
+     "hills": 1,
+     "stations": 0,
+     "trees": 976,
+     "quality": {
+      "heights_measured": 0.0005,
+      "heights_from_floors": 0.0379,
+      "heights_estimated": 0.9616,
+      "footprints_osm": 0.7911,
+      "footprints_other": 0.2089,
+      "footprint_sources": {
+       "Microsoft ML Buildings": 1737,
+       "OpenStreetMap": 6579
+      },
+      "landmarks_pinned": 31,
+      "landmarks_auto": 5,
+      "validator": "pass",
+      "issues": [
+       "Only 2 districts; most of the town has no neighbourhood data.",
+       "21 % of footprints are machine-traced, mostly in the southern suburbs. Their shapes are rougher.",
+       "Not found: Kahal Shalom synagogue, Temple of Apollo, Street of the Knights, Mandraki windmills and deer statues, Evangelismos church, the casino.",
+       "About 4 % of heights are real."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    36.4456,
+    28.2242
+   ]
+  },
+  {
+   "id": "Q17151",
+   "path": "gr/thessaloniki",
+   "names": {
+    "en": "Thessaloniki",
+    "el": "Θεσσαλονίκη"
+   },
+   "alt_names": [],
+   "country": "GR",
+   "continent": "EU",
+   "tier": "reviewed",
+   "tags": [
+    "coastal",
+    "port",
+    "hilly",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/gr/thessaloniki/centre/city.json",
+     "preview": "data/gr/thessaloniki/centre/preview.jpg",
+     "bbox": [
+      22.915,
+      40.605,
+      22.985,
+      40.65
+     ],
+     "origin": [
+      40.6325,
+      22.9409
+     ],
+     "origin_name": "Aristotelous Square",
+     "frame": "local-equirectangular",
+     "km2": 29.59,
+     "land_km2": 20.15,
+     "bytes": 1429408,
+     "bytes_gzip": 470836,
+     "buildings": 26374,
+     "roads": 6096,
+     "landmarks": 40,
+     "districts": 24,
+     "hills": 0,
+     "stations": 11,
+     "trees": 561,
+     "quality": {
+      "heights_measured": 0.0047,
+      "heights_from_floors": 0.0926,
+      "heights_estimated": 0.9027,
+      "footprints_osm": 0.9825,
+      "footprints_other": 0.0175,
+      "footprint_sources": {
+       "OpenStreetMap": 25912,
+       "Microsoft ML Buildings": 462
+      },
+      "landmarks_pinned": 35,
+      "landmarks_auto": 5,
+      "validator": "pass",
+      "issues": [
+       "No hills are detected (the upper town rises steadily, without separate summits). The terrain grid still carries the slope.",
+       "Not found in the source under any name tried: Acheiropoietos, Hosios David, Kapani market, the Umbrellas sculpture, the Alexander statue.",
+       "About 10 % of heights are real."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    40.6325,
+    22.9409
+   ]
+  },
+  {
+   "id": "Q1490",
+   "path": "jp/tokyo",
+   "names": {
+    "en": "Tokyo",
+    "ja": "東京"
+   },
+   "alt_names": [],
+   "country": "JP",
+   "continent": "AS",
+   "tier": "reviewed",
+   "tags": [
+    "capital",
+    "coastal",
+    "river",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/jp/tokyo/centre/city.json",
+     "preview": "data/jp/tokyo/centre/preview.jpg",
+     "bbox": [
+      139.735,
+      35.655,
+      139.8,
+      35.7
+     ],
+     "origin": [
+      35.6812,
+      139.7671
+     ],
+     "origin_name": "Tokyo Station",
+     "frame": "local-equirectangular",
+     "km2": 29.38,
+     "land_km2": 29.35,
+     "bytes": 2376259,
+     "bytes_gzip": 792434,
+     "buildings": 44692,
+     "roads": 12093,
+     "landmarks": 40,
+     "districts": 251,
+     "hills": 3,
+     "stations": 76,
+     "trees": 2251,
+     "quality": {
+      "heights_measured": 0.0865,
+      "heights_from_floors": 0.0773,
+      "heights_estimated": 0.8362,
+      "footprints_osm": 0.9852,
+      "footprints_other": 0.0148,
+      "footprint_sources": {
+       "OpenStreetMap": 44030,
+       "doi:10.5281/zenodo.8174931": 474,
+       "Microsoft ML Buildings": 188
+      },
+      "landmarks_pinned": 35,
+      "landmarks_auto": 5,
+      "validator": "pass",
+      "issues": [
+       "The weakest reviewed city. Only 16 % of heights are real.",
+       "Not found under any name tried: Zojo-ji main hall, Yasukuni main shrine, Kanda Myojin, Hie Shrine, Hibiya Park, Tsukiji market, Tokyo Dome. Zojo-ji and Yasukuni are represented by a gate and an assembly hall.",
+       "Districts are chome-level cells, which is too fine for most uses.",
+       "Features with only a Japanese name keep it untranslated."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    35.6812,
+    139.7671
+   ]
+  },
+  {
+   "id": "Q727",
+   "path": "nl/amsterdam",
+   "names": {
+    "en": "Amsterdam",
+    "nl": "Amsterdam"
+   },
+   "alt_names": [],
+   "country": "NL",
+   "continent": "EU",
+   "tier": "reviewed",
+   "tags": [
+    "capital",
+    "canals",
+    "flat",
+    "port"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/nl/amsterdam/centre/city.json",
+     "preview": "data/nl/amsterdam/centre/preview.jpg",
+     "bbox": [
+      4.865,
+      52.35,
+      4.93,
+      52.39
+     ],
+     "origin": [
+      52.3731,
+      4.8926
+     ],
+     "origin_name": "Dam Square",
+     "frame": "local-equirectangular",
+     "km2": 19.7,
+     "land_km2": 19.7,
+     "bytes": 2048752,
+     "bytes_gzip": 673540,
+     "buildings": 38891,
+     "roads": 6293,
+     "landmarks": 44,
+     "districts": 24,
+     "hills": 0,
+     "stations": 10,
+     "trees": 7161,
+     "quality": {
+      "heights_measured": 0.8628,
+      "heights_from_floors": 0.0157,
+      "heights_estimated": 0.1215,
+      "footprints_osm": 0.9975,
+      "footprints_other": 0.0025,
+      "footprint_sources": {
+       "OpenStreetMap": 38792,
+       "Microsoft ML Buildings": 99
+      },
+      "landmarks_pinned": 42,
+      "landmarks_auto": 2,
+      "validator": "pass",
+      "issues": [
+       "Not found: Nieuwe Kerk, Begijnhof, Carré.",
+       "Canals are in the water layer."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    52.3731,
+    4.8926
+   ]
+  },
+  {
+   "id": "Q60",
+   "path": "us/new-york",
+   "names": {
+    "en": "New York"
+   },
+   "alt_names": [],
+   "country": "US",
+   "continent": "NA",
+   "tier": "reviewed",
+   "tags": [
+    "coastal",
+    "island",
+    "grid",
+    "port",
+    "metro"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/us/new-york/centre/city.json",
+     "preview": "data/us/new-york/centre/preview.jpg",
+     "bbox": [
+      -74.02,
+      40.7,
+      -73.955,
+      40.77
+     ],
+     "origin": [
+      40.7484,
+      -73.9857
+     ],
+     "origin_name": "Empire State Building",
+     "frame": "local-equirectangular",
+     "km2": 42.68,
+     "land_km2": 30.32,
+     "bytes": 2113635,
+     "bytes_gzip": 679190,
+     "buildings": 29239,
+     "roads": 8354,
+     "landmarks": 44,
+     "districts": 28,
+     "hills": 13,
+     "stations": 80,
+     "trees": 16737,
+     "quality": {
+      "heights_measured": 0.9865,
+      "heights_from_floors": 0.0036,
+      "heights_estimated": 0.01,
+      "footprints_osm": 0.996,
+      "footprints_other": 0.004,
+      "footprint_sources": {
+       "OpenStreetMap": 29122,
+       "Microsoft ML Buildings": 117
+      },
+      "landmarks_pinned": 38,
+      "landmarks_auto": 6,
+      "validator": "pass",
+      "issues": [
+       "Not found as a nameable feature: Chrysler Building, New York Public Library, MoMA, City Hall. Their buildings are in the model, but without a landmark entry.",
+       "Times Square, Bryant Park and Union Square are anchored on a named building or structure at the place, and labelled as such.",
+       "The extent is Lower and Midtown Manhattan to about 59th Street, plus the facing waterfronts."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    40.7484,
+    -73.9857
+   ]
+  },
+  {
+   "id": "Q62",
+   "path": "us/san-francisco",
+   "names": {
+    "en": "San Francisco"
+   },
+   "alt_names": [],
+   "country": "US",
+   "continent": "NA",
+   "tier": "reviewed",
+   "tags": [
+    "coastal",
+    "hilly",
+    "grid",
+    "port"
+   ],
+   "extents": {
+    "centre": {
+     "profile": "single",
+     "file": "data/us/san-francisco/centre/city.json",
+     "preview": "data/us/san-francisco/centre/preview.jpg",
+     "bbox": [
+      -122.435,
+      37.77,
+      -122.385,
+      37.812
+     ],
+     "origin": [
+      37.788,
+      -122.4075
+     ],
+     "origin_name": "Union Square",
+     "frame": "local-equirectangular",
+     "km2": 20.53,
+     "land_km2": 16.31,
+     "bytes": 1092172,
+     "bytes_gzip": 347233,
+     "buildings": 17211,
+     "roads": 4417,
+     "landmarks": 42,
+     "districts": 15,
+     "hills": 2,
+     "stations": 20,
+     "trees": 3715,
+     "quality": {
+      "heights_measured": 0.9349,
+      "heights_from_floors": 0.0159,
+      "heights_estimated": 0.0492,
+      "footprints_osm": 0.9953,
+      "footprints_other": 0.0047,
+      "footprint_sources": {
+       "OpenStreetMap": 17130,
+       "Microsoft ML Buildings": 81
+      },
+      "landmarks_pinned": 39,
+      "landmarks_auto": 3,
+      "validator": "pass",
+      "issues": [
+       "Not found: Ghirardelli Square, Chase Center, Musée Mécanique, Salesforce Park. Union Square and Washington Square exist only as a station and a building, so they were left out.",
+       "Bay Bridge is anchored where it meets the shore."
+      ]
+     },
+     "sources": {
+      "overture": "2026-12-16.0",
+      "dem": "Copernicus GLO-30"
+     },
+     "build": "2026-12-16.0-p1",
+     "built": "2026-12-27"
+    }
+   },
+   "centre": [
+    37.788,
+    -122.4075
+   ]
+  }
+ ]
+}

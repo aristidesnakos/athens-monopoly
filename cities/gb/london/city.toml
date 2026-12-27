@@ -1,0 +1,68 @@
+id = "Q84"                 # Wikidata item of the city; the stable identity
+name = "London"
+local_name = "London"
+local_lang = "en"
+country = "GB"
+continent = "EU"
+tier = "reviewed"
+issues = ["Not found: Borough Market.", "Tower Bridge is anchored on its north tower.", "Many districts are small derived cells."]
+tags = ["capital", "river", "metro"]
+
+[extents.centre]
+bbox = [-0.165, 51.49, -0.07, 51.53]     # west, south, east, north
+origin = [51.508, -0.1281]                # lat, lon of local (0,0): Trafalgar Square
+origin_name = "Trafalgar Square"
+
+[landmarks]
+limit = 50
+pin = [
+  "St Paul's Cathedral",
+  "Buckingham Palace",
+  "Westminster Abbey",
+  "Palace of Westminster",
+  "Elizabeth Tower=Big Ben (Elizabeth Tower)",
+  "Tower Bridge North Tower=Tower Bridge",
+  "White Tower=Tower of London (White Tower)",
+  "London Eye",
+  "Trafalgar Square",
+  "Nelson's Column",
+  "British Museum",
+  "The Shard",
+  "Tate Modern",
+  "Piccadilly Circus",
+  "National Gallery",
+  "Westminster Bridge",
+  "Shakespeare's Globe",
+  "BT Tower",
+  "30 St Mary Axe=30 St Mary Axe (The Gherkin)",
+  "Horse Guards",
+  "Somerset House",
+  "Royal Opera House",
+  "Westminster Cathedral",
+  "Millennium Bridge",
+  "Leadenhall Market",
+  "Monument to the Great Fire",
+  "Marble Arch",
+  "Imperial War Museum London",
+  "Covent Garden",
+  "Southwark Cathedral",
+  "Royal Courts of Justice",
+  "Bank of England",
+  "Guildhall",
+  "10 Downing",
+  "Wellington Arch",
+  "20 Fenchurch Street=20 Fenchurch Street (Walkie-Talkie)",
+  "Barbican Arts Centre=Barbican Centre",
+  "National Theatre",
+  "Royal Festival Hall",
+  "Central Criminal Court=Old Bailey",
+  "Temple Church",
+  "Harrods",
+  "British Library",
+  "St Pancras International Station=St Pancras International",
+  "HMS Belfast",
+  "Royal Exchange",
+  "Mansion House",
+  "London Bridge",
+]
+drop = ["Learning Centre", "Friary Court", "Park Office"]

@@ -1,0 +1,605 @@
+{
+ "generated_at": "2026-12-27T22:59:04Z",
+ "bbox_deg": [
+  -74.02,
+  40.7,
+  -73.955,
+  40.77
+ ],
+ "extent_km2": 42.68,
+ "land_km2": 30.32,
+ "bytes": 2113635,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 13,
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 8518,
+  "sea": 8510,
+  "districts": 20346,
+  "water": 22406,
+  "green": 116600,
+  "roads": 329002,
+  "rail": 5857,
+  "stations": 8513,
+  "bk": 57,
+  "buildings": 1235132,
+  "trees": 208602,
+  "hills": 13638,
+  "terrain": 123595,
+  "landmarks": 11926
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 12,
+  "sea": 2,
+  "districts": 28,
+  "water": 52,
+  "green": 3,
+  "roads": 8354,
+  "rail": 148,
+  "stations": 80,
+  "bk": 7,
+  "buildings": 29239,
+  "trees": 16737,
+  "hills": 13,
+  "terrain": 7,
+  "landmarks": 44
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 27034,
+   "civic": 642,
+   "com": 1105,
+   "other": 243,
+   "church": 215
+  },
+  "height_source": {
+   "height": 28843,
+   "est_kind": 100,
+   "est_neighbours": 157,
+   "floors": 105,
+   "zone_park": 34
+  },
+  "tagged_neighbours_used": 28036,
+  "footprint_sources": {
+   "OpenStreetMap": 29122,
+   "Microsoft ML Buildings": 117
+  }
+ },
+ "road_class_counts": {
+  "0": 191,
+  "1": 180,
+  "2": 222,
+  "3": 2674,
+  "4": 5087
+ },
+ "districts": {
+  "brooklyn_heights": "polygon from Overture divisions (neighborhood), 44120 m2",
+  "greenpoint_landing": "polygon from Overture divisions (neighborhood), 109784 m2",
+  "five_points": "polygon from Overture divisions (neighborhood), 201473 m2",
+  "stuy_town": "polygon from Overture divisions (neighborhood), 526606 m2",
+  "greenpoint": "polygon from Overture divisions (neighborhood), 659193 m2",
+  "manhattan_community_board_8": "polygon from Overture divisions (neighborhood), 1535799 m2",
+  "chelsea_district": "polygon from Overture divisions (neighborhood), 2298937 m2",
+  "manhattan_community_board_6": "polygon from Overture divisions (neighborhood), 3069469 m2",
+  "manhattan_community_board_5": "polygon from Overture divisions (neighborhood), 3703093 m2",
+  "manhattan_community_board_4": "polygon from Overture divisions (neighborhood), 2284197 m2",
+  "manhattan_community_board_3": "polygon from Overture divisions (neighborhood), 4223497 m2",
+  "hunters_point": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "meatpacking_district": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "west_village": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "greenwich_village": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "washington_square_village": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "hudson_square": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "university_village": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "noho": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "soho": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "little_italy": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "dumbo": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "seaport": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "chinatown": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "tribeca": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "battery_park_city": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "financial_district": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "whitehall": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {
+  "hill_1": "unnamed (DEM local maximum)",
+  "hill_2": "unnamed (DEM local maximum)",
+  "hill_3": "unnamed (DEM local maximum)",
+  "hill_4": "unnamed (DEM local maximum)",
+  "hill_5": "unnamed (DEM local maximum)",
+  "hill_6": "unnamed (DEM local maximum)",
+  "hill_7": "unnamed (DEM local maximum)",
+  "hill_8": "unnamed (DEM local maximum)",
+  "hill_9": "unnamed (DEM local maximum)",
+  "hill_10": "unnamed (DEM local maximum)",
+  "hill_11": "unnamed (DEM local maximum)",
+  "hill_12": "unnamed (DEM local maximum)",
+  "hill_13": "unnamed (DEM local maximum)"
+ },
+ "landmarks": {
+  "empire_state_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "grand_central_terminal": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:monument",
+    "size"
+   ]
+  },
+  "one_world_trade_center": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "9_11_memorial_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "brooklyn_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "times_square_20_times_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "place:historic_site",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "30_rockefeller_plaza": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "flatiron_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "bryant_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "large park",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "washington_square_arch": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "united_nations_headquarters": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "madison_square_garden": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:stadium_arena",
+    "size"
+   ]
+  },
+  "st_patrick_s_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "trinity_church": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "new_york_stock_exchange": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "woolworth_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "charging_bull": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:monument",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "vessel": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "whitney_museum_of_american_art": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "intrepid_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "carnegie_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "radio_city_music_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "manhattan_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "little_island": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "union_square_44_union_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "size"
+   ]
+  },
+  "federal_hall_national_memorial": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size"
+   ]
+  },
+  "stonewall_inn_state_historic_site": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "place:museum",
+    "size"
+   ]
+  },
+  "macy_s": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "hudson_yards": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "central_park_zoo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:museum",
+    "place:theatre_venue",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "central_park_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:art_gallery",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "battery_maritime_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "summit_one_vanderbilt": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "african_burial_ground_national_monument": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=memorial",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "fdr_four_freedoms_state_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "domino_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "pier_40": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "3_world_trade_center": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "axa_equitable_center": {
+   "score": 8.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "bridgeview_dumbo": {
+   "score": 8.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "dry_dock_1": {
+   "score": 8.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=naval",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "helen_and_martin_kimmel_center_for_unive": {
+   "score": 8.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:christian_place_of_worship",
+    "place:theatre_venue",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "helmsley_building": {
+   "score": 8.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:monument",
+    "size"
+   ]
+  },
+  "elizabeth_street_garden": {
+   "score": 8.4,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  }
+ },
+ "landmark_candidates": 1671,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.9865,
+  "heights_from_floors": 0.0036,
+  "heights_estimated": 0.01,
+  "footprints_osm": 0.996,
+  "footprints_other": 0.004,
+  "footprint_sources": {
+   "OpenStreetMap": 29122,
+   "Microsoft ML Buildings": 117
+  },
+  "landmarks_pinned": 38,
+  "landmarks_auto": 6
+ },
+ "elapsed_s": 4.6,
+ "validator": "pass",
+ "bytes_gzip": 679190,
+ "build": "2026-12-16.0-p1"
+}

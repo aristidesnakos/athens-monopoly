@@ -1,0 +1,542 @@
+{
+ "generated_at": "2026-12-27T22:57:49Z",
+ "bbox_deg": [
+  -46.67,
+  -23.575,
+  -46.615,
+  -23.53
+ ],
+ "extent_km2": 27.98,
+ "land_km2": 27.98,
+ "bytes": 2927821,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 14,
+  "proj": 41,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 57,
+  "sea": 2,
+  "districts": 5942,
+  "water": 3302,
+  "green": 38400,
+  "roads": 224027,
+  "rail": 6280,
+  "stations": 2093,
+  "bk": 57,
+  "buildings": 2500826,
+  "trees": 5972,
+  "hills": 2,
+  "terrain": 127178,
+  "landmarks": 12106
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 0,
+  "districts": 15,
+  "water": 21,
+  "green": 3,
+  "roads": 5074,
+  "rail": 137,
+  "stations": 22,
+  "bk": 7,
+  "buildings": 59625,
+  "trees": 485,
+  "hills": 0,
+  "terrain": 7,
+  "landmarks": 40
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 57671,
+   "civic": 1181,
+   "other": 275,
+   "com": 418,
+   "church": 80
+  },
+  "height_source": {
+   "height": 55202,
+   "est_neighbours": 3955,
+   "est_kind": 129,
+   "floors": 216,
+   "zone_park": 123
+  },
+  "tagged_neighbours_used": 55332,
+  "footprint_sources": {
+   "OpenStreetMap": 56639,
+   "Google Open Buildings": 2826,
+   "Microsoft ML Buildings": 160
+  }
+ },
+ "road_class_counts": {
+  "0": 103,
+  "1": 200,
+  "2": 499,
+  "3": 3561,
+  "4": 711
+ },
+ "districts": {
+  "moema": "polygon from Overture divisions (macrohood), 113389 m2",
+  "barra_funda": "polygon from Overture divisions (macrohood), 404888 m2",
+  "pari": "polygon from Overture divisions (macrohood), 599868 m2",
+  "vila_mariana": "polygon from Overture divisions (macrohood), 644537 m2",
+  "perdizes": "polygon from Overture divisions (macrohood), 750509 m2",
+  "bom_retiro": "polygon from Overture divisions (macrohood), 1048653 m2",
+  "s": "polygon from Overture divisions (macrohood), 2195349 m2",
+  "rep_blica": "polygon from Overture divisions (macrohood), 2263178 m2",
+  "cambuci": "polygon from Overture divisions (macrohood), 2282652 m2",
+  "br_s": "polygon from Overture divisions (macrohood), 2365030 m2",
+  "santa_cec_lia": "polygon from Overture divisions (macrohood), 2443021 m2",
+  "bela_vista": "polygon from Overture divisions (macrohood), 2747360 m2",
+  "jardim_paulista": "polygon from Overture divisions (macrohood), 3312828 m2",
+  "liberdade": "polygon from Overture divisions (macrohood), 3328072 m2",
+  "consola_o": "polygon from Overture divisions (macrohood), 3469353 m2"
+ },
+ "hills": {},
+ "landmarks": {
+  "masp_s_o_paulo_museum_of_art": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "size"
+   ]
+  },
+  "pra_a_da_s": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "s_o_paulo_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "municipal_theatre_of_s_o_paulo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "copan_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "edif_cio_martinelli": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "altino_arantes_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "pateo_do_collegio": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=yes",
+    "place:historic_site",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "mosteiro_de_s_o_bento": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "pinacotheca_of_the_state_of_s_o_paulo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "municipal_market_of_s_o_paulo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "luz_station": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "plaza",
+    "size"
+   ]
+  },
+  "parque_da_luz": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "vale_do_anhangaba": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "viaduto_do_ch": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "viaduto_santa_ifig_nia": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "historic=bridge",
+    "place:christian_place_of_worship",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "edif_cio_it_lia": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "pra_a_da_rep_blica_bandstand": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "trianon_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "biblioteca_m_rio_de_andrade": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=memorial",
+    "kind=civic",
+    "size",
+    "wikidata"
+   ]
+  },
+  "sala_s_o_paulo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "pal_cio_das_ind_strias": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "solar_da_marquesa_de_santos": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "mirante_do_vale": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "museum_of_sacred_art_of_s_o_paulo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "pra_a_da_liberdade_jap_o": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "faculdade_de_direito_do_largo_s_o_franci": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "cemit_rio_da_consola_o": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "parque_augusta_prefeito_bruno_covas": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "casa_das_rosas": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size",
+    "wikipedia"
+   ]
+  },
+  "largo_do_arouche": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "mosteiro_da_luz": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=monastery",
+    "large park",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "arcos_do_j_nio": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=bridge",
+    "kind=civic",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "convento_s_o_francisco": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=yes",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "ims_paulista": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "museu_judaico_de_s_o_paulo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "pra_a_do_patriarca": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "largo_do_paissand": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:theatre_venue",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "parque_da_aclima_o": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "pra_a_franklin_roosevelt": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  }
+ },
+ "landmark_candidates": 913,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.9258,
+  "heights_from_floors": 0.0036,
+  "heights_estimated": 0.0706,
+  "footprints_osm": 0.9499,
+  "footprints_other": 0.0501,
+  "footprint_sources": {
+   "OpenStreetMap": 56639,
+   "Google Open Buildings": 2826,
+   "Microsoft ML Buildings": 160
+  },
+  "landmarks_pinned": 37,
+  "landmarks_auto": 3
+ },
+ "elapsed_s": 5.0,
+ "validator": "pass",
+ "bytes_gzip": 988853,
+ "build": "2026-12-16.0-p1"
+}

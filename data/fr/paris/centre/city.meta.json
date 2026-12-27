@@ -1,0 +1,710 @@
+{
+ "generated_at": "2026-12-27T22:58:13Z",
+ "bbox_deg": [
+  2.285,
+  48.835,
+  2.375,
+  48.89
+ ],
+ "extent_km2": 40.4,
+ "land_km2": 40.4,
+ "bytes": 4294501,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 10,
+  "proj": 36,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 57,
+  "sea": 2,
+  "districts": 20688,
+  "water": 10838,
+  "green": 102679,
+  "roads": 629499,
+  "rail": 42425,
+  "stations": 17677,
+  "bk": 57,
+  "buildings": 2575124,
+  "trees": 729765,
+  "hills": 2,
+  "terrain": 137087,
+  "landmarks": 27196
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 0,
+  "districts": 57,
+  "water": 82,
+  "green": 3,
+  "roads": 15428,
+  "rail": 1026,
+  "stations": 177,
+  "bk": 7,
+  "buildings": 50701,
+  "trees": 57081,
+  "hills": 0,
+  "terrain": 7,
+  "landmarks": 50
+ },
+ "building_stats": {
+  "kinds": {
+   "com": 2000,
+   "res": 46860,
+   "other": 462,
+   "civic": 1191,
+   "church": 188
+  },
+  "height_source": {
+   "floors": 33296,
+   "height": 1773,
+   "est_neighbours": 14853,
+   "est_kind": 647,
+   "zone_park": 132
+  },
+  "tagged_neighbours_used": 35106,
+  "footprint_sources": {
+   "OpenStreetMap": 50361,
+   "Microsoft ML Buildings": 340
+  }
+ },
+ "road_class_counts": {
+  "0": 8,
+  "1": 300,
+  "2": 501,
+  "3": 6466,
+  "4": 8153
+ },
+ "districts": {
+  "lot_saint_s_verin": "polygon from Overture divisions (neighborhood), 43189 m2",
+  "quartier_de_la_porte_dauphine": "polygon from Overture divisions (neighborhood), 65510 m2",
+  "quartier_des_pinettes": "polygon from Overture divisions (neighborhood), 123552 m2",
+  "nouvelle_ath_nes": "polygon from Overture divisions (neighborhood), 129525 m2",
+  "quartier_sainte_avoye": "polygon from Overture divisions (neighborhood), 166240 m2",
+  "synoikia_tou_kompa": "polygon from Overture divisions (neighborhood), 174090 m2",
+  "quartier_des_enfants_rouges": "polygon from Overture divisions (neighborhood), 271944 m2",
+  "quartier_de_la_roquette": "polygon from Overture divisions (neighborhood), 279780 m2",
+  "quartier_de_plaisance": "polygon from Overture divisions (macrohood), 285665 m2",
+  "quartier_de_la_muette": "polygon from Overture divisions (neighborhood), 290055 m2",
+  "quartier_saint_merri": "polygon from Overture divisions (neighborhood), 294728 m2",
+  "quartier_de_la_monnaie": "polygon from Overture divisions (neighborhood), 303244 m2",
+  "quartier_des_arts_et_m_tiers": "polygon from Overture divisions (neighborhood), 318363 m2",
+  "la_sapel": "polygon from Overture divisions (macrohood), 325491 m2",
+  "quartier_saint_ambroise": "polygon from Overture divisions (neighborhood), 376644 m2",
+  "quartier_saint_gervais": "polygon from Overture divisions (neighborhood), 394486 m2",
+  "quartier_des_archives": "polygon from Overture divisions (neighborhood), 414486 m2",
+  "quartier_de_javel": "polygon from Overture divisions (macrohood), 416766 m2",
+  "quartier_du_faubourg_montmartre": "polygon from Overture divisions (neighborhood), 417785 m2",
+  "quartier_de_la_goutte_d_or": "polygon from Overture divisions (neighborhood), 432838 m2",
+  "synoikia_tis_sorvonnis": "polygon from Overture divisions (neighborhood), 391177 m2",
+  "quartier_de_l_arsenal": "polygon from Overture divisions (neighborhood), 435128 m2",
+  "quartier_de_la_folie_m_ricourt": "polygon from Overture divisions (neighborhood), 462457 m2",
+  "quartier_de_la_porte_saint_denis": "polygon from Overture divisions (neighborhood), 473023 m2",
+  "quartier_les_les": "polygon from Overture divisions (neighborhood), 476998 m2",
+  "quartier_de_rochechouart": "polygon from Overture divisions (neighborhood), 500530 m2",
+  "quartier_de_la_chauss_e_d_antin": "polygon from Overture divisions (neighborhood), 542216 m2",
+  "quartier_de_la_villette": "polygon from Overture divisions (macrohood), 551424 m2",
+  "quartier_saint_victor": "polygon from Overture divisions (neighborhood), 602434 m2",
+  "quartier_de_la_porte_saint_martin": "polygon from Overture divisions (neighborhood), 609642 m2",
+  "quartier_de_clignancourt": "polygon from Overture divisions (macrohood), 673080 m2",
+  "quartier_des_grandes_carri_res": "polygon from Overture divisions (neighborhood), 676283 m2",
+  "quartier_du_val_de_gr_ce": "polygon from Overture divisions (neighborhood), 703097 m2",
+  "quartier_saint_georges": "polygon from Overture divisions (neighborhood), 588316 m2",
+  "quartier_de_la_madeleine": "polygon from Overture divisions (neighborhood), 761727 m2",
+  "quartier_du_jardin_des_plantes": "polygon from Overture divisions (neighborhood), 797709 m2",
+  "quartier_de_l_cole_militaire": "polygon from Overture divisions (neighborhood), 807837 m2",
+  "quartier_saint_thomas_d_aquin": "polygon from Overture divisions (neighborhood), 829856 m2",
+  "le_quartier_dupleix": "polygon from Overture divisions (neighborhood), 847701 m2",
+  "quartier_notre_dame_des_champs": "polygon from Overture divisions (neighborhood), 860410 m2",
+  "quartier_de_l_h_pital_saint_louis": "polygon from Overture divisions (neighborhood), 862063 m2",
+  "batiniol": "polygon from Overture divisions (macrohood), 928105 m2",
+  "quartier_saint_vincent_de_paul": "polygon from Overture divisions (neighborhood), 927246 m2",
+  "synoikia_tou_monparnas": "polygon from Overture divisions (neighborhood), 933952 m2",
+  "2nd_arrondissement": "polygon from Overture divisions (neighborhood), 994306 m2",
+  "quartier_des_ternes": "polygon from Overture divisions (neighborhood), 1075848 m2",
+  "quartier_saint_lambert": "polygon from Overture divisions (neighborhood), 1175821 m2",
+  "quartier_de_l_europe": "polygon from Overture divisions (macrohood), 1181898 m2",
+  "13th_arrondissement": "polygon from Overture divisions (macrohood), 1223241 m2",
+  "chaillot": "polygon from Overture divisions (macrohood), 1384790 m2",
+  "quartier_de_la_plaine_de_monceau": "polygon from Overture divisions (neighborhood), 1433424 m2",
+  "quartier_necker": "polygon from Overture divisions (neighborhood), 1584407 m2",
+  "1st_arrondissement": "polygon from Overture divisions (neighborhood), 1811157 m2",
+  "6th_arrondissement": "polygon from Overture divisions (neighborhood), 997030 m2",
+  "8th_arrondissement_of_paris": "polygon from Overture divisions (neighborhood), 1937739 m2",
+  "7th_arrondissement": "polygon from Overture divisions (neighborhood), 2450357 m2",
+  "15th_arrondissement": "polygon from Overture divisions (neighborhood), 498154 m2"
+ },
+ "hills": {},
+ "landmarks": {
+  "eiffel_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:monument",
+    "size"
+   ]
+  },
+  "notre_dame_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "place:museum",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "louvre": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "arc_de_triomphe": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "place:museum",
+    "size"
+   ]
+  },
+  "basilica_of_the_sacred_heart_of_paris": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "pantheon": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:historic_site",
+    "place:monument",
+    "size"
+   ]
+  },
+  "centre_pompidou": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size",
+    "wikidata"
+   ]
+  },
+  "mus_e_d_orsay": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "place_de_la_concorde": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "place:historic_site",
+    "place:monument",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "sainte_chapelle": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "op_ra_garnier": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "h_tel_de_ville": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "h_tel_des_invalides": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "la_madeleine": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=yes",
+    "kind=church",
+    "place:monument",
+    "size",
+    "wikidata"
+   ]
+  },
+  "tuileries_garden": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "large park",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "luxembourg_palace": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "jardin_du_luxembourg_paris": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "great_palace": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "museum_of_fine_arts_of_the_city_of_paris": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "size"
+   ]
+  },
+  "vend_me_column": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "place_de_la_bastille": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "saint_jacques_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "kind=civic",
+    "place:monument",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "saint_sulpice": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "palais_de_chaillot": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:museum",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "palais_royal": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "place:historic_site",
+    "place:monument",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "conciergerie": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:monument"
+   ]
+  },
+  "orangerie_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size",
+    "wikidata"
+   ]
+  },
+  "arc_de_triomphe_du_carrousel": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "pont_neuf": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "institut_de_france": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:art_gallery",
+    "place:historic_site",
+    "size",
+    "wikidata"
+   ]
+  },
+  "saint_germain_des_pr_s": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "pont_alexandre_iii": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "mus_e_de_cluny": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:museum",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "montparnasse_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size"
+   ]
+  },
+  "lys_e_palace": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "palais_bourbon": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "saint_eustache": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "gare_du_nord": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "gare_de_lyon": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "mus_e_rodin": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "mus_e_du_quai_branly": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "mus_e_national_picasso": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "galeries_lafayette": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:art_gallery",
+    "size"
+   ]
+  },
+  "bourse_de_commerce": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "moulin_de_la_galette": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "val_de_gr_ce": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "porte_saint_denis": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "city_wall",
+    "footprint",
+    "heritage",
+    "historic=city_gate",
+    "kind=civic",
+    "place:monument",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "trocad_ro_gardens": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:museum",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "r_publique": {
+   "score": 14.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "heritage",
+    "kind=civic",
+    "place:monument",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "enceinte_de_philippe_auguste": {
+   "score": 13.6,
+   "pinned": false,
+   "signals": [
+    "city_wall",
+    "footprint",
+    "historic=wall",
+    "place:historic_site",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  }
+ },
+ "landmark_candidates": 1372,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.035,
+  "heights_from_floors": 0.6567,
+  "heights_estimated": 0.3083,
+  "footprints_osm": 0.9933,
+  "footprints_other": 0.0067,
+  "footprint_sources": {
+   "OpenStreetMap": 50361,
+   "Microsoft ML Buildings": 340
+  },
+  "landmarks_pinned": 48,
+  "landmarks_auto": 2
+ },
+ "elapsed_s": 9.4,
+ "validator": "pass",
+ "bytes_gzip": 1392407,
+ "build": "2026-12-16.0-p1"
+}

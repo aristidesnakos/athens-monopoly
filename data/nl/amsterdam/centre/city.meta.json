@@ -1,0 +1,581 @@
+{
+ "generated_at": "2026-12-27T22:58:57Z",
+ "bbox_deg": [
+  4.865,
+  52.35,
+  4.93,
+  52.39
+ ],
+ "extent_km2": 19.7,
+ "land_km2": 19.7,
+ "bytes": 2048752,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 14,
+  "proj": 37,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 57,
+  "sea": 2,
+  "districts": 8891,
+  "water": 41065,
+  "green": 128319,
+  "roads": 246272,
+  "rail": 39597,
+  "stations": 961,
+  "bk": 57,
+  "buildings": 1438628,
+  "trees": 83719,
+  "hills": 2,
+  "terrain": 46663,
+  "landmarks": 13781
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 0,
+  "districts": 24,
+  "water": 98,
+  "green": 3,
+  "roads": 6293,
+  "rail": 900,
+  "stations": 10,
+  "bk": 7,
+  "buildings": 38891,
+  "trees": 7161,
+  "hills": 0,
+  "terrain": 7,
+  "landmarks": 44
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 35712,
+   "com": 2190,
+   "civic": 191,
+   "other": 752,
+   "church": 46
+  },
+  "height_source": {
+   "height": 33556,
+   "floors": 611,
+   "est_neighbours": 3979,
+   "est_kind": 270,
+   "zone_park": 475
+  },
+  "tagged_neighbours_used": 34512,
+  "footprint_sources": {
+   "OpenStreetMap": 38792,
+   "Microsoft ML Buildings": 99
+  }
+ },
+ "road_class_counts": {
+  "0": 21,
+  "1": 77,
+  "2": 342,
+  "3": 3187,
+  "4": 2666
+ },
+ "districts": {
+  "duivelseiland": "polygon from Overture divisions (neighborhood), 46252 m2",
+  "vogeldorp": "polygon from Overture divisions (neighborhood), 47140 m2",
+  "czaar_peterbuurt": "polygon from Overture divisions (neighborhood), 70323 m2",
+  "nieuwmarktbuurt": "polygon from Overture divisions (neighborhood), 70962 m2",
+  "valkenburg": "polygon from Overture divisions (neighborhood), 73569 m2",
+  "borgerbuurt": "polygon from Overture divisions (neighborhood), 95428 m2",
+  "uilenburg": "polygon from Overture divisions (neighborhood), 106689 m2",
+  "kattenburg": "polygon from Overture divisions (neighborhood), 120905 m2",
+  "rapenburg": "polygon from Overture divisions (neighborhood), 165565 m2",
+  "wittenburg": "polygon from Overture divisions (neighborhood), 179841 m2",
+  "kadijken": "polygon from Overture divisions (neighborhood), 218183 m2",
+  "oostenburg": "polygon from Overture divisions (neighborhood), 228816 m2",
+  "oosterdokseiland": "polygon from Overture divisions (neighborhood), 242696 m2",
+  "vogelbuurt": "polygon from Overture divisions (neighborhood), 263524 m2",
+  "marineterrein": "polygon from Overture divisions (neighborhood), 272009 m2",
+  "diamantbuurt": "polygon from Overture divisions (neighborhood), 276605 m2",
+  "overhoeks": "polygon from Overture divisions (neighborhood), 298118 m2",
+  "nieuwe_pijp": "polygon from Overture divisions (neighborhood), 363627 m2",
+  "java_eiland": "polygon from Overture divisions (neighborhood), 375559 m2",
+  "plantage": "polygon from Overture divisions (neighborhood), 376402 m2",
+  "weesperbuurt": "polygon from Overture divisions (neighborhood), 493577 m2",
+  "oude_pijp": "polygon from Overture divisions (neighborhood), 623216 m2",
+  "west": "polygon from Overture divisions (macrohood), 3220267 m2",
+  "centrum": "polygon from Overture divisions (macrohood), 5309568 m2"
+ },
+ "hills": {},
+ "landmarks": {
+  "royal_palace": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "dam_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "rijksmuseum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "van_gogh_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:art_gallery",
+    "place:museum",
+    "size"
+   ]
+  },
+  "anne_frank_house": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "westerkerk": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=yes",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:monument",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "amsterdam_centraal": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "plaza",
+    "size"
+   ]
+  },
+  "stedelijk_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:art_gallery",
+    "place:museum",
+    "size"
+   ]
+  },
+  "concertgebouw": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "old_church": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size"
+   ]
+  },
+  "magere_brug": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=bridge",
+    "place:monument",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "rembrandt_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=memorial",
+    "place:art_gallery",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "leiden_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:theatre_venue",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "museum_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "hortus_botanicus": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "heineken_brewery": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "zuiderkerk": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "waag": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "mint_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size"
+   ]
+  },
+  "nemo_science_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "maritime_museum_het_scheepvaartmuseum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "vondelpark_open_air_theatre": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "museum_rembrandthuis": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "montelbaanstoren": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size"
+   ]
+  },
+  "eye_filmmuseum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "a_dam_toren": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size"
+   ]
+  },
+  "jewish_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "portugese_synagoge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:jewish_place_of_worship",
+    "size"
+   ]
+  },
+  "de_gooyer_windmill": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "scheepvaarthuis": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size"
+   ]
+  },
+  "artis_zoo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "nieuwmarkt": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "noorderkerk": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "weepers_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "berlage_s_stock_market": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "h_art_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "stopera": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "homomonument": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:monument"
+   ]
+  },
+  "spui": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:art_gallery",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "haarlemmerpoort": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "plaza",
+    "size"
+   ]
+  },
+  "royal_tropical_institute": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "waterlooplein": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata"
+   ]
+  },
+  "monument_indi_nederland": {
+   "score": 9.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=memorial",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "deutzenhofje": {
+   "score": 8.8,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "heritage",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  }
+ },
+ "landmark_candidates": 701,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.8628,
+  "heights_from_floors": 0.0157,
+  "heights_estimated": 0.1215,
+  "footprints_osm": 0.9975,
+  "footprints_other": 0.0025,
+  "footprint_sources": {
+   "OpenStreetMap": 38792,
+   "Microsoft ML Buildings": 99
+  },
+  "landmarks_pinned": 42,
+  "landmarks_auto": 2
+ },
+ "elapsed_s": 3.7,
+ "validator": "pass",
+ "bytes_gzip": 673540,
+ "build": "2026-12-16.0-p1"
+}

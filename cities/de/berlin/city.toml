@@ -1,0 +1,65 @@
+id = "Q64"                 # Wikidata item of the city; the stable identity
+name = "Berlin"
+local_name = "Berlin"
+local_lang = "de"
+country = "DE"
+continent = "EU"
+tier = "reviewed"
+issues = ["Alexanderplatz is anchored on its station. Potsdamer Platz, Sony Center, Hackesche Höfe and Friedrichstadt-Palast have no entry.", "The extent is Mitte, eastern Tiergarten and northern Kreuzberg."]
+tags = ["capital", "river", "flat", "metro"]
+
+[extents.centre]
+bbox = [13.34, 52.495, 13.43, 52.535]     # west, south, east, north
+origin = [52.5163, 13.3777]                # lat, lon of local (0,0): Brandenburg Gate
+origin_name = "Brandenburg Gate"
+
+[landmarks]
+limit = 44
+pin = [
+  "Brandenburg Gate",
+  "Reichstag Building",
+  "Fernsehturm Berlin=Berlin TV Tower",
+  "Berlin Cathedral",
+  "Berlin Palace=Humboldt Forum (Berlin Palace)",
+  "Pergamon Museum",
+  "Bode Museum",
+  "New Museum=Neues Museum",
+  "Old Museum=Altes Museum",
+  "Alte Nationalgalerie",
+  "Gendarmenmarkt",
+  "Bebelplatz",
+  "Checkpoint Charlie",
+  "Victory Column",
+  "Bellevue Palace",
+  "Rotes Rathaus",
+  "St. Nicholas Church",
+  "Saint Mary's Church",
+  "Jüdisches Museum Berlin=Jewish Museum Berlin",
+  "Topograph",
+  "Hauptbahnhof",
+  "Alexanderplatz Station=Alexanderplatz",
+  "Weltzeituhr",
+  "Neue Wache",
+  "Konzerthaus",
+  "Staatsoper",
+  "Humboldt-Universität",
+  "Philharmonie",
+  "Neue Nationalgalerie",
+  "Lustgarten",
+  "Neue Synagoge",
+  "Großer Stern",
+  "Bundeskanzleramt",
+  "Sowjetisches Ehrenmal",
+  "Französischer Dom",
+  "Deutscher Dom",
+  "Märkisches Museum",
+  "Tränenpalast",
+  "Denkmal für die ermordeten Juden Europas=Memorial to the Murdered Jews of Europe",
+  "Kulturforum",
+  "Tempodrom",
+  "Nikolaiviertel",
+  "Gemäldegalerie am Kulturforum=Gemäldegalerie",
+  "Leipziger Platz",
+  "Platz der Republik",
+]
+drop = []

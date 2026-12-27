@@ -1,0 +1,771 @@
+{
+ "generated_at": "2026-12-27T22:58:50Z",
+ "bbox_deg": [
+  139.735,
+  35.655,
+  139.8,
+  35.7
+ ],
+ "extent_km2": 29.38,
+ "land_km2": 29.35,
+ "bytes": 2376259,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 10,
+  "proj": 39,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 237,
+  "sea": 189,
+  "districts": 63115,
+  "water": 24732,
+  "green": 69204,
+  "roads": 460994,
+  "rail": 10236,
+  "stations": 6519,
+  "bk": 57,
+  "buildings": 1593250,
+  "trees": 27753,
+  "hills": 3004,
+  "terrain": 88354,
+  "landmarks": 13214
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 2,
+  "districts": 251,
+  "water": 87,
+  "green": 3,
+  "roads": 12093,
+  "rail": 183,
+  "stations": 76,
+  "bk": 7,
+  "buildings": 44692,
+  "trees": 2251,
+  "hills": 3,
+  "terrain": 7,
+  "landmarks": 40
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 41339,
+   "com": 2163,
+   "civic": 486,
+   "other": 611,
+   "church": 93
+  },
+  "height_source": {
+   "est_neighbours": 36340,
+   "floors": 3456,
+   "est_kind": 550,
+   "height": 3865,
+   "est_default": 132,
+   "zone_park": 349
+  },
+  "tagged_neighbours_used": 7249,
+  "footprint_sources": {
+   "OpenStreetMap": 44030,
+   "doi:10.5281/zenodo.8174931": 474,
+   "Microsoft ML Buildings": 188
+  }
+ },
+ "road_class_counts": {
+  "0": 277,
+  "1": 188,
+  "2": 913,
+  "3": 7489,
+  "4": 3226
+ },
+ "districts": {
+  "atago_2_chome": "polygon from Overture divisions (neighborhood), 40048 m2",
+  "nihonbashi_hisamatsucho": "polygon from Overture divisions (neighborhood), 40400 m2",
+  "nishikanda_2": "polygon from Overture divisions (neighborhood), 41123 m2",
+  "furuishiba_1": "polygon from Overture divisions (neighborhood), 42497 m2",
+  "nihonbashi_honcho_3": "polygon from Overture divisions (neighborhood), 43295 m2",
+  "kanda_nishikicho_2": "polygon from Overture divisions (neighborhood), 43551 m2",
+  "nihonbashi_yokoyamacho": "polygon from Overture divisions (neighborhood), 43866 m2",
+  "nihonbashi_motoishicho_4": "polygon from Overture divisions (neighborhood), 44491 m2",
+  "fukuzumi_2": "polygon from Overture divisions (neighborhood), 44892 m2",
+  "nihonbashi_bakurocho_2": "polygon from Overture divisions (neighborhood), 44919 m2",
+  "nihonbashi_ningyocho_3": "polygon from Overture divisions (neighborhood), 44971 m2",
+  "akasaka_5": "polygon from Overture divisions (neighborhood), 45449 m2",
+  "iwamotocho_1_chome": "polygon from Overture divisions (neighborhood), 45742 m2",
+  "kachidoki_6": "polygon from Overture divisions (neighborhood), 46221 m2",
+  "k_jimachi_2": "polygon from Overture divisions (neighborhood), 46652 m2",
+  "botan_3": "polygon from Overture divisions (neighborhood), 46670 m2",
+  "shintomi_2": "polygon from Overture divisions (neighborhood), 46735 m2",
+  "morishita_1": "polygon from Overture divisions (neighborhood), 48431 m2",
+  "yokoami_2": "polygon from Overture divisions (neighborhood), 48614 m2",
+  "ichigaya_sadobaracho_3": "polygon from Overture divisions (neighborhood), 48849 m2",
+  "3": "polygon from Overture divisions (neighborhood), 49199 m2",
+  "k_jimachi_3": "polygon from Overture divisions (neighborhood), 49231 m2",
+  "botan_2": "polygon from Overture divisions (neighborhood), 49300 m2",
+  "hitotsubashi_1": "polygon from Overture divisions (neighborhood), 49418 m2",
+  "chitose_2": "polygon from Overture divisions (neighborhood), 49553 m2",
+  "kanda_surugadai_2": "polygon from Overture divisions (neighborhood), 49705 m2",
+  "ichigayata_machi_2": "polygon from Overture divisions (neighborhood), 50057 m2",
+  "azabu_nagasakach": "polygon from Overture divisions (neighborhood), 50278 m2",
+  "tatekawa": "polygon from Overture divisions (neighborhood), 50310 m2",
+  "uchisaiwaich_2": "polygon from Overture divisions (neighborhood), 50344 m2",
+  "kanda_tsukasamachi": "polygon from Overture divisions (neighborhood), 51108 m2",
+  "kanda_surugadai_3": "polygon from Overture divisions (neighborhood), 51305 m2",
+  "iidabashi_2": "polygon from Overture divisions (neighborhood), 51595 m2",
+  "nihonbashi_honch_1": "polygon from Overture divisions (neighborhood), 51923 m2",
+  "k_jimachi_4": "polygon from Overture divisions (neighborhood), 52169 m2",
+  "nihonbashi_hamacho_1": "polygon from Overture divisions (neighborhood), 52611 m2",
+  "furuishiba_2": "polygon from Overture divisions (neighborhood), 52758 m2",
+  "higashi_kanda_2_chome": "polygon from Overture divisions (neighborhood), 52766 m2",
+  "kanda_nishikicho_1": "polygon from Overture divisions (neighborhood), 53705 m2",
+  "kioich_1": "polygon from Overture divisions (neighborhood), 53702 m2",
+  "kyobashi_3": "polygon from Overture divisions (neighborhood), 54323 m2",
+  "higashi_nihonbashi_3": "polygon from Overture divisions (neighborhood), 54879 m2",
+  "uchikanda_3": "polygon from Overture divisions (neighborhood), 55389 m2",
+  "shin_ohashi_3": "polygon from Overture divisions (neighborhood), 55432 m2",
+  "nihonbashi_odenmacho": "polygon from Overture divisions (neighborhood), 55626 m2",
+  "tokiwa_2": "polygon from Overture divisions (neighborhood), 55785 m2",
+  "asakusabashi_2_chome": "polygon from Overture divisions (neighborhood), 55823 m2",
+  "kanda_surugadai_4": "polygon from Overture divisions (neighborhood), 56158 m2",
+  "kudan_minami_4": "polygon from Overture divisions (neighborhood), 56480 m2",
+  "shibak_en_2": "polygon from Overture divisions (neighborhood), 56770 m2",
+  "nihonbashi_horidomecho_1": "polygon from Overture divisions (neighborhood), 56955 m2",
+  "kanda_awajich_2": "polygon from Overture divisions (neighborhood), 57083 m2",
+  "nihonbashi_kobunacho": "polygon from Overture divisions (neighborhood), 57313 m2",
+  "fukuzumi_1": "polygon from Overture divisions (neighborhood), 57352 m2",
+  "shin_ohashi_2": "polygon from Overture divisions (neighborhood), 57465 m2",
+  "minato_2": "polygon from Overture divisions (neighborhood), 57883 m2",
+  "nihonbashi_kayaba_cho_2": "polygon from Overture divisions (neighborhood), 58054 m2",
+  "nihonbashi_tomizawacho": "polygon from Overture divisions (neighborhood), 58199 m2",
+  "morishita_2": "polygon from Overture divisions (neighborhood), 59412 m2",
+  "azabudai_2": "polygon from Overture divisions (neighborhood), 59801 m2",
+  "hatch_bori_4": "polygon from Overture divisions (neighborhood), 60069 m2",
+  "nihonbashi_bakurocho_1": "polygon from Overture divisions (neighborhood), 60602 m2",
+  "nihonbashi_honcho_4": "polygon from Overture divisions (neighborhood), 60797 m2",
+  "nihonbashi_ningyocho_1": "polygon from Overture divisions (neighborhood), 61883 m2",
+  "shinbashi_3": "polygon from Overture divisions (neighborhood), 62207 m2",
+  "ry_goku_3": "polygon from Overture divisions (neighborhood), 62220 m2",
+  "chitose_3": "polygon from Overture divisions (neighborhood), 62006 m2",
+  "toyomich": "polygon from Overture divisions (neighborhood), 62606 m2",
+  "minato_1": "polygon from Overture divisions (neighborhood), 62829 m2",
+  "kanda_izumicho": "polygon from Overture divisions (neighborhood), 63096 m2",
+  "higashi_kanda_1_chome": "polygon from Overture divisions (neighborhood), 65054 m2",
+  "minato_3": "polygon from Overture divisions (neighborhood), 65386 m2",
+  "harumi_3": "polygon from Overture divisions (neighborhood), 66120 m2",
+  "shinbashi_4": "polygon from Overture divisions (neighborhood), 66144 m2",
+  "uchikanda_2": "polygon from Overture divisions (neighborhood), 66399 m2",
+  "higashi_nihonbashi_1": "polygon from Overture divisions (neighborhood), 66616 m2",
+  "kanda_ogawamachi_3": "polygon from Overture divisions (neighborhood), 66955 m2",
+  "kojimachi_1": "polygon from Overture divisions (neighborhood), 67110 m2",
+  "monzennakacho_1": "polygon from Overture divisions (neighborhood), 68306 m2",
+  "kajicho_2": "polygon from Overture divisions (neighborhood), 68378 m2",
+  "iwamoto_cho_3": "polygon from Overture divisions (neighborhood), 70163 m2",
+  "nihonbashi_kayaba_cho_1": "polygon from Overture divisions (neighborhood), 70710 m2",
+  "higashi_shinbashi_2": "polygon from Overture divisions (neighborhood), 70699 m2",
+  "nihonbashi_kakigaracho_2": "polygon from Overture divisions (neighborhood), 71142 m2",
+  "kanda_surugadai_1": "polygon from Overture divisions (neighborhood), 71779 m2",
+  "kanda_sudach_2": "polygon from Overture divisions (neighborhood), 72065 m2",
+  "tsukiji_2": "polygon from Overture divisions (neighborhood), 73157 m2",
+  "shibak_en_1": "polygon from Overture divisions (neighborhood), 73298 m2",
+  "shinbashi_1": "polygon from Overture divisions (neighborhood), 73409 m2",
+  "nihonbashi_muromachi_1": "polygon from Overture divisions (neighborhood), 73494 m2",
+  "kamezawa_1": "polygon from Overture divisions (neighborhood), 74658 m2",
+  "yurakuch_2": "polygon from Overture divisions (neighborhood), 74918 m2",
+  "hatchobori_3": "polygon from Overture divisions (neighborhood), 75195 m2",
+  "chitose_1": "polygon from Overture divisions (neighborhood), 75403 m2",
+  "shinbashi_5": "polygon from Overture divisions (neighborhood), 75653 m2",
+  "roppongi_2": "polygon from Overture divisions (neighborhood), 75752 m2",
+  "hacch_bori_2": "polygon from Overture divisions (neighborhood), 75849 m2",
+  "roppongi_5": "polygon from Overture divisions (neighborhood), 75997 m2",
+  "toranomon_5": "polygon from Overture divisions (neighborhood), 76032 m2",
+  "kudan_kita_2": "polygon from Overture divisions (neighborhood), 76316 m2",
+  "nihonbashi_kodenmacho": "polygon from Overture divisions (neighborhood), 76492 m2",
+  "tsukiji_1": "polygon from Overture divisions (neighborhood), 77813 m2",
+  "fukagawa_1": "polygon from Overture divisions (neighborhood), 78003 m2",
+  "hitotsubashi_2": "polygon from Overture divisions (neighborhood), 78072 m2",
+  "shintomi_1": "polygon from Overture divisions (neighborhood), 78080 m2",
+  "kudan_minami_1": "polygon from Overture divisions (neighborhood), 78588 m2",
+  "ry_goku_2": "polygon from Overture divisions (neighborhood), 78968 m2",
+  "yanagibashi_2": "polygon from Overture divisions (neighborhood), 79193 m2",
+  "nihonbashi_3": "polygon from Overture divisions (neighborhood), 79650 m2",
+  "shinbashi_6": "polygon from Overture divisions (neighborhood), 80187 m2",
+  "tsukiji_4": "polygon from Overture divisions (neighborhood), 80391 m2",
+  "kudan_minami_2": "polygon from Overture divisions (neighborhood), 81009 m2",
+  "kyobashi_1": "polygon from Overture divisions (neighborhood), 81344 m2",
+  "yaesu_1": "polygon from Overture divisions (neighborhood), 81478 m2",
+  "kanda_jinbocho_3": "polygon from Overture divisions (neighborhood), 81961 m2",
+  "midori_1": "polygon from Overture divisions (neighborhood), 82817 m2",
+  "kachidoki_4": "polygon from Overture divisions (neighborhood), 82961 m2",
+  "higashi_azabu_1": "polygon from Overture divisions (neighborhood), 83064 m2",
+  "tokiwa_1": "polygon from Overture divisions (neighborhood), 83050 m2",
+  "kachidoki_2": "polygon from Overture divisions (neighborhood), 83137 m2",
+  "yaesu_2": "polygon from Overture divisions (neighborhood), 83379 m2",
+  "uchikanda_1": "polygon from Overture divisions (neighborhood), 83526 m2",
+  "shin_ohashi_1": "polygon from Overture divisions (neighborhood), 85599 m2",
+  "iwamotocho_2_chome": "polygon from Overture divisions (neighborhood), 86564 m2",
+  "nibanch": "polygon from Overture divisions (neighborhood), 87284 m2",
+  "shibadaimon_1_chome": "polygon from Overture divisions (neighborhood), 87278 m2",
+  "toranomon_4": "polygon from Overture divisions (neighborhood), 87412 m2",
+  "nihonbashi_nakasu": "polygon from Overture divisions (neighborhood), 87475 m2",
+  "tsukiji_3": "polygon from Overture divisions (neighborhood), 88016 m2",
+  "kyobashi_2": "polygon from Overture divisions (neighborhood), 88304 m2",
+  "asakusabashi_1_chome": "polygon from Overture divisions (neighborhood), 88572 m2",
+  "shiohama_1": "polygon from Overture divisions (neighborhood), 88788 m2",
+  "kanda_jimbocho_2": "polygon from Overture divisions (neighborhood), 88914 m2",
+  "kudan_kita_1": "polygon from Overture divisions (neighborhood), 88994 m2",
+  "ginza_4": "polygon from Overture divisions (neighborhood), 89427 m2",
+  "tsukishima_2": "polygon from Overture divisions (neighborhood), 89891 m2",
+  "ginza_3": "polygon from Overture divisions (neighborhood), 90163 m2",
+  "soto_kanda_1": "polygon from Overture divisions (neighborhood), 90296 m2",
+  "hamamatsucho_1_chome": "polygon from Overture divisions (neighborhood), 90777 m2",
+  "nishishinbashi_2_chome": "polygon from Overture divisions (neighborhood), 92058 m2",
+  "ginza_2": "polygon from Overture divisions (neighborhood), 92086 m2",
+  "tsukiji_7": "polygon from Overture divisions (neighborhood), 93533 m2",
+  "akasaka_3": "polygon from Overture divisions (neighborhood), 93903 m2",
+  "kanda_sudach_1": "polygon from Overture divisions (neighborhood), 94720 m2",
+  "nihonbashi_2": "polygon from Overture divisions (neighborhood), 96979 m2",
+  "ry_goku_4": "polygon from Overture divisions (neighborhood), 97113 m2",
+  "kudan_kita_4": "polygon from Overture divisions (neighborhood), 97879 m2",
+  "kiyosumi_2": "polygon from Overture divisions (neighborhood), 98647 m2",
+  "kudan_kita_3": "polygon from Overture divisions (neighborhood), 99308 m2",
+  "yonbanch": "polygon from Overture divisions (neighborhood), 99725 m2",
+  "eitai_1": "polygon from Overture divisions (neighborhood), 100120 m2",
+  "shinbashi_2": "polygon from Overture divisions (neighborhood), 100301 m2",
+  "ry_goku_1": "polygon from Overture divisions (neighborhood), 100873 m2",
+  "yanagibashi_1": "polygon from Overture divisions (neighborhood), 100963 m2",
+  "nihonbashi_ningyocho_2": "polygon from Overture divisions (neighborhood), 101309 m2",
+  "saga_2": "polygon from Overture divisions (neighborhood), 101929 m2",
+  "kiyosumi_1": "polygon from Overture divisions (neighborhood), 102344 m2",
+  "tsukuda_3": "polygon from Overture divisions (neighborhood), 102511 m2",
+  "saga_1": "polygon from Overture divisions (neighborhood), 102793 m2",
+  "nihonbashi_kabutoch": "polygon from Overture divisions (neighborhood), 102183 m2",
+  "nihonbashi_koamich": "polygon from Overture divisions (neighborhood), 103340 m2",
+  "kanda_nishikicho_3": "polygon from Overture divisions (neighborhood), 103729 m2",
+  "nishishinbashi_1_chome": "polygon from Overture divisions (neighborhood), 103676 m2",
+  "ginza_6": "polygon from Overture divisions (neighborhood), 104353 m2",
+  "nihonbashi_kakigaracho_1": "polygon from Overture divisions (neighborhood), 104568 m2",
+  "ginza_7": "polygon from Overture divisions (neighborhood), 105276 m2",
+  "ginza_5": "polygon from Overture divisions (neighborhood), 105464 m2",
+  "eitai_2": "polygon from Overture divisions (neighborhood), 107641 m2",
+  "higashi_nihonbashi_2": "polygon from Overture divisions (neighborhood), 107694 m2",
+  "yurakuch_1": "polygon from Overture divisions (neighborhood), 108626 m2",
+  "kiyosumi_3": "polygon from Overture divisions (neighborhood), 109009 m2",
+  "akasaka_6": "polygon from Overture divisions (neighborhood), 109091 m2",
+  "nihonbashi_1": "polygon from Overture divisions (neighborhood), 110537 m2",
+  "nishishinbashi_3_chome": "polygon from Overture divisions (neighborhood), 115959 m2",
+  "kachidoki_1": "polygon from Overture divisions (neighborhood), 118787 m2",
+  "kachidoki_3": "polygon from Overture divisions (neighborhood), 119311 m2",
+  "azabudai_1": "polygon from Overture divisions (neighborhood), 119934 m2",
+  "kanda_jimbocho_1": "polygon from Overture divisions (neighborhood), 120075 m2",
+  "hayabusacho": "polygon from Overture divisions (neighborhood), 121029 m2",
+  "tsukishima_4": "polygon from Overture divisions (neighborhood), 121988 m2",
+  "tomioka_1": "polygon from Overture divisions (neighborhood), 123695 m2",
+  "uchisaiwaich_1": "polygon from Overture divisions (neighborhood), 123963 m2",
+  "fujimi_1": "polygon from Overture divisions (neighborhood), 124037 m2",
+  "nihonbashi_hamacho_3": "polygon from Overture divisions (neighborhood), 124540 m2",
+  "hirakawacho_2": "polygon from Overture divisions (neighborhood), 124748 m2",
+  "toranomon_3_chome": "polygon from Overture divisions (neighborhood), 127617 m2",
+  "tsukuda_1": "polygon from Overture divisions (neighborhood), 128976 m2",
+  "tsukishima_1": "polygon from Overture divisions (neighborhood), 129264 m2",
+  "kasumigaseki_2": "polygon from Overture divisions (neighborhood), 129458 m2",
+  "toranomon_2": "polygon from Overture divisions (neighborhood), 129684 m2",
+  "toranomon_1_chome": "polygon from Overture divisions (neighborhood), 129485 m2",
+  "ginza_1": "polygon from Overture divisions (neighborhood), 133153 m2",
+  "fukagawa_2": "polygon from Overture divisions (neighborhood), 133242 m2",
+  "marunouchi_3": "polygon from Overture divisions (neighborhood), 135745 m2",
+  "roppongi_1": "polygon from Overture divisions (neighborhood), 140475 m2",
+  "tsukiji_6": "polygon from Overture divisions (neighborhood), 145750 m2",
+  "marunouchi_2": "polygon from Overture divisions (neighborhood), 149188 m2",
+  "kachidoki_5": "polygon from Overture divisions (neighborhood), 152954 m2",
+  "roppongi_3": "polygon from Overture divisions (neighborhood), 153880 m2",
+  "ginza_8": "polygon from Overture divisions (neighborhood), 155129 m2",
+  "kasumigaseki_3": "polygon from Overture divisions (neighborhood), 155489 m2",
+  "akasaka_1": "polygon from Overture divisions (neighborhood), 159292 m2",
+  "tsukishima_3": "polygon from Overture divisions (neighborhood), 166483 m2",
+  "toyosu_2": "polygon from Overture divisions (neighborhood), 171965 m2",
+  "temachi_2": "polygon from Overture divisions (neighborhood), 172432 m2",
+  "harumi_2": "polygon from Overture divisions (neighborhood), 180379 m2",
+  "fujimi_2": "polygon from Overture divisions (neighborhood), 191117 m2",
+  "shibak_en_4": "polygon from Overture divisions (neighborhood), 192793 m2",
+  "ecchujima_1": "polygon from Overture divisions (neighborhood), 204837 m2",
+  "akasaka_2": "polygon from Overture divisions (neighborhood), 207978 m2",
+  "hibiya_koen": "polygon from Overture divisions (neighborhood), 208278 m2",
+  "yokoami_1": "polygon from Overture divisions (neighborhood), 213477 m2",
+  "sanbanch": "polygon from Overture divisions (neighborhood), 213788 m2",
+  "kasumigaseki_1": "polygon from Overture divisions (neighborhood), 216138 m2",
+  "nihonbashi_hamacho_2": "polygon from Overture divisions (neighborhood), 217675 m2",
+  "shibak_en_3": "polygon from Overture divisions (neighborhood), 217544 m2",
+  "akashicho": "polygon from Overture divisions (neighborhood), 219065 m2",
+  "ichibanch": "polygon from Overture divisions (neighborhood), 218562 m2",
+  "kaigan_1": "polygon from Overture divisions (neighborhood), 220856 m2",
+  "shinkawa_2": "polygon from Overture divisions (neighborhood), 222558 m2",
+  "etch_jima_3": "polygon from Overture divisions (neighborhood), 225109 m2",
+  "higashi_shinbashi_1": "polygon from Overture divisions (neighborhood), 236325 m2",
+  "tsukuda_2": "polygon from Overture divisions (neighborhood), 242462 m2",
+  "nihonbashi_hakozakich": "polygon from Overture divisions (neighborhood), 252297 m2",
+  "temachi_1": "polygon from Overture divisions (neighborhood), 274249 m2",
+  "toyosu_1": "polygon from Overture divisions (neighborhood), 293398 m2",
+  "etch_jima_2": "polygon from Overture divisions (neighborhood), 299107 m2",
+  "harumi_1": "polygon from Overture divisions (neighborhood), 303896 m2",
+  "toyosu_3": "polygon from Overture divisions (neighborhood), 312322 m2",
+  "nagatach_2": "polygon from Overture divisions (neighborhood), 343875 m2",
+  "nagatacho_1": "polygon from Overture divisions (neighborhood), 364678 m2",
+  "tsukiji_5": "polygon from Overture divisions (neighborhood), 373808 m2",
+  "marunouchi_1": "polygon from Overture divisions (neighborhood), 388037 m2",
+  "kitanomaru_park": "polygon from Overture divisions (neighborhood), 430867 m2",
+  "kokyo_gaien_national_garden": "polygon from Overture divisions (neighborhood), 450115 m2",
+  "chiyoda": "polygon from Overture divisions (neighborhood), 1446694 m2",
+  "minamicho": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "nishi_kanda_3": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "asakusabashi_4_chome": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "ichigayata_machi_1": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kanda_awajicho_1": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "botan_1": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "monzennakacho_2": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kioich": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "nihonbashi_kayabacho_3": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "shinkawa_1_chome": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "hirano_1": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "azabudai_3": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "shibadaimon_2_chome": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "higashi_azabu_2_chome": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "higashi_azabu_3": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {
+  "hill_1": "unnamed (DEM local maximum)",
+  "hill_2": "unnamed (DEM local maximum)",
+  "hill_3": "unnamed (DEM local maximum)"
+ },
+ "landmarks": {
+  "tokyo_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "imperial_palace": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "tokyo_station": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:art_gallery",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "nihonbashi": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "tokyo_international_forum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:art_gallery",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "hama_rikyu_gardens": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "national_diet_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "kabukiza_theatre": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "nippon_budokan": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "nijubashi_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "edo_tokyo_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "ryogoku_kokugikan": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:stadium_arena",
+    "size"
+   ]
+  },
+  "kokyo_gaien_national_garden": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "national_museum_of_modern_art_tokyo": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "wako": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "toranomon_hills_mori_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "shiba_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "kachidoki_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "kiyosu_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "akihabara": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "holy_resurrection_cathedral_nikolai_do": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size"
+   ]
+  },
+  "fukagawa_fud_son": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "hijiribashi_saints_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "hibiya_public_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "bank_of_japan": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "zojo_ji_daimon_gate": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "yasukuni_shrine_assembly_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "ginza_six": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:art_gallery",
+    "size"
+   ]
+  },
+  "national_theatre": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "chidorigafuchi": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "imperial_palace_frontal_plaza": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "plaza",
+    "size"
+   ]
+  },
+  "wadakura_fountain_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "former_yasuda_gardens": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "great_kanto_earthquake_memorial_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "eitai_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "diet_front_garden": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "etchujima_park": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "hamacho_park": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "ishikawajima_park": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "yokoamicho_park": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  }
+ },
+ "landmark_candidates": 766,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.0865,
+  "heights_from_floors": 0.0773,
+  "heights_estimated": 0.8362,
+  "footprints_osm": 0.9852,
+  "footprints_other": 0.0148,
+  "footprint_sources": {
+   "OpenStreetMap": 44030,
+   "doi:10.5281/zenodo.8174931": 474,
+   "Microsoft ML Buildings": 188
+  },
+  "landmarks_pinned": 35,
+  "landmarks_auto": 5
+ },
+ "elapsed_s": 6.6,
+ "validator": "pass",
+ "bytes_gzip": 792434,
+ "build": "2026-12-16.0-p1"
+}

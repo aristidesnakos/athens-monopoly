@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Cities viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; color: #1d2330; background: #a9cde6; overflow: hidden; }
+  #panel { position: absolute; top: 12px; left: 12px; width: 300px; max-height: calc(100% - 24px); overflow: auto;
+           background: rgba(255,255,255,.93); border-radius: 8px; padding: 12px 14px; box-sizing: border-box; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+  h1 { font-size: 17px; margin: 0 0 8px; }
+  select { width: 100%; font: inherit; padding: 5px; margin-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+  td { padding: 1px 0; vertical-align: top; } td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .tier { display: inline-block; padding: 0 7px; border-radius: 9px; background: #dde7f5; font-size: 12px; }
+  .warn { color: #8a4b00; font-size: 12.5px; margin: 6px 0; }
+  ol { padding-left: 20px; margin: 4px 0; max-height: 190px; overflow: auto; font-size: 12.5px; }
+  li { cursor: pointer; } li:hover { text-decoration: underline; }
+  a { color: #0b57c2; } small { color: #566; display: block; margin-top: 8px; font-size: 11.5px; }
+  #status { position: absolute; bottom: 10px; right: 12px; background: rgba(255,255,255,.85); padding: 3px 8px; border-radius: 5px; font-size: 12px; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{ "imports": { "three": "./viewer/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="panel">
+  <h1>Open Cities</h1>
+  <select id="city" aria-label="City"></select>
+  <div id="info"></div>
+  <small id="credit"></small>
+</div>
+<div id="status">loading…</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './viewer/vendor/OrbitControls.js';
+
+const KIND = { res: 0xd9d2c3, com: 0xc9b99a, civic: 0x9db4c9, church: 0xe0a96d, ancient: 0xc46b5a, museum: 0xb58fc4, other: 0xcfcfcf };
+const ROAD = [0xd9602f, 0xe49a3b, 0xd8b85a, 0xf4f1ea, 0xb9a98a];
+const $ = id => document.getElementById(id);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xa9cde6);
+const camera = new THREE.PerspectiveCamera(45, 1, 5, 60000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.maxPolarAngle = Math.PI / 2.05;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.5));
+const sun = new THREE.DirectionalLight(0xfff2dd, 2.2); sun.position.set(-1, 1.4, -0.6); scene.add(sun);
+let group = null, city = null, heightAt = () => 0;
+
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+
+// city.json frame: x east, y south, z up (metres).  three.js: X = x, Y = z, Z = y.
+function makeHeight(t) {
+  if (!t) return () => 0;
+  return (x, y) => {
+    const fx = Math.min(Math.max((x - t.x0) / t.step, 0), t.w - 1.001), fy = Math.min(Math.max((y - t.y0) / t.step, 0), t.h - 1.001);
+    const i = fx | 0, j = fy | 0, a = fx - i, b = fy - j, z = t.z, k = j * t.w + i;
+    return z[k] * (1 - a) * (1 - b) + z[k + 1] * a * (1 - b) + z[k + t.w] * (1 - a) * b + z[k + t.w + 1] * a * b;
+  };
+}
+
+function terrainMesh(d) {
+  const t = d.terrain, bb = d.bb;
+  if (!t) {
+    const g = new THREE.PlaneGeometry(bb[2] - bb[0], bb[3] - bb[1]).rotateX(-Math.PI / 2).translate((bb[0] + bb[2]) / 2, 0, (bb[1] + bb[3]) / 2);
+    return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xe9e3d5 }));
+  }
+  const pos = new Float32Array(t.w * t.h * 3), col = new Float32Array(t.w * t.h * 3), idx = [];
+  const land = new THREE.Color(0xe9e3d5), high = new THREE.Color(0xc9c0a4), sea = new THREE.Color(0xa9cde6), c = new THREE.Color();
+  let zmax = 1; for (const v of t.z) if (v > zmax) zmax = v;
+  for (let j = 0; j < t.h; j++) for (let i = 0; i < t.w; i++) {
+    const k = j * t.w + i, z = t.z[k];
+    pos.set([t.x0 + i * t.step, z > 0 ? z : -1.5, t.y0 + j * t.step], k * 3);
+    (z > 0 ? c.copy(land).lerp(high, z / zmax) : c.copy(sea)).toArray(col, k * 3);
+    if (i < t.w - 1 && j < t.h - 1) idx.push(k, k + t.w, k + 1, k + 1, k + t.w, k + t.w + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }));
+}
+
+function buildingsMesh(d) {
+  const pos = [], col = [], c = new THREE.Color();
+  for (const r of d.buildings) {
+    let x = r[2], y = r[3];
+    const ring = [new THREE.Vector2(x, y)];
+    for (let j = 4; j < r.length; j += 2) { x += r[j]; y += r[j + 1]; ring.push(new THREE.Vector2(x, y)); }
+    let lo = Infinity; for (const p of ring) lo = Math.min(lo, heightAt(p.x, p.y));     // sit on the lowest corner
+    const base = lo - 0.5, top = lo + r[1];
+    c.setHex(KIND[d.bk[r[0]]] ?? 0xcccccc); c.offsetHSL(0, 0, ((r[2] * 7 + r[3] * 13) % 9 - 4) * 0.006);
+    const push = (px, pz, py) => { pos.push(px, pz, py); col.push(c.r, c.g, c.b); };
+    for (const t of THREE.ShapeUtils.triangulateShape(ring, [])) for (const k of t) push(ring[k].x, top, ring[k].y);
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i], b = ring[(i + 1) % ring.length];
+      push(a.x, base, a.y); push(b.x, base, b.y); push(b.x, top, b.y);
+      push(a.x, base, a.y); push(b.x, top, b.y); push(a.x, top, a.y);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+}
+
+function linesMesh(lines, color, lift) {
+  const pos = [];
+  for (const pts of lines) for (let i = 0; i + 1 < pts.length; i++) {
+    const a = pts[i], b = pts[i + 1];
+    pos.push(a[0], heightAt(a[0], a[1]) + lift, a[1], b[0], heightAt(b[0], b[1]) + lift, b[1]);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color }));
+}
+
+function flatPolys(polys, color, lift) {
+  const pos = [];
+  for (const poly of polys) {
+    const outer = poly[0].map(p => new THREE.Vector2(p[0], p[1])), holes = poly.slice(1).map(h => h.map(p => new THREE.Vector2(p[0], p[1])));
+    const all = outer.concat(...holes);
+    for (const t of THREE.ShapeUtils.triangulateShape(outer, holes)) for (const k of t) pos.push(all[k].x, heightAt(all[k].x, all[k].y) + lift, all[k].y);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide }));
+}
+
+function show(d) {
+  if (group) { scene.remove(group); group.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
+  group = new THREE.Group(); city = d;
+  heightAt = makeHeight(d.terrain);
+  group.add(terrainMesh(d));
+  group.add(flatPolys(d.green.park.concat(d.green.cem), 0xc5dba8, 0.4));
+  group.add(flatPolys(d.green.arch, 0xe8c9a0, 0.5));
+  group.add(flatPolys((d.sea ? d.water.slice(d.sea.length) : d.water), 0x8fbfe0, 0.6));
+  for (let cls = 4; cls >= 0; cls--) group.add(linesMesh(d.roads.filter(r => r[0] === cls).map(r => r[1]), ROAD[cls], 1 + (4 - cls) * 0.15));
+  group.add(linesMesh(d.rail.map(r => r[1]), 0x444444, 1.8));
+  group.add(buildingsMesh(d));
+  const pole = new THREE.CylinderGeometry(2.5, 2.5, 1, 6).translate(0, 0.5, 0), red = new THREE.MeshBasicMaterial({ color: 0xd00000 });
+  for (const l of Object.values(d.landmarks)) {
+    const m = new THREE.Mesh(pole, red); m.position.set(l.p[0], heightAt(l.p[0], l.p[1]), l.p[1]); m.scale.y = 70; group.add(m);
+  }
+  scene.add(group);
+  look(0, 0, Math.max(d.bb[2] - d.bb[0], d.bb[3] - d.bb[1]) * 0.55);
+}
+
+function look(x, y, dist) {
+  const z = heightAt(x, y);
+  controls.target.set(x, z, y);
+  camera.position.set(x - dist * 0.55, z + dist * 0.6, y + dist * 0.75);
+}
+
+async function load(entry) {
+  const ext = entry.extents.centre, q = ext.quality;
+  $('status').textContent = 'loading ' + entry.names.en + '…';
+  const d = await (await fetch(ext.file)).json();
+  show(d);
+  const pct = v => (v * 100).toFixed(v < 0.1 ? 1 : 0) + ' %';
+  const lm = Object.entries(d.landmarks).map(([id, l]) => `<li data-x="${l.p[0]}" data-y="${l.p[1]}">${l.en || id}</li>`).join('');
+  $('info').innerHTML = `
+    <span class="tier">${entry.tier}</span> ${entry.tags.join(' · ')}
+    <table>
+      <tr><td>Buildings</td><td>${ext.buildings.toLocaleString()}</td></tr>
+      <tr><td>Road polylines</td><td>${ext.roads.toLocaleString()}</td></tr>
+      <tr><td>Extent</td><td>${ext.km2} km²</td></tr>
+      <tr><td>File</td><td>${(ext.bytes / 1048576).toFixed(2)} MB (${Math.round(ext.bytes_gzip / 1024)} KB gzip)</td></tr>
+      <tr><td>Heights that are real</td><td>${pct(1 - q.heights_estimated)}</td></tr>
+      <tr><td>Footprints from OSM</td><td>${pct(q.footprints_osm)}</td></tr>
+    </table>
+    ${q.heights_estimated > 0.5 ? '<div class="warn">Most building heights here are estimates, not measurements.</div>' : ''}
+    ${(q.issues || []).map(i => `<div class="warn">${i}</div>`).join('')}
+    <b>Landmarks</b> (red poles; click to fly)<ol>${lm}</ol>
+    <a href="${ext.file}" download>Download city.json</a> · <a href="${ext.preview}">map preview</a> · <a href="docs/FORMAT.md">format</a>`;
+  $('info').querySelectorAll('li').forEach(li => li.onclick = () => look(+li.dataset.x, +li.dataset.y, 700));
+  $('status').textContent = 'drag to orbit · scroll to zoom · right-drag to pan';
+  location.hash = entry.path;
+}
+
+const cat = await (await fetch('catalog.json')).json();
+$('credit').textContent = cat.attribution + ' Data licence: ODbL 1.0.';
+for (const c of cat.cities) $('city').add(new Option(`${c.names.en} (${c.country})`, c.path));
+const pick = p => cat.cities.find(c => c.path === p) || cat.cities[0];
+$('city').onchange = () => load(pick($('city').value));
+const first = pick(location.hash.slice(1)); $('city').value = first.path; load(first);
+window.__ready = () => !!city;
+</script>
+</body>
+</html>

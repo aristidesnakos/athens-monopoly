@@ -1,0 +1,611 @@
+{
+ "generated_at": "2026-12-27T23:00:15Z",
+ "bbox_deg": [
+  23.702,
+  37.952,
+  23.764,
+  37.996
+ ],
+ "extent_km2": 26.6,
+ "land_km2": 26.6,
+ "bytes": 2756721,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 11,
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 57,
+  "sea": 2,
+  "districts": 9848,
+  "water": 549,
+  "green": 63069,
+  "roads": 376867,
+  "rail": 5904,
+  "stations": 2158,
+  "bk": 57,
+  "buildings": 2148915,
+  "trees": 16475,
+  "hills": 3472,
+  "terrain": 103698,
+  "landmarks": 11724
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 0,
+  "districts": 19,
+  "water": 9,
+  "green": 3,
+  "roads": 10447,
+  "rail": 113,
+  "stations": 23,
+  "bk": 7,
+  "buildings": 54428,
+  "trees": 1396,
+  "hills": 8,
+  "terrain": 7,
+  "landmarks": 37
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 52464,
+   "church": 144,
+   "civic": 496,
+   "other": 474,
+   "com": 824,
+   "ancient": 26
+  },
+  "height_source": {
+   "est_neighbours": 36914,
+   "height": 1449,
+   "est_default": 13353,
+   "est_kind": 741,
+   "floors": 1671,
+   "zone_park": 274,
+   "zone_arch": 26
+  },
+  "tagged_neighbours_used": 3030,
+  "footprint_sources": {
+   "OpenStreetMap": 53647,
+   "Microsoft ML Buildings": 781
+  }
+ },
+ "road_class_counts": {
+  "0": 26,
+  "1": 136,
+  "2": 472,
+  "3": 7620,
+  "4": 2193
+ },
+ "districts": {
+  "goudi": "polygon from Overture divisions (neighborhood), 54266 m2",
+  "makrygianni": "polygon from Overture divisions (neighborhood), 57146 m2",
+  "rigillis": "polygon from Overture divisions (neighborhood), 115981 m2",
+  "monastir_ki": "polygon from Overture divisions (neighborhood), 138826 m2",
+  "psyri": "polygon from Overture divisions (neighborhood), 141458 m2",
+  "ampelokipoi": "polygon from Overture divisions (macrohood), 193655 m2",
+  "ano_ilisia": "polygon from Overture divisions (neighborhood), 220975 m2",
+  "lycabettus": "polygon from Overture divisions (neighborhood), 274819 m2",
+  "mets": "polygon from Overture divisions (neighborhood), 317987 m2",
+  "stathmos_larisis": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "mouseio": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kountouriotika": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "omonoia": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "plateia_vathis": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "profitis_daniil": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "metaxourgeio": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "akadimia": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kerameikos": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "gkazi": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "thiseio": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "asteroskopeio": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "anafiotika": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "ergatikes_katoikies_kaisarianis": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "pangrati": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "akropoli": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "asyrmatos": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "petralona": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "filopappou": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "gargaretta": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kaisariani": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "vyronas": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "agios_artemios": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kynosargous": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "koukaki": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "lofos_sikelias": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "charokopou": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "agios_ioannis": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "ymittos": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "kallithea": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "nea_elvetia": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {
+  "lykavittos": "name from the smallest named park/forest/archaeological polygon containing the DEM summit",
+  "hill_2": "unnamed (DEM local maximum)",
+  "philopappos_hill": "name from OSM natural=peak 63 m away (OSM ele=147, DEM=136)"
+ },
+ "landmarks": {
+  "ancient_agora_of_athens": {
+   "score": 16.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "historic=archaeological_site",
+    "place:historic_site",
+    "place:museum",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "panathenaic_stadium": {
+   "score": 15.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "historic=archaeological_site",
+    "place:historic_site",
+    "size",
+    "stadium",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "museum_of_traditional_pottery": {
+   "score": 14.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "historic=archaeological_site",
+    "kind=museum",
+    "large park",
+    "place:museum",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "syntagma_square": {
+   "score": 13.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "agios_charalampos_pedio_areos": {
+   "score": 11.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "large park",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "stadium_square": {
+   "score": 11.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "place:museum",
+    "place:stadium_arena",
+    "plaza",
+    "size"
+   ]
+  },
+  "eleftherios_venizelos_museum": {
+   "score": 10.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "large park",
+    "place:museum",
+    "size",
+    "wikidata"
+   ]
+  },
+  "areopagus": {
+   "score": 10.0,
+   "pinned": false,
+   "signals": [
+    "historic=yes",
+    "place:historic_site",
+    "place:monument",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "kerameikos_archaeological_museum": {
+   "score": 9.3,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "metropolitan_cathedral_of_athens": {
+   "score": 9.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "plaza",
+    "size"
+   ]
+  },
+  "apostolos_nikolaidis_stadium": {
+   "score": 8.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "charilaos_trikoupis": {
+   "score": 8.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "historic=memorial",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "madrasah_gate": {
+   "score": 7.9,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "historic=ruins",
+    "place:monument",
+    "size",
+    "wikidata"
+   ]
+  },
+  "arch_of_hadrian": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:monument",
+    "size"
+   ]
+  },
+  "acropolis_museum": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "benaki_museum_pireos_st_annexe": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "klafthmonos_square": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "national_archaeological_museum": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "national_museum_of_contemporary_art": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "parko_ellinon_logotechnon": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "plateia_karaiskaki": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "plateia_kotzia": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "tomb_of_unknown_soldier": {
+   "score": 7.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "plaza",
+    "size"
+   ]
+  },
+  "agios_charalampos_ilision": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "large park",
+    "place:christian_place_of_worship",
+    "size",
+    "wikidata"
+   ]
+  },
+  "evangelistria": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "kleisto_gymnastirio_strefi": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "national_garden": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "philopappos_monument": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "place:monument",
+    "size"
+   ]
+  },
+  "omonoia_square": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size",
+    "wikidata"
+   ]
+  },
+  "old_acropolis_museum": {
+   "score": 6.6,
+   "pinned": false,
+   "signals": [
+    "city_wall",
+    "footprint",
+    "historic=citywalls",
+    "kind=museum",
+    "size"
+   ]
+  },
+  "pantheon": {
+   "score": 6.6,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "historic=archaeological_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "national_gallery_alexandros_soutsos_muse": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "davaki_square": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "french_institute": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "kalithea_municipal_stadium_grigoris_labr": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "size",
+    "stadium",
+    "wikidata"
+   ]
+  },
+  "kipos_vyzantinou_mouseiou": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:museum",
+    "size"
+   ]
+  },
+  "lofos_ippeiou_kolonou": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "main_auditorium_and_laboratories_of_haro": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "archaiologiko_parko_tis_akadimias_platon": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "museum_of_the_bank_of_greece": {
+   "score": 6.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  }
+ },
+ "landmark_candidates": 299,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.0266,
+  "heights_from_floors": 0.0307,
+  "heights_estimated": 0.9427,
+  "footprints_osm": 0.9857,
+  "footprints_other": 0.0143,
+  "footprint_sources": {
+   "OpenStreetMap": 53647,
+   "Microsoft ML Buildings": 781
+  },
+  "landmarks_pinned": 37,
+  "landmarks_auto": 0
+ },
+ "elapsed_s": 8.1,
+ "overlay": {
+  "file": "overlay.json",
+  "layers": [
+   "districts",
+   "hills",
+   "landmarks"
+  ],
+  "note": "Hand-curated layers from the Athens game project (athens-monopoly): 37 landmarks resolved to explicit OpenStreetMap elements, 19 districts snapped to major roads, 8 named hills with approximate contour rings."
+ },
+ "validator": "pass",
+ "bytes_gzip": 909758,
+ "build": "2026-12-16.0-p1"
+}

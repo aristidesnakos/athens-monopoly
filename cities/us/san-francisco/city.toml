@@ -1,0 +1,60 @@
+id = "Q62"                 # Wikidata item of the city; the stable identity
+name = "San Francisco"
+local_name = "San Francisco"
+local_lang = "en"
+country = "US"
+continent = "NA"
+tier = "reviewed"
+issues = ["Not found: Ghirardelli Square, Chase Center, Musée Mécanique, Salesforce Park. Union Square and Washington Square exist only as a station and a building, so they were left out.", "Bay Bridge is anchored where it meets the shore."]
+tags = ["coastal", "hilly", "grid", "port"]
+
+[extents.centre]
+bbox = [-122.435, 37.77, -122.385, 37.812]     # west, south, east, north
+origin = [37.788, -122.4075]                # lat, lon of local (0,0): Union Square
+origin_name = "Union Square"
+
+[landmarks]
+limit = 42
+pin = [
+  "Coit Tower",
+  "Transamerica Pyramid",
+  "San Francisco Ferry Building=Ferry Building",
+  "San Francisco City Hall",
+  "Oracle Park",
+  "Salesforce Tower",
+  "Alamo Square",
+  "Fort Mason",
+  "Pier 39 Marina=Pier 39",
+  "Lombard Street",
+  "Grace Cathedral",
+  "Dragon",
+  "San Francisco Museum of Modern Art",
+  "Asian Art Museum of San Francisco=Asian Art Museum",
+  "War Memorial Opera House",
+  "Cable Car Powerhouse and Barn=Cable Car Museum",
+  "Hyde Street Pier",
+  "Portsmouth Square",
+  "Saints Peter and Paul",
+  "Old San Francisco Mint",
+  "Yerba Buena Center for the Arts",
+  "George R Moscone Convention Center=Moscone Center",
+  "Cupid's Span",
+  "Bay Bridge",
+  "555 California Street",
+  "Contemporary Jewish Museum",
+  "Exploratorium",
+  "Huntington Park",
+  "National Maritime Museum=Maritime Museum",
+  "San Francisco Public Library - Main Library=Main Library",
+  "Old Saint Mary",
+  "Embarcadero Center 4=Embarcadero Center",
+  "Davies Symphony Hall",
+  "Fairmont",
+  "The Painted Ladies",
+  "Sentinel Building",
+  "Telegraph Hill",
+  "Salesforce Transit Center",
+  "Chinatown San Francisco=Chinatown",
+  "Lefty O'Doul Bridge",
+]
+drop = ["Bocce", "Marini Plaza", "Garage"]

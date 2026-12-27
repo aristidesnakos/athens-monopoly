@@ -1,0 +1,537 @@
+{
+ "generated_at": "2026-12-27T22:58:41Z",
+ "bbox_deg": [
+  22.915,
+  40.605,
+  22.985,
+  40.65
+ ],
+ "extent_km2": 29.59,
+ "land_km2": 20.15,
+ "bytes": 1429408,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 17,
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 858,
+  "sea": 853,
+  "districts": 10805,
+  "water": 1555,
+  "green": 41839,
+  "roads": 243392,
+  "rail": 13880,
+  "stations": 1043,
+  "bk": 57,
+  "buildings": 998034,
+  "trees": 6229,
+  "hills": 2,
+  "terrain": 94568,
+  "landmarks": 10303
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 1,
+  "districts": 24,
+  "water": 10,
+  "green": 3,
+  "roads": 6096,
+  "rail": 305,
+  "stations": 11,
+  "bk": 7,
+  "buildings": 26374,
+  "trees": 561,
+  "hills": 0,
+  "terrain": 7,
+  "landmarks": 40
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 25242,
+   "com": 515,
+   "other": 250,
+   "civic": 274,
+   "church": 91,
+   "ancient": 2
+  },
+  "height_source": {
+   "est_neighbours": 19739,
+   "est_default": 3616,
+   "floors": 2443,
+   "est_kind": 250,
+   "zone_park": 201,
+   "height": 123,
+   "zone_arch": 2
+  },
+  "tagged_neighbours_used": 2407,
+  "footprint_sources": {
+   "OpenStreetMap": 25912,
+   "Microsoft ML Buildings": 462
+  }
+ },
+ "road_class_counts": {
+  "0": 44,
+  "1": 37,
+  "2": 357,
+  "3": 4327,
+  "4": 1331
+ },
+ "districts": {
+  "kharilaou": "polygon from Overture divisions (macrohood), 41375 m2",
+  "ampelokipi_municipal_unit": "polygon from Overture divisions (macrohood), 97148 m2",
+  "panagia_faneromeni": "polygon from Overture divisions (neighborhood), 269842 m2",
+  "kamara": "polygon from Overture divisions (macrohood), 567735 m2",
+  "dioikitirio": "polygon from Overture divisions (macrohood), 572637 m2",
+  "upper_town": "polygon from Overture divisions (macrohood), 817155 m2",
+  "mitropolitiki_periochi_thessalonikis": "polygon from Overture divisions (macrohood), 1511881 m2",
+  "kryoneri": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "ano_toumba": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "faliro": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "agia_triada": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "triandria": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "analipsi": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "kato_toumpa": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "malakopi": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "vardaris": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "fragomachalas": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "ladadika": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "louloudadika": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "agios_pavlos": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "paraschou": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "kallithea": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "sykies": "Voronoi cell of the macrohood point, capped at 700 m, minus real polygons",
+  "rodochori": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {},
+ "landmarks": {
+  "white_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "place:monument",
+    "size"
+   ]
+  },
+  "arch_of_galerius_kamara": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:monument",
+    "size"
+   ]
+  },
+  "rotunda": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "hagia_sophia": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size"
+   ]
+  },
+  "hagios_demetrios": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "aristotelous_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=monument",
+    "place:monument",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "archaeological_museum_of_thessaloniki": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "museum_of_byzantine_culture": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "ote_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "trigonion_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "defensive",
+    "footprint",
+    "size"
+   ]
+  },
+  "heptapyrgion": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "alaca_imaret": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "yeni_mosque": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "bezesteni": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "modiano_market": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "eleftherias_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "panagia_chalkeon": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "royal_theatre": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:theatre_venue",
+    "size"
+   ]
+  },
+  "city_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "bey_hamam": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "jewish_museum_of_thessaloniki": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "pasha_s_gardens": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata"
+   ]
+  },
+  "kaftanzoglio_stadium": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "toumba_stadium": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "macedonian_museum_of_contemporary_art": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "chain_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "defensive",
+    "footprint",
+    "historic=citywalls",
+    "kind=civic",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "church_of_the_holy_apostles": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=cistern",
+    "historic=reservoir_covered",
+    "size",
+    "wikidata"
+   ]
+  },
+  "pasha_hamam": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "government_house": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "roman_forum_ancient_agora": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "vlatades_monastery": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "museum_of_the_macedonian_struggle": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "navarinou_square_palace_of_galerius": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "thessaloniki_museum_of_cinema": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "metropolitan_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:christian_place_of_worship",
+    "place:museum",
+    "size"
+   ]
+  },
+  "baptistery_of_st_john_the_baptist": {
+   "score": 9.9,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "heritage",
+    "historic=church",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "size",
+    "wikidata"
+   ]
+  },
+  "the_garden_of_alexander": {
+   "score": 7.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size",
+    "wikidata"
+   ]
+  },
+  "archaeological_museum_of_ancient_roman_f": {
+   "score": 6.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "st_george": {
+   "score": 6.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "plaza",
+    "size"
+   ]
+  },
+  "kyrillou_methodiou_church": {
+   "score": 5.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "large park",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  }
+ },
+ "landmark_candidates": 159,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.0047,
+  "heights_from_floors": 0.0926,
+  "heights_estimated": 0.9027,
+  "footprints_osm": 0.9825,
+  "footprints_other": 0.0175,
+  "footprint_sources": {
+   "OpenStreetMap": 25912,
+   "Microsoft ML Buildings": 462
+  },
+  "landmarks_pinned": 35,
+  "landmarks_auto": 5
+ },
+ "elapsed_s": 3.7,
+ "validator": "pass",
+ "bytes_gzip": 470836,
+ "build": "2026-12-16.0-p1"
+}

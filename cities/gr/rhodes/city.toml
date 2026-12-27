@@ -1,0 +1,53 @@
+id = "Q188731"                 # Wikidata item of the city; the stable identity
+name = "Rhodes"
+local_name = "Ρόδος"
+local_lang = "el"
+country = "GR"
+continent = "EU"
+tier = "reviewed"
+issues = ["Only 2 districts; most of the town has no neighbourhood data.", "21 % of footprints are machine-traced, mostly in the southern suburbs. Their shapes are rougher.", "Not found: Kahal Shalom synagogue, Temple of Apollo, Street of the Knights, Mandraki windmills and deer statues, Evangelismos church, the casino.", "About 4 % of heights are real."]
+tags = ["coastal", "island", "port", "walled"]
+
+[extents.centre]
+bbox = [28.195, 36.415, 28.245, 36.462]     # west, south, east, north
+origin = [36.4456, 28.2242]                # lat, lon of local (0,0): Palace of the Grand Master
+origin_name = "Palace of the Grand Master"
+
+[landmarks]
+limit = 36
+pin = [
+  "Palace of the Grand Master",
+  "Acropolis of Rhodes",
+  "Archaeological Museum=Archaeological Museum (Hospital of the Knights)",
+  "limani Mandraki=Mandraki Harbour",
+  "Frourio Agiou Nikolaou=Fort of St Nicholas",
+  "Enydreio=Aquarium of Rhodes",
+  "D'Amboise Gate",
+  "Roloi=Roloi Clock Tower",
+  "Plateia Ippokratous=Hippocrates Square",
+  "Panagia tou Kastrou",
+  "Panagia tou Bourgou",
+  "Temenos Mourat Reis=Murat Reis Mosque",
+  "Jewish Museum of Rhodes",
+  "Diagoras Stadium",
+  "Moat of Medieval City",
+  "Σουλεϊμάν=Suleiman Mosque",
+  "Θαλασσινή=Marine Gate",
+  "Kentro Rodini=Rodini Park",
+  "Muslim Library of Hafiz Ahmed Aga",
+  "De Milly Armory",
+  "Museum of Modern Greek Art",
+  "Ethniko Theatro Rodou=National Theatre of Rhodes",
+  "Byzantine Walls",
+  "Promachonas Ag. Ioanni=Bastion of St John",
+  "Retzep Pasa=Recep Pasha Mosque",
+  "Eleftherias Square",
+  "Νέα Αγορά=New Market (Nea Agora)",
+  "Rhodes War Cemetery",
+  "Gate of St. Athanasios",
+  "Saint Pauls Gate=St Paul's Gate",
+  "Pyli Agiou Ioannou=Gate of St John (Koskinou Gate)",
+  "Promachonas Del Kareto=Del Carretto Bastion",
+  "Ichos kai Fos=Sound and Light Garden",
+]
+drop = ["Mouseio Neoellinikis", "Korakonero", "Pefkakia", "Charitou", "Laografiko"]

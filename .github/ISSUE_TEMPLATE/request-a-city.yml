@@ -1,0 +1,21 @@
+name: Request a city
+description: Ask for a city to be added to the catalogue
+title: "City request: "
+labels: ["city-request"]
+body:
+  - type: input
+    id: city
+    attributes: { label: City and country, placeholder: "Lisbon, Portugal" }
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes: { label: What are you building?, description: "A sentence or two. This decides which cities come first." }
+    validations: { required: true }
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine or tool
+      options: ["Three.js / web", "Godot", "Unity", "Unreal", "Blender", "Other"]
+  - type: input
+    id: area
+    attributes: { label: Area you care about, description: "A district, a landmark to centre on, or west,south,east,north" }

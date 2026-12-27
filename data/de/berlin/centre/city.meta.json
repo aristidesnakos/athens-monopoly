@@ -1,0 +1,552 @@
+{
+ "generated_at": "2026-12-27T22:57:55Z",
+ "bbox_deg": [
+  13.34,
+  52.495,
+  13.43,
+  52.535
+ ],
+ "extent_km2": 27.19,
+ "land_km2": 27.19,
+ "bytes": 1662022,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 11,
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 57,
+  "sea": 2,
+  "districts": 8330,
+  "water": 16820,
+  "green": 148514,
+  "roads": 344122,
+  "rail": 20777,
+  "stations": 6020,
+  "bk": 57,
+  "buildings": 698109,
+  "trees": 310615,
+  "hills": 2,
+  "terrain": 92420,
+  "landmarks": 14355
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 0,
+  "districts": 11,
+  "water": 69,
+  "green": 3,
+  "roads": 8627,
+  "rail": 372,
+  "stations": 58,
+  "bk": 7,
+  "buildings": 14433,
+  "trees": 25736,
+  "hills": 0,
+  "terrain": 7,
+  "landmarks": 44
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 10751,
+   "com": 2182,
+   "other": 513,
+   "civic": 908,
+   "church": 79
+  },
+  "height_source": {
+   "floors": 9548,
+   "est_neighbours": 2370,
+   "height": 1993,
+   "est_kind": 481,
+   "zone_park": 41
+  },
+  "tagged_neighbours_used": 13434,
+  "footprint_sources": {
+   "OpenStreetMap": 13935,
+   "Esri Community Maps": 312,
+   "Microsoft ML Buildings": 186
+  }
+ },
+ "road_class_counts": {
+  "0": 8,
+  "1": 117,
+  "2": 441,
+  "3": 2654,
+  "4": 5407
+ },
+ "districts": {
+  "heinrich_zille_siedlung": "polygon from Overture divisions (neighborhood), 62639 m2",
+  "fischerinsel": "polygon from Overture divisions (neighborhood), 93131 m2",
+  "hansaviertel": "polygon from Overture divisions (macrohood), 359526 m2",
+  "scheunenviertel": "polygon from Overture divisions (neighborhood), 434411 m2",
+  "friedrichshain": "polygon from Overture divisions (macrohood), 720034 m2",
+  "prenzlauer_berg": "polygon from Overture divisions (macrohood), 1265695 m2",
+  "sch_neberg": "polygon from Overture divisions (macrohood), 1481903 m2",
+  "moabit": "polygon from Overture divisions (macrohood), 3452817 m2",
+  "tiergarten": "polygon from Overture divisions (macrohood), 4756073 m2",
+  "kreuzberg": "polygon from Overture divisions (macrohood), 5161909 m2",
+  "mitte": "polygon from Overture divisions (macrohood), 9352347 m2"
+ },
+ "hills": {},
+ "landmarks": {
+  "brandenburg_gate": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "reichstag_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "berlin_tv_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "berlin_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size"
+   ]
+  },
+  "humboldt_forum_berlin_palace": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "pergamon_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "bode_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "neues_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "altes_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "old_national_gallery": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "gendarmenmarkt": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "bebelplatz": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "checkpoint_charlie": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "victory_column": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size"
+   ]
+  },
+  "bellevue_palace": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "red_city_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "st_nicholas_church": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:theatre_venue",
+    "plaza",
+    "size",
+    "wikidata"
+   ]
+  },
+  "saint_mary_s_church": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "place:monument",
+    "size"
+   ]
+  },
+  "jewish_museum_berlin": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "topography_of_terror": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "berlin_hauptbahnhof": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "alexanderplatz": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "world_clock": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "new_guard_house": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size"
+   ]
+  },
+  "berlin_state_opera": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "humboldt_university_of_berlin": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "philharmonie": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "neue_nationalgalerie": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "lustgarten": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "heritage",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "new_synagogue": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:museum",
+    "size"
+   ]
+  },
+  "federal_chancellery": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "sowjetisches_ehrenmal_tiergarten": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:monument"
+   ]
+  },
+  "french_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "deutscher_dom": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "m_rkisches_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "palace_of_tears": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "memorial_to_the_murdered_jews_of_europe": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:monument"
+   ]
+  },
+  "kulturforum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "tempodrom": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "nikolaiviertel": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "gem_ldegalerie": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "leipziger_platz": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "platz_der_republik": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "molkenmarkt": {
+   "score": 10.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  }
+ },
+ "landmark_candidates": 658,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.1381,
+  "heights_from_floors": 0.6615,
+  "heights_estimated": 0.2004,
+  "footprints_osm": 0.9655,
+  "footprints_other": 0.0345,
+  "footprint_sources": {
+   "OpenStreetMap": 13935,
+   "Esri Community Maps": 312,
+   "Microsoft ML Buildings": 186
+  },
+  "landmarks_pinned": 43,
+  "landmarks_auto": 1
+ },
+ "elapsed_s": 3.4,
+ "validator": "pass",
+ "bytes_gzip": 544539,
+ "build": "2026-12-16.0-p1"
+}

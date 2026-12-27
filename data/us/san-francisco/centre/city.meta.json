@@ -1,0 +1,536 @@
+{
+ "generated_at": "2026-12-27T22:59:09Z",
+ "bbox_deg": [
+  -122.435,
+  37.77,
+  -122.385,
+  37.812
+ ],
+ "extent_km2": 20.53,
+ "land_km2": 16.31,
+ "bytes": 1092172,
+ "bytes_per_key": {
+  "schema": 15,
+  "name": 18,
+  "proj": 39,
+  "bb": 23,
+  "generated_at": 22,
+  "licence": 10,
+  "attribution": 291,
+  "sources": 71,
+  "land": 4635,
+  "sea": 4731,
+  "districts": 9980,
+  "water": 5450,
+  "green": 23432,
+  "roads": 170909,
+  "rail": 9102,
+  "stations": 1987,
+  "bk": 57,
+  "buildings": 740507,
+  "trees": 44251,
+  "hills": 2597,
+  "terrain": 61231,
+  "landmarks": 12589
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 6,
+  "districts": 15,
+  "water": 11,
+  "green": 3,
+  "roads": 4417,
+  "rail": 203,
+  "stations": 20,
+  "bk": 7,
+  "buildings": 17211,
+  "trees": 3715,
+  "hills": 2,
+  "terrain": 7,
+  "landmarks": 42
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 16237,
+   "civic": 262,
+   "com": 535,
+   "church": 53,
+   "other": 124
+  },
+  "height_source": {
+   "height": 16091,
+   "est_neighbours": 779,
+   "floors": 274,
+   "zone_park": 19,
+   "est_kind": 48
+  },
+  "tagged_neighbours_used": 16053,
+  "footprint_sources": {
+   "OpenStreetMap": 17130,
+   "Microsoft ML Buildings": 81
+  }
+ },
+ "road_class_counts": {
+  "0": 53,
+  "1": 72,
+  "2": 253,
+  "3": 2397,
+  "4": 1642
+ },
+ "districts": {
+  "duboce_triangle": "polygon from Overture divisions (neighborhood), 63074 m2",
+  "alamo_square": "polygon from Overture divisions (neighborhood), 135969 m2",
+  "lower_haight": "polygon from Overture divisions (neighborhood), 223973 m2",
+  "hayes_valley": "polygon from Overture divisions (neighborhood), 290455 m2",
+  "western_addition": "polygon from Overture divisions (macrohood), 1598348 m2",
+  "south_of_market": "polygon from Overture divisions (neighborhood), 2962102 m2",
+  "telegraph_hill": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "rincon_hill": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "union_square": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "lower_nob_hill": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "polk_gulch": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "russian_hill": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "fisherman_s_wharf": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "little_saigon": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "south_beach": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {
+  "nob_hill": "name from OSM natural=peak 9 m away (OSM ele=113, DEM=113)",
+  "telegraph_hill": "name from OSM natural=peak 24 m away (OSM ele=91, DEM=81)"
+ },
+ "landmarks": {
+  "coit_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "historic=building",
+    "place:monument",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "transamerica_pyramid": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "ferry_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "san_francisco_city_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "size"
+   ]
+  },
+  "oracle_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "salesforce_tower": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "alamo_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "fort_mason": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "size",
+    "wikidata"
+   ]
+  },
+  "pier_39": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "tourism=attraction"
+   ]
+  },
+  "lombard_street": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "grace_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "san_francisco_chinatown_dragon_gate": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "san_francisco_museum_of_modern_art": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "size"
+   ]
+  },
+  "asian_art_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "war_memorial_opera_house": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:theatre_venue",
+    "size",
+    "wikidata"
+   ]
+  },
+  "cable_car_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "hyde_street_pier": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "size",
+    "wikidata"
+   ]
+  },
+  "portsmouth_square": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:art_gallery",
+    "plaza",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "saints_peter_and_paul_church": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "old_san_francisco_mint": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:museum",
+    "size"
+   ]
+  },
+  "yerba_buena_center_for_the_arts": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "moscone_center": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "cupid_s_span": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:monument",
+    "size",
+    "wikidata"
+   ]
+  },
+  "bay_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "555_california_street": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "contemporary_jewish_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "exploratorium": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "huntington_park": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "maritime_museum": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "main_library": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "old_saint_mary_s_cathedral": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "embarcadero_center": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata"
+   ]
+  },
+  "louise_m_davies_symphony_hall": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "size"
+   ]
+  },
+  "the_fairmont_san_francisco_hotel": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:art_gallery",
+    "size"
+   ]
+  },
+  "the_painted_ladies": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "sentinel_building": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "salesforce_transit_center": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "large park",
+    "size"
+   ]
+  },
+  "chinatown": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "lefty_o_doul_bridge": {
+   "score": null,
+   "pinned": true,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "place:monument",
+    "size",
+    "wikidata"
+   ]
+  },
+  "comfort_women_column_of_strength": {
+   "score": 10.0,
+   "pinned": false,
+   "signals": [
+    "historic=memorial",
+    "place:historic_site",
+    "place:monument",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "the_palace_at_washington_square": {
+   "score": 10.0,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:historic_site",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "united_nations_building": {
+   "score": 8.5,
+   "pinned": false,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "plaza",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  }
+ },
+ "landmark_candidates": 504,
+ "landmark_pins_not_found": [],
+ "quality": {
+  "heights_measured": 0.9349,
+  "heights_from_floors": 0.0159,
+  "heights_estimated": 0.0492,
+  "footprints_osm": 0.9953,
+  "footprints_other": 0.0047,
+  "footprint_sources": {
+   "OpenStreetMap": 17130,
+   "Microsoft ML Buildings": 81
+  },
+  "landmarks_pinned": 39,
+  "landmarks_auto": 3
+ },
+ "elapsed_s": 2.1,
+ "validator": "pass",
+ "bytes_gzip": 347233,
+ "build": "2026-12-16.0-p1"
+}
