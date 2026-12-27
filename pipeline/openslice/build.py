@@ -20,7 +20,7 @@ from shapely.strtree import STRtree
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
-import overture, dem as demmod
+import overture, osmtags, dem as demmod
 from translit import translit, is_greek
 
 SCHEMA = "openslice/0.1 (city.json v2 compatible)"
@@ -588,6 +588,34 @@ def same_thing(c, en, el):
     return bool(common - STOP) or (bool(common) and len(a) <= 2 and len(b) <= 2)
 
 
+MUNDANE_AMENITY = {"hospital", "clinic", "doctors", "school", "kindergarten", "college", "social_facility", "police", "fire_station",
+                   "pharmacy", "bank", "restaurant", "cafe", "bar", "fast_food", "parking", "fuel", "nursing_home", "childcare"}
+MUNDANE_TOURISM = {"hotel", "apartment", "guest_house", "hostel", "motel", "chalet"}
+MUNDANE_CLASS = {"hospital", "school", "kindergarten", "college", "hotel", "apartments", "dormitory", "retail", "supermarket", "office",
+                 "parking", "garage", "warehouse", "industrial", "commercial"}
+NOT_A_SIGHT = ("highway", "railway", "public_transport", "place", "boundary", "route", "waterway", "admin_level", "aeroway", "power")
+
+
+NAME_STOP = STOP | {"temple", "naos", "monument", "mnimeio", "national", "ethniko", "ethnikos", "ethniki", "archaeological", "archaiologiko",
+                    "ancient", "archaia", "archaio", "holy", "city", "dimos", "dimou", "municipal", "dimotiko", "dimotiki"}
+
+
+def name_words(s):
+    s = translit(s) if is_greek(s) else s
+    return {t for t in re.split(r"[^a-z0-9]+", re.sub(r"\([^)]*\)", "", s).lower()) if len(t) >= 4} - NAME_STOP
+
+
+def same_name(c, en, el):
+    """Stricter than same_thing, for attaching a Wikipedia article: every distinctive word of the
+    shorter name must appear in the other (first four letters, so Roman / Romaiki, Parthenon / Parthenonas)."""
+    for a, b in ((name_words(c["en"]), name_words(en)), (name_words(c["el"]), name_words(el))):
+        if a and b:
+            small, big = sorted((a, b), key=len)
+            if all(any(x[:4] == y[:4] for y in big) for x in small):
+                return True
+    return False
+
+
 def tag_signals(t, wikidata):
     s = {}
     if wikidata or t.get("wikidata"):
@@ -602,44 +630,100 @@ def tag_signals(t, wikidata):
         s["heritage"] = 1.0
     if t.get("name:en"):
         s["name:en"] = 0.5
+    if t.get("amenity") in MUNDANE_AMENITY or t.get("tourism") in MUNDANE_TOURISM or t.get("shop") or t.get("healthcare"):
+        s["mundane"] = -2.5                                   # hospitals, schools, hotels: named and often wikidata-tagged, rarely sights
     return s
 
 
-def build_landmarks(L, fr, ter, limit):
+WIKI_SKIP_TYPE = {"country", "railwaystation", "airport", "river", "waterbody", "event", "satellite"}
+WIKI_AREA_TYPE = {"city", "adm1st", "adm2nd", "adm3rd"}          # often set on sights by mistake, so these may still join an existing feature
+AREA_WORDS = {"classical", "ancient", "central", "centre", "center", "modern", "greater", "north", "south", "east", "west", "downtown", "history", "timeline"}
+WIKI_SKIP_TITLE = re.compile(r"\b(station|metro|tram|railway|embassy|street|avenue|boulevard|F\.C\.|B\.C\.|A\.C\.|election|riots?|bombing|attack|protests?|"
+                             r"uprising|massacre|siege|battle|sack|earthquake|vicariate|diocese|monuments of|olympics|games|festival|constituency|municipality|prefecture|school|lyceum|hospital|airlines?|"
+                             r"company|bank|ministry|newspaper|records|contest|championships?|S\.A\.)\b|\b(1[5-9]|20)\d\d\b", re.I)
+
+
+def wiki_name(title):
+    return re.sub(r"\s*\([^)]*\)$", "", title).split(",")[0].strip()
+
+
+def sitelink_weight(n):
+    """Wikipedia language editions -> score: 1 edition 2.1, 3 editions 4.2, 10 editions 7.2, 50 editions 11.8, 130 editions 14.6.
+    Deliberately larger than all tag signals together, so how well known a place is decides the order."""
+    return round(3.0 * math.log1p(n), 2) if n else 0.0
+
+
+def total(sig):
+    """Sum of the signals; of several Overture place categories only the strongest counts."""
+    return sum(v for k, v in sig.items() if not k.startswith("place:")) + max([v for k, v in sig.items() if k.startswith("place:")], default=0)
+
+
+def build_landmarks(L, fr, ter, limit, osm=None, sitelinks=None, wiki=None, lookup=None):
     """Rank named features by notability signals instead of a hand-written id list.
 
     Signals (each counted once per landmark): wikidata / wikipedia / historic / tourism /
-    heritage tags, a notable Overture `places` category, building kind, having a footprint and
-    its size. Overture buildings do not carry OSM tags, so a tagged `base` feature or a place is
-    merged into the named building it sits on only when the two names share a distinctive word."""
+    heritage tags, the number of Wikipedia language editions of the Wikidata item, a notable
+    Overture `places` category, building kind, having a footprint and its size; hospitals,
+    schools, hotels and shops are marked down.
+
+    Overture buildings do not carry OSM tags. With `osm` (see osmtags.py) the tags are joined back
+    by OSM id from `sources[].record_id`; tagged OSM elements that match no Overture feature become
+    point candidates. Without it, a tagged `base` feature or a place is merged into the named
+    building it sits on only when the two names share a distinctive word.
+
+    `wiki` (Wikipedia articles located in the extent) is attached to a candidate by Wikidata id,
+    else by name within 80 m, else to the named building it stands in; an article that matches
+    nothing becomes a candidate of its own, with the footprint of the building under it if any.
+    `lookup` is a function [names] -> {name: article} that finds articles by exact name for the
+    stronger candidates that are still without one (some famous articles have no coordinates).
+    `sitelinks` is a function {qids} -> {qid: count} for ids no article covered."""
+    osm = osm or {}
+    used = set()
     cands = []
     brows, bgeoms = L["building"]
     for r, g in zip(brows, bgeoms):
+        keys = osmtags.osm_keys(r)
+        t = next((osm[k]["tags"] for k in keys if k in osm), {})
+        used.update(keys)
         if not (r.get("names") and r["names"].get("primary")) or not fr.box.intersects(g):
             continue
         en, el = names_of(r)
+        en = t.get("name:en") or en
         k = building_kind(r)
         if re.search(r"museum|μουσείο", en + " " + el, re.I):
             k = "museum"
         sig = {"footprint": 1.0, "size": round(min(1.5, g.area / 2000.0), 2)}
         if k in ("church", "museum", "civic", "ancient"):
             sig["kind=" + k] = {"church": 1.0, "museum": 2.0, "civic": 0.5, "ancient": 2.0}[k]
-        cands.append({"en": en, "el": el, "geom": g, "sig": sig, "wikidata": None, "tok": tokens(en, el)})
+        if (r.get("class") in MUNDANE_CLASS or r.get("subtype") == "medical") and k != "museum":
+            sig["mundane"] = -2.5
+        sig.update(tag_signals(t, None))
+        langs = len(r["names"].get("common") or [])
+        if langs >= 3:
+            sig["names in several languages"] = round(min(5.0, 0.5 * langs), 1)   # mappers translate the names of famous places
+        cands.append({"en": en, "el": el, "geom": g, "sig": sig, "wikidata": t.get("wikidata"), "tok": tokens(en, el), "bld": True, "langs": langs})
     btree = STRtree([c["geom"] for c in cands]) if cands else None
+    alltree = STRtree(bgeoms) if len(bgeoms) else None
 
-    def snap(geom, en, el, dist=25):
+    def snap(geom, en, el, dist=25, ok=lambda c: True, same=same_thing):
         if btree is None:
             return None
         best = None
         for j in btree.query(geom.buffer(dist)):
             d = cands[j]["geom"].distance(geom)
-            if d <= dist and same_thing(cands[j], en, el) and (best is None or d < best[0]):
+            if d <= dist and ok(cands[j]) and same(cands[j], en, el) and (best is None or d < best[0]):
                 best = (d, j)
         return cands[best[1]] if best else None
+
+    def merge(tgt, sig, wd):
+        for k, v in sig.items():
+            tgt["sig"][k] = min(v, tgt["sig"].get(k, 0)) if v < 0 else max(v, tgt["sig"].get(k, 0))
+        tgt["wikidata"] = tgt["wikidata"] or wd
 
     for layer in ("land_use", "infrastructure", "land", "water"):
         rows, geoms = L[layer]
         for r, g in zip(rows, geoms):
+            used.update(osmtags.osm_keys(r))
             if not (r.get("names") and r["names"].get("primary")) or not fr.box.intersects(g) or g.length > 6000:
                 continue
             if layer == "water" and r.get("subtype") in ("ocean", "physical"):
@@ -660,15 +744,92 @@ def build_landmarks(L, fr, ter, limit):
             if sum(sig.values()) < 2:
                 continue
             en, el = names_of(r)
+            en = t.get("name:en") or en
             wd = r.get("wikidata") or t.get("wikidata")
             tgt = snap(g, en, el)
+            if tgt is not None and g.area > 5000 and g.area > 4 * tgt["geom"].area:
+                tgt = None                                    # a whole site or park is not the small building in it that shares a word
             if tgt is not None:
-                for k, v in sig.items():
-                    tgt["sig"][k] = max(v, tgt["sig"].get(k, 0))
-                tgt["wikidata"] = tgt["wikidata"] or wd
+                merge(tgt, sig, wd)
             else:
                 cands.append({"en": en, "el": el, "geom": g, "sig": dict(sig, layer=0.0), "wikidata": wd, "tok": tokens(en, el)})
         btree = STRtree([c["geom"] for c in cands])
+    n_osm = 0
+    for key, e in osm.items():                                # tagged OSM elements with no Overture feature: nodes, relations, non-building ways
+        t = e["tags"]
+        local = t.get("name") or t.get("name:en")
+        if key in used or not local or any(k in t for k in NOT_A_SIGHT):
+            continue
+        g = Point(fr.xy(e["lon"], e["lat"]))
+        if not fr.box.contains(g):
+            continue
+        sig = tag_signals(t, None)
+        if sum(sig.values()) < 2:
+            continue
+        en = t.get("name:en") or (translit(local) if is_greek(local) else local)
+        tgt = snap(g, en, local, 40)
+        if tgt is not None:
+            merge(tgt, sig, t.get("wikidata"))
+        else:
+            cands.append({"en": en, "el": local, "geom": g, "sig": dict(sig, osm=0.0), "wikidata": t.get("wikidata"), "tok": tokens(en, local)})
+            n_osm += 1
+    btree = STRtree([c["geom"] for c in cands]) if cands else None
+    # Wikipedia articles: the strongest sign that something is a sight, and the only one that says how well known it is
+    hoods = [tokens(*names_of(r)) for r in L["division"][0] if r.get("names")]
+    by_qid = {c["wikidata"]: c for c in cands if c["wikidata"]}
+    n_wiki = Counter()
+    for a in sorted(wiki or [], key=lambda a: -a["editions"]):
+        title = wiki_name(a["title"])
+        if a.get("type") in WIKI_SKIP_TYPE or WIKI_SKIP_TITLE.search(a["title"]):
+            continue
+        core = tokens(title) - AREA_WORDS                     # "Plaka", "Central Athens": an area, not a sight, unless a feature carries the name
+        area = a.get("type") != "landmark" and (not core or any(core <= h for h in hoods))
+        areatype = a.get("type") in WIKI_AREA_TYPE
+        g = Point(fr.xy(a["lon"], a["lat"]))
+        if not fr.box.contains(g):
+            continue
+        sig = {"wikipedia": 2.0, "wikidata": 1.5}
+        tgt, how = by_qid.get(a["qid"]), "id"
+        if tgt is None:
+            # an area article ("Omonoia", "Kerameikos") may name a square or a site, never a building that merely shares the word
+            tgt, how = snap(g, title, a.get("local") or "", 80, (lambda c: not c.get("bld")) if area else (lambda c: True), same_name), "name"
+        if tgt is None and not area:
+            inside = [cands[j] for j in btree.query(g.buffer(5)) if cands[j].get("bld") and cands[j]["geom"].area < 20000 and cands[j]["geom"].distance(g) <= 5]
+            tgt, how = (min(inside, key=lambda c: c["geom"].area) if inside else None), "inside"
+        if tgt is not None and tgt.get("links") and how != "id":
+            tgt = None                                        # that feature already has its (better known) article: this is something else nearby
+            if how == "inside":
+                continue
+        if tgt is None and (area or areatype):
+            continue
+        if tgt is not None:
+            merge(tgt, sig, a["qid"])
+            tgt["en"], tgt["links"] = (tgt["en"] if area else title), max(tgt.get("links", 0), a["editions"])
+        else:
+            geom = g
+            if alltree is not None:
+                under = [bgeoms[j] for j in alltree.query(g) if bgeoms[j].contains(g) and bgeoms[j].area >= 150]
+                if under:
+                    geom = min(under, key=lambda b: b.area)
+                    sig.update(footprint=1.0, size=round(min(1.5, geom.area / 2000.0), 2))
+            el = a.get("local") or title
+            cands.append({"en": title, "el": el, "geom": geom, "sig": sig, "wikidata": a["qid"], "tok": tokens(title, el), "links": a["editions"]})
+            how = "new"
+        n_wiki[how] += 1
+    if lookup:
+        seen = {c["wikidata"] for c in cands if c.get("links")}
+        want = sorted((c for c in cands if not c.get("links") and c["en"] and (total(c["sig"]) >= 3.0 or c.get("langs", 0) >= 3) and not GENERIC.match(c["en"])),
+                      key=lambda c: -total(c["sig"]))[:300]
+        found = lookup([c["en"] for c in want])
+        n_wiki["names_not_checked"] = sum(1 for c in want if c["en"] not in found)   # > 0 when the API cut the lookup short: rerun to finish
+        for c in want:
+            a = found.get(c["en"])
+            if a and a["qid"] not in seen:
+                seen.add(a["qid"])
+                merge(c, {"wikipedia": 2.0, "wikidata": 1.5}, a["qid"])
+                c["links"], c["en"] = a["editions"], wiki_name(a["title"])
+                n_wiki["title"] += 1
+    btree = STRtree([c["geom"] for c in cands]) if cands else None
     prows, pgeoms = L["place"]
     for r, g in zip(prows, pgeoms):
         w = PLACE_CATS.get(r.get("basic_category"))
@@ -682,19 +843,31 @@ def build_landmarks(L, fr, ter, limit):
             tgt["sig"][key] = max(w, tgt["sig"].get(key, 0))
         elif w >= 3 and conf >= 0.9:
             cands.append({"en": en, "el": el, "geom": g, "sig": {key: w}, "wikidata": None, "tok": tokens(en, el)})
+    counts = sitelinks({c["wikidata"] for c in cands if c["wikidata"] and not c.get("links")}) if sitelinks else {}
     for c in cands:
-        c["score"] = sum(c["sig"].values())
+        c["links"] = c.get("links") or counts.get(c["wikidata"])
+        if c["links"]:
+            c["sig"]["sitelinks"] = sitelink_weight(c["links"])
+        c["score"] = total(c["sig"])
     cands = [c for c in cands if c["score"] >= 3.0 and c["en"] and not GENERIC.match(c["en"])]
     cands.sort(key=lambda c: (-c["score"], c["en"]))
-    build_landmarks.ranked = [(round(c["score"], 1), c["en"], sorted(k for k, v in c["sig"].items() if v)) for c in cands]
-    out, meta, kept = {}, {}, []
+    out, meta, kept, ranked = {}, {}, [], []
     for c in cands:
         g = c["geom"]
         ctr = g.representative_point() if g.geom_type in ("Polygon", "MultiPolygon") else g.centroid
         if not fr.box.contains(ctr):
             continue
         lid = slug(c["en"])
-        if not lid or lid in out or any(ctr.distance(k) < 40 for k in kept):
+        wide = g.area >= 10000                                # a site or park: its centre point says little, so it never shadows what stands in it
+        if not lid or lid in meta or (not wide and any(ctr.distance(k) < 40 for k in kept)):
+            continue
+        if not wide:
+            kept.append(ctr)
+        meta[lid] = {"score": round(c["score"], 1), "signals": sorted(k for k, v in c["sig"].items() if v)}
+        if c["links"] is not None:
+            meta[lid]["wikipedias"] = c["links"]
+        ranked.append({"id": lid, "en": c["en"], "p": [q(ctr.x), q(ctr.y)], "score": meta[lid]["score"], "signals": meta[lid]["signals"]})
+        if len(out) >= limit:
             continue
         e = {"p": [q(ctr.x), q(ctr.y)], "z": int(round(ter.at(ctr.x, ctr.y))), "rot": 0, "en": c["en"], "el": c["el"]}
         if g.geom_type in ("Polygon", "MultiPolygon"):
@@ -707,11 +880,10 @@ def build_landmarks(L, fr, ter, limit):
         if c["wikidata"]:
             e["wikidata"] = c["wikidata"]
         out[lid] = e
-        meta[lid] = {"score": round(c["score"], 1), "signals": sorted(k for k, v in c["sig"].items() if v)}
-        kept.append(ctr)
-        if len(out) >= limit:
-            break
-    return out, meta
+    build_landmarks.ranked = ranked
+    build_landmarks.enrichment = {"wikipedia_articles": len(wiki or []), "wikipedia_matched": dict(n_wiki), "osm_tagged_elements": len(osm),
+                                  "osm_only_candidates": n_osm, "wikidata_items_counted": len(counts)}
+    return out, {k: meta[k] for k in out}
 
 
 # ------------------------------------------------------------------ main
@@ -724,6 +896,8 @@ def main():
     ap.add_argument("--cache", help="default: pipeline/openslice/cache/<name>")
     ap.add_argument("--landmarks", type=int, default=60)
     ap.add_argument("--release", default=overture.RELEASE)
+    ap.add_argument("--no-enrich", action="store_true", help="skip Wikipedia articles, the OSM tag join (Overpass) and Wikidata sitelink counts")
+    ap.add_argument("--lang", default="el", help="Wikipedia language code for local landmark names (default el)")
     a = ap.parse_args()
     bbox = tuple(float(v) for v in a.bbox.split(","))
     origin = tuple(float(v) for v in a.origin.split(",")) if a.origin else None
@@ -765,7 +939,15 @@ def main():
             shapely.prepare(z)
     bl, bstats = build_buildings(*L["building"], fr, zones)
     log("landmarks ...")
-    lms, lmeta = build_landmarks(L, fr, ter, a.landmarks)
+    osm = {} if a.no_enrich else osmtags.fetch_osm_tags(bbox, cache, log)
+    links = None if a.no_enrich else (lambda qids: osmtags.fetch_sitelinks(qids, cache, log))
+    wiki = [] if a.no_enrich else osmtags.fetch_wikipedia(bbox, cache, a.lang, log)
+    towns = sorted((r for r in L["division"][0] if r.get("subtype") == "locality" and r.get("names")), key=lambda r: -(r.get("population") or 0))
+    city_en = names_of(towns[0])[0] if towns else ""
+    look = None if a.no_enrich or not wiki or not city_en else (lambda names: osmtags.lookup_titles(names, city_en, bbox, cache, log))
+    lms, lmeta = build_landmarks(L, fr, ter, a.landmarks, osm, links, wiki, look)
+    with open(os.path.join(cache, "landmarks.ranked.json"), "w") as f:      # every candidate in rank order, for bench_landmarks.py
+        json.dump(build_landmarks.ranked, f, ensure_ascii=False)
     sea_polys = clip_polys(sea, fr, 3.0, min_area=200, hole_min=400) if sea is not None else []
     city = {
         "schema": SCHEMA, "name": a.name,
@@ -795,6 +977,7 @@ def main():
             "counts": {k: len(v) for k, v in city.items() if isinstance(v, (list, dict))},
             "building_stats": bstats, "road_class_counts": dict(Counter(r[0] for r in roads)),
             "districts": dmeta, "hills": hmeta, "landmarks": lmeta, "landmark_candidates": len(build_landmarks.ranked),
+            "landmark_enrichment": build_landmarks.enrichment,
             "elapsed_s": round((datetime.datetime.now() - t0).total_seconds(), 1)}
     with open(os.path.join(a.out, "city.meta.json"), "w") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)

@@ -514,7 +514,7 @@ the pinned landmarks still resolve and flag the city if they do not.
 
 ## 3. Next three steps
 
-1. **Fix landmark ranking** (OSM tag join plus Wikidata sitelinks, as already recommended in `OPEN_PIPELINE.md`), and add the per-slice quality block and source-label list to `city.meta.json`. Both are needed before anything is shown publicly.
+1. **Fix landmark ranking** (done in large part after this document was written: Athens benchmark 12 to 28 of 37 in the top 60, see `OPEN_PIPELINE.md` 4.6), and add the per-slice quality block and source-label list to `city.meta.json`. Both are needed before anything is shown publicly.
 2. **Set up the catalogue skeleton with 12 reviewed cities** in a new public repository using the scheme in section 2 (recipes in git, built files as release assets or Pages), with the viewer page, the ODbL licence, the attribution file and the request form. Check the project name for collisions first.
 3. **Run the four-week test** in 1.8, record the five signals, and decide on 50 cities from the numbers. Draft the grant application only if the result is "go".
 

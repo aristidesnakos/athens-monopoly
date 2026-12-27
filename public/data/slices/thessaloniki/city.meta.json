@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:03:14Z",
+ "generated_at": "2026-12-27T23:35:23Z",
  "bbox_deg": [
   22.915,
   40.605,
@@ -8,7 +8,7 @@
  ],
  "extent_km2": 29.59,
  "land_km2": 20.15,
- "bytes": 1435827,
+ "bytes": 1435694,
  "bytes_per_key": {
   "schema": 41,
   "name": 14,
@@ -30,7 +30,7 @@
   "trees": 6229,
   "hills": 2,
   "terrain": 94568,
-  "landmarks": 15896
+  "landmarks": 15695
  },
  "counts": {
   "proj": 4,
@@ -106,553 +106,791 @@
  },
  "hills": {},
  "landmarks": {
+  "archaeological_museum_of_thessaloniki": {
+   "score": 24.2,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "names in several languages",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 24
+  },
+  "museum_of_byzantine_culture": {
+   "score": 22.1,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "names in several languages",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 14
+  },
+  "white_tower_of_thessaloniki": {
+   "score": 21.7,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "names in several languages",
+    "place:monument",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 32
+  },
   "aristotelous_square": {
-   "score": 12.5,
+   "score": 21.3,
    "signals": [
     "footprint",
     "historic=monument",
     "place:monument",
     "plaza",
+    "sitelinks",
     "size",
     "wikidata",
     "wikipedia"
-   ]
+   ],
+   "wikipedias": 18
+  },
+  "arch_of_galerius_and_rotunda": {
+   "score": 21.0,
+   "signals": [
+    "footprint",
+    "names in several languages",
+    "place:historic_site",
+    "place:monument",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 26
+  },
+  "hagios_demetrios": {
+   "score": 20.3,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 35
+  },
+  "jewish_museum_of_thessaloniki": {
+   "score": 20.3,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "names in several languages",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 15
+  },
+  "momus_museum_of_contemporary_art": {
+   "score": 19.7,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "names in several languages",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 10
+  },
+  "church_of_the_holy_apostles": {
+   "score": 19.0,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "place:historic_site",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 15
+  },
+  "aristotle_university_of_thessaloniki": {
+   "score": 18.9,
+   "signals": [
+    "footprint",
+    "historic=monument",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 37
+  },
+  "toumba_stadium": {
+   "score": 18.5,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "sitelinks",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 27
+  },
+  "church_of_panagia_chalkeon": {
+   "score": 18.4,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 18
+  },
+  "ote_tower": {
+   "score": 18.3,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:monument",
+    "sitelinks",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 12
+  },
+  "war_museum_of_thessaloniki": {
+   "score": 18.2,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 13
+  },
+  "momus_thessaloniki_museum_of_photography": {
+   "score": 18.1,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 13
+  },
+  "church_of_st_nicholas_orphanos": {
+   "score": 17.9,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 18
+  },
+  "vlatades_monastery": {
+   "score": 17.3,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 17
+  },
+  "agias_sofias_square": {
+   "score": 17.1,
+   "signals": [
+    "footprint",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 28
+  },
+  "church_of_hosios_david": {
+   "score": 17.1,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 16
+  },
+  "alaca_imaret_mosque": {
+   "score": 17.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 17
+  },
+  "church_of_st_panteleimon": {
+   "score": 16.9,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 15
+  },
+  "kaftanzoglio_stadium": {
+   "score": 16.9,
+   "signals": [
+    "footprint",
+    "sitelinks",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 22
+  },
+  "yeni_mosque": {
+   "score": 16.9,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 17
+  },
+  "church_of_the_acheiropoietos": {
+   "score": 16.9,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 20
+  },
+  "church_of_the_saviour": {
+   "score": 16.4,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 13
+  },
+  "church_of_prophet_elijah": {
+   "score": 16.4,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 14
   },
   "baptistery_of_st_john_the_baptist": {
-   "score": 9.9,
+   "score": 15.7,
    "signals": [
     "footprint",
     "heritage",
     "historic=church",
     "place:christian_place_of_worship",
     "place:historic_site",
+    "sitelinks",
     "size",
-    "wikidata"
-   ]
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 4
   },
-  "pyrgos_alyseos": {
-   "score": 8.7,
+  "church_of_st_catherine": {
+   "score": 15.7,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 14
+  },
+  "royal_theatre": {
+   "score": 15.6,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "names in several languages",
+    "place:theatre_venue",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 8
+  },
+  "atat_rk_museum": {
+   "score": 15.6,
+   "signals": [
+    "footprint",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 16
+  },
+  "yahudi_hamam": {
+   "score": 15.6,
+   "signals": [
+    "footprint",
+    "names in several languages",
+    "place:historic_site",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 7
+  },
+  "university_of_macedonia": {
+   "score": 15.5,
+   "signals": [
+    "footprint",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 23
+  },
+  "hamza_bey_mosque": {
+   "score": 15.4,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:muslim_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 16
+  },
+  "monastir_synagogue": {
+   "score": 15.3,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:jewish_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 10
+  },
+  "modiano_market": {
+   "score": 15.1,
+   "signals": [
+    "footprint",
+    "mundane",
+    "names in several languages",
+    "place:historic_site",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 9
+  },
+  "national_theatre_of_northern_greece": {
+   "score": 15.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 9
+  },
+  "jewish_cemetery_of_salonica": {
+   "score": 14.8,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 9
+  },
+  "teloglion_fine_arts_foundation": {
+   "score": 14.7,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 6
+  },
+  "byzantine_bath": {
+   "score": 14.6,
+   "signals": [
+    "footprint",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 16
+  },
+  "church_of_st_gregory_palamas": {
+   "score": 14.6,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 7
+  },
+  "walls_of_thessaloniki": {
+   "score": 14.2,
    "signals": [
     "defensive",
     "footprint",
-    "historic=citywalls",
-    "kind=civic",
+    "sitelinks",
     "size",
-    "tourism=attraction",
-    "wikidata"
-   ]
-  },
-  "ote_tower": {
-   "score": 8.6,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "place:monument",
-    "size",
-    "tourism=attraction",
-    "wikidata"
-   ]
-  },
-  "paok_stadium": {
-   "score": 8.5,
-   "signals": [
-    "footprint",
-    "place:stadium_arena",
-    "size",
-    "stadium",
     "wikidata",
     "wikipedia"
-   ]
+   ],
+   "wikipedias": 17
   },
-  "cistern_of_agioi_apostoloi": {
-   "score": 7.6,
+  "bey_hamam": {
+   "score": 14.2,
    "signals": [
     "footprint",
-    "heritage",
-    "historic=cistern",
-    "historic=reservoir_covered",
+    "kind=civic",
+    "names in several languages",
+    "sitelinks",
     "size",
-    "wikidata"
-   ]
-  },
-  "archaeological_museum_of_thessaloniki": {
-   "score": 7.5,
-   "signals": [
-    "footprint",
-    "kind=museum",
-    "place:museum",
-    "size"
-   ]
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 10
   },
   "elefterias_square": {
-   "score": 7.5,
+   "score": 14.1,
    "signals": [
     "footprint",
     "plaza",
+    "sitelinks",
     "size",
     "wikidata",
     "wikipedia"
-   ]
+   ],
+   "wikipedias": 8
   },
-  "kaftanzoglio_stadium": {
-   "score": 7.5,
+  "menemeni": {
+   "score": 14.0,
    "signals": [
     "footprint",
-    "size",
-    "stadium",
-    "wikidata",
-    "wikipedia"
-   ]
-  },
-  "museum_of_byzantine_culture": {
-   "score": 7.5,
-   "signals": [
-    "footprint",
-    "kind=museum",
-    "place:museum",
-    "size"
-   ]
-  },
-  "macedonian_museum_of_contemporary_art": {
-   "score": 7.5,
-   "signals": [
-    "footprint",
-    "kind=museum",
-    "place:museum",
-    "size"
-   ]
-  },
-  "arch_of_galerius": {
-   "score": 7.1,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "place:monument",
-    "size"
-   ]
-  },
-  "the_garden_of_alexander": {
-   "score": 7.0,
-   "signals": [
-    "footprint",
-    "place:monument",
-    "size",
-    "wikidata"
-   ]
-  },
-  "white_tower_of_thessaloniki": {
-   "score": 7.0,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "large park",
-    "place:monument",
-    "size"
-   ]
-  },
-  "thessaloniki_museum_of_cinema": {
-   "score": 6.7,
-   "signals": [
-    "footprint",
-    "kind=museum",
-    "place:museum",
-    "size"
-   ]
-  },
-  "peiramatiko_scholeio_panepistimiou_thess": {
-   "score": 6.5,
-   "signals": [
-    "footprint",
-    "kind=civic",
+    "sitelinks",
     "size",
     "wikidata",
     "wikipedia"
-   ]
+   ],
+   "wikipedias": 22
   },
-  "parko_georgiou_ivanof": {
-   "score": 6.5,
+  "heptapyrgion": {
+   "score": 13.9,
    "signals": [
-    "footprint",
-    "large park",
     "place:monument",
-    "size"
-   ]
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 11
   },
-  "university_hospital_ahepa": {
-   "score": 6.5,
+  "alexandreio_melathron": {
+   "score": 13.9,
    "signals": [
     "footprint",
-    "kind=civic",
+    "names in several languages",
+    "place:stadium_arena",
+    "sitelinks",
     "size",
     "wikidata",
     "wikipedia"
-   ]
+   ],
+   "wikipedias": 5
   },
-  "jewish_museum_of_thessaloniki": {
-   "score": 6.4,
+  "musa_baba_t_rbe": {
+   "score": 13.8,
    "signals": [
     "footprint",
-    "kind=museum",
-    "place:museum",
-    "size"
-   ]
-  },
-  "church_of_the_holy_apostles": {
-   "score": 6.2,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
     "place:historic_site",
-    "size"
-   ]
-  },
-  "archaeological_museum_of_ancient_roman_f": {
-   "score": 6.0,
-   "signals": [
-    "footprint",
-    "kind=museum",
-    "place:museum",
-    "size"
-   ]
-  },
-  "geniko_nosokomeio_thessalonikis_ippokrat": {
-   "score": 6.0,
-   "signals": [
-    "footprint",
+    "sitelinks",
     "size",
     "wikidata",
     "wikipedia"
-   ]
+   ],
+   "wikipedias": 7
   },
-  "st_george": {
-   "score": 6.0,
+  "roman_forum": {
+   "score": 13.4,
+   "signals": [
+    "place:historic_site",
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 9
+  },
+  "bedesten_of_thessaloniki": {
+   "score": 13.2,
+   "signals": [
+    "footprint",
+    "mundane",
+    "names in several languages",
+    "place:historic_site",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 6
+  },
+  "pammegistoi_taxiarches_church": {
+   "score": 12.9,
    "signals": [
     "footprint",
     "kind=church",
     "place:christian_place_of_worship",
-    "plaza",
-    "size"
-   ]
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 7
   },
-  "mitropoli_thessalonikis": {
-   "score": 5.6,
+  "immaculate_conception_cathedral": {
+   "score": 12.8,
    "signals": [
     "footprint",
     "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 9
+  },
+  "museum_of_ancient_greek": {
+   "score": 12.8,
+   "signals": [
+    "footprint",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 6
+  },
+  "folklife_and_ethnological_museum_of_mace": {
+   "score": 12.7,
+   "signals": [
     "place:museum",
-    "size"
-   ]
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 7
   },
-  "kyrillou_methodiou_church": {
-   "score": 5.5,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "large park",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "ottoman_fountain": {
-   "score": 5.5,
-   "signals": [
-    "heritage",
-    "historic=drinking_fountain",
-    "tourism=attraction",
-    "wikidata"
-   ]
-  },
-  "plateia_dimokratias": {
-   "score": 5.5,
-   "signals": [
-    "footprint",
-    "plaza",
-    "size",
-    "wikidata"
-   ]
-  },
-  "teloglion_foundation_of_art_a_u_th": {
-   "score": 5.4,
+  "government_house": {
+   "score": 12.7,
    "signals": [
     "footprint",
     "kind=civic",
-    "place:museum",
-    "size"
-   ]
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 8
   },
-  "vardari_fortress": {
-   "score": 5.3,
+  "casts_museum": {
+   "score": 12.2,
    "signals": [
     "footprint",
     "kind=civic",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "modiano_market": {
-   "score": 5.2,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "i_n_agiou_dimitriou": {
-   "score": 5.0,
-   "signals": [
-    "footprint",
-    "kind=church",
+    "names in several languages",
+    "sitelinks",
     "size",
-    "wikidata"
-   ]
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 3
   },
-  "memorial_to_genocide_of_pontian_hellenis": {
-   "score": 5.0,
+  "port_of_thessaloniki": {
+   "score": 12.0,
    "signals": [
-    "historic=memorial",
-    "place:monument",
-    "wikidata"
-   ]
-  },
-  "parko_agias_sofias": {
-   "score": 5.0,
-   "signals": [
-    "footprint",
-    "place:christian_place_of_worship",
-    "size",
-    "wikidata"
-   ]
-  },
-  "pashina_gardens": {
-   "score": 5.0,
-   "signals": [
-    "footprint",
-    "large park",
-    "size",
-    "wikidata"
-   ]
-  },
-  "ymca_park": {
-   "score": 5.0,
-   "signals": [
-    "footprint",
-    "large park",
-    "size",
-    "wikidata"
-   ]
-  },
-  "aristoteles_university_thessaloniki": {
-   "score": 5.0,
-   "signals": [
-    "footprint",
-    "historic=monument",
-    "size",
-    "wikidata"
-   ]
-  },
-  "islachane": {
-   "score": 5.0,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "place:museum",
-    "size"
-   ]
-  },
-  "alaca_imaret_mosque": {
-   "score": 4.9,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "new_mosque": {
-   "score": 4.7,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "place:museum",
-    "size"
-   ]
-  },
-  "agia_varvara": {
-   "score": 4.5,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "agios_vasileios": {
-   "score": 4.5,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "department_of_chemistry": {
-   "score": 4.5,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "plaza",
-    "size"
-   ]
-  },
-  "panagia_faneromeni": {
-   "score": 4.5,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "plateia": {
-   "score": 4.5,
-   "signals": [
-    "footprint",
-    "historic=archaeological_site",
-    "size"
-   ]
-  },
-  "bedesten": {
-   "score": 4.4,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "giahoudi_haman_turkish_bath": {
-   "score": 4.3,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "bit_pazar": {
-   "score": 4.2,
-   "signals": [
-    "footprint",
-    "size",
-    "tourism=attraction"
-   ]
-  },
-  "pasha_hamam": {
-   "score": 4.2,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "kapi_evangelistrias": {
-   "score": 4.2,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "joseph_modiano_villa": {
-   "score": 4.2,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "size"
-   ]
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 16
   },
   "bensousan_han": {
-   "score": 4.1,
+   "score": 11.8,
    "signals": [
     "footprint",
     "place:historic_site",
-    "size"
-   ]
-  },
-  "vila_petridi": {
-   "score": 4.1,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "hagios_demetrios": {
-   "score": 4.0,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "tourmpes_mousa_bampa": {
-   "score": 4.0,
-   "signals": [
-    "footprint",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "aristotelous_pedestrian_ave": {
-   "score": 4.0,
-   "signals": [
-    "footprint",
+    "sitelinks",
     "size",
-    "wikidata"
-   ]
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 3
   },
-  "dicastirion_square": {
-   "score": 4.0,
+  "makedonia_palace": {
+   "score": 11.4,
    "signals": [
     "footprint",
-    "plaza",
-    "size"
-   ]
-  },
-  "faculty_of_agrarian_sciences_and_forest_": {
-   "score": 4.0,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "large park",
-    "size"
-   ]
-  },
-  "georgios_gennimatas_hospital": {
-   "score": 4.0,
-   "signals": [
-    "footprint",
+    "sitelinks",
     "size",
-    "wikidata"
-   ]
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 5
   },
-  "parko_ethnikis_amynis_pavlou_mela": {
-   "score": 4.0,
+  "thessaloniki_olympic_museum": {
+   "score": 11.3,
    "signals": [
     "footprint",
-    "plaza",
-    "size"
-   ]
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 5
   },
-  "plateia_alexandrou_galopoulou_kentriki": {
-   "score": 4.0,
+  "navarinou_square": {
+   "score": 10.8,
    "signals": [
     "footprint",
-    "plaza",
-    "size"
-   ]
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 4
   }
  },
- "landmark_candidates": 167,
- "elapsed_s": 3.9
+ "landmark_candidates": 188,
+ "landmark_enrichment": {
+  "wikipedia_articles": 129,
+  "wikipedia_matched": {
+   "id": 12,
+   "name": 40,
+   "inside": 10,
+   "new": 19,
+   "names_not_checked": 41,
+   "title": 1
+  },
+  "osm_tagged_elements": 0,
+  "osm_only_candidates": 0,
+  "wikidata_items_counted": 0
+ },
+ "elapsed_s": 53.7
 }

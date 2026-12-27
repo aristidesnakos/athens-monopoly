@@ -18,5 +18,15 @@ Downloads are cached in `pipeline/openslice/cache/<name>/` (git-ignored). Behind
 and, for the DEM, `GDAL_HTTP_PROXY`.
 
 Files: `overture.py` (bbox fetch with parquet predicate pushdown) / `dem.py` (windowed COG read) /
-`build.py` (all layers) / `validate.py` (wraps `pipeline/validate.py`) / `preview.py`.
+`build.py` (all layers) / `osmtags.py` (landmark enrichment) / `validate.py` (wraps `pipeline/validate.py`) /
+`preview.py` / `bench_landmarks.py` (scores a run on the Athens extent against the 37 hand-picked landmarks).
+
+Landmarks are ranked mainly by how many Wikipedia language editions cover them. `osmtags.py` fetches, and caches
+in the cache folder, (1) English Wikipedia articles located in the bbox, (2) articles found by exact name for
+named features the location search missed, and where the hosts are reachable (3) OSM tags from Overpass and
+(4) Wikidata sitelink counts. Hosts: `en.wikipedia.org`, `overpass-api.de`, `www.wikidata.org`; override with
+`WIKIPEDIA_API`, `OVERPASS_URL`, `WIKIDATA_API`. Any of them may be unreachable: the build still finishes and
+`city.meta.json` -> `landmark_enrichment` says what was used (`names_not_checked` above 0 means the Wikipedia
+name lookup was cut short by rate limiting; run the same command again to finish it). `--no-enrich` skips all of it.
+`--lang` sets the Wikipedia language used for local names (default `el`).
 Data © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Copernicus DEM (see the doc for the notices).

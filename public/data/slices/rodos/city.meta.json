@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:12:55Z",
+ "generated_at": "2026-12-27T23:25:01Z",
  "bbox_deg": [
   28.195,
   36.415,
@@ -8,7 +8,7 @@
  ],
  "extent_km2": 23.38,
  "land_km2": 11.83,
- "bytes": 554713,
+ "bytes": 558038,
  "bytes_per_key": {
   "schema": 41,
   "name": 7,
@@ -30,7 +30,7 @@
   "trees": 10748,
   "hills": 1417,
   "terrain": 64278,
-  "landmarks": 12406
+  "landmarks": 15618
  },
  "counts": {
   "proj": 4,
@@ -49,7 +49,7 @@
   "trees": 976,
   "hills": 1,
   "terrain": 7,
-  "landmarks": 55
+  "landmarks": 60
  },
  "building_stats": {
   "kinds": {
@@ -85,48 +85,287 @@
   "hill_1": "unnamed (DEM local maximum)"
  },
  "landmarks": {
+  "palace_of_the_grand_master_of_the_knight": {
+   "score": 24.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "names in several languages",
+    "place:historic_site",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 23
+  },
   "acropolis_of_rhodes": {
-   "score": 14.5,
+   "score": 21.7,
    "signals": [
     "footprint",
     "historic=archaeological_site",
     "large park",
     "place:historic_site",
+    "sitelinks",
     "size",
     "tourism=attraction",
     "wikidata",
     "wikipedia"
-   ]
+   ],
+   "wikipedias": 10
   },
-  "palace_of_the_grand_master": {
-   "score": 9.0,
+  "colossus_of_rhodes": {
+   "score": 21.7,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 92
+  },
+  "archaeological_museum_of_rhodes": {
+   "score": 20.7,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "names in several languages",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 12
+  },
+  "hafiz_ahmed_agha_library": {
+   "score": 16.6,
    "signals": [
     "footprint",
     "kind=civic",
-    "place:historic_site",
+    "names in several languages",
     "place:museum",
-    "size"
-   ]
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 8
+  },
+  "st_francis_of_assisi_cathedral": {
+   "score": 16.5,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 12
+  },
+  "aquarium_of_rhodes": {
+   "score": 14.7,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 11
+  },
+  "governor_s_palace": {
+   "score": 13.7,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 5
+  },
+  "panagia_tou_kastrou": {
+   "score": 13.6,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:museum",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 4
+  },
+  "kahal_shalom_synagogue": {
+   "score": 13.5,
+   "signals": [
+    "footprint",
+    "place:jewish_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 13
   },
   "diagoras_stadium": {
-   "score": 8.5,
+   "score": 13.3,
    "signals": [
     "footprint",
     "place:stadium_arena",
+    "sitelinks",
     "size",
     "stadium",
     "wikidata",
     "wikipedia"
-   ]
+   ],
+   "wikipedias": 4
   },
-  "archaeological_museum": {
-   "score": 7.5,
+  "recep_pasha_mosque": {
+   "score": 12.5,
    "signals": [
     "footprint",
-    "kind=museum",
-    "place:museum",
+    "kind=church",
+    "place:muslim_place_of_worship",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 6
+  },
+  "holy_trinity_church": {
+   "score": 11.8,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 4
+  },
+  "ibrahim_pasha_mosque": {
+   "score": 11.6,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 6
+  },
+  "archdiocese_of_rhodes": {
+   "score": 11.4,
+   "signals": [
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 13
+  },
+  "hagios_spyridon": {
+   "score": 10.9,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 5
+  },
+  "fortifications_of_rhodes": {
+   "score": 10.7,
+   "signals": [
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 10
+  },
+  "mehmet_agha_mosque": {
+   "score": 10.7,
+   "signals": [
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 10
+  },
+  "murat_reis_mosque": {
+   "score": 10.4,
+   "signals": [
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 9
+  },
+  "hamza_bey_mosque": {
+   "score": 9.9,
+   "signals": [
+    "place:muslim_place_of_worship",
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 5
+  },
+  "mustafa_pasha_mosque": {
+   "score": 9.3,
+   "signals": [
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 6
+  },
+  "rodos_palace": {
+   "score": 8.1,
+   "signals": [
+    "footprint",
+    "sitelinks",
+    "size",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 1
+  },
+  "agios_georgios": {
+   "score": 7.1,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "names in several languages",
+    "place:historic_site",
     "size"
    ]
+  },
+  "church_of_st_john_of_the_collachium": {
+   "score": 6.8,
+   "signals": [
+    "sitelinks",
+    "wikidata",
+    "wikipedia"
+   ],
+   "wikipedias": 2
   },
   "moat_of_medieval_city": {
    "score": 6.5,
@@ -146,14 +385,48 @@
     "size"
    ]
   },
-  "enydreio": {
-   "score": 6.0,
+  "de_milly_armory": {
+   "score": 6.1,
    "signals": [
     "footprint",
-    "kind=civic",
+    "names in several languages",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "d_amboise_gate": {
+   "score": 5.5,
+   "signals": [
+    "footprint",
+    "names in several languages",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "gate_of_st_athanasios": {
+   "score": 5.5,
+   "signals": [
+    "footprint",
+    "names in several languages",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "plateia_enydreiou": {
+   "score": 5.5,
+   "signals": [
+    "footprint",
     "plaza",
     "size",
     "wikidata"
+   ]
+  },
+  "st_georgios_bastion": {
+   "score": 5.5,
+   "signals": [
+    "footprint",
+    "names in several languages",
+    "size"
    ]
   },
   "limani_mandraki": {
@@ -182,25 +455,7 @@
     "size"
    ]
   },
-  "panagia_tou_kastrou": {
-   "score": 5.2,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:museum",
-    "size"
-   ]
-  },
-  "agios_georgios": {
-   "score": 5.1,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:historic_site",
-    "size"
-   ]
-  },
-  "kentro_rodini": {
+  "parko_rodini": {
    "score": 5.0,
    "signals": [
     "footprint",
@@ -218,12 +473,13 @@
     "size"
    ]
   },
-  "muslim_library_of_hafiz_ahmed_aga": {
-   "score": 4.6,
+  "st_marina": {
+   "score": 4.5,
    "signals": [
     "footprint",
-    "kind=civic",
-    "place:museum",
+    "kind=church",
+    "names in several languages",
+    "place:christian_place_of_worship",
     "size"
    ]
   },
@@ -235,12 +491,12 @@
     "size"
    ]
   },
-  "temenos_mourat_reis": {
-   "score": 4.5,
+  "court_house": {
+   "score": 4.4,
    "signals": [
     "footprint",
-    "kind=church",
-    "place:muslim_place_of_worship",
+    "kind=civic",
+    "names in several languages",
     "size"
    ]
   },
@@ -253,11 +509,12 @@
     "size"
    ]
   },
-  "de_milly_armory": {
+  "agia_eirini": {
    "score": 4.1,
    "signals": [
     "footprint",
-    "place:historic_site",
+    "kind=church",
+    "names in several languages",
     "size"
    ]
   },
@@ -269,19 +526,19 @@
     "size"
    ]
   },
-  "d_amboise_gate": {
+  "tower_of_france": {
    "score": 4.0,
    "signals": [
     "footprint",
-    "place:historic_site",
+    "names in several languages",
     "size"
    ]
   },
-  "gate_of_st_athanasios": {
-   "score": 4.0,
+  "ancient_shipyards_roman_tetrapylon": {
+   "score": 3.9,
    "signals": [
     "footprint",
-    "place:historic_site",
+    "names in several languages",
     "size"
    ]
   },
@@ -301,19 +558,12 @@
     "wikidata"
    ]
   },
-  "agios_dimitrios": {
+  "st_nikolaos_st_bernard": {
    "score": 3.5,
    "signals": [
     "footprint",
     "kind=church",
-    "size"
-   ]
-  },
-  "atrium_platinum_resort": {
-   "score": 3.5,
-   "signals": [
-    "footprint",
-    "large park",
+    "names in several languages",
     "size"
    ]
   },
@@ -322,6 +572,14 @@
    "signals": [
     "footprint",
     "large park",
+    "size"
+   ]
+  },
+  "koimitirio_mourat_reis": {
+   "score": 3.5,
+   "signals": [
+    "footprint",
+    "place:muslim_place_of_worship",
     "size"
    ]
   },
@@ -342,6 +600,15 @@
     "wikidata"
    ]
   },
+  "kastellania_municipal_library": {
+   "score": 3.4,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "names in several languages",
+    "size"
+   ]
+  },
   "mouseio_neoellinikis_technis": {
    "score": 3.4,
    "signals": [
@@ -358,7 +625,7 @@
     "size"
    ]
   },
-  "san_francesco": {
+  "santa_maria": {
    "score": 3.3,
    "signals": [
     "footprint",
@@ -367,12 +634,21 @@
     "size"
    ]
   },
-  "santa_maria": {
+  "rhodian_mansion": {
    "score": 3.3,
    "signals": [
     "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
+    "kind=civic",
+    "names in several languages",
+    "size"
+   ]
+  },
+  "aghias_ekaterini_guest_house": {
+   "score": 3.2,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "names in several languages",
     "size"
    ]
   },
@@ -384,6 +660,15 @@
     "size"
    ]
   },
+  "agios_dimitrios": {
+   "score": 3.2,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
   "ethniko_theatro_rodou": {
    "score": 3.2,
    "signals": [
@@ -392,150 +677,22 @@
     "place:christian_place_of_worship",
     "size"
    ]
-  },
-  "eisodia": {
-   "score": 3.1,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "retzep_pasa_tzami": {
-   "score": 3.1,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:muslim_place_of_worship",
-    "size"
-   ]
-  },
-  "ag_panteleimonas": {
-   "score": 3.1,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "tmima_trochaias_rodou": {
-   "score": 3.1,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "st_phanourios": {
-   "score": 3.0,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "st_marina": {
-   "score": 3.0,
-   "signals": [
-    "footprint",
-    "kind=church",
-    "place:christian_place_of_worship",
-    "size"
-   ]
-  },
-  "16_elementary_school": {
-   "score": 3.0,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "size"
-   ]
-  },
-  "agalma_diagora": {
-   "score": 3.0,
-   "signals": [
-    "place:monument"
-   ]
-  },
-  "frourio_agiou_nikolaou": {
-   "score": 3.0,
-   "signals": [
-    "place:historic_site"
-   ]
-  },
-  "i_rodiaki_epavli": {
-   "score": 3.0,
-   "signals": [
-    "place:historic_site"
-   ]
-  },
-  "jewish_museum_of_rhodes": {
-   "score": 3.0,
-   "signals": [
-    "place:museum"
-   ]
-  },
-  "mesaioniki_poli_tis_rodou": {
-   "score": 3.0,
-   "signals": [
-    "place:historic_site"
-   ]
-  },
-  "mouseio_synchronis_technis": {
-   "score": 3.0,
-   "signals": [
-    "place:museum"
-   ]
-  },
-  "panagia_ypseni": {
-   "score": 3.0,
-   "signals": [
-    "place:historic_site"
-   ]
-  },
-  "path_of_gods_greek_history_museum": {
-   "score": 3.0,
-   "signals": [
-    "place:museum"
-   ]
-  },
-  "rhodes_skyline_suite": {
-   "score": 3.0,
-   "signals": [
-    "place:historic_site"
-   ]
-  },
-  "roloi_the_clocktower_of_rhodes": {
-   "score": 3.0,
-   "signals": [
-    "place:historic_site"
-   ]
-  },
-  "saint_pauls_gate": {
-   "score": 3.0,
-   "signals": [
-    "place:historic_site"
-   ]
-  },
-  "to_rodi_apartments": {
-   "score": 3.0,
-   "signals": [
-    "place:historic_site"
-   ]
-  },
-  "venetoclion_gymnasium": {
-   "score": 3.0,
-   "signals": [
-    "footprint",
-    "kind=civic",
-    "size"
-   ]
   }
  },
- "landmark_candidates": 63,
- "elapsed_s": 70.8
+ "landmark_candidates": 77,
+ "landmark_enrichment": {
+  "wikipedia_articles": 28,
+  "wikipedia_matched": {
+   "new": 11,
+   "inside": 4,
+   "name": 6,
+   "id": 2,
+   "names_not_checked": 0,
+   "title": 1
+  },
+  "osm_tagged_elements": 0,
+  "osm_only_candidates": 0,
+  "wikidata_items_counted": 0
+ },
+ "elapsed_s": 208.7
 }

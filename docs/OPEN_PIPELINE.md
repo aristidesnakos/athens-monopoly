@@ -252,7 +252,7 @@ The same command with the Athens bbox was used as a benchmark against the hand-m
 ### 4.2 What worked partly
 
 - **Landmarks.** The automatic top 60 for Thessaloniki (of 167 candidates) contains much of what a visitor would expect: Aristotelous Square, White Tower, Arch of Galerius, OTE Tower, the Archaeological, Byzantine Culture and Jewish museums, Agios Dimitrios, Alaca Imaret, Yeni Cami, Bezesteni, Pasha Hamam, Modiano market, both stadiums. It also contains three hospitals, a school, university departments, a senior centre and an entry called just "Plateia". **Hagia Sophia appears only as its park, the Roman Agora only as its museum, and the Rotunda not under that name** (a "St George" church entry may be it; not confirmed), because Overture stripped the buildings' tags and no place record matched their names.
-  Measured against the 37 hand-picked Athens landmarks: **12 are in the automatic top 60, 22 in the top 100, 31 among all 271 candidates.** The Parthenon ranks 67th, behind museums and squares. The six not found at all: Pnyx, Prison of Socrates, Academy, University, National Library, the funicular station. So detection is good and **ranking is weak**. The fix is data, not tuning: full OSM tags from a PBF extract and Wikidata sitelink counts.
+  Measured against the 37 hand-picked Athens landmarks: **12 are in the automatic top 60, 22 in the top 100, 31 among all 271 candidates.** The Parthenon ranks 67th, behind museums and squares. The six not found at all: Pnyx, Prison of Socrates, Academy, University, National Library, the funicular station. So detection is good and **ranking is weak**. The fix is data, not tuning: full OSM tags from a PBF extract and Wikidata sitelink counts. **Since fixed with Wikipedia edition counts, see 4.6: 28 in the top 60, Parthenon first.**
 - **Hills.** The prominence-based detector (walk down from each DEM summit while the contour stays closed and no other summit joins) finds **3 of the 8** hand-defined Athens hills: Lycabettus, the Acropolis (unnamed: OSM has no peak node for it) and Philopappos. Strefi, Ardittos, Areopagus, Pnyx and the Nymphs are too low or too merged for a 30 m surface model. **For Thessaloniki it finds none**, correctly: the city climbs one continuous slope to Chortiatis, with no closed hill inside the extent. `hills` is therefore empty there and the relief lives in `terrain`. Named hills should be treated as an optional layer and the terrain grid as the real thing.
 - **Building kinds.** 25,242 of 26,374 are `res` because Overture has no class for 76 % of footprints. The Athens pipeline had the same default but more tags to work with (shops, offices, amenities on the building).
 - **Stations.** Positions and names are right (10 metro, 1 railway) but `lines` is only `M` or `R`: Overture has no route relations.
@@ -296,6 +296,81 @@ No code changes were needed, which is the point of the test.
 - **Districts**: only 2 (Neochori, Agios Nikolaos), both Voronoi cells. The source has no neighbourhood polygons for Rhodes and the Old Town is not a district. Small towns will need another approach, for example walls, land use or major roads as boundaries.
 - No rail and no stations, correctly.
 
+### 4.6 Landmark ranking fix (added later the same day)
+
+The weak ranking described in 4.2 is addressed in `pipeline/openslice/osmtags.py` and
+`build_landmarks`. Measured with `pipeline/openslice/bench_landmarks.py` on the Athens extent
+against the 37 hand-picked landmarks:
+
+| | In top 60 | In top 100 | Found at all | Parthenon |
+|---|---|---|---|---|
+| Before | 12 | 22 | 31 of 271 candidates | 67th |
+| After | **28** | **33** | 35 of 364 candidates | **1st** |
+
+The target set in section 5 was 30 in the top 60; this reaches 28. The benchmark's matching rule
+is now written down in the script (name match within 150 m or position within 40 m), so the
+"before" row, measured by hand earlier, is not exactly like for like.
+
+What changed:
+
+- **Wikipedia is the main signal.** One call to the English Wikipedia API returns every article
+  located in the bbox with its Wikidata id and number of language editions (306 for Athens, 129
+  for Thessaloniki, 28 for Rodos). The edition count is weighted `3 * ln(1 + n)`, more than all
+  tag signals together, so how well known a place is decides the order. This replaced the plan
+  to count Wikidata sitelinks, because `en.wikipedia.org` is reachable from this environment and
+  Wikidata is not; it is the same number.
+- An article is attached to an Overture feature by Wikidata id, else by name within 80 m (a
+  stricter word test than before), else to the named building it stands in. An article that
+  matches nothing becomes a landmark of its own and takes the footprint of the building under it.
+- **Articles without coordinates.** Some famous ones have none on English Wikipedia (Erechtheion,
+  Temple of Hephaestus, Arch of Galerius and Rotunda). Named features still without an article
+  are looked up by exact title, and the strongest 25 of the rest by full-text search
+  ("Palace of the Grand Master" finds "Palace of the Grand Master of the Knights of Rhodes"). A hit
+  counts only if its title is made of the same words and its introduction mentions the city.
+- **Names in several languages.** Overture keeps OSM's translated names; a building named in 3 or
+  more languages gets up to 5 points. This works offline and is what first lifted the Parthenon.
+- Hospitals, schools, hotels and shops are marked down. Articles about areas, events, stations,
+  streets and organisations are skipped by type and title.
+- Of several Overture place categories only the strongest counts, a whole site no longer merges
+  into a small building that shares a word with it, and a large site or park no longer hides
+  the monuments inside it when near-duplicates are removed.
+- The OSM tag join by `sources[].record_id` (Overpass) and Wikidata sitelinks are implemented as
+  further optional sources. **They have not run**: both hosts are blocked here. Their failure path
+  (build continues without them) is exercised on every run.
+
+Results after the change:
+
+- **Athens top 20**: Parthenon, National Archaeological Museum, Acropolis Museum, Panathenaic
+  Stadium, Odeon of Herodes Atticus, Kerameikos, Ancient Agora, Temple of Hephaestus, Benaki
+  Museum, Tower of the Winds, Syntagma Square, Kerameikos Museum, Old Acropolis Museum,
+  Parliament, National Historical Museum, Platonic Academy, Museum of Cycladic Art, Arch of
+  Hadrian, Erechtheion, National Gallery.
+- **Thessaloniki top 10**: Archaeological Museum, Museum of Byzantine Culture, White Tower,
+  Aristotelous Square, Arch of Galerius and Rotunda, Hagios Demetrios, Jewish Museum, MOMus,
+  Church of the Holy Apostles, Aristotle University. The hospitals, school and "Plateia" are out
+  of the top 60 (best-placed hospital: 117th).
+- **Rodos top 5**: Palace of the Grand Master, Acropolis of Rhodes, Colossus of Rhodes,
+  Archaeological Museum, Hafiz Ahmed Agha Library. Both slices were rebuilt and pass the validator.
+
+Still wrong or weak:
+
+- Two Athens hand landmarks are not found (Prison of Socrates, the University building) and
+  seven sit outside the top 60: Pnyx 63rd, Lycabettus 66th, Hadrian's Library 79th, the
+  funicular 83rd, Monastiraki Square 91st, Technopolis 128th, National Library 146th.
+- Mid-list noise remains: Athens has minor museums and foreign institutes in the 40s to 60s;
+  Thessaloniki has a suburb ("Menemeni", 44th) and Hagia Sophia appears as its square (18th);
+  Rodos lists the Colossus, which no longer exists, and has only 28 articles, so below about 25th
+  the order falls back to tag signals and transliterated names.
+- **English Wikipedia only.** Places with an article only in the local language get nothing.
+  Wikidata sitelinks would fix that where the host is reachable.
+- **Rate limiting.** From this network the Wikipedia API answered 429 for most calls. The code
+  backs off and caches, and `city.meta.json` records `names_not_checked` when a lookup was cut
+  short. The committed Thessaloniki slice has 41 names not checked; running the same command again
+  from a normal network finishes it and may move a few entries up. Athens and Rodos are complete.
+- Article titles, ids and counts are facts taken from Wikipedia and Wikidata; no article text is
+  stored. Not checked with anyone whether that needs a credit line; adding "landmark notability
+  from Wikipedia" to the attribution would cost nothing.
+
 ## 5. Conclusions
 
 **Reusable today**
@@ -330,6 +405,6 @@ small one; the realistic goal is a useful open tool with a good demo, not a larg
 
 **Recommended next three steps**
 
-1. **Join OSM tags back onto Overture buildings** (via `record_id`, from a Geofabrik Greece extract or Overpass, run somewhere those hosts are reachable) and add Wikidata sitelink counts to the landmark score. Re-measure against the 37 Athens landmarks; target 30 or more in the top 60. This is the one quality gap a user would notice immediately.
+1. *(Largely done, see 4.6: 28 of 37 in the top 60 using Wikipedia edition counts. What is left of this step is running the Overpass tag join and Wikidata counts from a network that reaches them.)* **Join OSM tags back onto Overture buildings** (via `record_id`, from a Geofabrik Greece extract or Overpass, run somewhere those hosts are reachable) and add Wikidata sitelink counts to the landmark score. Re-measure against the 37 Athens landmarks; target 30 or more in the top 60. This is the one quality gap a user would notice immediately.
 2. **Implement the tiled profile and manifest** (3.2), run it for the Thessaloniki urban area and for Attica, and load both in the gta-athens renderer. That turns "a second city file" into "an open world".
 3. **Extract to a standalone repository** with the structure in 3.5, the Athens curation as an override file, ODbL data licence and attribution file, three sample cities (Athens, Thessaloniki, Patras) and a 100-line Three.js viewer. Publish only after step 1, so the first impression includes good landmarks.
