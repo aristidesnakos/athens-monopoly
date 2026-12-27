@@ -265,7 +265,7 @@ The same command with the Athens bbox was used as a benchmark against the hand-m
 - **Tiling**: not implemented. The prototype is the single-file profile only.
 - **Districts are not snapped to roads** and are not a full partition (the Athens ones are both). One odd polygon came through from the source data ("Mitropolitiki Periochi Thessalonikis" tagged as a small neighbourhood).
 - **Building parts** (`building_part`, 399 rows; towers, domes) are fetched and ignored.
-- **Only two extents were run**: Thessaloniki and Athens. Patras, an island, a mountain village and a non-Greek city are untested. Places with poor OSM coverage will depend much more on ML footprints, which have no names, classes or heights.
+- **Only three extents were run**: Thessaloniki, Athens and Rodos (4.5). Patras, a mountain village and a non-Greek city are untested. Places with poor OSM coverage will depend much more on ML footprints, which have no names, classes or heights.
 - **Heights are still mostly guesses** (90 % in Thessaloniki, 99 % country-wide). Nothing available here fixes that. Candidates to test: Overture's ML height fields where present, the GLO-30 surface model minus a ground estimate (too coarse for single buildings, usable per block), or Greek cadastre data if open.
 - The DEM is a surface model with roof noise in dense areas; only a 3x3 median is applied.
 
@@ -276,6 +276,25 @@ rate limits. It is the wrong source for **semantics** on buildings, because it d
 that make a landmark a landmark. The generalised tool should use Overture for geometry and
 either a Geofabrik PBF or Overture's `sources[].record_id` (which holds the OSM way id and
 version; the Parthenon row says `w910010406@...`) to join the tags back.
+
+### 4.5 Second slice: Rodos (island test)
+
+```bash
+python3 pipeline/openslice/build.py --name rodos \
+  --bbox 28.195,36.415,28.245,36.462 --origin 36.4456,28.2242 --out public/data/slices/rodos
+```
+
+Output in `public/data/slices/rodos/`. Extent 23.4 km², of which 11.8 km² is land; origin at the
+Palace of the Grand Master. **8,316 buildings, 2,194 road polylines, 976 trees, 55 landmarks,
+1 hill, 2 districts; 0.53 MB (178 KB gzipped); passes the validator.** 71 s including download.
+No code changes were needed, which is the point of the test.
+
+- **Coast**: the island tip, Mandraki harbour, the commercial port moles and the marina come out correctly with sea on three sides. This was the untested case in 4.3.
+- **Landmarks** are better here than in the two big cities: Acropolis of Rhodes first, Palace of the Grand Master second, then Diagoras Stadium, the Archaeological Museum, the medieval moat, Mandraki, the Aquarium, d'Amboise Gate, St Athanasios Gate, the bastions, Murat Reis mosque, the Jewish Museum, Fort St Nicholas, the clock tower. Noise at the bottom of the list: two rental apartments, a resort, a school and the traffic police.
+- **Hill**: Monte Smith is detected from the DEM (104 m, base 80 m) but comes out unnamed ("Hill 1") because OSM has no peak node there, and its rings are visibly stair-stepped at 30 m cells.
+- **Heights**: 4 measured, 315 from floors, 5,228 from neighbours, 2,355 fallback. 96 % estimated, worse than Thessaloniki. The Old Town gets ordinary neighbour-based heights; nothing knows it is a low medieval quarter.
+- **Districts**: only 2 (Neochori, Agios Nikolaos), both Voronoi cells. The source has no neighbourhood polygons for Rhodes and the Old Town is not a district. Small towns will need another approach, for example walls, land use or major roads as boundaries.
+- No rail and no stations, correctly.
 
 ## 5. Conclusions
 

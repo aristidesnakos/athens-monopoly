@@ -1,0 +1,541 @@
+{
+ "generated_at": "2026-12-27T22:12:55Z",
+ "bbox_deg": [
+  28.195,
+  36.415,
+  28.245,
+  36.462
+ ],
+ "extent_km2": 23.38,
+ "land_km2": 11.83,
+ "bytes": 554713,
+ "bytes_per_key": {
+  "schema": 41,
+  "name": 7,
+  "proj": 38,
+  "bb": 23,
+  "generated_at": 22,
+  "attribution": 279,
+  "sources": 71,
+  "land": 4202,
+  "sea": 4134,
+  "districts": 3080,
+  "water": 4134,
+  "green": 36062,
+  "roads": 96166,
+  "rail": 2,
+  "stations": 2,
+  "bk": 57,
+  "buildings": 314779,
+  "trees": 10748,
+  "hills": 1417,
+  "terrain": 64278,
+  "landmarks": 12406
+ },
+ "counts": {
+  "proj": 4,
+  "bb": 4,
+  "sources": 2,
+  "land": 1,
+  "sea": 1,
+  "districts": 2,
+  "water": 1,
+  "green": 3,
+  "roads": 2194,
+  "rail": 0,
+  "stations": 0,
+  "bk": 7,
+  "buildings": 8316,
+  "trees": 976,
+  "hills": 1,
+  "terrain": 7,
+  "landmarks": 55
+ },
+ "building_stats": {
+  "kinds": {
+   "res": 7705,
+   "church": 56,
+   "other": 269,
+   "com": 188,
+   "civic": 71,
+   "ancient": 27
+  },
+  "height_source": {
+   "est_neighbours": 5228,
+   "floors": 315,
+   "est_default": 2355,
+   "est_kind": 164,
+   "zone_park": 223,
+   "zone_arch": 27,
+   "height": 4
+  },
+  "tagged_neighbours_used": 311
+ },
+ "road_class_counts": {
+  "1": 22,
+  "2": 173,
+  "3": 1222,
+  "4": 777
+ },
+ "districts": {
+  "agios_nikolaos": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons",
+  "neochori": "Voronoi cell of the neighborhood point, capped at 700 m, minus real polygons"
+ },
+ "hills": {
+  "hill_1": "unnamed (DEM local maximum)"
+ },
+ "landmarks": {
+  "acropolis_of_rhodes": {
+   "score": 14.5,
+   "signals": [
+    "footprint",
+    "historic=archaeological_site",
+    "large park",
+    "place:historic_site",
+    "size",
+    "tourism=attraction",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "palace_of_the_grand_master": {
+   "score": 9.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:historic_site",
+    "place:museum",
+    "size"
+   ]
+  },
+  "diagoras_stadium": {
+   "score": 8.5,
+   "signals": [
+    "footprint",
+    "place:stadium_arena",
+    "size",
+    "stadium",
+    "wikidata",
+    "wikipedia"
+   ]
+  },
+  "archaeological_museum": {
+   "score": 7.5,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "moat_of_medieval_city": {
+   "score": 6.5,
+   "signals": [
+    "footprint",
+    "large park",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "museum_of_modern_greek_art": {
+   "score": 6.5,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "place:museum",
+    "size"
+   ]
+  },
+  "enydreio": {
+   "score": 6.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "plaza",
+    "size",
+    "wikidata"
+   ]
+  },
+  "limani_mandraki": {
+   "score": 5.5,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "plateia_ippokratous": {
+   "score": 5.5,
+   "signals": [
+    "footprint",
+    "size",
+    "tourism=attraction",
+    "wikidata"
+   ]
+  },
+  "panagia_tou_bourgou": {
+   "score": 5.3,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "panagia_tou_kastrou": {
+   "score": 5.2,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:museum",
+    "size"
+   ]
+  },
+  "agios_georgios": {
+   "score": 5.1,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "kentro_rodini": {
+   "score": 5.0,
+   "signals": [
+    "footprint",
+    "large park",
+    "size",
+    "wikidata"
+   ]
+  },
+  "promachonas_ag_ioanni": {
+   "score": 5.0,
+   "signals": [
+    "city_wall",
+    "footprint",
+    "historic=fort",
+    "size"
+   ]
+  },
+  "muslim_library_of_hafiz_ahmed_aga": {
+   "score": 4.6,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:museum",
+    "size"
+   ]
+  },
+  "korakonero": {
+   "score": 4.5,
+   "signals": [
+    "footprint",
+    "historic=archaeological_site",
+    "size"
+   ]
+  },
+  "temenos_mourat_reis": {
+   "score": 4.5,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:muslim_place_of_worship",
+    "size"
+   ]
+  },
+  "byzantine_walls": {
+   "score": 4.2,
+   "signals": [
+    "city_wall",
+    "footprint",
+    "historic=citywalls",
+    "size"
+   ]
+  },
+  "de_milly_armory": {
+   "score": 4.1,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "promachonas_del_kareto": {
+   "score": 4.1,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "d_amboise_gate": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "gate_of_st_athanasios": {
+   "score": 4.0,
+   "signals": [
+    "footprint",
+    "place:historic_site",
+    "size"
+   ]
+  },
+  "eleftherias_square": {
+   "score": 3.8,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "g_charitou_square": {
+   "score": 3.7,
+   "signals": [
+    "footprint",
+    "size",
+    "wikidata"
+   ]
+  },
+  "agios_dimitrios": {
+   "score": 3.5,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "size"
+   ]
+  },
+  "atrium_platinum_resort": {
+   "score": 3.5,
+   "signals": [
+    "footprint",
+    "large park",
+    "size"
+   ]
+  },
+  "ichos_kai_fos": {
+   "score": 3.5,
+   "signals": [
+    "footprint",
+    "large park",
+    "size"
+   ]
+  },
+  "pefkakia": {
+   "score": 3.5,
+   "signals": [
+    "footprint",
+    "large park",
+    "size"
+   ]
+  },
+  "rhodes_war_cemetery": {
+   "score": 3.5,
+   "signals": [
+    "footprint",
+    "historic=yes",
+    "size",
+    "wikidata"
+   ]
+  },
+  "mouseio_neoellinikis_technis": {
+   "score": 3.4,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "size"
+   ]
+  },
+  "laografiko_mouseio_oplothiki": {
+   "score": 3.4,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "size"
+   ]
+  },
+  "san_francesco": {
+   "score": 3.3,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "santa_maria": {
+   "score": 3.3,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "mouseio_neoellinikis_technis_tou_dimou_r": {
+   "score": 3.2,
+   "signals": [
+    "footprint",
+    "kind=museum",
+    "size"
+   ]
+  },
+  "ethniko_theatro_rodou": {
+   "score": 3.2,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "eisodia": {
+   "score": 3.1,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "retzep_pasa_tzami": {
+   "score": 3.1,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:muslim_place_of_worship",
+    "size"
+   ]
+  },
+  "ag_panteleimonas": {
+   "score": 3.1,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "tmima_trochaias_rodou": {
+   "score": 3.1,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "st_phanourios": {
+   "score": 3.0,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "st_marina": {
+   "score": 3.0,
+   "signals": [
+    "footprint",
+    "kind=church",
+    "place:christian_place_of_worship",
+    "size"
+   ]
+  },
+  "16_elementary_school": {
+   "score": 3.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  },
+  "agalma_diagora": {
+   "score": 3.0,
+   "signals": [
+    "place:monument"
+   ]
+  },
+  "frourio_agiou_nikolaou": {
+   "score": 3.0,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "i_rodiaki_epavli": {
+   "score": 3.0,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "jewish_museum_of_rhodes": {
+   "score": 3.0,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "mesaioniki_poli_tis_rodou": {
+   "score": 3.0,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "mouseio_synchronis_technis": {
+   "score": 3.0,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "panagia_ypseni": {
+   "score": 3.0,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "path_of_gods_greek_history_museum": {
+   "score": 3.0,
+   "signals": [
+    "place:museum"
+   ]
+  },
+  "rhodes_skyline_suite": {
+   "score": 3.0,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "roloi_the_clocktower_of_rhodes": {
+   "score": 3.0,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "saint_pauls_gate": {
+   "score": 3.0,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "to_rodi_apartments": {
+   "score": 3.0,
+   "signals": [
+    "place:historic_site"
+   ]
+  },
+  "venetoclion_gymnasium": {
+   "score": 3.0,
+   "signals": [
+    "footprint",
+    "kind=civic",
+    "size"
+   ]
+  }
+ },
+ "landmark_candidates": 63,
+ "elapsed_s": 70.8
+}
