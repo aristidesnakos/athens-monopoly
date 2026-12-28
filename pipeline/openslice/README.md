@@ -1,5 +1,9 @@
 # openslice (prototype)
 
+**Superseded.** This pipeline now lives, and is developed further, in
+https://github.com/aristidesnakos/open-cities (`cityslice/`), with 12 built cities. Build new slices there.
+This copy is the prototype that produced `public/data/slices/` and is not kept in step with it.
+
 City-agnostic version of the Athens pipeline: any lon/lat bbox in, a `city.json`-compatible slice out.
 Sources: Overture Maps GeoParquet (S3, anonymous) and Copernicus DEM GLO-30 (S3, anonymous).
 Background, results and limits: `docs/OPEN_PIPELINE.md`.

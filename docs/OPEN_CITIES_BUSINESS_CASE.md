@@ -3,6 +3,16 @@
 Written 2026-12-27. Follows `docs/OPEN_PIPELINE.md`. Research and assessment only: no repository
 was created and no pipeline code was changed.
 
+> **Update, 2026-12-28.** The repository now exists: **https://github.com/aristidesnakos/open-cities**
+> (public). It holds 12 city centres under the scheme proposed in section 2 (Athens curated; Thessaloniki,
+> Rhodes, New York, San Francisco, São Paulo, Amsterdam, Berlin, Barcelona, Paris, London and Tokyo
+> reviewed), with `catalog.json`, `aliases.json`, `NAMING.md`, the ODbL data licence, the attribution file,
+> a viewer, a city-request issue form and the pipeline as `cityslice/`. Its README and `catalog.json` are
+> the current source for city lists, sizes and quality numbers; this document is the reasoning behind it
+> and is kept as written. Of the next steps in section 3, the first two are done there and the
+> four-week demand test remains. "Reviewed" in that repository means reviewed by an AI model, not by a
+> person with local knowledge (stated in its README).
+
 ## Verdict
 
 **Do a smaller version.** As a business this does not work: the data must stay ODbL so nothing
@@ -514,9 +524,11 @@ the pinned landmarks still resolve and flag the city if they do not.
 
 ## 3. Next three steps
 
-1. **Fix landmark ranking** (done in large part after this document was written: Athens benchmark 12 to 28 of 37 in the top 60, see `OPEN_PIPELINE.md` 4.6), and add the per-slice quality block and source-label list to `city.meta.json`. Both are needed before anything is shown publicly.
-2. **Set up the catalogue skeleton with 12 reviewed cities** in a new public repository using the scheme in section 2 (recipes in git, built files as release assets or Pages), with the viewer page, the ODbL licence, the attribution file and the request form. Check the project name for collisions first.
-3. **Run the four-week test** in 1.8, record the five signals, and decide on 50 cities from the numbers. Draft the grant application only if the result is "go".
+Status on 2026-12-28: steps 1 and 2 are done in [open-cities](https://github.com/aristidesnakos/open-cities); step 3 is what is left.
+
+1. **Done.** Landmark ranking fixed (Wikipedia edition counts; see `OPEN_PIPELINE.md` 4.6, and the further changes in open-cities), and per-city quality numbers published in its `catalog.json`.
+2. **Done.** Catalogue set up with 12 reviewed cities in the public repository, with viewer, ODbL licence, attribution file and request form. Not checked from here: whether the viewer is published on GitHub Pages, and whether the project name collides with an existing one.
+3. **Open. Run the four-week test** in 1.8, record the five signals, and decide on 50 cities from the numbers. Draft the grant application only if the result is "go".
 
 ## Sources
 

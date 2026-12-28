@@ -1,5 +1,12 @@
 # Open pipeline: can the Athens geodata work become a reusable open-source tool?
 
+> **Update, 2026-12-28.** The pipeline described here has been extracted to its own public repository,
+> **https://github.com/aristidesnakos/open-cities** (`cityslice/`), together with 12 built city centres.
+> Development continues there: its landmark code is newer than `pipeline/openslice/` in this repository
+> (it also uses article short descriptions and reviewer pins). Use that repository for new slices; the
+> copy here is kept as the record of the prototype. The catalogue design and business case are in
+> `docs/OPEN_CITIES_BUSINESS_CASE.md`.
+
 Written 2026-12-27. Scope: audit of `pipeline/`, a test of bulk data sources from this build
 environment, a design proposal for a generalised tool, and a working prototype
 (`pipeline/openslice/`) that built a Thessaloniki slice.
@@ -407,4 +414,4 @@ small one; the realistic goal is a useful open tool with a good demo, not a larg
 
 1. *(Largely done, see 4.6: 28 of 37 in the top 60 using Wikipedia edition counts. What is left of this step is running the Overpass tag join and Wikidata counts from a network that reaches them.)* **Join OSM tags back onto Overture buildings** (via `record_id`, from a Geofabrik Greece extract or Overpass, run somewhere those hosts are reachable) and add Wikidata sitelink counts to the landmark score. Re-measure against the 37 Athens landmarks; target 30 or more in the top 60. This is the one quality gap a user would notice immediately.
 2. **Implement the tiled profile and manifest** (3.2), run it for the Thessaloniki urban area and for Attica, and load both in the gta-athens renderer. That turns "a second city file" into "an open world".
-3. **Extract to a standalone repository** with the structure in 3.5, the Athens curation as an override file, ODbL data licence and attribution file, three sample cities (Athens, Thessaloniki, Patras) and a 100-line Three.js viewer. Publish only after step 1, so the first impression includes good landmarks.
+3. *(Done on 2026-12-28: [open-cities](https://github.com/aristidesnakos/open-cities), with 12 cities rather than three.)* **Extract to a standalone repository** with the structure in 3.5, the Athens curation as an override file, ODbL data licence and attribution file, three sample cities (Athens, Thessaloniki, Patras) and a 100-line Three.js viewer. Publish only after step 1, so the first impression includes good landmarks.
